@@ -690,6 +690,15 @@ export function App() {
                         <span className="mwq-download-sub">نسخة الموبايل — تشتغل من غير نت</span>
                     </span>
                 </a>}
+                {!INSIDE_APP && <div className="mwq-steps">
+                    <p className="mwq-steps-title">إزاي تسطّب التطبيق؟</p>
+                    <ol className="mwq-steps-list">
+                        <li><span className="mwq-step-n">١</span><span>دوس «حمّل التطبيق».</span></li>
+                        <li><span className="mwq-step-n">٢</span><span>استنى التحميل يخلص، وبعدين دوس على الإشعار اللي فوق.</span></li>
+                        <li><span className="mwq-step-n">٣</span><span>لو مفيش إشعار: افتح «الملفات» ← «التنزيلات»، دوس على الملف، وبعدين «تثبيت».</span></li>
+                    </ol>
+                    <p className="mwq-steps-hint">أسهل طريقة: من متصفح الموبايل دوس ⋮ ← «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»)، وهتلاقي اللعبة على الشاشة من غير أي ملف.</p>
+                </div>}
                 <p className="mwq-about">لعبة «ما وراء الزمن» من إنشاء وملكية بلال خروبة، صاحب السلسلة.</p>
                 <p className="mwq-credit">صورة الغلاف من ويكيميديا كومنز، تصوير <bdi>Douwe C. van der Zee</bdi>، رخصة <bdi>CC BY-SA 4.0</bdi></p>
             </section>}
