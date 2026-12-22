@@ -1,4 +1,4 @@
-var CACHE = 'clinic-shell-v7';
+var CACHE = 'clinic-shell-v8';
 var ASSETS = [
   './',
   './index.html',
@@ -41,14 +41,20 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
+  var isData = /\/data\.js$/.test(url.pathname);
+
+  /* index.html و data.js من الشبكة الأول (عشان تعديلات لوحة التحكم تبان فورًا)،
+     والكاش بديل لو النت وقع. الباقي زي ما هو. */
+  if (request.mode === 'navigate' || isData) {
     event.respondWith(
       fetch(request).then(function (response) {
         var copy = response.clone();
-        caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
+        caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
         return response;
       }).catch(function () {
-        return caches.match('./index.html');
+        return caches.match(request).then(function (hit) {
+          return hit || caches.match('./index.html');
+        });
       })
     );
     return;
