@@ -290,12 +290,13 @@ button{font-family:inherit}
   padding:8px 6px calc(8px + env(safe-area-inset-bottom));
 }
 .tab{
-  flex:1 1 0;max-width:110px;
+  flex:1 1 0;min-width:0;max-width:76px;
   display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 2px;border-radius:14px;
-  font-size:14px;color:#8A9996;font-weight:600;
+  padding:8px 0;border-radius:14px;
+  font-size:13px;color:#8A9996;font-weight:600;
+  white-space:nowrap;
 }
-.tab svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab.is-active{color:var(--teal);background:rgba(231,241,239,.85)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}

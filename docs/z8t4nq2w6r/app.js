@@ -202,13 +202,6 @@ var LINKS = window.CLINIC_LINKS || { sectionTitle: '', sectionDesc: '', items: [
           '<span class="card__body"><span class="card__title">معلومات للحوامل</span>' +
           '<span class="card__sub">المراحل، المتابعة، وعلامات لازم تراجعي فورًا</span></span>' +
         '</a>' +
-        ((LINKS.items && LINKS.items.length)
-          ? '<a class="card card--wide" href="#/links">' +
-              '<span class="card__icon card__icon--gold">' + ICON.link + '</span>' +
-              '<span class="card__body"><span class="card__title">تابعينا</span>' +
-              '<span class="card__sub">كل لينكات العيادة في مكان واحد</span></span>' +
-            '</a>'
-          : '') +
       '</div>' +
 
       (photos.length
