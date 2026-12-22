@@ -1,10 +1,11 @@
-var CACHE = 'clinic-shell-v4';
+var CACHE = 'clinic-shell-v5';
 var ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data.js',
+  './links.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

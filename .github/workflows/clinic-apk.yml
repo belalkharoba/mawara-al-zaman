@@ -36,7 +36,7 @@ jobs:
           mkdir -p clinic-android/app/src/main/assets/www
           cp -r docs/z8t4nq2w6r/. clinic-android/app/src/main/assets/www/
           cd clinic-android/app/src/main/assets/www
-          for f in index.html styles.css app.js data.js manifest.webmanifest sw.js icon-192.png icon-512.png; do
+          for f in index.html styles.css app.js data.js links.js manifest.webmanifest sw.js icon-192.png icon-512.png; do
             test -f "$f" || { echo "ناقص: $f"; exit 1; }
           done
           echo "محتوى العيادة جاهز:"

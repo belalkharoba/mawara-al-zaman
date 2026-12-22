@@ -4,6 +4,7 @@
    صادق بيروح على واتساب بدل جدول مواعيد مخترع.
    ========================================================================= */
 var CLINIC = window.CLINIC;
+var LINKS = window.CLINIC_LINKS || { sectionTitle: '', sectionDesc: '', items: [] };
 
 (function () {
   'use strict';
@@ -127,7 +128,14 @@ var CLINIC = window.CLINIC;
     baby: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.6" cy="7.6" r="3.1"/><path d="M4.2 19.4c.6-3.4 2.9-5.3 5.4-5.3 1 0 1.9.3 2.7.8"/><circle cx="17.4" cy="13.6" r="2.1"/><path d="M14.5 20.2c.4-2.1 1.6-3.3 2.9-3.3 1.4 0 2.5 1.2 2.9 3.3"/></svg>',
     spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M17.3 6.7l-2.1 2.1M8.8 15.2l-2.1 2.1"/></svg>',
     shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 19 6v6c0 4.4-3 7.4-7 8.4-4-1-7-4-7-8.4V6z"/><path d="m9.2 11.8 2 2 3.6-3.6"/></svg>',
-    temp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3.8 19h16.4z"/><path d="M12 9.5v4.3M12 16.3v.2"/></svg>'
+    temp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3.8 19h16.4z"/><path d="M12 9.5v4.3M12 16.3v.2"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5H18V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H8.9V13h2.7v8z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.5 9.6 4.6 2.4-4.6 2.4z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a8.6 8.6 0 0 0-7.3 13l-1.2 4.2 4.3-1.1A8.6 8.6 0 1 0 12 3.4z"/><path d="M9.2 9.1c0 3 2.4 5.4 5.4 5.4"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="3.9"/><path d="M17 7.1v.2"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.6 5.3 3.6 8.4S14.4 18 12 20.4C9.6 18 8.4 15.1 8.4 12S9.6 6 12 3.6z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 13.6a3.6 3.6 0 0 0 5.1 0l2.8-2.8a3.6 3.6 0 0 0-5.1-5.1l-1 1"/><path d="M13.6 10.4a3.6 3.6 0 0 0-5.1 0l-2.8 2.8a3.6 3.6 0 0 0 5.1 5.1l1-1"/></svg>',
+    external: '<svg class="link-card__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>'
   };
 
   /* ------------------------------- views -------------------------------- */
@@ -194,6 +202,13 @@ var CLINIC = window.CLINIC;
           '<span class="card__body"><span class="card__title">معلومات للحوامل</span>' +
           '<span class="card__sub">المراحل، المتابعة، وعلامات لازم تراجعي فورًا</span></span>' +
         '</a>' +
+        ((LINKS.items && LINKS.items.length)
+          ? '<a class="card card--wide" href="#/links">' +
+              '<span class="card__icon card__icon--gold">' + ICON.link + '</span>' +
+              '<span class="card__body"><span class="card__title">تابعينا</span>' +
+              '<span class="card__sub">كل لينكات العيادة في مكان واحد</span></span>' +
+            '</a>'
+          : '') +
       '</div>' +
 
       (photos.length
@@ -386,13 +401,37 @@ var CLINIC = window.CLINIC;
       '<div class="disclaimer">المعلومات دي عامة للتوعية بس، ومش بديل عن استشارة الطبيب. أي تشخيص أو قرار أو جرعة أدوية لازم يكون من الدكتور المتابع لحالتك.</div>';
   }
 
+  function viewLinks() {
+    var items = (LINKS.items || []).filter(function (it) { return it && it.url; });
+    if (!items.length) {
+      return pageHead(LINKS.sectionTitle || 'تابعينا', '') +
+        '<div class="disclaimer">اللينكات هتظهر هنا قريب.</div>';
+    }
+    return pageHead(LINKS.sectionTitle || 'تابعينا', '') +
+      (LINKS.sectionDesc ? '<p class="links__intro">' + esc(LINKS.sectionDesc) + '</p>' : '') +
+      '<div class="links">' +
+        items.map(function (it) {
+          var icon = ICON[it.icon] || ICON.link;
+          return '<a class="link-card" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+            '<span class="link-card__icon link-card__icon--' + esc(it.icon || 'link') + '">' + icon + '</span>' +
+            '<span class="link-card__body">' +
+              '<span class="link-card__title">' + esc(it.title) + '</span>' +
+              (it.desc ? '<span class="link-card__desc">' + esc(it.desc) + '</span>' : '') +
+            '</span>' +
+            ICON.external +
+          '</a>';
+        }).join('') +
+      '</div>';
+  }
+
   /* ------------------------------ routing ------------------------------- */
   var ROUTES = {
     '/': viewHome,
     '/book': viewBooking,
     '/hours': viewHours,
     '/address': viewAddress,
-    '/info': viewInfo
+    '/info': viewInfo,
+    '/links': viewLinks
   };
 
   var appEl = document.getElementById('app');

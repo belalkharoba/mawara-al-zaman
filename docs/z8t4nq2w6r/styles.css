@@ -388,3 +388,28 @@ button{font-family:inherit}
   border-radius:999px;box-shadow:var(--shadow);
 }
 .brand__map svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- لينكات العيادة ---------- */
+.links__intro{margin:0 4px 14px;font-size:15.5px;color:#4E5F5B;line-height:1.75}
+.links{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.link-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.link-card:active{transform:scale(.99)}
+.link-card__icon{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;
+  display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);
+}
+.link-card__icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.link-card__icon--facebook{background:#E9F0FE;color:#1877F2}
+.link-card__icon--youtube{background:#FDECEC;color:#C4302B}
+.link-card__icon--whatsapp{background:#E5F7EC;color:#1E9E52}
+.link-card__icon--instagram{background:#FBEEF2;color:#B5407A}
+.link-card__icon--globe{background:var(--gold-soft);color:var(--gold)}
+.link-card__body{flex:1;min-width:0;display:block}
+.link-card__title{display:block;font-size:18px;font-weight:700;line-height:1.4}
+.link-card__desc{display:block;font-size:14.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.link-card__go{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#B9C6C3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
