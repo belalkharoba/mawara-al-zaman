@@ -251,7 +251,7 @@
 
     $("quiz-cat").textContent = sec.name;
     $("quiz-progress").textContent = fmt(quiz.at + 1) + " / " + fmt(quiz.order.length);
-    $("progress-fill").style.width = Math.round((quiz.at / quiz.order.length) * 100) + "%";
+    $("progress-fill").style.width = Math.round(((quiz.at + 1) / quiz.order.length) * 100) + "%";
 
     $("question-text").textContent = q.q;
 
