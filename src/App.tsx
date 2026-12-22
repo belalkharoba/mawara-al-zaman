@@ -21,6 +21,9 @@ type Stage = { id: string; title: string; intro: string; takeaway: string; group
 
 const THEME_MP3 = themeMp3Url;
 
+/** جوه تطبيق الأندرويد مش بنعرض زرار التحميل (مفيش ملف APK جوه التطبيق نفسه). */
+const INSIDE_APP = typeof window !== 'undefined' && /appassets\.androidplatform\.net$/i.test(window.location.hostname);
+
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toArDigits = (value: string) => value.replace(/[0-9]/g, (digit) => AR_DIGITS[Number(digit)]);
 
@@ -680,6 +683,13 @@ export function App() {
                     </button>
                 </div>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('howto'); }}>إزاي تلعب</button>
+                {!INSIDE_APP && <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
+                    <span className="mwq-download-icon" aria-hidden="true">↓</span>
+                    <span className="mwq-download-text">
+                        <span className="mwq-download-title">حمّل التطبيق</span>
+                        <span className="mwq-download-sub">نسخة الموبايل — تشتغل من غير نت</span>
+                    </span>
+                </a>}
                 <p className="mwq-about">لعبة «ما وراء الزمن» من إنشاء وملكية بلال خروبة، صاحب السلسلة.</p>
                 <p className="mwq-credit">صورة الغلاف من ويكيميديا كومنز، تصوير <bdi>Douwe C. van der Zee</bdi>، رخصة <bdi>CC BY-SA 4.0</bdi></p>
             </section>}
