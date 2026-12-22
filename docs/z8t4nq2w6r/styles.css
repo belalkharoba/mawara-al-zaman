@@ -122,6 +122,10 @@ button{font-family:inherit}
   color:var(--teal-deep);
   min-height:50px;font-size:15.5px;
 }
+.btn--disabled{opacity:.58;cursor:not-allowed;box-shadow:none;filter:saturate(.45)}
+.btn--disabled:active{transform:none}
+.temp-action-message{margin:10px 4px 0;padding:10px 12px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:14px;font-weight:700;text-align:center}
+.temp-action-message[hidden]{display:none}
 .btn + .btn{margin-top:10px}
 .btn__sub{font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
 

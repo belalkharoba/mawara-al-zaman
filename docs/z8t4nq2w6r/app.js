@@ -97,10 +97,12 @@ var CLINIC = {
     return lines.join('\n');
   }
   function buildWhatsAppUrl(message) {
+    if (CLINIC.temporary) return '';
     return 'https://wa.me/' + String(CLINIC.phoneWhatsApp).replace(/\D/g, '') +
       '?text=' + encodeURIComponent(message);
   }
   function buildSmsUrl(message) {
+    if (CLINIC.temporary) return '';
     return 'sms:' + CLINIC.phoneDial + '?&body=' + encodeURIComponent(message);
   }
   function normalizePhone(raw) {
@@ -136,7 +138,7 @@ var CLINIC = {
   function tempBanner() {
     if (!CLINIC.temporary) return '';
     return '<div class="temp">' + ICON.temp +
-      '<div>نسخة تجريبية: بيانات العيادة (الاسم، الرقم، العنوان، المواعيد) مؤقتة وبتتبدّل قبل الاستخدام.</div></div>';
+      '<div>نسخة تجريبية: بيانات العيادة (الاسم، الرقم، العنوان، المواعيد) مؤقتة وبتتبدّل قبل الاستخدام.<br>الحجز مش مفعّل لحد ما البيانات تتأكد</div></div>';
   }
 
   function pageHead(title, sub) {
@@ -164,7 +166,10 @@ var CLINIC = {
       '</section>' +
 
       '<a class="btn btn--primary" href="#/book">' + ICON.calendar + 'احجزي كشف</a>' +
-      '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>' +
+      (CLINIC.temporary
+        ? '<button class="btn btn--ghost btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.phone + 'اتصال</button>'
+        : '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>') +
+      (CLINIC.temporary ? '<p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>' : '') +
       '<div style="text-align:center;margin-top:7px"><span class="btn__sub" style="font-size:13px">' + esc(CLINIC.phoneDisplay) + '</span></div>' +
 
       '<div class="cards">' +
@@ -236,8 +241,9 @@ var CLINIC = {
           '<label for="f-note">ملاحظة <span class="hint">(اختياري)</span></label>' +
           '<textarea class="textarea" id="f-note" name="note" rows="3" placeholder="أي حاجة تحبي تقوليها قبل الكشف"></textarea>' +
         '</div>' +
-        '<button class="btn btn--primary" type="submit" id="submit-booking">' + ICON.check + 'أرسلي الحجز</button>' +
-        '<button class="btn btn--soft" type="button" id="send-sms">' + ICON.phone + 'مفيش محادثة؟ ابعتيلنا رسالة نصية</button>' +
+        '<button class="btn btn--primary' + (CLINIC.temporary ? ' btn--disabled' : '') + '" type="submit" id="submit-booking"' + (CLINIC.temporary ? ' aria-disabled="true" data-temp-disabled="true"' : '') + '>' + ICON.check + 'أرسلي الحجز</button>' +
+        '<button class="btn btn--soft' + (CLINIC.temporary ? ' btn--disabled' : '') + '" type="button" id="send-sms"' + (CLINIC.temporary ? ' aria-disabled="true" data-temp-disabled="true"' : '') + '>' + ICON.phone + 'مفيش محادثة؟ ابعتيلنا رسالة نصية</button>' +
+        (CLINIC.temporary ? '<p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>' : '') +
         '<p class="form-note">الحجز بيتبعت على محادثة العيادة برسالة جاهزة فيها بياناتك، ومفيش أي بيانات بتتخزن على النت.</p>' +
       '</form>';
   }
@@ -264,7 +270,7 @@ var CLINIC = {
   }
 
   function viewAddress() {
-    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CLINIC.mapQuery);
+    var mapUrl = CLINIC.temporary ? '' : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CLINIC.mapQuery);
     return pageHead('العنوان', 'إزاي توصلينا') +
       '<div class="addr">' +
         '<div class="addr__row">' +
@@ -273,8 +279,12 @@ var CLINIC = {
           esc(CLINIC.addressLine1) + '<br>' + esc(CLINIC.addressLine2) + '</div>' +
         '</div>' +
       '</div>' +
-      '<a class="btn btn--primary" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الخريطة</a>' +
-      '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>' +
+      (CLINIC.temporary
+        ? '<button class="btn btn--primary btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.pin + 'افتحي الخريطة</button>'
+        : '<a class="btn btn--primary" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الخريطة</a>') +
+      (CLINIC.temporary
+        ? '<button class="btn btn--ghost btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.phone + 'اتصال</button><p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>'
+        : '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>') +
       '<p class="foot">لو الخريطة مش بتفتح، اتصلي بينا ونوصفلك الطريق.</p>';
   }
 
@@ -355,6 +365,13 @@ var CLINIC = {
     if (!h || h === '/') return '/';
     return ROUTES[h] ? h : '/';
   }
+
+  appEl.addEventListener('click', function (e) {
+    var control = e.target.closest('[data-temp-disabled="true"]');
+    if (!control || !CLINIC.temporary) return;
+    e.preventDefault();
+    showTempActionMessage();
+  });
 
   function setActiveTab(route) {
     var tabs = document.querySelectorAll('.tab');
@@ -440,6 +457,13 @@ var CLINIC = {
     return ok;
   }
 
+  function showTempActionMessage() {
+    var message = document.getElementById('temp-action-message');
+    if (!message) return;
+    message.textContent = 'الحجز هيتفعّل قريبًا';
+    message.hidden = false;
+  }
+
   function wireForm() {
     if (formWired) return;
     formWired = true;
@@ -453,6 +477,10 @@ var CLINIC = {
     daySelect.addEventListener('change', refreshSlots);
 
     function submit() {
+      if (CLINIC.temporary) {
+        showTempActionMessage();
+        return;
+      }
       var data = readForm();
       if (!validate(data)) return;
       var message = buildMessage(data);
@@ -473,7 +501,12 @@ var CLINIC = {
       submit();
     });
 
-    document.getElementById('send-sms').addEventListener('click', function () {
+    document.getElementById('send-sms').addEventListener('click', function (e) {
+      if (CLINIC.temporary) {
+        e.preventDefault();
+        showTempActionMessage();
+        return;
+      }
       var data = readForm();
       if (!validate(data)) return;
       var message = buildMessage(data);
