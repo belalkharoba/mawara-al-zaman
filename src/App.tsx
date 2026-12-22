@@ -10,14 +10,15 @@ import { countComplete, countOpen, countPlay } from './lib/counters';
 import stageData from './stages.json';
 import hero from './photos/giza.jpg';
 import themeMp3Url from './audio/theme.mp3';
+import { STAGE_IMAGES } from './stages/manifest';
 
 type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto';
 type Sfx = 'correct' | 'wrong' | 'tick' | 'win' | 'lose' | 'tap' | 'coin';
 type HelperId = 'hint' | 'attempt' | 'heart' | 'skip';
-type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number };
+type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number; at?: Record<string, number> };
 
 type RawQuestion = { q: string; options: string[]; answer: number; explain: string; source?: string };
-type Stage = { id: string; title: string; intro: string; takeaway: string; group?: string; accent?: string; questions: RawQuestion[] };
+type Stage = { id: string; title: string; intro: string; takeaway: string; group?: string; accent?: string; image?: string; questions: RawQuestion[] };
 
 const THEME_MP3 = themeMp3Url;
 
@@ -27,6 +28,36 @@ const INSIDE_APP = typeof window !== 'undefined' && /appassets\.androidplatform\
 /** الجهاز اللي اللاعب فاتح منه — بنقدّم له الطريقة الأسهل ليه. */
 const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1));
+
+/**
+ * صور المراحل: الصور بتتحط في src/stages/ بأسماء معرّفات المراحل،
+ * وحقل `image` في stages.json بيبقى اسم الملف بس (predynastic.jpg).
+ * الملف src/stages/manifest.ts بيتولّد بأمر `npm run stages`،
+ * ولو الصورة مش موجودة الكارت بيرجع شكله العادي من غير أي صورة أو تعتيم.
+ */
+function stageArtUrl(name?: string): string | undefined {
+    if (!name) return undefined;
+    const file = name.trim().replace(/^.*[\\/]/, '');
+    if (!file) return undefined;
+    return STAGE_IMAGES[file];
+}
+
+/** طبقة صورة خلف كارت المرحلة في الخريطة، بتظهر بس لو الصورة موجودة فعلًا. */
+function StageArt({ name }: { name?: string }) {
+    const href = stageArtUrl(name);
+    if (!href) return null;
+    return <>
+        <span className="mwq-stage-art" style={{ backgroundImage: `url(${href})` }} aria-hidden="true" />
+        <span className="mwq-stage-art-shade" aria-hidden="true" />
+    </>;
+}
+
+/** صورة كبيرة فوق شاشة مقدمة المرحلة، بتظهر بس لو موجودة. */
+function StageHero({ name }: { name?: string }) {
+    const href = stageArtUrl(name);
+    if (!href) return null;
+    return <img className="mwq-stage-hero" src={href} alt="" />;
+}
 
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toArDigits = (value: string) => value.replace(/[0-9]/g, (digit) => AR_DIGITS[Number(digit)]);
@@ -342,6 +373,13 @@ export function App() {
         const previous = previousPlayable(index);
         return previous === undefined ? '' : `مقفولة: خلّص «${STAGES[previous].title}» الأول`;
     };
+    /** لو اللاعب وقف في نص مرحلة، الرقم ده هو السؤال اللي هيكمل منه. */
+    const introResumeAt = (() => {
+        if ((progress.cleared?.[stage.id] ?? 0) > 0) return 0;
+        const savedIndex = progress.at?.[stage.id] ?? 0;
+        return Math.min(Math.max(0, savedIndex), Math.max(0, questions.length - 1));
+    })();
+
     const continueIndex = (() => {
         const next = STAGES.findIndex((item) => item.questions.length > 0 && !(progress.cleared?.[item.id] > 0));
         return next === -1 ? 0 : next;
@@ -356,6 +394,22 @@ export function App() {
     const commit = (next: Progress) => {
         progressRef.current = next;
         if (saved.ready) setProgress(next);
+    };
+
+    /** آخر سؤال وصل له اللاعب في كل مرحلة، عشان «كمّل من حيث ما وقفت» يرجع لنفس المكان. */
+    const savedQuestion = (stageId: string) => Math.max(0, progressRef.current.at?.[stageId] ?? 0);
+
+    const writeSavedQuestion = (stageId: string, index: number) => {
+        const current = progressRef.current;
+        const at = { ...(current.at ?? {}) };
+        if (index <= 0) {
+            if (!(stageId in at)) return;
+            delete at[stageId];
+        } else {
+            if (at[stageId] === index) return;
+            at[stageId] = index;
+        }
+        commit({ ...current, at });
     };
 
     const writeHearts = (nextHearts: number, at: number) => {
@@ -481,14 +535,17 @@ export function App() {
         setScreen('intro');
     };
 
-    const startStage = (index: number) => {
+    const startStage = (index: number, fromStart = false) => {
         sfx.play('tap');
         if (syncHearts() <= 0) {
             flash('مفيش قلوب دلوقتي. قلب جاي كمان شوية، أو اجيبه بالذهب.');
             return;
         }
+        const target = STAGES[index];
+        const alreadyCleared = (progressRef.current.cleared?.[target.id] ?? 0) > 0;
+        const resumeAt = fromStart || alreadyCleared ? 0 : Math.min(savedQuestion(target.id), Math.max(0, target.questions.length - 1));
         setStageIndex(index);
-        setQIndex(0);
+        setQIndex(resumeAt);
         setPoints(0);
         setCorrectCount(0);
         setStreak(0);
@@ -550,6 +607,7 @@ export function App() {
             return;
         }
         setQIndex(qIndex + 1);
+        writeSavedQuestion(stage.id, qIndex + 1);
         setWrongPicks([]);
         setHidden([]);
         setAttemptsAllowed(2);
@@ -576,10 +634,14 @@ export function App() {
         const bonus = outcome === 'cleared' ? 10 + (perfect ? 15 : 0) : 0;
         const current = progressRef.current;
         const bestBefore = current.best?.[stage.id] ?? 0;
+        const at = { ...(current.at ?? {}) };
+        if (outcome === 'cleared') delete at[stage.id];
+        else at[stage.id] = qIndex;
         const next: Progress = {
             cleared: { ...(current.cleared ?? {}) },
             best: { ...(current.best ?? {}) },
             gold: (current.gold ?? 0) + bonus,
+            at,
         };
         if (outcome === 'cleared') next.cleared[stage.id] = Math.max(next.cleared[stage.id] ?? 0, stars);
         next.best[stage.id] = Math.max(bestBefore, points);
@@ -731,10 +793,11 @@ export function App() {
                         {startsGroup && <p className="mwq-group">{toArDigits(groupTitle)}</p>}
                         <button
                             type="button"
-                            className={unlocked && hasQuestions ? 'mwq-stage' : 'mwq-stage mwq-stage--locked'}
+                            className={`mwq-stage${unlocked && hasQuestions ? '' : ' mwq-stage--locked'}`}
                             style={{ '--accent': item.accent ?? '#d9a94b' } as React.CSSProperties}
                             onClick={() => openIntro(index)}
                         >
+                            {item.image ? <StageArt name={item.image} /> : null}
                             <span className="mwq-stage-num">{ar(index + 1)}</span>
                             <span className="mwq-stage-body">
                                 <span className="mwq-stage-name">{toArDigits(item.title)}</span>
@@ -756,6 +819,7 @@ export function App() {
                     <span className="mwq-count">المرحلة {ar(stageIndex + 1)} من {ar(STAGES.length)}</span>
                     <span className="mwq-score">{ar(questions.length)} سؤال</span>
                 </div>
+                {stage.image ? <StageHero name={stage.image} /> : null}
                 <h2 className="mwq-title">{toArDigits(stage.title)}</h2>
                 <p className="mwq-lead">{toArDigits(stage.intro)}</p>
                 <div className="mwq-introcard">
@@ -768,7 +832,7 @@ export function App() {
                     <Stars count={progress.cleared?.[stage.id] ?? 0} />
                     <span className="mwq-stage-best">أحسن نتيجة {ar(progress.best?.[stage.id] ?? 0)} نقطة</span>
                 </div>}
-                {questions.length > 0 && isUnlocked(stageIndex) && hearts > 0 && <button type="button" className="mwq-cta" onClick={() => startStage(stageIndex)}>يلا نبدأ</button>}
+                {questions.length > 0 && isUnlocked(stageIndex) && hearts > 0 && <button type="button" className="mwq-cta" onClick={() => startStage(stageIndex)}>{introResumeAt > 0 ? `كمّل من السؤال ${ar(introResumeAt + 1)}` : 'يلا نبدأ'}</button>}
                 {questions.length > 0 && isUnlocked(stageIndex) && hearts <= 0 && <p className="mwq-note">مفيش قلوب دلوقتي. {heartTimer}، أو اجيب قلب بالذهب.</p>}
                 {questions.length > 0 && isUnlocked(stageIndex) && hearts <= 0 && <button type="button" className="mwq-cta" onClick={buyHeart}>اجيب قلب بـ{ar(HEART_PRICE)} ذهب</button>}
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={() => { sfx.play('tap'); setScreen('map'); }}>رجوع للمراحل</button>
@@ -892,7 +956,7 @@ export function App() {
                 <p className="mwq-sharetext">{shareText}</p>
                 <CopyButton text={shareText} label="انسخ نتيجتك" />
                 {roundOver === 'cleared' && stageIndex + 1 < STAGES.length && <button type="button" className="mwq-cta" onClick={() => openIntro(stageIndex + 1)}>المرحلة اللي بعدها: {STAGES[stageIndex + 1].title}</button>}
-                <button type="button" className={roundOver === 'cleared' ? 'mwq-cta mwq-cta--ghost' : 'mwq-cta'} onClick={() => startStage(stageIndex)} disabled={hearts <= 0}>العب المرحلة تاني</button>
+                <button type="button" className={roundOver === 'cleared' ? 'mwq-cta mwq-cta--ghost' : 'mwq-cta'} onClick={() => startStage(stageIndex, true)} disabled={hearts <= 0}>العب المرحلة تاني</button>
                 <button type="button" className="mwq-linkbtn" onClick={() => { sfx.play('tap'); setScreen('map'); }}>خريطة المراحل</button>
             </section>}
 

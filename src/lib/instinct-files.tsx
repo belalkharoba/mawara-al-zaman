@@ -1,28 +1,66 @@
 // بدائل محلية للمكوّنات اللي اللعبة بتستخدمها على منصة النشر، عشان المشروع يشتغل لوحده على أي استضافة.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-/** تخزين محلي على الجهاز (نقاط، ذهب، قلوب، صوت). */
+/**
+ * تخزين محلي على الجهاز (نقاط، ذهب، قلوب، صوت، آخر سؤال).
+ * الترتيب: localStorage، ولو المتصفح قافله (زي الصفحات المتأمّنة أو iframe من غير
+ * allow-same-origin) بنستخدم window.name، اللي بيفضل موجود في نفس التاب حتى بعد
+ * إعادة تحميل الصفحة. ولو الاتنين قافلين، اللعبة بتكمل في الذاكرة عادي.
+ */
+const NAME_PREFIX = 'mawara-store:';
+
+function readNameStore(): Record<string, string> {
+    try {
+        const raw = window.name;
+        if (!raw || raw.indexOf(NAME_PREFIX) !== 0) return {};
+        const parsed = JSON.parse(raw.slice(NAME_PREFIX.length));
+        return parsed && typeof parsed === 'object' ? parsed as Record<string, string> : {};
+    } catch {
+        return {};
+    }
+}
+
+function writeNameStore(key: string, json: string) {
+    try {
+        const all = readNameStore();
+        all[key] = json;
+        window.name = NAME_PREFIX + JSON.stringify(all);
+    } catch {
+        // مفيش تخزين متاح خالص؛ مش مشكلة.
+    }
+}
+
 export function useLocalState<T>(key: string, initial: T): [T, (value: T) => void, { ready: boolean }] {
     const [value, setValue] = useState<T>(initial);
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
+        let raw: string | null = null;
         try {
-            const raw = window.localStorage.getItem(key);
-            if (raw != null) setValue(JSON.parse(raw) as T);
+            raw = window.localStorage.getItem(key);
         } catch {
-            // التخزين مقفول في بعض المتصفحات؛ اللعبة بتكمل في الذاكرة.
+            raw = null;
+        }
+        if (raw == null) raw = readNameStore()[key] ?? null;
+        if (raw != null) {
+            try {
+                setValue(JSON.parse(raw) as T);
+            } catch {
+                // قيمة قديمة تالفة: بنبدأ من الأول.
+            }
         }
         setReady(true);
     }, [key]);
 
     const set = useCallback((next: T) => {
         setValue(next);
+        const json = JSON.stringify(next);
         try {
-            window.localStorage.setItem(key, JSON.stringify(next));
+            window.localStorage.setItem(key, json);
         } catch {
-            // نفس السبب فوق.
+            // التخزين مقفول؛ بنستخدم window.name تحت.
         }
+        writeNameStore(key, json);
     }, [key]);
 
     return [value, set, { ready }];

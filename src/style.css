@@ -168,6 +168,8 @@ body { background: var(--ds-page); }
 /* Stage map */
 .mwq-stages { display: flex; flex-direction: column; gap: 10px; }
 .mwq-stage {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -185,6 +187,32 @@ body { background: var(--ds-page); }
     transition: transform 0.12s ease, border-color 0.12s ease;
 }
 .mwq-stage:active { transform: scale(0.99); }
+/* صورة المرحلة خلف الكارت: صورة + طبقة تعتيم قوية عشان النص يفضل مقروء */
+.mwq-stage-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.mwq-stage-art-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(to top, rgba(8, 6, 3, 0.97) 0%, rgba(8, 6, 3, 0.9) 45%, rgba(8, 6, 3, 0.68) 100%);
+}
+.mwq-stage > *:not(.mwq-stage-art):not(.mwq-stage-art-shade) { position: relative; z-index: 1; }
+/* صورة كبيرة في شاشة مقدمة المرحلة */
+.mwq-stage-hero {
+    display: block;
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 169, 75, 0.28);
+    margin: 2px 0 10px;
+}
 .mwq-stage--locked { opacity: 0.55; border-style: dashed; border-inline-start-color: rgba(217, 169, 75, 0.3); cursor: default; }
 .mwq-stage-num {
     flex: none;
@@ -516,6 +544,98 @@ body { background: var(--ds-page); }
     color: #d9a94b;
     text-transform: uppercase;
 }
+.mwq-about {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #9b8b6f;
+    text-align: center;
+}
+.mwq-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(217, 169, 75, 0.16);
+    font-size: 11px;
+    color: #8a7a5f;
+    text-align: center;
+}
+.mwq-footer-mark { color: #6d5a34; font-size: 7px; }
+
+/* Stage intro card, source link, rewarded-ad slot */
+.mwq-lead--small { font-size: 14px; line-height: 1.65; color: #c8b795; }
+.mwq-introcard {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 169, 75, 0.28);
+    border-inline-start: 3px solid var(--accent, #d9a94b);
+    background: rgba(255, 255, 255, 0.04);
+}
+.mwq-introcard-label { margin: 0 0 6px; font-size: 12px; color: #9b8b6f; }
+.mwq-introcard-text { margin: 0; font-size: 15px; line-height: 1.65; color: #f2e6cd; }
+.mwq-note { margin: 0; font-size: 13px; line-height: 1.7; color: #c8b795; }
+.mwq-introrow { display: flex; align-items: center; gap: 10px; }
+.mwq-srclink {
+    align-self: flex-start;
+    font-size: 12px;
+    color: #9b8b6f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.mwq-srcnote {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #9b8b6f;
+    text-align: start;
+}
+.mwq-srclabel { flex: none; color: #c9a227; }
+.mwq-srcnote span[dir='auto'] { flex: 1 1 auto; min-width: 0; }
+.mwq-ad {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px dashed rgba(217, 169, 75, 0.35);
+    background: rgba(217, 169, 75, 0.05);
+}
+.mwq-ad-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(217, 169, 75, 0.4);
+    background: transparent;
+    color: #ecc886;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.mwq-ad-btn:disabled { opacity: 0.55; cursor: default; }
+.mwq-ad-note { font-size: 11px; line-height: 1.6; color: #9b8b6f; }
+
+.mwq-music { display: none; }
+
+/* Group header on the stage map */
+.mwq-group {
+    margin: 18px 0 2px;
+    padding: 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #c9a227;
+    border-inline-start: 3px solid #c9a227;
+    padding-inline-start: 8px;
+}
+.mwq-group:first-child { margin-top: 0; }
+
+/* كارت التحميل وخطوات التسطيب */
 .mwq-download {
     box-sizing: border-box;
     display: flex;
@@ -616,93 +736,3 @@ body { background: var(--ds-page); }
     color: #9b8b6f;
 }
 
-.mwq-about {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.7;
-    color: #9b8b6f;
-    text-align: center;
-}
-.mwq-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 4px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(217, 169, 75, 0.16);
-    font-size: 11px;
-    color: #8a7a5f;
-    text-align: center;
-}
-.mwq-footer-mark { color: #6d5a34; font-size: 7px; }
-
-/* Stage intro card, source link, rewarded-ad slot */
-.mwq-lead--small { font-size: 14px; line-height: 1.65; color: #c8b795; }
-.mwq-introcard {
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(217, 169, 75, 0.28);
-    border-inline-start: 3px solid var(--accent, #d9a94b);
-    background: rgba(255, 255, 255, 0.04);
-}
-.mwq-introcard-label { margin: 0 0 6px; font-size: 12px; color: #9b8b6f; }
-.mwq-introcard-text { margin: 0; font-size: 15px; line-height: 1.65; color: #f2e6cd; }
-.mwq-note { margin: 0; font-size: 13px; line-height: 1.7; color: #c8b795; }
-.mwq-introrow { display: flex; align-items: center; gap: 10px; }
-.mwq-srclink {
-    align-self: flex-start;
-    font-size: 12px;
-    color: #9b8b6f;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.mwq-srcnote {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #9b8b6f;
-    text-align: start;
-}
-.mwq-srclabel { flex: none; color: #c9a227; }
-.mwq-srcnote span[dir='auto'] { flex: 1 1 auto; min-width: 0; }
-.mwq-ad {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1px dashed rgba(217, 169, 75, 0.35);
-    background: rgba(217, 169, 75, 0.05);
-}
-.mwq-ad-btn {
-    min-height: 44px;
-    border-radius: 10px;
-    border: 1px solid rgba(217, 169, 75, 0.4);
-    background: transparent;
-    color: #ecc886;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-.mwq-ad-btn:disabled { opacity: 0.55; cursor: default; }
-.mwq-ad-note { font-size: 11px; line-height: 1.6; color: #9b8b6f; }
-
-.mwq-music { display: none; }
-
-/* Group header on the stage map */
-.mwq-group {
-    margin: 18px 0 2px;
-    padding: 0 2px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #c9a227;
-    border-inline-start: 3px solid #c9a227;
-    padding-inline-start: 8px;
-}
-.mwq-group:first-child { margin-top: 0; }
