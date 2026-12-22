@@ -29,6 +29,19 @@ type Episode = { kind: 'episode' | 'series'; number?: number; title: string; url
 
 const EPISODES = episodeData as Episode[];
 
+/** لينك اللعبة اللي بيتحط في رسالة المشاركة. */
+const GAME_URL = 'https://belalkharoba.github.io/mawara-al-zaman/';
+
+/** الجسر اللي نسخة التطبيق بتعرّفه للعبة عشان تفتح شيت المشاركة الأصلي. */
+type NativeShare = { share?: (text: string) => void };
+
+const nativeShare = (): NativeShare | undefined => (window as unknown as { MawarShare?: NativeShare }).MawarShare;
+
+const episodeShareText = (episode: Episode) =>
+    `حلقة «${episode.title}» من سلسلة ما وراء الزمن — شوفها على فيسبوك: ${episode.url}\nاللعبة: ${GAME_URL}`;
+
+const GAME_SHARE_TEXT = `لعبة ما وراء الزمن — تحدي مصر القديمة. العب من هنا: ${GAME_URL}`;
+
 const THEME_MP3 = themeMp3Url;
 
 /** جوه تطبيق الأندرويد مش بنعرض زرار التحميل (مفيش ملف APK جوه التطبيق نفسه). */
@@ -495,6 +508,38 @@ export function App() {
         setToast(message);
         if (toastTimer.current) window.clearTimeout(toastTimer.current);
         toastTimer.current = window.setTimeout(() => setToast(null), 2000);
+    };
+
+    /**
+     * المشاركة: جوه التطبيق بنفتح شيت المشاركة الأصلي عن طريق الجسر،
+     * وفي المتصفح بنستخدم مشاركة النظام لو موجودة، وإلا بننسخ اللينك.
+     * لو المستخدم قفل الشيت أو حصل خطأ، مفيش أي رسالة — رجوع عادي.
+     */
+    const share = async (text: string) => {
+        sfx.play('tap');
+        const native = nativeShare();
+        if (native && typeof native.share === 'function') {
+            try {
+                native.share(text);
+                return;
+            } catch {
+                // بنكمل على مشاركة المتصفح.
+            }
+        }
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+            try {
+                await navigator.share({ text });
+            } catch {
+                // المستخدم قفل الشيت — مفيش حاجة نعملها.
+            }
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            flash('اتنسخ اللينك');
+        } catch {
+            flash('اتنسخ اللينك');
+        }
     };
 
     const commit = (next: Progress) => {
@@ -987,6 +1032,7 @@ export function App() {
                 </div>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('howto'); }}>إزاي تلعب</button>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('episodes'); }}>الحلقات</button>
+                <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => void share(GAME_SHARE_TEXT)}>شارك اللعبة</button>
                 {!INSIDE_APP && <div className={IS_IOS ? 'mwq-install mwq-install--ios' : 'mwq-install mwq-install--android'}>
                     <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
                         <span className="mwq-download-icon" aria-hidden="true">↓</span>
@@ -1248,6 +1294,12 @@ export function App() {
                             <span className="mwq-episode-title">{episode.title}</span>
                             <span className="mwq-episode-arrow" aria-hidden="true">‹</span>
                         </a>
+                        <button
+                            type="button"
+                            className="mwq-episode-share"
+                            aria-label={`شارك حلقة ${episode.title}`}
+                            onClick={() => void share(episodeShareText(episode))}
+                        >↗</button>
                     </li>)}
                 </ul>
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>

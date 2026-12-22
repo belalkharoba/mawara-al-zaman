@@ -86,6 +86,8 @@ public class MainActivity extends Activity {
 
         // جسر التحديث: اللعبة بتسأل عن رقم النسخة المثبتة وتطلب تنزيل الحزمة الجديدة.
         webView.addJavascriptInterface(new UpdateBridge(this), "MawarUpdate");
+        // جسر المشاركة: بيفتح شيت المشاركة بتاع أندرويد من غير أي محتوى بيتحمّل في اللعبة.
+        webView.addJavascriptInterface(new ShareBridge(this), "MawarShare");
 
         webView.loadUrl(START_URL);
     }

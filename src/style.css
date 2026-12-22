@@ -859,3 +859,20 @@ html, body { background-color: #100d09; }
 /* قسم «الحلقات» بياخد هامش جانبي آمن على شاشات الموبايل، عشان الصفوف والعنوان ما يلزقوش في حرف الشاشة */
 .mwq-screen--episodes { box-sizing: border-box; padding: 0 16px; }
 @media (min-width: 480px) { .mwq-screen--episodes { padding: 0; } }
+
+/* زرار المشاركة جنب كل حلقة */
+.mwq-episodes li { display: flex; align-items: stretch; gap: 8px; }
+.mwq-episodes li .mwq-episode { flex: 1; min-width: 0; }
+.mwq-episode-share {
+    flex: none;
+    width: 44px;
+    min-height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 169, 75, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ecc886;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+.mwq-episode-share:active { transform: scale(0.97); }
