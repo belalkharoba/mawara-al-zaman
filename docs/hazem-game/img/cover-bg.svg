@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E4"/>
+      <stop offset="42%" stop-color="#FFEFC6"/>
+      <stop offset="100%" stop-color="#FFDE9E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD764" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#FFD764" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BDCCB"/><stop offset="100%" stop-color="#74C9B6"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD0BC"/><stop offset="100%" stop-color="#5FB9A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="878" cy="196" r="190" fill="url(#glow)"/>
+  <circle cx="878" cy="196" r="96" fill="#FFCB4D"/>
+  <circle cx="878" cy="196" r="96" fill="none" stroke="#FFE49B" stroke-width="12" opacity=".8"/>
+
+  <!-- clouds -->
+  <g fill="#FFFFFF" opacity=".92">
+    <ellipse cx="250" cy="228" rx="108" ry="58"/>
+    <ellipse cx="330" cy="252" rx="82" ry="44"/>
+    <ellipse cx="176" cy="252" rx="70" ry="40"/>
+    <ellipse cx="700" cy="430" rx="92" ry="48"/>
+    <ellipse cx="770" cy="452" rx="66" ry="36"/>
+    <ellipse cx="636" cy="452" rx="58" ry="32"/>
+  </g>
+
+  <!-- stars & confetti -->
+  <g fill="#FFD24D">
+    <path d="M150 470 l12 30 30 12 -30 12 -12 30 -12 -30 -30 -12 30 -12 z"/>
+    <path d="M560 300 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10 z"/>
+    <path d="M980 560 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9 z"/>
+    <path d="M420 620 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8 z"/>
+  </g>
+  <g fill="#5FC3B0" opacity=".55">
+    <circle cx="80" cy="360" r="10"/><circle cx="960" cy="760" r="12"/>
+    <circle cx="520" cy="180" r="8"/><circle cx="700" cy="700" r="9"/>
+    <circle cx="240" cy="700" r="8"/>
+  </g>
+
+  <!-- hills -->
+  <path d="M0 1150 q240 -130 520 -70 q300 66 560 -30 L1080 1440 L0 1440 Z" fill="url(#hill1)"/>
+  <path d="M0 1270 q300 -70 560 -10 q250 58 520 -22 L1080 1440 L0 1440 Z" fill="url(#hill2)"/>
+
+  <!-- panda -->
+  <g transform="translate(150 1000)">
+    <circle cx="-58" cy="-64" r="34" fill="#3A3A3A"/><circle cx="58" cy="-64" r="34" fill="#3A3A3A"/>
+    <circle cx="0" cy="0" r="80" fill="#FFFFFF"/>
+    <ellipse cx="-30" cy="-12" rx="24" ry="28" fill="#3A3A3A" transform="rotate(-14 -30 -12)"/>
+    <ellipse cx="30" cy="-12" rx="24" ry="28" fill="#3A3A3A" transform="rotate(14 30 -12)"/>
+    <circle cx="-30" cy="-14" r="9" fill="#FFFFFF"/><circle cx="30" cy="-14" r="9" fill="#FFFFFF"/>
+    <ellipse cx="0" cy="26" rx="13" ry="10" fill="#3A3A3A"/>
+    <path d="M-16 44 q16 16 32 0" stroke="#3A3A3A" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- lion -->
+  <g transform="translate(920 1040)">
+    <g fill="#F2B23C">
+      <circle cx="0" cy="0" r="98"/>
+      <circle cx="0" cy="-96" r="30"/><circle cx="70" cy="-70" r="30"/><circle cx="96" cy="0" r="30"/>
+      <circle cx="70" cy="70" r="30"/><circle cx="0" cy="96" r="30"/><circle cx="-70" cy="70" r="30"/>
+      <circle cx="-96" cy="0" r="30"/><circle cx="-70" cy="-70" r="30"/>
+    </g>
+    <circle cx="0" cy="0" r="70" fill="#FFD07A"/>
+    <circle cx="-26" cy="-14" r="9" fill="#3A3A3A"/><circle cx="26" cy="-14" r="9" fill="#3A3A3A"/>
+    <ellipse cx="0" cy="34" rx="26" ry="20" fill="#FFF3DC"/>
+    <path d="M-11 26 h22 l-11 12 z" fill="#3A3A3A"/>
+    <path d="M-18 44 q18 16 36 0" stroke="#3A3A3A" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- bunny -->
+  <g transform="translate(215 1250)">
+    <ellipse cx="-24" cy="-92" rx="20" ry="58" fill="#FFFFFF" transform="rotate(-12 -24 -92)"/>
+    <ellipse cx="24" cy="-92" rx="20" ry="58" fill="#FFFFFF" transform="rotate(12 24 -92)"/>
+    <ellipse cx="-24" cy="-92" rx="9" ry="38" fill="#FFC9CE" transform="rotate(-12 -24 -92)"/>
+    <ellipse cx="24" cy="-92" rx="9" ry="38" fill="#FFC9CE" transform="rotate(12 24 -92)"/>
+    <circle cx="0" cy="0" r="62" fill="#FFFFFF"/>
+    <circle cx="-22" cy="-8" r="8" fill="#3A3A3A"/><circle cx="22" cy="-8" r="8" fill="#3A3A3A"/>
+    <ellipse cx="0" cy="18" rx="10" ry="8" fill="#FF9AA2"/>
+    <path d="M-14 34 q14 12 28 0" stroke="#3A3A3A" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- karate belt at the bottom -->
+  <g>
+    <rect x="0" y="1320" width="1080" height="70" fill="#FFFDF6"/>
+    <rect x="0" y="1320" width="1080" height="70" fill="none" stroke="#EBD9AE" stroke-width="6"/>
+    <circle cx="540" cy="1355" r="34" fill="#FFFDF6" stroke="#EBD9AE" stroke-width="6"/>
+    <path d="M508 1355 q32 26 64 0" stroke="#EBD9AE" stroke-width="6" fill="none"/>
+    <path d="M540 1382 v46" stroke="#FFFDF6" stroke-width="22"/>
+    <path d="M540 1382 v46" stroke="#EBD9AE" stroke-width="4" opacity=".8"/>
+  </g>
+</svg>

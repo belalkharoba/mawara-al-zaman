@@ -27,8 +27,9 @@
     </header>
 
     <div class="home-hero">
-      <div class="mascot" aria-hidden="true">
-        <span class="mascot-face">🌟</span>
+      <div class="cover-card">
+        <img class="cover-photo" src="img/hazem-cover.jpg" alt="حازم" width="720" height="960" decoding="async">
+        <span class="cover-badge" aria-hidden="true">🥋</span>
       </div>
       <h1 class="title">لعبة حازم</h1>
       <p class="subtitle">العب واتعلم يا بطل</p>
@@ -40,11 +41,16 @@
         <span class="big-btn-text">كمّل من حيث ما وقفت</span>
       </button>
 
+      <p class="home-done" id="home-done" hidden>خلصت اللعبة كلها! 🎉 انت بطل بجد</p>
       <button class="big-btn teal" id="btn-quiz" type="button">
         <span class="big-btn-ico">🧩</span>
         <span class="big-btn-text">أسئلة بالصور<span class="big-btn-note">٤ أقسام كبار</span></span>
       </button>
 
+      <button class="big-btn ghost" id="btn-restart" type="button" hidden>
+        <span class="big-btn-ico">🔄</span>
+        <span class="big-btn-text">ابدأ من الأول</span>
+      </button>
       <button class="big-btn amber" id="btn-memory" type="button">
         <span class="big-btn-ico">🃏</span>
         <span class="big-btn-text">لعبة الذاكرة<span class="big-btn-note">لاقي الصور المتشابهة</span></span>

@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
-  var STORE_KEY = "hazem.game.v1";
-  var DEFAULT_STATE = { stars: 0, sound: true, quiz: {}, memLevel: 0, memDone: {} };
+  var STORE_KEY = "hazem-game-v1";
+  var OLD_KEY = "hazem.game.v1";
+  var DEFAULT_STATE = { stars: 0, sound: true, quiz: {}, memLevel: 0, memDone: {}, finished: {} };
   var state = loadState();
 
   var LEVELS = [
@@ -24,7 +25,12 @@
   function loadState() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!raw) {
+        var oldRaw = null;
+        try { oldRaw = localStorage.getItem(OLD_KEY); } catch (e2) { oldRaw = null; }
+        if (!oldRaw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        raw = oldRaw;
+      }
       var s = JSON.parse(raw);
       var out = JSON.parse(JSON.stringify(DEFAULT_STATE));
       if (typeof s.stars === "number" && s.stars >= 0) out.stars = s.stars;
@@ -32,6 +38,8 @@
       if (s.quiz && typeof s.quiz === "object") out.quiz = s.quiz;
       if (typeof s.memLevel === "number") out.memLevel = s.memLevel;
       if (s.memDone && typeof s.memDone === "object") out.memDone = s.memDone;
+      if (s.finished && typeof s.finished === "object") out.finished = s.finished;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(out)); localStorage.removeItem(OLD_KEY); } catch (e3) {}
       return out;
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -118,6 +126,17 @@
     for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].id === id) return SECTIONS[i];
     return null;
   }
+  function allFinished() {
+    for (var i = 0; i < SECTIONS.length; i++) if (!state.finished[SECTIONS[i].id]) return false;
+    return true;
+  }
+  function restartAll() {
+    state.quiz = {};
+    state.finished = {};
+    saveState();
+    paintHome();
+    paintSections();
+  }
   function paintHome() {
     paintStars();
     var lp = lastProgress();
@@ -134,6 +153,13 @@
     } else {
       btn.hidden = true;
     }
+    var homeScreen = $("screen-home");
+    if (homeScreen) homeScreen.classList.toggle("has-resume", !!lp);
+    var doneAll = allFinished();
+    var banner = $("home-done");
+    if (banner) banner.hidden = !doneAll;
+    var restart = $("btn-restart");
+    if (restart) restart.hidden = !doneAll;
     var snd = $("sound-toggle");
     snd.querySelector(".snd-on").hidden = !state.sound;
     snd.querySelector(".snd-off").hidden = state.sound;
@@ -157,7 +183,12 @@
       var nm = document.createElement("span");
       nm.className = "sec-name"; nm.textContent = sec.name;
       card.appendChild(ico); card.appendChild(nm); card.appendChild(note);
-      if (p && p.order && p.at < p.order.length) {
+      if (state.finished[sec.id]) {
+        var fin = document.createElement("span");
+        fin.className = "sec-progress sec-done";
+        fin.textContent = "خلصتها ✓";
+        card.appendChild(fin);
+      } else if (p && p.order && p.at < p.order.length) {
         var prog = document.createElement("span");
         prog.className = "sec-progress";
         prog.textContent = "وقفت عند سؤال " + fmt(p.at + 1);
@@ -307,6 +338,7 @@
     var sec = sectionById(quiz.section);
     var gained = quiz.runStars;
     delete state.quiz[quiz.section];
+    state.finished[quiz.section] = true;
     saveState();
     $("done-burst").textContent = ["🎉", "🏅", "🌟", "🥳"][Math.floor(Math.random() * 4)];
     $("done-title").textContent = "خلصت قسم " + sec.name + "!";
@@ -427,6 +459,8 @@
       if (lp) startSection(lp.sid, true); else { paintSections(); show("screen-sections"); }
     });
 
+    var restartBtn = $("btn-restart");
+    if (restartBtn) restartBtn.addEventListener("click", function () { restartAll(); });
     $("sections-back").addEventListener("click", function () { paintHome(); show("screen-home"); });
     $("quiz-back").addEventListener("click", function () {
       if (quiz) { persistQuiz(); }
@@ -459,6 +493,11 @@
   bind();
   paintHome();
   paintStars();
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") persistQuiz();
+  });
+  window.addEventListener("pagehide", function () { persistQuiz(); });
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     window.addEventListener("load", function () {
