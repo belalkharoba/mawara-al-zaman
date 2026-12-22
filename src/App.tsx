@@ -13,7 +13,7 @@ import themeMp3Url from './audio/theme.mp3';
 import { STAGE_IMAGES } from './stages/manifest';
 import { APP_VERSION } from './version';
 
-type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto' | 'episodes';
+type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto';
 type Sfx = 'correct' | 'wrong' | 'tick' | 'win' | 'lose' | 'tap' | 'coin';
 type HelperId = 'hint' | 'attempt' | 'heart' | 'skip';
 type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number; at?: Record<string, number> };
@@ -40,16 +40,6 @@ const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(nav
 const VERSION_BASE = INSIDE_APP ? 'https://belalkharoba.github.io/mawara-al-zaman/' : '';
 const VERSION_FILES = ['version.svg', 'version.json'];
 const APP_DOWNLOAD_URL = 'https://belalkharoba.github.io/mawara-al-zaman/apk/mawara-al-zaman.apk';
-
-/** صفحة بلال خروبة على فيسبوك — مصدر قسم «آخر ما نزل على الصفحة». */
-const PAGE_URL = 'https://www.facebook.com/belal31778';
-
-/**
- * قسم الحلقات: إطار بيعرض آخر بوستات الصفحة وبيتحدّث لوحده أول ما تنزل حلقة جديدة.
- * لو الإطار مش ظاهر عند اللاعب، الزرار اللي تحته بيفتح الصفحة على طول.
- */
-const PAGE_FEED_URL = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(PAGE_URL)
-    + '&tabs=timeline&width=500&height=640&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false';
 
 type UpdateState = 'idle' | 'checking' | 'same' | 'found' | 'updating' | 'installing' | 'downloaded' | 'failed' | 'unknown';
 
@@ -384,19 +374,6 @@ export function App() {
     const [updateState, setUpdateState] = useState<UpdateState>('idle');
     const [latestVersion, setLatestVersion] = useState<string | null>(null);
     const [downloadPct, setDownloadPct] = useState(0);
-    const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
-
-    // قسم «آخر ما نزل على الصفحة» بيحتاج نت (باقي اللعبة شغالة من غيره).
-    useEffect(() => {
-        const up = () => setOnline(true);
-        const down = () => setOnline(false);
-        window.addEventListener('online', up);
-        window.addEventListener('offline', down);
-        return () => {
-            window.removeEventListener('online', up);
-            window.removeEventListener('offline', down);
-        };
-    }, []);
 
     useEffect(() => { progressRef.current = progress; }, [progress]);
     /**
@@ -1002,10 +979,6 @@ export function App() {
                         {sound ? 'الصوت مفتوح' : 'الصوت مقفول'}
                     </button>
                 </div>
-                <button type="button" className="mwq-chip mwq-chip--wide mwq-chip--episodes" onClick={() => { sfx.play('tap'); setScreen('episodes'); }}>
-                    <span className="mwq-episodes-mark" aria-hidden="true">▶</span>
-                    <span>آخر ما نزل على الصفحة</span>
-                </button>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('howto'); }}>إزاي تلعب</button>
                 {!INSIDE_APP && <div className={IS_IOS ? 'mwq-install mwq-install--ios' : 'mwq-install mwq-install--android'}>
                     <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
@@ -1248,28 +1221,6 @@ export function App() {
                     </div>)}
                 </div>
                 <p className="mwq-helper-note">الشراء بفلوس حقيقي مش متاح في نسخة الويب، ومفيش أي دفع بيحصل هنا. الباقات دي هتفتح لما اللعبة تنزل على المتجر.</p>
-                <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>
-            </section>}
-
-            {screen === 'episodes' && <section className="mwq-screen" key="episodes">
-                <p className="mwq-brand">ما وراء الزمن</p>
-                <h2 className="mwq-title">آخر ما نزل على الصفحة</h2>
-                <p className="mwq-lead mwq-lead--small">القسم ده بيعرض آخر بوستات الصفحة وبيتحدّث لوحده أول ما ينزل جديد.</p>
-                {online ? <>
-                    <div className="mwq-feed">
-                        <iframe
-                            className="mwq-feed-frame"
-                            src={PAGE_FEED_URL}
-                            title="آخر حلقات ما وراء الزمن"
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                            allow="encrypted-media; picture-in-picture"
-                        />
-                    </div>
-                    <p className="mwq-note">لو البوستات مش ظاهرة عندك، افتحها من الزرار اللي تحت.</p>
-                </> : <p className="mwq-note">مفيش نت دلوقتي. البوستات بتيجي من الصفحة فمحتاجين نت — اللعبة نفسها شغالة من غيره.</p>}
-                <a className="mwq-cta mwq-cta--link" href={PAGE_URL} target="_blank" rel="noopener noreferrer">شوف آخر ما نزل على صفحتي</a>
-                <p className="mwq-privacy">القسم ده بيحمّل محتوى من صفحتي على فيسبوك، وأي حلقة تدوس عليها بتفتح بره اللعبة.</p>
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>
             </section>}
 

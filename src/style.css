@@ -822,24 +822,3 @@ html, body { background-color: #100d09; }
     background: linear-gradient(90deg, #d9a94b, #ecc886);
     transition: width 0.25s ease;
 }
-
-/* قسم الحلقات — إطار آخر بوستات الصفحة */
-.mwq-chip--episodes {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #fdf6e7;
-    font-weight: 700;
-    border-color: rgba(217, 169, 75, 0.5);
-    background: rgba(217, 169, 75, 0.1);
-}
-.mwq-episodes-mark { color: #d9a94b; font-size: 11px; }
-.mwq-feed {
-    border: 1px solid rgba(217, 169, 75, 0.32);
-    border-radius: 16px;
-    overflow: hidden;
-    background: #ffffff;
-}
-.mwq-feed-frame { display: block; width: 100%; height: 640px; border: 0; background: #ffffff; }
-.mwq-cta--link { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
