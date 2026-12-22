@@ -132,7 +132,7 @@ button{font-family:inherit}
 
 /* ---------- cards ---------- */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.cards > .card:nth-child(3):last-child{grid-column:1 / -1;flex-direction:row;text-align:start;min-height:104px;gap:16px;justify-content:flex-start}
+.cards > .card--wide{grid-column:1 / -1;flex-direction:row;text-align:start;min-height:96px;gap:15px;justify-content:flex-start;padding:16px}
 .card{
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
   min-height:132px;
@@ -299,3 +299,77 @@ button{font-family:inherit}
 .tab.is-active{color:var(--teal);background:rgba(231,241,239,.85)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* =========================================================================
+   الشكل النهائي: صورة العيادة فوق، ذهبي، ولمسة رخام غامق
+   ========================================================================= */
+:root{
+  --gold:#B08A4A;
+  --gold-soft:#F6EEDF;
+  --gold-line:#E4D2AE;
+  --marble:#161A1B;
+}
+
+/* ---------- photo hero ---------- */
+.hero-photo{
+  margin:0 0 15px;
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  border:1px solid var(--gold-line);
+  box-shadow:0 14px 30px rgba(15,74,69,.18);
+  background:#EFE7DC;
+  line-height:0;
+}
+.hero-photo img{display:block;width:100%;height:auto}
+
+/* ---------- brand ---------- */
+.brand{margin:0 4px 18px}
+.brand__eyebrow{
+  display:inline-block;
+  font-size:13.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--gold);background:var(--gold-soft);
+  border:1px solid var(--gold-line);border-radius:999px;
+  padding:4px 13px;
+}
+.brand__name{font-size:31px;font-weight:700;line-height:1.25;margin-top:10px;color:var(--teal-deep)}
+.brand__addr{display:flex;gap:7px;align-items:flex-start;margin-top:8px;font-size:15.5px;color:#4E5F5B;line-height:1.7}
+.brand__addr svg{width:19px;height:19px;flex:0 0 19px;margin-top:5px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- cards: أوسع وأنعم ---------- */
+.cards{gap:14px;margin-top:18px}
+.card{min-height:128px;padding:16px 12px;gap:11px;border-radius:22px}
+.card--wide .card__title{font-size:19px}
+.card--wide .card__body{flex:1}
+.card__icon--gold{background:var(--gold-soft);color:var(--gold)}
+.card__icon--rose{background:var(--rose-soft);color:var(--rose)}
+
+/* ---------- gallery ---------- */
+.gallery{margin-top:22px}
+.gallery__title{
+  display:flex;align-items:center;gap:8px;
+  font-size:17px;font-weight:700;margin:0 4px 10px;color:var(--teal-deep);
+}
+.gallery__title svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gallery__row{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:2px 2px 8px;margin:0 -2px;
+}
+.gallery__row::-webkit-scrollbar{display:none}
+.gallery__item{
+  flex:0 0 auto;height:208px;margin:0;scroll-snap-align:start;
+  border-radius:20px;overflow:hidden;background:#EFE7DC;
+  border:1px solid var(--gold-line);box-shadow:var(--shadow);
+  line-height:0;
+}
+.gallery__item img{display:block;height:100%;width:auto;max-width:none}
+
+/* ---------- tabbar: رخام غامق وذهبي ---------- */
+.tabbar{background:rgba(22,26,27,.97);border-top:1px solid #2A3031}
+.tab{color:rgba(255,255,255,.62)}
+.tab.is-active{color:#E6C88C;background:rgba(255,255,255,.08)}
+
+/* ---------- misc ---------- */
+.hint-line{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.6}
+.addr__icon--gold{background:var(--gold-soft);color:var(--gold)}
+

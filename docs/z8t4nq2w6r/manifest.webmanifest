@@ -1,7 +1,7 @@
 {
-  "name": "عيادة النساء والتوليد",
+  "name": "عيادة د. محمد جميل — نساء وتوليد",
   "short_name": "العيادة",
-  "description": "حجز كشف، مواعيد العمل، العنوان، ومعلومات عامة للحوامل.",
+  "description": "عيادة د. محمد جميل — نساء وتوليد، سموحة، الإسكندرية. احجزي كشف على واتساب.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,8 +11,23 @@
   "background_color": "#FAF6F2",
   "theme_color": "#17635C",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

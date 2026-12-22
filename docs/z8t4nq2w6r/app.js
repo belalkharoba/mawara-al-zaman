@@ -1,6 +1,7 @@
 /* =========================================================================
-   بيانات العيادة — كل حاجة بتتغيّر من هنا وبس.
-   البيانات الحالية مؤقتة وواضحة إنها مؤقتة، وبتتبدّل قبل النشر النهائي.
+   العيادة — البيانات كلها في data.js.
+   الشكل والسلوك هنا. لو المواعيد مش معروفة (hours = null) بنعرض سطر
+   صادق بيروح على واتساب بدل جدول مواعيد مخترع.
    ========================================================================= */
 var CLINIC = window.CLINIC;
 
@@ -29,6 +30,7 @@ var CLINIC = window.CLINIC;
     return AR_TIME.format(d);
   }
   function hoursFor(dayNumber) {
+    if (!CLINIC.hours) return { day: dayNumber, label: '', periods: [] };
     for (var i = 0; i < CLINIC.hours.length; i++) {
       if (CLINIC.hours[i].day === dayNumber) return CLINIC.hours[i];
     }
@@ -70,10 +72,11 @@ var CLINIC = window.CLINIC;
       'حجز كشف جديد',
       CLINIC.clinicName,
       'الاسم: ' + data.name,
-      'الموبايل: ' + data.phone,
-      'اليوم: ' + data.dayLabel,
-      'الساعة: ' + data.timeLabel
+      'الموبايل: ' + data.phone
     ];
+    if (data.dayLabel) lines.push('اليوم: ' + data.dayLabel);
+    if (data.timeLabel) lines.push('الساعة: ' + data.timeLabel);
+    if (data.preferred) lines.push('اليوم أو الوقت المقترح: ' + data.preferred);
     if (data.note) lines.push('ملاحظة: ' + data.note);
     return lines.join('\n');
   }
@@ -81,6 +84,11 @@ var CLINIC = window.CLINIC;
     if (CLINIC.temporary) return '';
     return 'https://wa.me/' + String(CLINIC.phoneWhatsApp).replace(/\D/g, '') +
       '?text=' + encodeURIComponent(message);
+  }
+  var HOURS_LINE = 'احجزي أو اسألي عن المواعيد على واتساب';
+  function hoursWhatsAppUrl() {
+    return 'https://wa.me/' + String(CLINIC.phoneWhatsApp).replace(/\D/g, '') +
+      '?text=' + encodeURIComponent('المواعيد: ' + HOURS_LINE);
   }
   function buildSmsUrl(message) {
     if (CLINIC.temporary) return '';
@@ -133,18 +141,32 @@ var CLINIC = window.CLINIC;
   function viewHome() {
     var today = new Date().getDay();
     var todayHours = periodsLabel(hoursFor(today).periods);
+    var photos = CLINIC.photos || [];
+    var hero = photos[typeof CLINIC.heroPhoto === 'number' ? CLINIC.heroPhoto : 0] || null;
+
+    var hoursCard = CLINIC.hours
+      ? '<a class="card card--wide" href="#/hours">' +
+          '<span class="card__icon">' + ICON.clock + '</span>' +
+          '<span class="card__body"><span class="card__title">مواعيد العمل</span>' +
+          '<span class="card__sub">' + (todayHours ? 'النهارده: ' + esc(todayHours) : 'النهارده: مغلق') + '</span></span>' +
+        '</a>'
+      : '<a class="card card--wide" href="' + esc(hoursWhatsAppUrl()) + '" target="_blank" rel="noopener">' +
+          '<span class="card__icon card__icon--gold">' + ICON.clock + '</span>' +
+          '<span class="card__body"><span class="card__title">المواعيد</span>' +
+          '<span class="card__sub">' + esc(HOURS_LINE) + '</span></span>' +
+        '</a>';
+
     return '' +
       tempBanner() +
-      '<section class="hero">' +
-        '<div class="hero__row">' +
-          '<div class="hero__avatar">' + ICON.baby + '</div>' +
-          '<div>' +
-            '<h1 class="hero__name">' + esc(CLINIC.doctorName) + '</h1>' +
-            '<p class="hero__spec">' + esc(CLINIC.doctorTitle) + '</p>' +
-          '</div>' +
-        '</div>' +
-        '<p class="hero__tag">' + esc(CLINIC.tagline) + '</p>' +
-      '</section>' +
+      (hero
+        ? '<figure class="hero-photo"><img src="' + esc(hero.src) + '" alt="' + esc(hero.alt) +
+          '" width="' + hero.w + '" height="' + hero.h + '" fetchpriority="high" decoding="async"></figure>'
+        : '') +
+      '<div class="brand">' +
+        '<div class="brand__eyebrow">' + esc(CLINIC.doctorTitle) + '</div>' +
+        '<h1 class="brand__name">' + esc(CLINIC.doctorName) + '</h1>' +
+        '<p class="brand__addr">' + ICON.pin + '<span>' + esc(CLINIC.addressLine1) + '، ' + esc(CLINIC.addressLine2) + '</span></p>' +
+      '</div>' +
 
       '<a class="btn btn--primary" href="#/book">' + ICON.calendar + 'احجزي كشف</a>' +
       (CLINIC.temporary
@@ -153,43 +175,69 @@ var CLINIC = window.CLINIC;
       (CLINIC.temporary ? '<p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>' : '') +
 
       '<div class="cards">' +
-        '<a class="card" href="#/hours">' +
-          '<span class="card__icon">' + ICON.clock + '</span>' +
-          '<span class="card__body"><span class="card__title">مواعيد العمل</span>' +
-          '<span class="card__sub">' + (todayHours ? 'النهارده: ' + esc(todayHours) : 'النهارده: مغلق') + '</span></span>' +
-          ICON.chevron +
-        '</a>' +
+        hoursCard +
         '<a class="card" href="#/address">' +
           '<span class="card__icon card__icon--rose">' + ICON.pin + '</span>' +
           '<span class="card__body"><span class="card__title">العنوان</span>' +
           '<span class="card__sub">' + esc(CLINIC.addressLine2) + '</span></span>' +
-          ICON.chevron +
         '</a>' +
         '<a class="card" href="#/info">' +
           '<span class="card__icon">' + ICON.heart + '</span>' +
           '<span class="card__body"><span class="card__title">معلومات للحوامل</span>' +
           '<span class="card__sub">المراحل، المتابعة، وعلامات لازم تراجعي فورًا</span></span>' +
-          ICON.chevron +
         '</a>' +
       '</div>' +
+
+      (photos.length
+        ? '<section class="gallery">' +
+            '<h2 class="gallery__title">' + ICON.spark + 'صور العيادة</h2>' +
+            '<div class="gallery__row">' +
+              photos.map(function (p) {
+                return '<figure class="gallery__item"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) +
+                  '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"></figure>';
+              }).join('') +
+            '</div>' +
+          '</section>'
+        : '') +
+
       '<p class="foot">' + esc(CLINIC.clinicName) + '</p>' +
       '<a class="apk-link" id="apk-link" href="../clinic-apk/clinic.apk" download>حمّل التطبيق على الأندرويد</a>';
   }
 
   function viewBooking() {
-    var days = nextDays(14);
-    var dayOptions = days.map(function (d, i) {
+    var hasHours = !!CLINIC.hours;
+    var days = hasHours ? nextDays(14) : [];
+    var dayOptions = days.map(function (d) {
       var h = hoursFor(d.getDay());
       var closed = h.periods.length === 0;
       return '<option value="' + isoDate(d) + '"' + (closed ? ' disabled' : '') + '>' +
         AR_DAY.format(d) + (closed ? ' — مغلق' : '') + '</option>';
     }).join('');
 
-    var firstOpen = days.filter(function (d) { return hoursFor(d.getDay()).periods.length > 0; })[0] || days[0];
-    var firstSlots = slotsFor(firstOpen.getDay());
+    var firstOpen = hasHours
+      ? (days.filter(function (d) { return hoursFor(d.getDay()).periods.length > 0; })[0] || days[0])
+      : null;
+    var firstSlots = firstOpen ? slotsFor(firstOpen.getDay()) : [];
     var timeOptions = firstSlots.map(function (m) {
       return '<option value="' + m + '">' + minutesToLabel(m) + '</option>';
     }).join('');
+
+    var scheduleFields = hasHours
+      ? '<div class="field">' +
+          '<label for="f-day">اليوم</label>' +
+          '<select class="select" id="f-day" name="day">' + dayOptions + '</select>' +
+          '<div class="err" id="e-day" role="alert"></div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-time">الساعة</label>' +
+          '<select class="select" id="f-time" name="time">' + timeOptions + '</select>' +
+          '<div class="err" id="e-time" role="alert"></div>' +
+        '</div>'
+      : '<div class="field">' +
+          '<label for="f-when">اليوم أو الوقت اللي يناسبك <span class="hint">(اختياري)</span></label>' +
+          '<input class="input" id="f-when" name="when" type="text" placeholder="مثال: الأحد بعد العصر">' +
+          '<div class="hint-line">العيادة هتأكدلك الميعاد على واتساب.</div>' +
+        '</div>';
 
     return '' +
       pageHead('حجز كشف', 'املأي البيانات وهتوصلك رسالة جاهزة') +
@@ -208,16 +256,7 @@ var CLINIC = window.CLINIC;
           '<input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">' +
           '<div class="err" id="e-phone" role="alert"></div>' +
         '</div>' +
-        '<div class="field">' +
-          '<label for="f-day">اليوم</label>' +
-          '<select class="select" id="f-day" name="day">' + dayOptions + '</select>' +
-          '<div class="err" id="e-day" role="alert"></div>' +
-        '</div>' +
-        '<div class="field">' +
-          '<label for="f-time">الساعة</label>' +
-          '<select class="select" id="f-time" name="time">' + timeOptions + '</select>' +
-          '<div class="err" id="e-time" role="alert"></div>' +
-        '</div>' +
+        scheduleFields +
         '<div class="field">' +
           '<label for="f-note">ملاحظة <span class="hint">(اختياري)</span></label>' +
           '<textarea class="textarea" id="f-note" name="note" rows="3" placeholder="أي حاجة تحبي تقوليها قبل الكشف"></textarea>' +
@@ -230,6 +269,16 @@ var CLINIC = window.CLINIC;
   }
 
   function viewHours() {
+    if (!CLINIC.hours) {
+      return pageHead('المواعيد', 'المواعيد على واتساب') +
+        '<div class="addr"><div class="addr__row">' +
+          '<span class="addr__icon addr__icon--gold">' + ICON.clock + '</span>' +
+          '<div class="addr__text"><strong>المواعيد</strong>' + esc(HOURS_LINE) + '</div>' +
+        '</div></div>' +
+        '<a class="btn btn--primary" href="' + esc(hoursWhatsAppUrl()) + '" target="_blank" rel="noopener">' + ICON.phone + 'اسألي عن المواعيد على واتساب</a>' +
+        '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + '<span class="btn__stack">اتصال<span class="btn__sub">' + esc(CLINIC.phoneDisplay) + '</span></span></a>';
+    }
+
     var today = new Date().getDay();
     var rows = CLINIC.hours.slice().sort(function (a, b) {
       var order = [6, 0, 1, 2, 3, 4, 5];
@@ -245,7 +294,7 @@ var CLINIC = window.CLINIC;
 
     return pageHead('مواعيد العمل', 'كل يوم حسب فترات العيادة') +
       '<div class="hours">' + rows + '</div>' +
-      '<div class="disclaimer">المواعيد دي مؤقتة. لو اليوم اللي تحبيه مش متاح أو محتاجة وقت مش موجود، كلمينا على ' +
+      '<div class="disclaimer">لو اليوم اللي تحبيه مش متاح أو محتاجة وقت مش موجود، كلمينا على ' +
       esc(CLINIC.phoneDisplay) + '.</div>' +
       '<a class="btn btn--primary" href="#/book" style="margin-top:16px">' + ICON.calendar + 'احجزي كشف</a>';
   }
@@ -402,16 +451,23 @@ var CLINIC = window.CLINIC;
   function readForm() {
     var daySelect = document.getElementById('f-day');
     var timeSelect = document.getElementById('f-time');
-    var d = selectedDayDate();
-    var timeValue = timeSelect.value;
-    return {
+    var whenEl = document.getElementById('f-when');
+    var data = {
       name: document.getElementById('f-name').value.trim(),
       phone: document.getElementById('f-phone').value.trim(),
-      dayValue: daySelect.value,
-      dayLabel: AR_DATE_LONG.format(d),
-      timeLabel: timeValue === '' ? '' : minutesToLabel(parseInt(timeValue, 10)),
+      dayLabel: '',
+      timeLabel: '',
+      preferred: '',
       note: document.getElementById('f-note').value.trim()
     };
+    if (daySelect && timeSelect) {
+      var d = selectedDayDate();
+      data.dayValue = daySelect.value;
+      data.dayLabel = AR_DATE_LONG.format(d);
+      data.timeLabel = timeSelect.value === '' ? '' : minutesToLabel(parseInt(timeSelect.value, 10));
+    }
+    if (whenEl) data.preferred = whenEl.value.trim();
+    return data;
   }
 
   function validate(data) {
@@ -431,7 +487,7 @@ var CLINIC = window.CLINIC;
       showError('e-phone', 'الرقم شكله مش مظبوط. اكتبيه بالشكل ده: 01xxxxxxxxx');
       ok = false;
     }
-    if (!data.timeLabel) {
+    if (document.getElementById('f-time') && !data.timeLabel) {
       showError('e-time', 'اختاري ميعاد تاني، اليوم ده مفيش فيه فترات.');
       ok = false;
     }
@@ -455,7 +511,7 @@ var CLINIC = window.CLINIC;
     var doneBody = document.getElementById('done-body');
     var lastMessage = '';
 
-    daySelect.addEventListener('change', refreshSlots);
+    if (daySelect) daySelect.addEventListener('change', refreshSlots);
 
     function submit() {
       if (CLINIC.temporary) {
@@ -468,9 +524,13 @@ var CLINIC = window.CLINIC;
       lastMessage = message;
 
       var url = buildWhatsAppUrl(message);
-      var win = null;
-      try { win = window.open(url, '_blank'); } catch (e) { win = null; }
-      if (!win) { window.location.href = buildSmsUrl(message); }
+      if (document.documentElement.classList.contains('in-app')) {
+        window.location.href = url;
+      } else {
+        var win = null;
+        try { win = window.open(url, '_blank'); } catch (e) { win = null; }
+        if (!win) { window.location.href = url; }
+      }
 
       doneBody.textContent = message;
       done.classList.add('show');

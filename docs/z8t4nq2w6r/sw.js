@@ -1,4 +1,4 @@
-var CACHE = 'clinic-shell-v3';
+var CACHE = 'clinic-shell-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,11 @@ var ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './photos/clinic-1.jpg',
+  './photos/clinic-2.jpg',
+  './photos/clinic-3.jpg',
+  './photos/clinic-4.jpg'
 ];
 
 self.addEventListener('install', function (event) {
