@@ -491,6 +491,10 @@
 
   /* ---------- تشغيل ---------- */
   bind();
+  var apkLink = $("apk-link");
+  if (apkLink && (/^appassets/.test(location.host) || location.protocol === "file:")) {
+    apkLink.style.display = "none";
+  }
   paintHome();
   paintStars();
 

@@ -138,12 +138,21 @@ button{font-family:inherit; cursor:pointer; border:0; background:none; color:inh
 #screen-home.has-resume .title{font-size:34px}
 #screen-home.has-resume .subtitle{font-size:18px}
 #screen-home.has-resume .home-foot{display:none}
+#screen-home.has-resume .apk-link{margin:0 auto 4px}
 #screen-home.has-resume .home-actions{gap:8px}
 .home-foot{
   text-align:center; color:#4a5b56; font-size:16px; font-weight:700;
   padding:4px 6px 2px;
   text-shadow:0 1px 0 rgba(255,255,255,.9);
 }
+
+.apk-link{
+  display:block; width:fit-content; margin:2px auto 8px;
+  font-size:15px; font-weight:800; color:#2f7d6d; text-decoration:none;
+  background:#ffffff; border:2px solid #cfe7de; border-radius:14px;
+  padding:8px 16px; box-shadow:0 3px 0 rgba(43,58,54,.08);
+}
+.apk-link:active{transform:translateY(2px)}
 
 /* ============ big buttons ============ */
 .big-btn{
