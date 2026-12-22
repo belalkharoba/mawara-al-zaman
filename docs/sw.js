@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-5a6827a351';
+var CACHE = 'mwz-38c2f14f66';
 var ASSETS = [
   "./",
   "./index.html",
@@ -30,7 +30,7 @@ self.addEventListener('install', function (event) {
 
 self.addEventListener('activate', function (event) {
     event.waitUntil(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+        return Promise.all(keys.filter(function (key) { return key !== CACHE && key.indexOf('mwz-') === 0; }).map(function (key) { return caches.delete(key); }));
     }).then(function () { return self.clients.claim(); }));
 });
 
