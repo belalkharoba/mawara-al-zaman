@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-88496f5f83';
+var CACHE = 'mwz-6c0e1886d2';
 var ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ var ASSETS = [
   "./assets/giza-K6ug0usH.jpg",
   "./assets/theme-5W7XS_7G.mp3",
   "./assets/index-98ctoEgx.css",
-  "./assets/index-RG8gpKBF.js"
+  "./assets/index-Daic1fid.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
@@ -30,8 +30,18 @@ self.addEventListener('install', function (event) {
 
 self.addEventListener('activate', function (event) {
     event.waitUntil(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (key) { return key !== CACHE && key.indexOf('mwz-') === 0; }).map(function (key) { return caches.delete(key); }));
-    }).then(function () { return self.clients.claim(); }));
+        var old = keys.filter(function (key) { return key !== CACHE && key.indexOf('mwz-') === 0; });
+        return Promise.all(old.map(function (key) { return caches.delete(key); })).then(function () { return old.length; });
+    }).then(function (removed) {
+        return self.clients.claim().then(function () {
+            if (!removed) return undefined;
+            return self.clients.matchAll({ type: 'window' }).then(function (list) {
+                list.forEach(function (client) {
+                    try { client.navigate(client.url); } catch (error) { /* تجاهل */ }
+                });
+            });
+        });
+    }));
 });
 
 self.addEventListener('fetch', function (event) {

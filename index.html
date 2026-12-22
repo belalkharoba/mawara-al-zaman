@@ -22,7 +22,8 @@
         <div id="root"></div>
         <script type="module" src="/src/main.tsx"></script>
         <script>
-            if ('serviceWorker' in navigator) {
+            var inApp = /appassets\.androidplatform\.net$/i.test(location.hostname);
+            if ('serviceWorker' in navigator && !inApp) {
                 window.addEventListener('load', function () {
                     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
                 });
