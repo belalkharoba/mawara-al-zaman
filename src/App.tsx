@@ -6,6 +6,7 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyButton, FileCard, useLocalState } from './lib/instinct-files';
+import { countComplete, countOpen, countPlay } from './lib/counters';
 import stageData from './stages.json';
 import hero from './photos/giza.jpg';
 import themeMp3Url from './audio/theme.mp3';
@@ -251,6 +252,7 @@ export function App() {
     const sfx = useSfx();
 
     useEffect(() => { progressRef.current = progress; }, [progress]);
+    useEffect(() => { countOpen(); }, []);
     useEffect(() => {
         if (soundSaved.ready) sfx.setEnabled(Boolean(sound));
     }, [sound, soundSaved.ready, sfx]);
@@ -467,6 +469,7 @@ export function App() {
 
     const openIntro = (index: number) => {
         sfx.play('tap');
+        countPlay();
         setStageIndex(index);
         setScreen('intro');
     };
@@ -560,6 +563,7 @@ export function App() {
     };
 
     const finishRound = (outcome: 'cleared' | 'failed') => {
+        if (outcome === 'cleared') countComplete();
         const stars = outcome === 'cleared' ? starsFor(correctCount, questions.length) : 0;
         const perfect = correctCount >= questions.length && questions.length > 0;
         const bonus = outcome === 'cleared' ? 10 + (perfect ? 15 : 0) : 0;
