@@ -1,18 +1,18 @@
 {
   "plan": {
-    "contentVersion": 22,
-    "contentBatch": 2,
+    "contentVersion": 23,
+    "contentBatch": 3,
     "updated": "2026-12-22",
     "totals": {
       "questions": 560,
-      "newSources": 61,
-      "legacyUrl": 159,
+      "newSources": 101,
+      "legacyUrl": 119,
       "legacyText": 340,
       "booksNoPage": 73,
       "withDirectUrl": 220
     },
-    "pending": 499,
-    "batchesAt40": 13,
+    "pending": 459,
+    "batchesAt40": 12,
     "byStage": [
       {
         "id": "predynastic",
@@ -39,15 +39,15 @@
         "id": "new-kingdom",
         "title": "الدولة الحديثة",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 20,
+        "pending": 0
       },
       {
         "id": "late-period",
         "title": "العصر المتأخر",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 20,
+        "pending": 0
       },
       {
         "id": "ptolemaic",
@@ -213,326 +213,6 @@
     ]
   },
   "pending": [
-    {
-      "stage": "new-kingdom",
-      "index": 0,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Ahmose-I"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 1,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 2,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Dayr-al-Bahri"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 3,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 4,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Thutmose-III"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 5,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Akhenaten"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 6,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Tell-el-Amarna"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 7,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Tutankhamun"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 8,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Battle-of-Kadesh"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 9,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Sea-People"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hatshepsut"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Thutmose-III"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Thutmose-III"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Thutmose-III"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Akhenaten"
-    },
-    {
-      "stage": "new-kingdom",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Abu-Simbel"
-    },
-    {
-      "stage": "late-period",
-      "index": 0,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Third-Intermediate-Period"
-    },
-    {
-      "stage": "late-period",
-      "index": 1,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Piye"
-    },
-    {
-      "stage": "late-period",
-      "index": 2,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Piye"
-    },
-    {
-      "stage": "late-period",
-      "index": 3,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Piye"
-    },
-    {
-      "stage": "late-period",
-      "index": 4,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Napata"
-    },
-    {
-      "stage": "late-period",
-      "index": 5,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Taharqa"
-    },
-    {
-      "stage": "late-period",
-      "index": 6,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-I"
-    },
-    {
-      "stage": "late-period",
-      "index": 7,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-I"
-    },
-    {
-      "stage": "late-period",
-      "index": 8,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-III"
-    },
-    {
-      "stage": "late-period",
-      "index": 9,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Naukratis"
-    },
-    {
-      "stage": "late-period",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-I"
-    },
-    {
-      "stage": "late-period",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-I"
-    },
-    {
-      "stage": "late-period",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Psamtik-I"
-    },
-    {
-      "stage": "late-period",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Necho-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Necho-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Necho-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Necho-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Cambyses-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Nectanebo-II"
-    },
-    {
-      "stage": "late-period",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Nectanebo-II"
-    },
     {
       "stage": "ptolemaic",
       "index": 1,

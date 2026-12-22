@@ -1163,7 +1163,13 @@
           ],
           "answer": 2,
           "explain": "أحمس الأول أكمل حرب التحرير، وأخذ عاصمة الهكسوس أفاريس ثم طاردهم إلى شاروهين في فلسطين، وأسس الأسرة الثامنة عشرة.",
-          "source": "https://www.britannica.com/biography/Ahmose-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ahmose I» — أكمل طرد الهكسوس، أخذ أفاريس وطاردهم لشاروهين، ومؤسس الأسرة الثامنة عشرة",
+              "url": "https://www.britannica.com/biography/Ahmose-I"
+            }
+          ]
         },
         {
           "q": "كيف تصف بريتانيكا حكم حتشبسوت؟",
@@ -1175,7 +1181,13 @@
           ],
           "answer": 1,
           "explain": "حكمت بنفسها حوالي 1473–1458 ق.م، واتخذت الألقاب والرموز الملكية الكاملة، وكانت سياستها الخارجية قائمة على التجارة لا الحرب.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — ملكة حكمت بنفسها بألقاب وشارات الفرعون الكاملة، وسياستها الخارجية تجارة مش حرب",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "أين يقع معبد حتشبسوت الجنائزي ذو الشرفات؟",
@@ -1186,8 +1198,14 @@
             "الدير البحري"
           ],
           "answer": 3,
-          "explain": "معبدها المدرّج في الدير البحري غرب طيبة، ويُعد أعظم إنجازاتها المعمارية، وقد كُشف تحت أنقاض دير قبطي.",
-          "source": "https://www.britannica.com/place/Dayr-al-Bahri"
+          "explain": "معبدها المدرّج في الدير البحري غرب طيبة، ويُعد أعظم إنجازاتها المعمارية، واتكشف تحت أنقاض الدير اللي الموقع متسمي باسمه.",
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Dayr al-Bahri» — معبد حتشبسوت المدرّج في الموقع، واتكشف تحت أنقاض الدير",
+              "url": "https://www.britannica.com/place/Dayr-al-Bahri"
+            }
+          ]
         },
         {
           "q": "إلى أي منطقة أرسلت حتشبسوت بعثة تجارية بحرية شهيرة؟",
@@ -1199,7 +1217,13 @@
           ],
           "answer": 0,
           "explain": "عادت البعثة بالذهب والأبنوس وجلود الحيوانات والقرود والمر وأشجار المر الحية التي زُرعت في مصر.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — بعثة بونت: ذهب وأبنوس وجلود وقرود ومر وأشجار مر حية",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "بأي حدث عسكري بدأ تحتمس الثالث حملاته الكبرى؟",
@@ -1210,8 +1234,14 @@
             "غزو النوبة"
           ],
           "answer": 2,
-          "explain": "بدأ بإخضاع المدن الفلسطينية الثائرة وحصار مجدو، التي سقطت بعد حصار استمر ثمانية أشهر.",
-          "source": "https://www.britannica.com/biography/Thutmose-III"
+          "explain": "بدأ بإخضاع المدن الفلسطينية الثائرة وحصار مجدو، اللي كانت أول حملاته الكبيرة في آسيا.",
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Thutmose III» — بدأ بحملات على المدن الفلسطينية وحصار مجدو",
+              "url": "https://www.britannica.com/biography/Thutmose-III"
+            }
+          ]
         },
         {
           "q": "أي إله رفعه أخناتون فوق بقية الآلهة؟",
@@ -1223,7 +1253,13 @@
           ],
           "answer": 3,
           "explain": "ربط أخناتون نفسه بإله الشمس آتون ورفع عبادته فوق عبادة معظم الآلهة الأخرى ومنها آمون.",
-          "source": "https://www.britannica.com/biography/Akhenaten"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Akhenaten» — رفع عبادة آتون فوق معظم الآلهة ومنها آمون",
+              "url": "https://www.britannica.com/biography/Akhenaten"
+            }
+          ]
         },
         {
           "q": "ما اسم العاصمة الجديدة التي بناها أخناتون؟",
@@ -1235,7 +1271,13 @@
           ],
           "answer": 0,
           "explain": "بُنيت أخيتاتون أي «أفق آتون» حوالي 1348 ق.م في الصعيد، وهُجرت بعد سنوات قليلة من وفاته.",
-          "source": "https://www.britannica.com/place/Tell-el-Amarna"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Tell el-Amarna» — أخيتاتون «أفق آتون» حوالي ١٣٤٨ ق.م، وهُجرت بعد وفاته",
+              "url": "https://www.britannica.com/place/Tell-el-Amarna"
+            }
+          ]
         },
         {
           "q": "من اكتشف مقبرة توت عنخ آمون ومتى؟",
@@ -1247,7 +1289,13 @@
           ],
           "answer": 1,
           "explain": "اكتشفها فريق بقيادة هوارد كارتر في نوفمبر 1922، وكانت شبه سليمة، وتُعد من أهم الاكتشافات الأثرية الحديثة.",
-          "source": "https://www.britannica.com/biography/Tutankhamun"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Tutankhamun» — اكتشاف المقبرة شبه السليمة على يد فريق هوارد كارتر في نوفمبر ١٩٢٢",
+              "url": "https://www.britannica.com/biography/Tutankhamun"
+            }
+          ]
         },
         {
           "q": "بماذا انتهت معركة قادش بين رمسيس الثاني والحيثيين؟",
@@ -1259,7 +1307,13 @@
           ],
           "answer": 2,
           "explain": "المعركة نحو 1275 ق.م لم تُحسم لطرف، وبعد نحو خمسة عشر عامًا عُقدت معاهدة عدم اعتداء تُعد أول معاهدة سلام مسجلة في التاريخ.",
-          "source": "https://www.britannica.com/event/Battle-of-Kadesh"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of Kadesh» — نتيجة غير حاسمة، ومعاهدة عدم اعتداء بعد ١٥ سنة، أول معاهدة مسجلة",
+              "url": "https://www.britannica.com/event/Battle-of-Kadesh"
+            }
+          ]
         },
         {
           "q": "في عهد أي ملكين خاضت مصر حربيها ضد شعوب البحر؟",
@@ -1271,7 +1325,13 @@
           ],
           "answer": 0,
           "explain": "خاضت مصر حربين ضد شعوب البحر: الأولى في السنة الخامسة لمرنبتاح، والثانية في عهد رمسيس الثالث.",
-          "source": "https://www.britannica.com/topic/Sea-People"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Sea People» — حربان: السنة الخامسة لمرنبتاح، وعهد رمسيس الثالث",
+              "url": "https://www.britannica.com/topic/Sea-People"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكمت حتشبسوت باسمها كملك؟",
@@ -1283,7 +1343,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حتشبسوت ملكة مصر التي حكمت بنفسها حوالي ١٤٧٣–١٤٥٨ ق.م.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — حكمت بنفسها حوالي ١٤٧٣–١٤٥٨ ق.م",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "إيه اللي ميّز حتشبسوت في طريقة حكمها؟",
@@ -1295,7 +1361,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حتشبسوت وصلت لسلطة غير مسبوقة لامرأة، ولبست ألقاب وشارات الفرعون الكاملة.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — ألقاب وشارات الفرعون الكاملة",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "من إضافات حتشبسوت في معابد الكرنك؟",
@@ -1307,7 +1379,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في الكرنك عدّلت قاعة الأعمدة بتاعة أبيها وأضافت مقصورة مركب (الكنيسة الحمراء) وزوجين من المسلات.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — في الكرنك: قاعة الأعمدة بتاعة أبيها + مقصورة المركب (الكنيسة الحمراء) + زوجين مسلات",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "إيه اسم المعبد اللي بنته حتشبسوت منحوتًا في الصخر في بني حسن (باليوناني)؟",
@@ -1319,7 +1397,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في بني حسن بمصر الوسطى بنت معبدًا منحوتًا في الصخر معروف باليوناني باسم Speos Artemidos.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — معبد منحوت في الصخر في بني حسن: Speos Artemidos",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "فين اتدفنت حتشبسوت؟",
@@ -1331,7 +1415,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حتشبسوت كان المفروض تتدفن في وادي الملوك، ووسّعت مقبرة أبيها عشان يناموا جنب بعض.",
-          "source": "https://www.britannica.com/biography/Hatshepsut"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hatshepsut» — دفنها في وادي الملوك بعد توسيع مقبرة أبيها",
+              "url": "https://www.britannica.com/biography/Hatshepsut"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكم تحتمس الثالث؟",
@@ -1343,7 +1433,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: تحتمس الثالث حكم من حوالي ١٤٧٩ لـ١٤٢٥ ق.م، ومات حوالي ١٤٢٥ ق.م.",
-          "source": "https://www.britannica.com/biography/Thutmose-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Thutmose III» — حكم حوالي ١٤٧٩–١٤٢٥ ق.م",
+              "url": "https://www.britannica.com/biography/Thutmose-III"
+            }
+          ]
         },
         {
           "q": "إيه أبرز إنجاز عسكري لتحتمس الثالث في الشمال؟",
@@ -1355,7 +1451,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: تحتمس الثالث فتح سوريا كلها وعدّى نهر الفرات ليهزم الميتانيين.",
-          "source": "https://www.britannica.com/biography/Thutmose-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Thutmose III» — فتح سوريا وعدّى الفرات ليهزم الميتانيين",
+              "url": "https://www.britannica.com/biography/Thutmose-III"
+            }
+          ]
         },
         {
           "q": "لحد فين وصل التوسع المصري جنوبًا في عهد تحتمس الثالث؟",
@@ -1367,7 +1469,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: وسّع تحتمس الثالث حدود مصر جنوبًا بمحاذاة النيل لحد نباتا في السودان.",
-          "source": "https://www.britannica.com/biography/Thutmose-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Thutmose III» — التوسع جنوبًا لحد نباتا في السودان",
+              "url": "https://www.britannica.com/biography/Thutmose-III"
+            }
+          ]
         },
         {
           "q": "أخناتون ونفرتيتي خلفوا كام بنت على الأقل؟",
@@ -1379,7 +1487,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أخناتون اتجوز نفرتيتي في وقت قريب من توليه الحكم سنة ١٣٥٣ ق.م، وخلفوا سوا ست بنات على الأقل.",
-          "source": "https://www.britannica.com/biography/Akhenaten"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Akhenaten» — جوازه من نفرتيتي حوالي ١٣٥٣ ق.م، وست بنات على الأقل",
+              "url": "https://www.britannica.com/biography/Akhenaten"
+            }
+          ]
         },
         {
           "q": "مين اللي أعاد اكتشاف معابد أبو سمبل، وفي أي سنة؟",
@@ -1391,7 +1505,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المعابد كانت مجهولة لحد ما أعاد اكتشافها يوهان لودفيغ بوركهارت سنة ١٨١٣.",
-          "source": "https://www.britannica.com/place/Abu-Simbel"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Abu Simbel» — المعابد فضلت مجهولة لحد ما بوركهارت أعاد اكتشافها سنة ١٨١٣",
+              "url": "https://www.britannica.com/place/Abu-Simbel"
+            }
+          ]
         }
       ]
     },
@@ -1413,7 +1533,13 @@
           ],
           "answer": 0,
           "explain": "انقسمت مصر في نهاية الدولة الحديثة، وورث الشمالَ أسرة تانيس الحادية والعشرون (حوالي 1076–944 ق.م).",
-          "source": "https://www.britannica.com/topic/Third-Intermediate-Period"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Third Intermediate period» — انقسام السلطة وانتقال العاصمة من تانيس لصايس",
+              "url": "https://www.britannica.com/topic/Third-Intermediate-Period"
+            }
+          ]
         },
         {
           "q": "من كان تف نخت الذي هدد أراضي آمون في الصعيد؟",
@@ -1425,7 +1551,13 @@
           ],
           "answer": 1,
           "explain": "تصفه بريتانيكا بأنه زعيم ليبي في الدلتا، وتهديده لأراضي آمون في الصعيد هو ما دفع بيي للزحف شمالًا.",
-          "source": "https://www.britannica.com/biography/Piye"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Piye» — تف نخت زعيم ليبي في الدلتا، وتهديده لأراضي آمون حرّك بيي شمالًا",
+              "url": "https://www.britannica.com/biography/Piye"
+            }
+          ]
         },
         {
           "q": "من هو ملك كوش الذي غزا مصر من الجنوب وأنهى ممالك الأسرة الثالثة والعشرين؟",
@@ -1437,7 +1569,13 @@
           ],
           "answer": 0,
           "explain": "بيي ملك كوش حوالي 753–723 ق.م زحف من الجنوب، وهزم الأسطول والأرض في مصر الوسطى، ودخل ممفيس.",
-          "source": "https://www.britannica.com/biography/Piye"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Piye» — ملك كوش حوالي ٧٥٣–٧٢٣ ق.م، غزا مصر من الجنوب وأنهى ممالك الأسرة ٢٣",
+              "url": "https://www.britannica.com/biography/Piye"
+            }
+          ]
         },
         {
           "q": "من الأخ الذي تنسب إليه التقاليد المصرية تأسيس الأسرة الخامسة والعشرين؟",
@@ -1449,7 +1587,13 @@
           ],
           "answer": 2,
           "explain": "شقيق بيي، شباكا، هو من تنسب إليه التقاليد تأسيس الأسرة الخامسة والعشرين، بينما وضع بيي الأساس.",
-          "source": "https://www.britannica.com/biography/Piye"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Piye» — شقيقه شباكا هو اللي التقاليد بتنسب له تأسيس الأسرة ٢٥",
+              "url": "https://www.britannica.com/biography/Piye"
+            }
+          ]
         },
         {
           "q": "أين كانت عاصمة مملكة كوش ومقر دفن بيي؟",
@@ -1461,7 +1605,13 @@
           ],
           "answer": 1,
           "explain": "عاد بيي إلى عاصمته عند جبل البركل ودُفن هناك، وفيها وُجدت لوحته الكبيرة التي تسرد أعماله.",
-          "source": "https://www.britannica.com/place/Napata"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Piye» — رجع لعاصمته عند جبل البركل واتدفن هناك، وفيها اتلقت لوحته",
+              "url": "https://www.britannica.com/biography/Piye"
+            }
+          ]
         },
         {
           "q": "من هزم جيش طهارقا واستولى على منف سنة 671 ق.م؟",
@@ -1473,7 +1623,13 @@
           ],
           "answer": 3,
           "explain": "هزم أسرحدون بن سنحاريب جيش طهارقا سنة 671 ق.م واستولى على منف، ثم طرده آشور بانيبال نهائيًا فهرب إلى النوبة ومات ودُفن في هرم كبير بنوري.",
-          "source": "https://www.britannica.com/biography/Taharqa"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Taharqa» — أسرحدون هزمه سنة ٦٧١ واستولى على منف",
+              "url": "https://www.britannica.com/biography/Taharqa"
+            }
+          ]
         },
         {
           "q": "من طرد الآشوريين وأعاد توحيد مصر وأسس الأسرة السادسة والعشرين؟",
@@ -1485,7 +1641,13 @@
           ],
           "answer": 0,
           "explain": "بسماتيك الأول (664–610 ق.م) طرد الآشوريين ووحّد البلاد وأسس الأسرة السادسة والعشرين وجعل عاصمته صا الحجر.",
-          "source": "https://www.britannica.com/biography/Psamtik-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik I» — طرد الآشوريين ووحّد البلاد وأسس الأسرة ٢٦، وعاصمته صايس",
+              "url": "https://www.britannica.com/biography/Psamtik-I"
+            }
+          ]
         },
         {
           "q": "على أي قوة عسكرية اعتمد بسماتيك الأول ليوازن نفوذ طبقة المحاربين المصرية؟",
@@ -1497,7 +1659,13 @@
           ],
           "answer": 2,
           "explain": "نظّم في جيشه فيلقًا من المرتزقة الإغريق، وشجّع إحياءً للفن والدين على طراز الدولة القديمة.",
-          "source": "https://www.britannica.com/biography/Psamtik-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik I» — استعان بمرتزقة إغريق (حسب هيرودوت) ليتفرد بالحكم",
+              "url": "https://www.britannica.com/biography/Psamtik-I"
+            }
+          ]
         },
         {
           "q": "أين هُزم بسماتيك الثالث أمام الفرس سنة 525 ق.م؟",
@@ -1509,7 +1677,13 @@
           ],
           "answer": 2,
           "explain": "دارت معركة عنيفة عند الفرما على الحدود الشرقية، ثم انسحبت القوات المصرية إلى منف التي حاصرها قمبيز وأخذها.",
-          "source": "https://www.britannica.com/biography/Psamtik-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik III» — معركة عند بيلوسيوم (الفرما) ثم حصار منف سنة ٥٢٥ ق.م",
+              "url": "https://www.britannica.com/biography/Psamtik-III"
+            }
+          ]
         },
         {
           "q": "أي مدينة إغريقية في الدلتا مُنحت حقوق تجارة حصرية في مصر قبل العصر الهلنستي؟",
@@ -1521,7 +1695,13 @@
           ],
           "answer": 3,
           "explain": "نقراطيس محطة تجارية إغريقية على الفرع الكانوبي، أنشأها الميليسيون في القرن السابع ق.م، وكانت مركز العلاقات الثقافية بين مصر واليونان.",
-          "source": "https://www.britannica.com/place/Naukratis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Naukratis» — إمبوريون بحقوق تجارة حصرية، أنشأه الميليسيون في القرن السابع ق.م",
+              "url": "https://www.britannica.com/place/Naukratis"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكم بسماتيك الأول؟",
@@ -1533,7 +1713,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بسماتيك الأول حكم ٦٦٤–٦١٠ ق.م، وطرد الآشوريين وأعاد توحيد مصر وأسس الأسرة السادسة والعشرين.",
-          "source": "https://www.britannica.com/biography/Psamtik-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik I» — حكم ٦٦٤–٦١٠ ق.م",
+              "url": "https://www.britannica.com/biography/Psamtik-I"
+            }
+          ]
         },
         {
           "q": "فين حط بسماتيك الأول عاصمته؟",
@@ -1545,7 +1731,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بسماتيك أسس عاصمته في صايس (Sais)، مدينته الأصلية في غرب الدلتا، وبدأ يصلح نظام الحكم.",
-          "source": "https://www.britannica.com/biography/Psamtik-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik I» — عاصمته صايس في غرب الدلتا",
+              "url": "https://www.britannica.com/biography/Psamtik-I"
+            }
+          ]
         },
         {
           "q": "إزاي سيطر بسماتيك الأول على ثروة معابد آمون في طيبة؟",
@@ -1557,7 +1749,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عشان يشيل آخر آثار حكم ملوك كوش، تفاوض على تبنّي كاهنة الإله آمون في طيبة لابنته نيتوكريس، وبكده سيطر على ثروة المعابد الكبيرة.",
-          "source": "https://www.britannica.com/biography/Psamtik-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Psamtik I» — تبنّي كاهنة آمون في طيبة لابنته نيتوكريس للسيطرة على ثروة المعابد",
+              "url": "https://www.britannica.com/biography/Psamtik-I"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكم نكاو الثاني؟",
@@ -1569,7 +1767,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: نكاو الثاني ملك مصر من الأسرة السادسة والعشرين حكم ٦١٠–٥٩٥ ق.م.",
-          "source": "https://www.britannica.com/biography/Necho-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Necho II» — حكم ٦١٠–٥٩٥ ق.م",
+              "url": "https://www.britannica.com/biography/Necho-II"
+            }
+          ]
         },
         {
           "q": "إيه المشروع اللي بدأه نكاو الثاني واتوقف بسبب نبوءة؟",
@@ -1581,7 +1785,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حسب هيرودوت، نكاو بدأ شق قناة من النيل للبحر الأحمر، لكن نبوءة خلّته يوقف المشروع.",
-          "source": "https://www.britannica.com/biography/Necho-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Necho II» — قناة من النيل للبحر الأحمر، ونبوءة خلّته يوقفها (حسب هيرودوت)",
+              "url": "https://www.britannica.com/biography/Necho-II"
+            }
+          ]
         },
         {
           "q": "إيه البعثة البحرية اللي رعاها نكاو الثاني؟",
@@ -1593,7 +1803,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: نكاو الثاني رعى بعثة بحرية دارت حول قارة أفريقيا.",
-          "source": "https://www.britannica.com/biography/Necho-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Necho II» — بعثة بحرية دارت حول أفريقيا",
+              "url": "https://www.britannica.com/biography/Necho-II"
+            }
+          ]
         },
         {
           "q": "مين اللي هزم نكاو الثاني هزيمة ساحقة في معركة كركميش سنة ٦٠٥ ق.م؟",
@@ -1605,7 +1821,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في معركة كركميش على الفرات الوسطى سنة ٦٠٥ ق.م، هزم ولي عهد بابل نبوكدنصر قوات نكاو هزيمة ساحقة.",
-          "source": "https://www.britannica.com/biography/Necho-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Necho II» — كركميش ٦٠٥ ق.م: ولي عهد بابل نبوكدنصر هزم قوات نكاو",
+              "url": "https://www.britannica.com/biography/Necho-II"
+            }
+          ]
         },
         {
           "q": "قمبيز الثاني غزا مصر سنة ٥٢٥ ق.م في عهد أي ملك مصري؟",
@@ -1617,7 +1839,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الغزو الفارسي لمصر حصل في عهد بسماتيك الثالث، وبعد انتصار قمبيز في معركة بيلوسيوم وسقوط هليوبوليس ومنف انهارت المقاومة المصرية.",
-          "source": "https://www.britannica.com/biography/Cambyses-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cambyses II» — غزو مصر سنة ٥٢٥ في عهد بسماتيك الثالث",
+              "url": "https://www.britannica.com/biography/Cambyses-II"
+            }
+          ]
         },
         {
           "q": "نختنبو الثاني كان آخر ملوك أي أسرة، وآخر مين؟",
@@ -1629,7 +1857,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: نختنبو الثاني كان الملك الثالث والأخير للأسرة الثلاثين (٣٦٠–٣٤٣ ق.م)، وآخر ملوك مصر من أصل مصري.",
-          "source": "https://www.britannica.com/biography/Nectanebo-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Nectanebo II» — تالت وآخر ملوك الأسرة ٣٠، وآخر ملك مصري أصلي",
+              "url": "https://www.britannica.com/biography/Nectanebo-II"
+            }
+          ]
         },
         {
           "q": "مين اللي غزا مصر وأنهى حكم نختنبو الثاني؟",
@@ -1641,7 +1875,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أقوى أعداء نختنبو كان الملك الفارسي أرتخششتا الثالث أوخوس، اللي دخل مصر من تلات فتحات للنيل واستولى عليها، فهرب نختنبو لمنف ثم الصعيد.",
-          "source": "https://www.britannica.com/biography/Nectanebo-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Nectanebo II» — أرتخششتا الثالث (أوخوس) غزا مصر وأنهى حكمه",
+              "url": "https://www.britannica.com/biography/Nectanebo-II"
+            }
+          ]
         }
       ]
     },
@@ -7412,7 +7652,7 @@
       ]
     }
   ],
-  "version": 22,
-  "contentBatch": 2,
+  "version": 23,
+  "contentBatch": 3,
   "updated": "2026-12-22"
 }

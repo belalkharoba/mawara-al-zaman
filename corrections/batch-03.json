@@ -1,0 +1,69 @@
+{
+  "batch": 3,
+  "type": "sources-review",
+  "contentVersion": 23,
+  "date": "2026-12-22",
+  "origin": "مراجعة داخلية لبنك المصادر (الدفعة التالتة) — بالترتيب المرحلي",
+  "scope": {
+    "stages": [
+      "new-kingdom",
+      "late-period"
+    ],
+    "questions": 40
+  },
+  "method": "كل سؤال اتفتح مصدره واتأكد إن الصفحة بتقول اللي السؤال بيقوله، وبعدها اتحول لصيغة sources. مفيش إجابة اتغيرت، ومفيش سؤال اتشال.",
+  "corrections": [
+    {
+      "id": "new-kingdom#2",
+      "finding": "الشرح كان بيقول «دير قبطي»، وبريتانيكا بتقول دير اتبنى في القرن السابع الميلادي من غير تحديد طائفته.",
+      "change": "اتشال وصف «قبطي» والشرح بقى «أنقاض الدير اللي الموقع متسمي باسمه»."
+    },
+    {
+      "id": "new-kingdom#4",
+      "finding": "الشرح كان بيقول إن مجدو سقطت بعد حصار ثمانية أشهر، وبريتانيكا بتذكر الحصار من غير مدة.",
+      "change": "اتشالت المدة غير المدعومة، والشرح بقى على نص المصدر."
+    }
+  ],
+  "questions": [
+    "new-kingdom#0",
+    "new-kingdom#1",
+    "new-kingdom#2",
+    "new-kingdom#3",
+    "new-kingdom#4",
+    "new-kingdom#5",
+    "new-kingdom#6",
+    "new-kingdom#7",
+    "new-kingdom#8",
+    "new-kingdom#9",
+    "new-kingdom#10",
+    "new-kingdom#11",
+    "new-kingdom#12",
+    "new-kingdom#13",
+    "new-kingdom#14",
+    "new-kingdom#15",
+    "new-kingdom#16",
+    "new-kingdom#17",
+    "new-kingdom#18",
+    "new-kingdom#19",
+    "late-period#0",
+    "late-period#1",
+    "late-period#2",
+    "late-period#3",
+    "late-period#4",
+    "late-period#5",
+    "late-period#6",
+    "late-period#7",
+    "late-period#8",
+    "late-period#9",
+    "late-period#10",
+    "late-period#11",
+    "late-period#12",
+    "late-period#13",
+    "late-period#14",
+    "late-period#15",
+    "late-period#16",
+    "late-period#17",
+    "late-period#18",
+    "late-period#19"
+  ]
+}
