@@ -178,7 +178,10 @@ var LINKS = window.CLINIC_LINKS || { sectionTitle: '', sectionDesc: '', items: [
           '" width="' + hero.w + '" height="' + hero.h + '" fetchpriority="high" decoding="async"></figure>'
         : '') +
       '<div class="brand">' +
-        '<div class="brand__eyebrow">' + esc(CLINIC.doctorTitle) + '</div>' +
+        '<div class="brand__head">' +
+          '<span class="brand__logo"><img src="./logo-mark.png" alt="شعار العيادة" width="156" height="240" decoding="async"></span>' +
+          '<div class="brand__eyebrow">' + esc(CLINIC.doctorTitle) + '</div>' +
+        '</div>' +
         '<h1 class="brand__name">' + esc(CLINIC.doctorName) + '</h1>' +
         '<p class="brand__addr">' + ICON.pin + '<span>' + esc(CLINIC.addressLine1) + '، ' + esc(CLINIC.addressLine2) + '</span></p>' +
         (mapUrl() ? '<a class="brand__map" href="' + esc(mapUrl()) + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الموقع على الخريطة</a>' : '') +

@@ -334,6 +334,13 @@ button{font-family:inherit}
   border:1px solid var(--gold-line);border-radius:999px;
   padding:4px 13px;
 }
+.brand__head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.brand__logo{
+  display:grid;place-items:center;width:50px;height:50px;flex:0 0 50px;
+  border-radius:15px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 16px rgba(23,99,92,.10);
+}
+.brand__logo img{display:block;height:35px;width:auto}
 .brand__name{font-size:31px;font-weight:700;line-height:1.25;margin-top:10px;color:var(--teal-deep)}
 .brand__addr{display:flex;gap:7px;align-items:flex-start;margin-top:8px;font-size:15.5px;color:#4E5F5B;line-height:1.7}
 .brand__addr svg{width:19px;height:19px;flex:0 0 19px;margin-top:5px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
