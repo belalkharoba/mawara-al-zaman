@@ -12,6 +12,7 @@
     dataPath: 'docs/z8t4nq2w6r/data.js',
     photoDir: 'docs/z8t4nq2w6r/photos/',
     configPath: 'docs/clinic-admin/config.json',
+    configUrl: 'https://belalkharoba.github.io/mawara-al-zaman/clinic-admin/config.json',
     siteUrl: 'https://belalkharoba.github.io/mawara-al-zaman/z8t4nq2w6r/',
     api: 'https://api.github.com'
   };
@@ -164,7 +165,7 @@
       var raw = localStorage.getItem('clinic_admin_cfg');
       return raw ? JSON.parse(raw) : null;
     }
-    var r = await fetch(CFG.configPath.replace('docs/', CFG.siteUrl) + '?v=' + Date.now(), { cache: 'no-store' });
+    var r = await fetch(CFG.configUrl + '?v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return null;
     return r.json();
   }
