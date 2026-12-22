@@ -18,7 +18,13 @@
           ],
           "answer": 0,
           "explain": "تذكر بريتانيكا أن مينا هو أول ملك لمصر الموحدة في التقليد المصري، وأنه وحّد القطرين وأسس الأسرة الأولى. وقد حاول العلماء مطابقته بشكل غير قاطع مع نارمر أو عحا أو عقرب.",
-          "source": "https://www.britannica.com/biography/Menes"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Menes» — أول ملك موحّد للقطرين ومؤسس الأسرة الأولى، والمطابقة غير القاطعة مع نارمر أو عحا أو عقرب",
+              "url": "https://www.britannica.com/biography/Menes"
+            }
+          ]
         },
         {
           "q": "على لوحة نارمر يظهر الملك بالتناوب بتاجين. ما هما؟",
@@ -30,7 +36,13 @@
           ],
           "answer": 2,
           "explain": "تصور اللوحة نارمر بالتاج الأحمر للوجه البحري والأبيض للوجه القبلي، وهو رمز التوحيد.",
-          "source": "https://www.britannica.com/biography/Menes"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Narmer Palette» — نارمر بالتاج الأحمر للوجه البحري والأبيض للوجه القبلي",
+              "url": "https://www.britannica.com/topic/Narmer-Palette"
+            }
+          ]
         },
         {
           "q": "في أي موقع عُثر على لوحة نارمر؟",
@@ -42,7 +54,18 @@
           ],
           "answer": 0,
           "explain": "اكتشف كويبل سنة 1898 لوحة نارمر ورأس مقمعة الملك عقرب في هيركونبوليس، وهي الآن في المتحف المصري بالقاهرة.",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — حفائر كويبل ١٨٩٨: لوحة نارمر ورأس مقمعة عقرب، محفوظين في المتحف المصري",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            },
+            {
+              "kind": "museum",
+              "label": "المتحف المصري بالقاهرة — بطاقة «لوحة نارمر»: اكتشاف ١٨٩٧–١٨٩٨ في معبد حورس بنخن",
+              "url": "https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/"
+            }
+          ]
         },
         {
           "q": "ما وصف تاج الوجه القبلي (مصر العليا) كما تذكره بريتانيكا؟",
@@ -54,7 +77,13 @@
           ],
           "answer": 3,
           "explain": "تاج الوجه القبلي أبيض ومخروطي، أما تاج الوجه البحري فأحمر ومسطح مع بروز خلفي ولولب أمامي.",
-          "source": "https://www.britannica.com/topic/crowns-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Crowns of Egypt» — تاج الوجه القبلي أبيض مخروطي، والبحري أحمر مسطح ببروز خلفي ولولب أمامي",
+              "url": "https://www.britannica.com/topic/crowns-of-Egypt"
+            }
+          ]
         },
         {
           "q": "ماذا كان يرمز التاج المزدوج، أي تاجا الوجهين معًا؟",
@@ -66,7 +95,13 @@
           ],
           "answer": 1,
           "explain": "كان التاجان يُجمعان في تاج مزدوج يرمز إلى توحيد الوجهين تحت حكم الملك.",
-          "source": "https://www.britannica.com/topic/crowns-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Crowns of Egypt» — التاج المزدوج رمز توحيد الوجهين",
+              "url": "https://www.britannica.com/topic/crowns-of-Egypt"
+            }
+          ]
         },
         {
           "q": "إلى كم أسرة قسّم مانيتو حكام مصر القدماء؟",
@@ -78,7 +113,13 @@
           ],
           "answer": 2,
           "explain": "مانيتو، الكاهن المصري الذي كتب تاريخ مصر باليونانية، قسّم الحكام إلى ثلاثين أسرة، وما زال تقسيمه أساس دراسة التاريخ المصري.",
-          "source": "https://www.britannica.com/biography/Manetho"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Manetho» — قسم حكام مصر ل٣٠ أسرة، والتقسيم لسه أساس تاريخ مصر",
+              "url": "https://www.britannica.com/biography/Manetho"
+            }
+          ]
         },
         {
           "q": "بماذا تميّز فخار الثقافة البدارية؟",
@@ -90,7 +131,13 @@
           ],
           "answer": 0,
           "explain": "فخار البداري معروف بقمته السوداء وجدرانه الرقيقة وحرقه الجيد، ويعتبره كثيرون أفضل ما صُنع في وادي النيل.",
-          "source": "https://www.britannica.com/topic/Badarian-culture"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Badarian culture» — فخار بقمة سوداء وجدران رقيقة وحرق جيد",
+              "url": "https://www.britannica.com/topic/Badarian-culture"
+            }
+          ]
         },
         {
           "q": "إلى أي تاريخ تعود مقابر الثقافة البدارية التي كشفتها الحفائر البريطانية في العشرينيات؟",
@@ -102,7 +149,13 @@
           ],
           "answer": 3,
           "explain": "الحفائر البريطانية في البداري بالصعيد كشفت مقابر تعود إلى حوالي 4000 ق.م.",
-          "source": "https://www.britannica.com/topic/Badarian-culture"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Badarian culture» — حفائر بريطانية في العشرينيات كشفت مقابر حوالي ٤٠٠٠ ق.م",
+              "url": "https://www.britannica.com/topic/Badarian-culture"
+            }
+          ]
         },
         {
           "q": "كانت هيركونبوليس مقرًا ملكيًا لملوك أي جزء من مصر؟",
@@ -114,7 +167,13 @@
           ],
           "answer": 1,
           "explain": "كانت هيركونبوليس (نخن) مقرًا ملكيًا لملوك الوجه القبلي، وبلغت ذروة أهميتها حوالي 3400 ق.م.",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — مقر ملكي لملوك مصر العليا، وذروتها من حوالي ٣٤٠٠ ق.م",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            }
+          ]
         },
         {
           "q": "أي خط مصري اشتق من الهيروغليفية كصورة متصلة، وظهر مع بدايات العصر الأسري واستُخدم في الأغراض اليومية؟",
@@ -149,7 +208,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا تذكر أن هيركونبوليس كان اسمها المصري نخن (Nekhen)، وكانت مقرًا ملكيًا لملوك مصر العليا وأهم موقع في بداية العصر التاريخي المصري.",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — الاسم المصري نخن",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            }
+          ]
         },
         {
           "q": "بأي اسم حديث تُعرف هيركونبوليس اليوم؟",
@@ -160,8 +225,14 @@
             "الفيوم"
           ],
           "answer": 0,
-          "explain": "بريتانيكا تذكر أن الاسم الحديث لهيركونبوليس هو الكوم الأحمر (Kawm al-Ahmar)، وتقع قرب إدفو في محافظة أسوان.",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "explain": "بريتانيكا تذكر أن الاسم الحديث لهيركونبوليس هو الكوم الأحمر (Kawm al-Ahmar)، وتقع في نطاق محافظة أسوان.",
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — الاسم الحديث الكوم الأحمر، وموقعها في نطاق أسوان",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            }
+          ]
         },
         {
           "q": "مَن العالم الذي حفر هيركونبوليس سنة ١٨٩٨ ووجد لوحة نارمر ورأس مقمعة الملك عقرب؟",
@@ -173,7 +244,13 @@
           ],
           "answer": 0,
           "explain": "حفائر ج. إ. كويبل (J.E. Quibell) سنة ١٨٩٨ في هيركونبوليس كشفت لوحة نارمر الاحتفالية ورأس مقمعة من الحجر الجيري للملك عقرب، والمحفوظان في المتحف المصري بالقاهرة.",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — حفائر ج. إ. كويبل سنة ١٨٩٨",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            }
+          ]
         },
         {
           "q": "في أي فترة كانت هيركونبوليس في أوج أهميتها؟",
@@ -185,7 +262,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: ازدهرت نخن من حوالي ٣٤٠٠ ق.م حتى بداية الدولة القديمة (حوالي ٢٥٧٥ ق.م).",
-          "source": "https://www.britannica.com/place/Hierakonpolis"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hierakonpolis» — ازدهرت من حوالي ٣٤٠٠ ق.م لبداية الدولة القديمة (حوالي ٢٥٧٥ ق.م)",
+              "url": "https://www.britannica.com/place/Hierakonpolis"
+            }
+          ]
         },
         {
           "q": "من أي مادة صُنعت لوحة نارمر، وكام ارتفاعها تقريبًا؟",
@@ -253,7 +336,18 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا تذكر أن اللوحة موجودة في المتحف المصري بالقاهرة.",
-          "source": "https://www.britannica.com/topic/Narmer-Palette"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Narmer Palette» — اللوحة في المتحف المصري بالقاهرة",
+              "url": "https://www.britannica.com/topic/Narmer-Palette"
+            },
+            {
+              "kind": "museum",
+              "label": "المتحف المصري بالقاهرة — بطاقة القطعة: قاعة ٤٣، الدور الأرضي",
+              "url": "https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/"
+            }
+          ]
         },
         {
           "q": "أي وصف يطابق قواعد التصوير في الفن المصري القديم كما تظهر على لوحة نارمر؟",
@@ -265,7 +359,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: اللوحة تعرض تقاليد الفن المصري، مثل تصوير الجسم من زوايا متعددة (رأس جانبي وعين مواجهة وأرجل جانبية)، واستخدام الحجم النسبي للتعبير عن الأهمية.",
-          "source": "https://www.britannica.com/topic/Narmer-Palette"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Narmer Palette» — رأس جانبي وعين مواجهة وأرجل جانبية وحجم نسبي",
+              "url": "https://www.britannica.com/topic/Narmer-Palette"
+            }
+          ]
         },
         {
           "q": "أين يقع موقع البداري الأصلي (النمط) للثقافة البدارية؟",
@@ -277,7 +377,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الثقافة البدارية اكتُشفت أول مرة في البداري، موقعها النمطي على الضفة الشرقية للنيل في محافظة أسيوط بمصر العليا.",
-          "source": "https://www.britannica.com/topic/Badarian-culture"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Badarian culture» — الموقع النمطي في البداري على الضفة الشرقية للنيل في أسيوط",
+              "url": "https://www.britannica.com/topic/Badarian-culture"
+            }
+          ]
         },
         {
           "q": "إلى جانب الفخار، أي بقايا مميزة وُجدت في مواقع الثقافة البدارية؟",
@@ -289,7 +395,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا تعدد بقايا البداري: أمشاط وملاعق من العاج، وألواح أردواز هندسية، وتماثيل نسائية، وخرز من النحاس والحجر.",
-          "source": "https://www.britannica.com/topic/Badarian-culture"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Badarian culture» — أمشاط وملاعق عاج وألواح أردواز هندسية وتماثيل نسائية وخرز نحاس وحجر",
+              "url": "https://www.britannica.com/topic/Badarian-culture"
+            }
+          ]
         }
       ]
     },
@@ -311,7 +423,13 @@
           ],
           "answer": 2,
           "explain": "زوسر أول ملوك الأسرة الثالثة، وعهده عرف تجديدًا كبيرًا في استخدام الحجر في العمارة.",
-          "source": "https://www.britannica.com/biography/Djoser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Djoser» — أول ملوك الأسرة الثالثة وأول بناء حجري مهم في مصر",
+              "url": "https://www.britannica.com/biography/Djoser"
+            }
+          ]
         },
         {
           "q": "أين يقع هرم زوسر المدرج؟",
@@ -323,7 +441,13 @@
           ],
           "answer": 1,
           "explain": "بنى زوسر مجموعته الجنائزية في سقارة خارج العاصمة ممفيس، وكانت محاطة بسور له مدخل واحد.",
-          "source": "https://www.britannica.com/biography/Djoser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Djoser» — مجموعة جنائزية في سقارة خارج العاصمة ممفيس",
+              "url": "https://www.britannica.com/biography/Djoser"
+            }
+          ]
         },
         {
           "q": "من صمم هرم زوسر المدرج؟",
@@ -335,7 +459,13 @@
           ],
           "answer": 0,
           "explain": "إمحوتب، وزير زوسر وكبير النحاتين والعرافين، يُعتبر مصمم الهرم المدرج، وهو أول مبنى حجري منحوت باقٍ في العالم.",
-          "source": "https://www.britannica.com/biography/Imhotep"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Imhotep» — معماري الهرم المدرج: ست درجات، وأقدم أثر حجري منحوت في العالم",
+              "url": "https://www.britannica.com/biography/Imhotep"
+            }
+          ]
         },
         {
           "q": "بماذا عُبد إمحوتب بعد وفاته بقرون؟",
@@ -347,7 +477,13 @@
           ],
           "answer": 3,
           "explain": "رُفع إمحوتب إلى مرتبة الإله الكامل بعد الغزو الفارسي سنة 525 ق.م، وعُبد إلهًا للطب في مصر واليونان حيث قارنوه بإسكليبيوس.",
-          "source": "https://www.britannica.com/biography/Imhotep"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Imhotep» — إله طب بعد ٥٢٥ ق.م، ومقارنته بإسكليبيوس في اليونان",
+              "url": "https://www.britannica.com/biography/Imhotep"
+            }
+          ]
         },
         {
           "q": "أي أهرامات الجيزة هو الأكبر والأقدم؟",
@@ -359,7 +495,13 @@
           ],
           "answer": 1,
           "explain": "الهرم الشمالي الأقدم في الجيزة بُني لخوفو ويُسمى الهرم الأكبر، وهو أكبر الثلاثة.",
-          "source": "https://www.britannica.com/topic/pyramids-of-Giza"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pyramids of Giza» — الأقصى شمالًا والأقدم والأكبر، مبني لخوفو",
+              "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+            }
+          ]
         },
         {
           "q": "كم يبلغ ارتفاع الهرم الأكبر تقريبًا كما تذكر بريتانيكا؟",
@@ -371,7 +513,13 @@
           ],
           "answer": 3,
           "explain": "الهرم الأكبر 481.4 قدمًا أي نحو 147 مترًا، ويليه هرم خفرع بنحو 143 مترًا ثم هرم منقرع بنحو 66 مترًا.",
-          "source": "https://www.britannica.com/topic/pyramids-of-Giza"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pyramids of Giza» — ارتفاع الهرم الأكبر ٤٨١٫٤ قدم (١٤٧ مترًا)",
+              "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+            }
+          ]
         },
         {
           "q": "أي هرم يُعد أول هرم حقيقي يُستكمل بناؤه بنجاح؟",
@@ -382,8 +530,14 @@
             "الهرم الأكبر"
           ],
           "answer": 2,
-          "explain": "الهرم الأحمر في دهشور، الذي بناه سنفرو أول ملوك الأسرة الرابعة، هو أول هرم حقيقي يُستكمل بنجاح.",
-          "source": "https://www.britannica.com/biography/Snefru"
+          "explain": "سنفرو بنى الهرم المنحني في دهشور، وهو أول هرم بيتصمم كهرم حقيقي لكن ميله اتغيّر في النص، وبعده بنى الهرم الأحمر اللي اكتمل كهرم حقيقي، وعشان كده بيتحسب أول هرم حقيقي مكتمل.",
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Snefru» — الهرم المنحني أول تصميم لهرم حقيقي، وبعده الهرم الأحمر",
+              "url": "https://www.britannica.com/biography/Snefru"
+            }
+          ]
         },
         {
           "q": "لماذا اتخذ الهرم المنحني في دهشور شكله المزدوج الميل؟",
@@ -395,7 +549,13 @@
           ],
           "answer": 3,
           "explain": "قلّل المهندسون زاوية الميل في منتصف البناء لمعالجة مشاكل إنشائية، فظهر الميل المزدوج الذي منحه اسمه.",
-          "source": "https://www.britannica.com/biography/Snefru"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Snefru» — الميل المزدوج بسبب تقليل الزاوية أثناء البناء لمشاكل إنشائية",
+              "url": "https://www.britannica.com/biography/Snefru"
+            }
+          ]
         },
         {
           "q": "أي مدينة كانت عاصمة مصر في عصر الدولة القديمة؟",
@@ -407,7 +567,13 @@
           ],
           "answer": 1,
           "explain": "كانت ممفيس عاصمة مصر في الدولة القديمة، وترتبط بها مقابر الملوك في سقارة والجيزة ودهشور.",
-          "source": "https://www.britannica.com/place/Memphis-ancient-city-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Memphis» — عاصمة مصر في الدولة القديمة",
+              "url": "https://www.britannica.com/place/Memphis-ancient-city-Egypt"
+            }
+          ]
         },
         {
           "q": "ماذا حدث لمصر في عهد بيبي الثاني، من كبار ملوك الأسرة السادسة؟",
@@ -419,7 +585,13 @@
           ],
           "answer": 0,
           "explain": "خلال حكمه الطويل ضعفت الحكومة، وانتقلت الكفاءات إلى النبلاء المحليين، وعانت مصر من أزمات سياسية واقتصادية في نهاية الأسرة السادسة.",
-          "source": "https://www.britannica.com/biography/Pepi-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pepi II» — ضعف الحكومة في عهده الطويل بسبب مشاكل داخلية وخارجية",
+              "url": "https://www.britannica.com/biography/Pepi-II"
+            }
+          ]
         },
         {
           "q": "زوسر كان أول ملك لأي أسرة، وفي أي فترة حكم تقريبًا؟",
@@ -431,7 +603,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: زوسر أول ملوك الأسرة الثالثة (حوالي ٢٥٩٢–٢٥٦٦ ق.م)، وهو صاحب أول بناء حجري ضخم مهم في مصر.",
-          "source": "https://www.britannica.com/biography/Djoser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Djoser» — أول ملوك الأسرة الثالثة، حوالي ٢٥٩٢–٢٥٦٦ ق.م",
+              "url": "https://www.britannica.com/biography/Djoser"
+            }
+          ]
         },
         {
           "q": "ما الجديد في مجموعة زوسر الجنائزية في سقارة من ناحية مواد البناء؟",
@@ -443,7 +621,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المجموعة اتبنت بالكامل من الحجر، وكان ده خروجًا عن الاستخدام التقليدي للطوب اللبن مع الحجر.",
-          "source": "https://www.britannica.com/biography/Djoser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Djoser» — المجموعة اتبنت بالكامل من الحجر، خروجًا عن الطوب اللبن",
+              "url": "https://www.britannica.com/biography/Djoser"
+            }
+          ]
         },
         {
           "q": "من أي شكل إلى أي شكل تطوّر هرم زوسر؟",
@@ -455,7 +639,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أكبر تطور كان تغيير شكل المبنى من مصطبة مستطيلة مسطحة القمة إلى هرم من ست درجات.",
-          "source": "https://www.britannica.com/biography/Djoser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Djoser» — من مصطبة مسطحة القمة لهرم من ست درجات",
+              "url": "https://www.britannica.com/biography/Djoser"
+            }
+          ]
         },
         {
           "q": "هرم خوفو هو أي هرم في مجموعة الجيزة، وكان لمين؟",
@@ -467,7 +657,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الهرم الأقصى شمالًا والأقدم في المجموعة اتبنى لخوفو، تاني ملوك الأسرة الرابعة، وهو الأكبر في الثلاثة.",
-          "source": "https://www.britannica.com/topic/Pyramids-of-Giza"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pyramids of Giza» — الأقصى شمالًا والأقدم لخوفو، تاني ملوك الأسرة الرابعة",
+              "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+            }
+          ]
         },
         {
           "q": "الهرم الأوسط في الجيزة اتبنى لمين؟",
@@ -479,7 +675,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الهرم الأوسط اتبنى لخفرع، رابع ملوك الأسرة الرابعة.",
-          "source": "https://www.britannica.com/topic/Pyramids-of-Giza"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pyramids of Giza» — الهرم الأوسط لخفرع، رابع ملوك الأسرة الرابعة",
+              "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+            }
+          ]
         },
         {
           "q": "كام يبلغ ارتفاع هرم منكاورع تقريبًا؟",
@@ -491,7 +693,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: ارتفاع هرم منكاورع ٢١٨ قدمًا (٦٦ مترًا)، وهو أصغر بكتير من هرم خوفو (١٤٧ مترًا) وهرم خفرع (١٤٣ مترًا).",
-          "source": "https://www.britannica.com/topic/Pyramids-of-Giza"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pyramids of Giza» — منكاورع ٢١٨ قدم (٦٦ مترًا)",
+              "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+            }
+          ]
         },
         {
           "q": "أي أهرامات بناها سنفرو؟",
@@ -503,7 +711,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سنفرو، أول ملوك الأسرة الرابعة، بنى هرم ميدوم (بدأ مدرجًا ثم تحوّل لهرم كامل) والهرم المنحني والهرم الأحمر في دهشور.",
-          "source": "https://www.britannica.com/biography/Snefru"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Snefru» — هرم ميدوم والمنحني والأحمر",
+              "url": "https://www.britannica.com/biography/Snefru"
+            }
+          ]
         },
         {
           "q": "بعد كام سنة حكم انتقل العرش من سنفرو لمين؟",
@@ -515,7 +729,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سنفرو حكم ٣٣ سنة، وخلفه ابنه خوفو.",
-          "source": "https://www.britannica.com/biography/Snefru"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Snefru» — حكم ٣٣ سنة وخلفه ابنه خوفو",
+              "url": "https://www.britannica.com/biography/Snefru"
+            }
+          ]
         },
         {
           "q": "ماذا تقول بريتانيكا عن سمعة خوفو في مصر بعد موته، مقابل صورة هيرودوت عنه؟",
@@ -527,7 +747,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: هيرودوت صوّر عهد خوفو وخفرع كـ١٠٦ سنة من القهر، لكن سمعة خوفو بعد موته في مصر كحاكم حكيم تناقض الصورة دي، وقصة هيرودوت عنه تُعدّ غير صحيحة.",
-          "source": "https://www.britannica.com/biography/Khufu"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Khufu» — هيرودوت صوّر ١٠٦ سنة قهر، وسمعة خوفو كحاكم حكيم، وقصة ابنته غير صحيحة",
+              "url": "https://www.britannica.com/biography/Khufu"
+            }
+          ]
         },
         {
           "q": "مين اللي أمسك الحكم فعليًا في أول سنين بيبي الثاني؟",
@@ -539,7 +765,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بيبي الثاني وصل العرش صغير جدًا بعد أخيه غير الشقيق مرنرع، وأمه كانت الوصية عليه سنين.",
-          "source": "https://www.britannica.com/biography/Pepi-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pepi II» — وصل العرش صغيرًا وأمه وصية عليه سنين",
+              "url": "https://www.britannica.com/biography/Pepi-II"
+            }
+          ]
         }
       ]
     },
@@ -561,7 +793,13 @@
           ],
           "answer": 1,
           "explain": "منتوحتب الثاني، ملك الأسرة الحادية عشرة، هزم منافسيه وأعاد توحيد البلاد وأعلن بداية الدولة الوسطى.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — وحّد البلاد وبدأ الدولة الوسطى",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "أي مدينة أصبحت العاصمة الوطنية بعد توحيد منتوحتب الثاني؟",
@@ -573,7 +811,13 @@
           ],
           "answer": 0,
           "explain": "بعد التوحيد أصبحت طيبة عاصمة البلاد، وتلقى أنصار منتوحتب المناصب الكبرى في الدولة.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — طيبة عاصمته",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "من مؤسس الأسرة الثانية عشرة؟",
@@ -585,7 +829,13 @@
           ],
           "answer": 2,
           "explain": "أمنمحات الأول، الذي كان وزيرًا قبل أن يصبح ملكًا، أسس الأسرة الثانية عشرة ووحّد البلاد مع حكام الأقاليم.",
-          "source": "https://www.britannica.com/biography/Amenemhet-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet I» — مؤسس الأسرة الثانية عشرة، وكان وزيرًا قبلها",
+              "url": "https://www.britannica.com/biography/Amenemhet-I"
+            }
+          ]
         },
         {
           "q": "إلى أي مكان نقل أمنمحات الأول العاصمة؟",
@@ -597,7 +847,13 @@
           ],
           "answer": 3,
           "explain": "ترك أمنمحات طيبة وأسس مقرًا أكثر مركزية في إيتجتاوي قرب اللشت جنوبي ممفيس.",
-          "source": "https://www.britannica.com/biography/Amenemhet-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet I» — نقل العاصمة لإيتجتاوي قرب اللشت جنوب ممفيس",
+              "url": "https://www.britannica.com/biography/Amenemhet-I"
+            }
+          ]
         },
         {
           "q": "في أي موقع بنى أمنمحات الأول هرمه؟",
@@ -609,7 +865,13 @@
           ],
           "answer": 1,
           "explain": "هرمه ومجموعته الجنائزية في اللشت، وقد بُنيا على نمط أهرامات أواخر الدولة القديمة لتأكيد الصلة بعصر الأهرام.",
-          "source": "https://www.britannica.com/biography/Amenemhet-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet I» — هرمه في اللشت على نمط أهرامات أواخر الدولة القديمة",
+              "url": "https://www.britannica.com/biography/Amenemhet-I"
+            }
+          ]
         },
         {
           "q": "أي عمل أدبي يصف وصول خبر مقتل أمنمحات الأول إلى ابنه سنوسرت؟",
@@ -621,7 +883,13 @@
           ],
           "answer": 0,
           "explain": "قصة سنوحي تصف تلقّي سنوسرت خبر مقتل أبيه وعودته لتولي الحكم، وهي من أشهر نصوص الدولة الوسطى.",
-          "source": "https://www.britannica.com/biography/Amenemhet-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet I» — قصة سنوحي: تلقّي سنوسرت خبر مقتل أبيه",
+              "url": "https://www.britannica.com/biography/Amenemhet-I"
+            }
+          ]
         },
         {
           "q": "في صورة من صُوّر نص «تعاليم أمنمحات»؟",
@@ -633,7 +901,13 @@
           ],
           "answer": 2,
           "explain": "النص سياسي على شكل خطاب من أمنمحات إلى ابنه، يروي محاولة الاغتيال ويقدم نصائح في الحكم.",
-          "source": "https://www.britannica.com/biography/Amenemhet-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet I» — تعاليم أمنمحات: خطاب لابنه عن محاولة الاغتيال",
+              "url": "https://www.britannica.com/biography/Amenemhet-I"
+            }
+          ]
         },
         {
           "q": "أين شق سنوسرت الثالث قناة لتسهيل الملاحة العسكرية والتجارية؟",
@@ -645,7 +919,13 @@
           ],
           "answer": 2,
           "explain": "شق سنوسرت الثالث قناة في الشلال الأول عند إلفنتين، وبنى حصونًا لتأمين الحدود في النوبة.",
-          "source": "https://www.britannica.com/biography/Sesostris-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Sesostris III» — قناة عند الشلال الأول في إلفنتين للملاحة العسكرية والتجارية",
+              "url": "https://www.britannica.com/biography/Sesostris-III"
+            }
+          ]
         },
         {
           "q": "من كانت آخر حاكمة في الأسرة الثانية عشرة، وحكمت بلقب ملك؟",
@@ -657,7 +937,13 @@
           ],
           "answer": 3,
           "explain": "سبكنفرو (سوبك نفر) حكمت حوالي 1763–1760 ق.م، وكانت آخر حكام الأسرة الثانية عشرة، واتخذت الألقاب الملكية كاملة.",
-          "source": "https://www.britannica.com/biography/Sebeknefru"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Sebeknefru» — آخر حاكمة في الأسرة الثانية عشرة، حكمت بلقب ملك",
+              "url": "https://www.britannica.com/biography/Sebeknefru"
+            }
+          ]
         },
         {
           "q": "كيف تظهر تماثيل سبكنفرو؟",
@@ -669,7 +955,13 @@
           ],
           "answer": 0,
           "explain": "تماثيلها تُظهرها بزي الملك الكامل، لكنها لم تحاول تصوير نفسها كرجل كما فعلت حتشبسوت بعدها.",
-          "source": "https://www.britannica.com/biography/Sebeknefru"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Sebeknefru» — تماثيلها بزي ملكي كامل ومن غير تصوير نفسها كرجل",
+              "url": "https://www.britannica.com/biography/Sebeknefru"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكم منتوحتب الثاني تقريبًا؟",
@@ -681,7 +973,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: منتوحتب الثاني حكم حوالي ٢٠٠٩–١٩٥٩ ق.م، وبدأ حاكمًا على أقصى جنوب مصر ثم وحّد البلد.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — حكم حوالي ٢٠٠٩–١٩٥٩ ق.م",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "منتوحتب الثاني كان ملكًا لأي أسرة؟",
@@ -693,7 +991,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: منتوحتب الثاني من الأسرة الحادية عشرة (حوالي ٢٠٨٠–١٩٤٠ ق.م).",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — الأسرة الحادية عشرة (حوالي ٢٠٨٠–١٩٤٠ ق.م)",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "عند بداية حكم منتوحتب الثاني، كان بيسيطر على أي جزء من مصر؟",
@@ -705,7 +1009,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عند توليه الحكم كان مسيطرًا على مصر العليا من أسوان حتى طيبة (This)، على حوالي ١٤٥ كم شمال طيبة عاصمته.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — سيطرته من أسوان لطيبة (This)، ١٤٥ كم شمال طيبة",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "في أي سنة من حكمه بدأ منتوحتب الثاني هجومه على هيراكليوبوليس؟",
@@ -717,7 +1027,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في السنة الرابعة عشرة من حكمه شنّ منتوحتب هجومًا على هيراكليوبوليس.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — هجوم هيراكليوبوليس في السنة الرابعة عشرة",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "بحلول أي سنة على الأكثر كان منتوحتب الثاني قد استولى على هيراكليوبوليس وأعاد توحيد مصر؟",
@@ -729,7 +1045,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بحلول سنة ١٩٦٨ ق.م على الأكثر كان منتوحتب قد أخذ هيراكليوبوليس وأعاد توحيد مصر.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — بحلول ١٩٦٨ ق.م على الأكثر",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "ماذا فعل منتوحتب الثاني مع حكام الأقاليم في مصر الوسطى بعد التوحيد؟",
@@ -741,7 +1063,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: لتثبيت التوحيد قبل خضوع حكام مصر الوسطى، وساب معظمهم في مناصبهم، فاتكوّنت أسر إقليمية قوية في بداية الدولة الوسطى.",
-          "source": "https://www.britannica.com/biography/Mentuhotep-II"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mentuhotep II» — قبل خضوع حكام مصر الوسطى وساب معظمهم في مناصبهم",
+              "url": "https://www.britannica.com/biography/Mentuhotep-II"
+            }
+          ]
         },
         {
           "q": "ما المشروع المائي الكبير اللي أكمله أمنمحات الثالث؟",
@@ -753,7 +1081,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أمنمحات الثالث (الأسرة الثانية عشرة) وصل بالدولة الوسطى لقمة الازدهار الاقتصادي بإكمال نظام لتنظيم دخول المياه لبحيرة قارون في منخفض الفيوم.",
-          "source": "https://www.britannica.com/biography/Amenemhet-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet III» — تنظيم دخول المياه لبحيرة قارون في الفيوم",
+              "url": "https://www.britannica.com/biography/Amenemhet-III"
+            }
+          ]
         },
         {
           "q": "كام فدان تقريبًا استُصلحوا للأزراعة بسبب تنظيم مياه بحيرة قارون؟",
@@ -765,7 +1099,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: لاحتفاله باستصلاح ١٥٣٦٠٠ فدان (٦٢٢٠٠ هكتار) للأزراعة، نصب أمنمحات الثالث تمثالين ضخمين لنفسه قرب المكان.",
-          "source": "https://www.britannica.com/biography/Amenemhet-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet III» — استصلاح ١٥٣٦٠٠ فدان (٦٢٢٠٠ هكتار)",
+              "url": "https://www.britannica.com/biography/Amenemhet-III"
+            }
+          ]
         },
         {
           "q": "أين كان المتاهة (اللابرنت) اللي وصفها هيرودوت؟",
@@ -777,7 +1117,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المتاهة اللي وصفها هيرودوت يُرجّح أنها اتبنت قرب هوارة في الفيوم، جنوب أحد أهرامات أمنمحات الثالث.",
-          "source": "https://www.britannica.com/biography/Amenemhet-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet III» — المتاهة قرب هوارة، جنوب أحد أهراماته",
+              "url": "https://www.britannica.com/biography/Amenemhet-III"
+            }
+          ]
         },
         {
           "q": "ما النشاط التعديني اللي كثّفه أمنمحات الثالث في سيناء؟",
@@ -789,7 +1135,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أمنمحات الثالث عمل مناجم الفيروز في سيناء بكثافة غير مسبوقة، وبنى مساكن دائمة للعمال وآبار قريبة وتحصينات ضد البدو ومعبدًا للإلهة حتحور.",
-          "source": "https://www.britannica.com/biography/Amenemhet-III"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Amenemhet III» — مناجم فيروز سيناء + مساكن دائمة وآبار ومعبد حتحور",
+              "url": "https://www.britannica.com/biography/Amenemhet-III"
+            }
+          ]
         }
       ]
     },
@@ -7060,7 +7412,7 @@
       ]
     }
   ],
-  "version": 21,
-  "contentBatch": 1,
+  "version": 22,
+  "contentBatch": 2,
   "updated": "2026-12-22"
 }

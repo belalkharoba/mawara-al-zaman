@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-973c51a0a1';
+var CACHE = 'mwz-62cc529bdc';
 var ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ var ASSETS = [
   "./assets/giza-K6ug0usH.jpg",
   "./assets/theme-5W7XS_7G.mp3",
   "./assets/index-DemQ8bPq.css",
-  "./assets/index-Bj-ogim7.js"
+  "./assets/index-Xwx3wtS-.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
