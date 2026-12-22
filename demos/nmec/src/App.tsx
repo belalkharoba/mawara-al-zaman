@@ -248,7 +248,6 @@ export function App() {
                     <button type="button" className="mwq-chip" onClick={() => setScreen('howto')}>إزاي تلعب</button>
                     <button type="button" className="mwq-chip" onClick={resetProgress}>ابدأ من الأول</button>
                 </div>
-                <p className="mwq-about">ديمو غير رسمي — من إعداد بلال خروبة. اللعبة مش تابعة للمتحف ولا لوزارة السياحة والآثار.</p>
                 <p className="mwq-credit">صورة الغلاف: قاعة العرض المركزية بالمتحف — تصوير <bdi>Nabbegat</bdi>، رخصة <bdi>CC BY 4.0</bdi>، من ويكيميديا كومنز.</p>
             </section>}
 
@@ -389,13 +388,12 @@ export function App() {
                     <li>٣ إجابات صح ورا بعض بتديك نقطتين زيادة على السؤال اللي بعده.</li>
                     <li>تحت كل سؤال المصدر اللي المعلومة متأكدة منه.</li>
                 </ul>
-                <p className="mwq-about">ديمو غير رسمي — من إعداد بلال خروبة. اللعبة مش تابعة للمتحف ولا لوزارة السياحة والآثار.</p>
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={() => setScreen('menu')}>رجوع</button>
             </section>}
 
             <footer className="mwq-footer">
                 <span className="mwq-footer-mark" aria-hidden="true">◆</span>
-                <span>ديمو غير رسمي — من إعداد بلال خروبة</span>
+                <span>ديمو غير رسمي — من إعداد بلال خروبة · اللعبة مش تابعة للمتحف ولا لوزارة السياحة والآثار</span>
                 <span className="mwq-footer-mark" aria-hidden="true">◆</span>
             </footer>
         </div>
