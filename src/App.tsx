@@ -11,9 +11,10 @@ import stageData from './stages.json';
 import hero from './photos/giza.jpg';
 import themeMp3Url from './audio/theme.mp3';
 import { STAGE_IMAGES } from './stages/manifest';
+import episodeData from './episodes.json';
 import { APP_VERSION } from './version';
 
-type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto';
+type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto' | 'episodes';
 type Sfx = 'correct' | 'wrong' | 'tick' | 'win' | 'lose' | 'tap' | 'coin';
 type HelperId = 'hint' | 'attempt' | 'heart' | 'skip';
 type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number; at?: Record<string, number> };
@@ -22,6 +23,11 @@ type SourceKind = 'primary' | 'study' | 'museum' | 'encyclopedia';
 type QSource = { kind?: SourceKind; label: string; url?: string; ref?: string; unverified?: boolean };
 type RawQuestion = { q: string; options: string[]; answer: number; explain: string; source?: string; sources?: QSource[] };
 type Stage = { id: string; title: string; intro: string; takeaway: string; group?: string; accent?: string; image?: string; questions: RawQuestion[] };
+
+/** حلقة من قائمة «الحلقات» — اللينك بيفتح على فيسبوك بره اللعبة. */
+type Episode = { kind: 'episode' | 'series'; number?: number; title: string; url: string };
+
+const EPISODES = episodeData as Episode[];
 
 const THEME_MP3 = themeMp3Url;
 
@@ -980,6 +986,7 @@ export function App() {
                     </button>
                 </div>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('howto'); }}>إزاي تلعب</button>
+                <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('episodes'); }}>الحلقات</button>
                 {!INSIDE_APP && <div className={IS_IOS ? 'mwq-install mwq-install--ios' : 'mwq-install mwq-install--android'}>
                     <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
                         <span className="mwq-download-icon" aria-hidden="true">↓</span>
@@ -1221,6 +1228,28 @@ export function App() {
                     </div>)}
                 </div>
                 <p className="mwq-helper-note">الشراء بفلوس حقيقي مش متاح في نسخة الويب، ومفيش أي دفع بيحصل هنا. الباقات دي هتفتح لما اللعبة تنزل على المتجر.</p>
+                <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>
+            </section>}
+
+            {screen === 'episodes' && <section className="mwq-screen mwq-screen--episodes" key="episodes">
+                <p className="mwq-brand">ما وراء الزمن</p>
+                <h2 className="mwq-title">الحلقات</h2>
+                <p className="mwq-lead mwq-lead--small">اضغط على أي حلقة تتفرج عليها على فيسبوك.</p>
+                <ul className="mwq-episodes">
+                    {EPISODES.map((episode) => <li key={episode.url}>
+                        <a
+                            className="mwq-episode"
+                            href={episode.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => sfx.play('tap')}
+                        >
+                            <span className="mwq-episode-label">{episode.kind === 'episode' ? `الحلقة ${ar(episode.number ?? 0)}` : 'سلسلة فرعية'}</span>
+                            <span className="mwq-episode-title">{episode.title}</span>
+                            <span className="mwq-episode-arrow" aria-hidden="true">‹</span>
+                        </a>
+                    </li>)}
+                </ul>
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>
             </section>}
 
