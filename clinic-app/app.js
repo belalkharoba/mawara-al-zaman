@@ -1,0 +1,514 @@
+/* =========================================================================
+   بيانات العيادة — كل حاجة بتتغيّر من هنا وبس.
+   البيانات الحالية مؤقتة وواضحة إنها مؤقتة، وبتتبدّل قبل النشر النهائي.
+   ========================================================================= */
+var CLINIC = {
+  temporary: true,
+  doctorName: 'د. اسم الدكتور',
+  doctorTitle: 'استشاري نساء وتوليد',
+  clinicName: 'عيادة النساء والتوليد',
+  tagline: 'رعاية الأم والجنين من أول يوم لحد ما بعد الولادة',
+  phoneDisplay: '01X XXXX XXXX',
+  phoneDial: '+201000000000',
+  phoneWhatsApp: '201000000000',
+  addressTitle: 'العنوان (مؤقت)',
+  addressLine1: 'شارع اسم الشارع، عمارة رقم ...، الدور ...',
+  addressLine2: 'العصافرة، الإسكندرية',
+  mapQuery: 'العصافرة، الإسكندرية',
+  /* 0 = الأحد … 6 = السبت */
+  hours: [
+    { day: 6, label: 'السبت',    periods: [['16:00', '21:00']] },
+    { day: 0, label: 'الأحد',    periods: [['16:00', '21:00']] },
+    { day: 1, label: 'الاثنين',  periods: [['16:00', '21:00']] },
+    { day: 2, label: 'الثلاثاء', periods: [['16:00', '21:00']] },
+    { day: 3, label: 'الأربعاء', periods: [['11:00', '14:00'], ['16:00', '21:00']] },
+    { day: 4, label: 'الخميس',   periods: [['16:00', '21:00']] },
+    { day: 5, label: 'الجمعة',   periods: [] }
+  ]
+};
+
+(function () {
+  'use strict';
+
+  /* ------------------------------ helpers ------------------------------ */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  var AR_DAY = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  var AR_TIME = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true });
+  var AR_DATE_LONG = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  function minutesToLabel(m) {
+    var d = new Date(2026, 0, 1, Math.floor(m / 60), m % 60, 0);
+    return AR_TIME.format(d);
+  }
+  function hoursFor(dayNumber) {
+    for (var i = 0; i < CLINIC.hours.length; i++) {
+      if (CLINIC.hours[i].day === dayNumber) return CLINIC.hours[i];
+    }
+    return { day: dayNumber, label: '', periods: [] };
+  }
+  function periodsLabel(periods) {
+    if (!periods.length) return null;
+    return periods.map(function (p) {
+      return minutesToLabel(toMin(p[0])) + ' – ' + minutesToLabel(toMin(p[1]));
+    }).join(' · ');
+  }
+  function toMin(hhmm) {
+    var parts = hhmm.split(':');
+    return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+  }
+  function slotsFor(dayNumber) {
+    var out = [];
+    hoursFor(dayNumber).periods.forEach(function (p) {
+      var t = toMin(p[0]), end = toMin(p[1]);
+      while (t + 30 <= end) { out.push(t); t += 30; }
+    });
+    return out;
+  }
+  function nextDays(count) {
+    var base = new Date();
+    base.setHours(0, 0, 0, 0);
+    var list = [];
+    for (var i = 0; i < count; i++) {
+      var d = new Date(base.getTime());
+      d.setDate(base.getDate() + i);
+      list.push(d);
+    }
+    return list;
+  }
+
+  /* --------------------------- booking message -------------------------- */
+  function buildMessage(data) {
+    var lines = [
+      'حجز كشف جديد',
+      CLINIC.clinicName,
+      'الاسم: ' + data.name,
+      'الموبايل: ' + data.phone,
+      'اليوم: ' + data.dayLabel,
+      'الساعة: ' + data.timeLabel
+    ];
+    if (data.note) lines.push('ملاحظة: ' + data.note);
+    return lines.join('\n');
+  }
+  function buildWhatsAppUrl(message) {
+    return 'https://wa.me/' + String(CLINIC.phoneWhatsApp).replace(/\D/g, '') +
+      '?text=' + encodeURIComponent(message);
+  }
+  function buildSmsUrl(message) {
+    return 'sms:' + CLINIC.phoneDial + '?&body=' + encodeURIComponent(message);
+  }
+  function normalizePhone(raw) {
+    var digits = String(raw).replace(/[^\d+]/g, '');
+    digits = digits.replace(/^\+/, '');
+    if (digits.indexOf('0020') === 0) digits = digits.slice(2);
+    if (digits.indexOf('20') === 0 && digits.length === 12) digits = '0' + digits.slice(2);
+    return digits;
+  }
+  function isValidEgyptMobile(raw) {
+    return /^01[0125]\d{8}$/.test(normalizePhone(raw));
+  }
+
+  /* ------------------------------- icons -------------------------------- */
+  var ICON = {
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.5-7.3-9.4a4.2 4.2 0 0 1 7.3-2.7 4.2 4.2 0 0 1 7.3 2.7c0 4.9-7.3 9.4-7.3 9.4z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.6h2.7l1.4 3.6-2 1.4a11 11 0 0 0 5.1 5.1l1.4-2 3.6 1.4v2.7a2 2 0 0 1-2.2 2A15.4 15.4 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v3M17 3.5v3M4 8.5h16M5.5 5.5h13a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/><path d="m9.5 14 1.8 1.8 3.4-3.4"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 1 0-13 0C5.5 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.9v.2"/></svg>',
+    chevron: '<svg class="card__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.2 2.4 2.4 4.8-4.9"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6 3.9 19h16.2z"/><path d="M12 9.6v4.2M12 16.4v.2"/></svg>',
+    baby: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.6" cy="7.6" r="3.1"/><path d="M4.2 19.4c.6-3.4 2.9-5.3 5.4-5.3 1 0 1.9.3 2.7.8"/><circle cx="17.4" cy="13.6" r="2.1"/><path d="M14.5 20.2c.4-2.1 1.6-3.3 2.9-3.3 1.4 0 2.5 1.2 2.9 3.3"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M17.3 6.7l-2.1 2.1M8.8 15.2l-2.1 2.1"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 19 6v6c0 4.4-3 7.4-7 8.4-4-1-7-4-7-8.4V6z"/><path d="m9.2 11.8 2 2 3.6-3.6"/></svg>',
+    temp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3.8 19h16.4z"/><path d="M12 9.5v4.3M12 16.3v.2"/></svg>'
+  };
+
+  /* ------------------------------- views -------------------------------- */
+  function tempBanner() {
+    if (!CLINIC.temporary) return '';
+    return '<div class="temp">' + ICON.temp +
+      '<div>نسخة تجريبية: بيانات العيادة (الاسم، الرقم، العنوان، المواعيد) مؤقتة وبتتبدّل قبل الاستخدام.</div></div>';
+  }
+
+  function pageHead(title, sub) {
+    return '<div class="head">' +
+      '<a class="head__back" href="#/" aria-label="رجوع">' + ICON.back + '</a>' +
+      '<div><div class="head__title">' + esc(title) + '</div>' +
+      (sub ? '<div class="head__sub">' + esc(sub) + '</div>' : '') + '</div>' +
+      '</div>';
+  }
+
+  function viewHome() {
+    var today = new Date().getDay();
+    var todayHours = periodsLabel(hoursFor(today).periods);
+    return '' +
+      tempBanner() +
+      '<section class="hero">' +
+        '<div class="hero__row">' +
+          '<div class="hero__avatar">' + ICON.baby + '</div>' +
+          '<div>' +
+            '<h1 class="hero__name">' + esc(CLINIC.doctorName) + '</h1>' +
+            '<p class="hero__spec">' + esc(CLINIC.doctorTitle) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<p class="hero__tag">' + esc(CLINIC.tagline) + '</p>' +
+      '</section>' +
+
+      '<a class="btn btn--primary" href="#/book">' + ICON.calendar + 'احجزي كشف</a>' +
+      '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>' +
+      '<div style="text-align:center;margin-top:7px"><span class="btn__sub" style="font-size:13px">' + esc(CLINIC.phoneDisplay) + '</span></div>' +
+
+      '<div class="cards">' +
+        '<a class="card" href="#/hours">' +
+          '<span class="card__icon">' + ICON.clock + '</span>' +
+          '<span class="card__body"><span class="card__title">مواعيد العمل</span>' +
+          '<span class="card__sub">' + (todayHours ? 'النهارده: ' + esc(todayHours) : 'النهارده: مغلق') + '</span></span>' +
+          ICON.chevron +
+        '</a>' +
+        '<a class="card" href="#/address">' +
+          '<span class="card__icon card__icon--rose">' + ICON.pin + '</span>' +
+          '<span class="card__body"><span class="card__title">العنوان</span>' +
+          '<span class="card__sub">' + esc(CLINIC.addressLine2) + '</span></span>' +
+          ICON.chevron +
+        '</a>' +
+        '<a class="card" href="#/info">' +
+          '<span class="card__icon">' + ICON.heart + '</span>' +
+          '<span class="card__body"><span class="card__title">معلومات للحوامل</span>' +
+          '<span class="card__sub">المراحل، المتابعة، وعلامات لازم تراجعي فورًا</span></span>' +
+          ICON.chevron +
+        '</a>' +
+      '</div>' +
+      '<p class="foot">' + esc(CLINIC.clinicName) + '</p>';
+  }
+
+  function viewBooking() {
+    var days = nextDays(14);
+    var dayOptions = days.map(function (d, i) {
+      var h = hoursFor(d.getDay());
+      var closed = h.periods.length === 0;
+      return '<option value="' + isoDate(d) + '"' + (closed ? ' disabled' : '') + '>' +
+        AR_DAY.format(d) + (closed ? ' — مغلق' : '') + '</option>';
+    }).join('');
+
+    var firstOpen = days.filter(function (d) { return hoursFor(d.getDay()).periods.length > 0; })[0] || days[0];
+    var firstSlots = slotsFor(firstOpen.getDay());
+    var timeOptions = firstSlots.map(function (m) {
+      return '<option value="' + m + '">' + minutesToLabel(m) + '</option>';
+    }).join('');
+
+    return '' +
+      pageHead('حجز كشف', 'املأي البيانات وهتوصلك رسالة جاهزة') +
+      '<div class="done" id="done">' +
+        '<div class="done__title">' + ICON.check + 'الرسالة اتجهزت</div>' +
+        '<div class="done__body" id="done-body"></div>' +
+      '</div>' +
+      '<form class="panel" id="booking-form" novalidate>' +
+        '<div class="field">' +
+          '<label for="f-name">الاسم <span class="hint">(الاسم اللي تحبي ننادي بيه)</span></label>' +
+          '<input class="input" id="f-name" name="name" type="text" autocomplete="name" inputmode="text" placeholder="مثال: منى محمد">' +
+          '<div class="err" id="e-name" role="alert"></div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-phone">رقم الموبايل</label>' +
+          '<input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">' +
+          '<div class="err" id="e-phone" role="alert"></div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-day">اليوم</label>' +
+          '<select class="select" id="f-day" name="day">' + dayOptions + '</select>' +
+          '<div class="err" id="e-day" role="alert"></div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-time">الساعة</label>' +
+          '<select class="select" id="f-time" name="time">' + timeOptions + '</select>' +
+          '<div class="err" id="e-time" role="alert"></div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-note">ملاحظة <span class="hint">(اختياري)</span></label>' +
+          '<textarea class="textarea" id="f-note" name="note" rows="3" placeholder="أي حاجة تحبي تقوليها قبل الكشف"></textarea>' +
+        '</div>' +
+        '<button class="btn btn--primary" type="submit" id="submit-booking">' + ICON.check + 'أرسلي الحجز</button>' +
+        '<button class="btn btn--soft" type="button" id="send-sms">' + ICON.phone + 'مفيش محادثة؟ ابعتيلنا رسالة نصية</button>' +
+        '<p class="form-note">الحجز بيتبعت على محادثة العيادة برسالة جاهزة فيها بياناتك، ومفيش أي بيانات بتتخزن على النت.</p>' +
+      '</form>';
+  }
+
+  function viewHours() {
+    var today = new Date().getDay();
+    var rows = CLINIC.hours.slice().sort(function (a, b) {
+      var order = [6, 0, 1, 2, 3, 4, 5];
+      return order.indexOf(a.day) - order.indexOf(b.day);
+    }).map(function (h) {
+      var label = periodsLabel(h.periods);
+      return '<div class="hours__row' + (h.day === today ? ' hours__row--today' : '') + '">' +
+        '<div class="hours__day">' + esc(h.label) +
+        (h.day === today ? '<span class="hours__today">النهارده</span>' : '') + '</div>' +
+        '<div class="hours__time' + (label ? '' : ' hours__time--off') + '">' + (label ? esc(label) : 'مغلق') + '</div>' +
+        '</div>';
+    }).join('');
+
+    return pageHead('مواعيد العمل', 'كل يوم حسب فترات العيادة') +
+      '<div class="hours">' + rows + '</div>' +
+      '<div class="disclaimer">المواعيد دي مؤقتة. لو اليوم اللي تحبيه مش متاح أو محتاجة وقت مش موجود، كلمينا على ' +
+      esc(CLINIC.phoneDisplay) + '.</div>' +
+      '<a class="btn btn--primary" href="#/book" style="margin-top:16px">' + ICON.calendar + 'احجزي كشف</a>';
+  }
+
+  function viewAddress() {
+    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CLINIC.mapQuery);
+    return pageHead('العنوان', 'إزاي توصلينا') +
+      '<div class="addr">' +
+        '<div class="addr__row">' +
+          '<span class="addr__icon">' + ICON.pin + '</span>' +
+          '<div class="addr__text"><strong>' + esc(CLINIC.addressTitle) + '</strong>' +
+          esc(CLINIC.addressLine1) + '<br>' + esc(CLINIC.addressLine2) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<a class="btn btn--primary" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الخريطة</a>' +
+      '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>' +
+      '<p class="foot">لو الخريطة مش بتفتح، اتصلي بينا ونوصفلك الطريق.</p>';
+  }
+
+  function viewInfo() {
+    return pageHead('معلومات للحوامل', 'معلومات عامة للتوعية') +
+      '<div class="section">' +
+        '<h2 class="section__title">' + ICON.baby + 'الثلاث مراحل</h2>' +
+        '<div class="rich">' +
+          '<div class="stage"><div class="stage__name">المرحلة الأولى</div>' +
+            '<div class="stage__weeks">من أول الحمل لحد الأسبوع ١٣</div>' +
+            'غالبًا بتبقى فترة تعب: غثيان، دوخة، ونوم كتير. الجسم بيبدأ يتغيّر، ودي أول فترة للمتابعة والفحوصات الأساسية. الراحة والأكل الخفيف المتكرر بيساعدوا كتير.</div>' +
+          '<div class="stage"><div class="stage__name">المرحلة التانية</div>' +
+            '<div class="stage__weeks">من الأسبوع ١٤ لحد ٢٧</div>' +
+            'غالبًا الغثيان بيقل والإحساس بالطاقة بيرجع. دي الفترة اللي بيبان فيها الحمل، وبيتابع فيها نمو الجنين بانتظام.</div>' +
+          '<div class="stage"><div class="stage__name">المرحلة التالتة</div>' +
+            '<div class="stage__weeks">من الأسبوع ٢٨ لحد الولادة</div>' +
+            'البطن بيكبر وحركة الجنين بتبقى أوضح، والمتابعة بتقرب. الفترة دي مناسبة للاستعداد للولادة وتجهيز حقيبة المستشفى.</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="section">' +
+        '<h2 class="section__title">' + ICON.calendar + 'مواعيد المتابعة المعتادة</h2>' +
+        '<div class="rich"><ul>' +
+          '<li>زيارة أولى أول ما يثبت الحمل.</li>' +
+          '<li>كل ٤ أسابيع تقريبًا لحد الأسبوع ٢٨.</li>' +
+          '<li>كل أسبوعين من الأسبوع ٢٨ لحد ٣٦.</li>' +
+          '<li>كل أسبوع من ٣٦ لحد الولادة.</li>' +
+        '</ul>' +
+        '<p>المواعيد دي مجرد المعدل المعتاد، والدكتور ممكن يقرّبها أو يباعدها حسب حالتك.</p></div>' +
+      '</div>' +
+
+      '<div class="section">' +
+        '<div class="alert">' +
+          '<div class="alert__title">' + ICON.alert + 'علامات لازم تراجعي الدكتور فورًا</div>' +
+          '<ul>' +
+            '<li>نزيف من المهبل.</li>' +
+            '<li>مغص قوي أو ألم مستمر في البطن.</li>' +
+            '<li>نزول ماء.</li>' +
+            '<li>تورم مفاجئ في الوش أو اليدين مع صداع أو زغللة في النظر.</li>' +
+            '<li>حرارة عالية.</li>' +
+            '<li>قلة حركة الجنين أو وقفها.</li>' +
+            '<li>قيء مستمر مش قادرة تاكلي أو تشربي معاه.</li>' +
+            '<li>ضيق نفس أو تعب في الصدر.</li>' +
+          '</ul>' +
+          '<p class="alert__foot">لو حصل أي حاجة من دول، كلمي العيادة على طول أو روحي أقرب مستشفى.</p>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="section">' +
+        '<h2 class="section__title">' + ICON.heart + 'نصائح بعد الولادة</h2>' +
+        '<div class="rich"><ul>' +
+          '<li>راحة وأكل متوازن وسوائل كتير، خصوصًا لو بترضعي.</li>' +
+          '<li>الرضاعة الطبيعية مفيدة، ولو في ألم أو صعوبة اطلبي مساعدة متخصص رضاعة.</li>' +
+          '<li>حركة خفيفة بعد ما الدكتور يسمح، وبلاش مجهود كبير في الأول.</li>' +
+          '<li>متابعة بعد الولادة، غالبًا بعد ٦ أسابيع أو حسب ما الدكتور يحدد.</li>' +
+          '<li>تقلبات المزاج في الأول طبيعية، لكن لو استمرت أو زادت كلمي الدكتور.</li>' +
+          '<li>اهتمي بالنظافة الشخصية وبالعناية بالجرح لو الولادة قيصرية.</li>' +
+        '</ul></div>' +
+      '</div>' +
+
+      '<div class="disclaimer">المعلومات دي عامة للتوعية بس، ومش بديل عن استشارة الطبيب. أي تشخيص أو قرار أو جرعة أدوية لازم يكون من الدكتور المتابع لحالتك.</div>';
+  }
+
+  /* ------------------------------ routing ------------------------------- */
+  var ROUTES = {
+    '/': viewHome,
+    '/book': viewBooking,
+    '/hours': viewHours,
+    '/address': viewAddress,
+    '/info': viewInfo
+  };
+
+  var appEl = document.getElementById('app');
+  var formWired = false;
+
+  function currentRoute() {
+    var h = location.hash.replace(/^#/, '');
+    if (!h || h === '/') return '/';
+    return ROUTES[h] ? h : '/';
+  }
+
+  function setActiveTab(route) {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var r = tabs[i].getAttribute('data-route');
+      var active = r === route || (r === '/' && route === '/address');
+      tabs[i].classList.toggle('is-active', active);
+    }
+  }
+
+  function render() {
+    var route = currentRoute();
+    appEl.innerHTML = ROUTES[route]();
+    setActiveTab(route);
+    window.scrollTo(0, 0);
+    formWired = false;
+    if (route === '/book') wireForm();
+  }
+
+  /* ------------------------------- form --------------------------------- */
+  function selectedDayDate() {
+    var val = document.getElementById('f-day').value;
+    var parts = val.split('-');
+    return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  }
+
+  function refreshSlots() {
+    var daySelect = document.getElementById('f-day');
+    var timeSelect = document.getElementById('f-time');
+    var d = selectedDayDate();
+    var slots = slotsFor(d.getDay());
+    timeSelect.innerHTML = slots.map(function (m) {
+      return '<option value="' + m + '">' + minutesToLabel(m) + '</option>';
+    }).join('');
+    timeSelect.disabled = slots.length === 0;
+  }
+
+  function showError(id, message) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = message || '';
+    el.classList.toggle('show', !!message);
+    var field = el.previousElementSibling;
+    if (field && field.setAttribute) field.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function readForm() {
+    var daySelect = document.getElementById('f-day');
+    var timeSelect = document.getElementById('f-time');
+    var d = selectedDayDate();
+    var timeValue = timeSelect.value;
+    return {
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      dayValue: daySelect.value,
+      dayLabel: AR_DATE_LONG.format(d),
+      timeLabel: timeValue === '' ? '' : minutesToLabel(parseInt(timeValue, 10)),
+      note: document.getElementById('f-note').value.trim()
+    };
+  }
+
+  function validate(data) {
+    var ok = true;
+    showError('e-name', '');
+    showError('e-phone', '');
+    showError('e-time', '');
+
+    if (data.name.length < 3) {
+      showError('e-name', 'اكتبي اسمك لو سمحتي.');
+      ok = false;
+    }
+    if (!data.phone) {
+      showError('e-phone', 'اكتبي رقم الموبايل.');
+      ok = false;
+    } else if (!isValidEgyptMobile(data.phone)) {
+      showError('e-phone', 'الرقم شكله مش مظبوط. اكتبيه بالشكل ده: 01xxxxxxxxx');
+      ok = false;
+    }
+    if (!data.timeLabel) {
+      showError('e-time', 'اختاري ميعاد تاني، اليوم ده مفيش فيه فترات.');
+      ok = false;
+    }
+    return ok;
+  }
+
+  function wireForm() {
+    if (formWired) return;
+    formWired = true;
+
+    var daySelect = document.getElementById('f-day');
+    var form = document.getElementById('booking-form');
+    var done = document.getElementById('done');
+    var doneBody = document.getElementById('done-body');
+    var lastMessage = '';
+
+    daySelect.addEventListener('change', refreshSlots);
+
+    function submit() {
+      var data = readForm();
+      if (!validate(data)) return;
+      var message = buildMessage(data);
+      lastMessage = message;
+
+      var url = buildWhatsAppUrl(message);
+      var win = null;
+      try { win = window.open(url, '_blank'); } catch (e) { win = null; }
+      if (!win) { window.location.href = buildSmsUrl(message); }
+
+      doneBody.textContent = message;
+      done.classList.add('show');
+      done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submit();
+    });
+
+    document.getElementById('send-sms').addEventListener('click', function () {
+      var data = readForm();
+      if (!validate(data)) return;
+      var message = buildMessage(data);
+      lastMessage = message;
+      doneBody.textContent = message;
+      done.classList.add('show');
+      window.location.href = buildSmsUrl(message);
+    });
+
+    window.__clinicLastMessage = function () { return lastMessage; };
+  }
+
+  /* ------------------------- test / debug hooks -------------------------- */
+  window.__clinic = {
+    config: CLINIC,
+    buildMessage: buildMessage,
+    buildWhatsAppUrl: buildWhatsAppUrl,
+    buildSmsUrl: buildSmsUrl,
+    validatePhone: isValidEgyptMobile,
+    slotsFor: slotsFor,
+    readForm: readForm,
+    validate: validate,
+    submit: function () {
+      var form = document.getElementById('booking-form');
+      if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+  };
+
+  /* ------------------------------ startup ------------------------------- */
+  window.addEventListener('hashchange', render);
+  render();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+})();

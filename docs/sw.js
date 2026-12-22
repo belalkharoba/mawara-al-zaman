@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-d4cda62da5';
+var CACHE = 'mwz-5a6827a351';
 var ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,12 @@ var ASSETS = [
   "./assets/index-CVr_PGmg.css",
   "./assets/index-Dmm4Z0Bk.js"
 ];
+
+// الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
+var SHELL = {};
+ASSETS.forEach(function (item) {
+    try { SHELL[new URL(item, self.location.href).pathname] = true; } catch (error) { /* تجاهل */ }
+});
 
 self.addEventListener('install', function (event) {
     event.waitUntil(caches.open(CACHE).then(function (cache) {
@@ -33,7 +39,7 @@ self.addEventListener('fetch', function (event) {
     if (request.method !== 'GET') return;
     var url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
-    if (/.apk$/i.test(url.pathname)) return;
+    if (!SHELL[url.pathname]) return;
     event.respondWith(caches.open(CACHE).then(function (cache) {
         return cache.match(request, { ignoreSearch: true }).then(function (hit) {
             if (hit) return hit;

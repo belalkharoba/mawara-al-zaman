@@ -25,11 +25,16 @@ function offlinePlugin(): Plugin {
         generateBundle(_options, bundle) {
             const built = Object.keys(bundle).map((file) => './' + file);
             const precache = Array.from(new Set([...STATIC_FILES, ...built]));
-            const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 10);
-            const source = [
+            const lines = [
                 "'use strict';",
-                "var CACHE = 'mwz-" + version + "';",
+                "var CACHE = 'mwz-__V__';",
                 'var ASSETS = ' + JSON.stringify(precache, null, 2) + ';',
+                '',
+                '// الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.',
+                'var SHELL = {};',
+                'ASSETS.forEach(function (item) {',
+                '    try { SHELL[new URL(item, self.location.href).pathname] = true; } catch (error) { /* تجاهل */ }',
+                '});',
                 '',
                 "self.addEventListener('install', function (event) {",
                 '    event.waitUntil(caches.open(CACHE).then(function (cache) {',
@@ -50,7 +55,7 @@ function offlinePlugin(): Plugin {
                 "    if (request.method !== 'GET') return;",
                 '    var url = new URL(request.url);',
                 '    if (url.origin !== self.location.origin) return;',
-                '    if (/\.apk$/i.test(url.pathname)) return;',
+                '    if (!SHELL[url.pathname]) return;',
                 '    event.respondWith(caches.open(CACHE).then(function (cache) {',
                 '        return cache.match(request, { ignoreSearch: true }).then(function (hit) {',
                 '            if (hit) return hit;',
@@ -69,7 +74,11 @@ function offlinePlugin(): Plugin {
                 '    }));',
                 '});',
                 '',
-            ].join('\n');
+            ];
+            // رقم النسخة بيتحسب من محتوى الـservice worker نفسه + قائمة الملفات،
+            // فأي تعديل في أي منهم بيعمل كاش جديد عند اللاعبين.
+            const version = createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 10);
+            const source = lines.join('\n').replace('__V__', version);
             this.emitFile({ type: 'asset', fileName: 'sw.js', source });
         },
     };
