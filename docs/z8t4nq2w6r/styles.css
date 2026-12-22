@@ -380,3 +380,11 @@ button{font-family:inherit}
   padding-top:calc(14px + env(safe-area-inset-top));
   padding-bottom:calc(132px + env(safe-area-inset-bottom));
 }
+.brand__map{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;padding:8px 14px;
+  font-size:14.5px;font-weight:700;color:var(--teal-deep);
+  background:var(--surface);border:1px solid var(--gold-line);
+  border-radius:999px;box-shadow:var(--shadow);
+}
+.brand__map svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

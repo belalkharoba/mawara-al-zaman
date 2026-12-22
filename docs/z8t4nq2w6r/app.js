@@ -86,6 +86,13 @@ var CLINIC = window.CLINIC;
       '?text=' + encodeURIComponent(message);
   }
   var HOURS_LINE = 'احجزي أو اسألي عن المواعيد على واتساب';
+  /* رابط الخريطة: بيشتغل بس لما الإحداثيات موجودة، وبيفتح على الدبوس بالظبط.
+     لو مفيش إحداثيات بيرجع فاضي، والزرار بيختفي خالص. */
+  function mapUrl() {
+    var loc = CLINIC.location;
+    if (!loc || typeof loc.lat !== 'number' || typeof loc.lng !== 'number') return '';
+    return 'https://www.google.com/maps/search/?api=1&query=' + loc.lat + ',' + loc.lng;
+  }
   function hoursWhatsAppUrl() {
     return 'https://wa.me/' + String(CLINIC.phoneWhatsApp).replace(/\D/g, '') +
       '?text=' + encodeURIComponent('المواعيد: ' + HOURS_LINE);
@@ -166,6 +173,7 @@ var CLINIC = window.CLINIC;
         '<div class="brand__eyebrow">' + esc(CLINIC.doctorTitle) + '</div>' +
         '<h1 class="brand__name">' + esc(CLINIC.doctorName) + '</h1>' +
         '<p class="brand__addr">' + ICON.pin + '<span>' + esc(CLINIC.addressLine1) + '، ' + esc(CLINIC.addressLine2) + '</span></p>' +
+        (mapUrl() ? '<a class="brand__map" href="' + esc(mapUrl()) + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الموقع على الخريطة</a>' : '') +
       '</div>' +
 
       '<a class="btn btn--primary" href="#/book">' + ICON.calendar + 'احجزي كشف</a>' +
@@ -300,7 +308,7 @@ var CLINIC = window.CLINIC;
   }
 
   function viewAddress() {
-    var mapUrl = CLINIC.temporary ? '' : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CLINIC.mapQuery);
+    var url = CLINIC.temporary ? '' : mapUrl();
     return pageHead('العنوان', 'إزاي توصلينا') +
       '<div class="addr">' +
         '<div class="addr__row">' +
@@ -309,9 +317,9 @@ var CLINIC = window.CLINIC;
           esc(CLINIC.addressLine1) + '<br>' + esc(CLINIC.addressLine2) + '</div>' +
         '</div>' +
       '</div>' +
-      (CLINIC.temporary
-        ? '<button class="btn btn--primary btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.pin + 'افتحي الخريطة</button>'
-        : '<a class="btn btn--primary" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الخريطة</a>') +
+      (url
+        ? '<a class="btn btn--primary" href="' + esc(url) + '" target="_blank" rel="noopener">' + ICON.pin + 'افتحي الموقع</a>'
+        : '') +
       (CLINIC.temporary
         ? '<button class="btn btn--ghost btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.phone + 'اتصال</button><p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>'
         : '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>') +
