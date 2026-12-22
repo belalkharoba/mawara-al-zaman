@@ -2,33 +2,14 @@
    بيانات العيادة — كل حاجة بتتغيّر من هنا وبس.
    البيانات الحالية مؤقتة وواضحة إنها مؤقتة، وبتتبدّل قبل النشر النهائي.
    ========================================================================= */
-var CLINIC = {
-  temporary: true,
-  doctorName: 'د. اسم الدكتور',
-  doctorTitle: 'استشاري نساء وتوليد',
-  clinicName: 'عيادة النساء والتوليد',
-  tagline: 'رعاية الأم والجنين من أول يوم لحد ما بعد الولادة',
-  phoneDisplay: '01X XXXX XXXX',
-  phoneDial: '+201000000000',
-  phoneWhatsApp: '201000000000',
-  addressTitle: 'العنوان (مؤقت)',
-  addressLine1: 'شارع اسم الشارع، عمارة رقم ...، الدور ...',
-  addressLine2: 'العصافرة، الإسكندرية',
-  mapQuery: 'العصافرة، الإسكندرية',
-  /* 0 = الأحد … 6 = السبت */
-  hours: [
-    { day: 6, label: 'السبت',    periods: [['16:00', '21:00']] },
-    { day: 0, label: 'الأحد',    periods: [['16:00', '21:00']] },
-    { day: 1, label: 'الاثنين',  periods: [['16:00', '21:00']] },
-    { day: 2, label: 'الثلاثاء', periods: [['16:00', '21:00']] },
-    { day: 3, label: 'الأربعاء', periods: [['11:00', '14:00'], ['16:00', '21:00']] },
-    { day: 4, label: 'الخميس',   periods: [['16:00', '21:00']] },
-    { day: 5, label: 'الجمعة',   periods: [] }
-  ]
-};
+var CLINIC = window.CLINIC;
 
 (function () {
   'use strict';
+
+  if (/^appassets/.test(location.host) || location.protocol === 'file:') {
+    document.documentElement.classList.add('in-app');
+  }
 
   /* ------------------------------ helpers ------------------------------ */
   function esc(s) {
@@ -167,10 +148,9 @@ var CLINIC = {
 
       '<a class="btn btn--primary" href="#/book">' + ICON.calendar + 'احجزي كشف</a>' +
       (CLINIC.temporary
-        ? '<button class="btn btn--ghost btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.phone + 'اتصال</button>'
-        : '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + 'اتصال</a>') +
+        ? '<button class="btn btn--ghost btn--disabled" type="button" aria-disabled="true" data-temp-disabled="true">' + ICON.phone + '<span class="btn__stack">اتصال<span class="btn__sub">' + esc(CLINIC.phoneDisplay) + '</span></span></button>'
+        : '<a class="btn btn--ghost" href="tel:' + esc(CLINIC.phoneDial) + '">' + ICON.phone + '<span class="btn__stack">اتصال<span class="btn__sub">' + esc(CLINIC.phoneDisplay) + '</span></span></a>') +
       (CLINIC.temporary ? '<p class="temp-action-message" id="temp-action-message" role="status" aria-live="polite" hidden></p>' : '') +
-      '<div style="text-align:center;margin-top:7px"><span class="btn__sub" style="font-size:13px">' + esc(CLINIC.phoneDisplay) + '</span></div>' +
 
       '<div class="cards">' +
         '<a class="card" href="#/hours">' +
@@ -192,7 +172,8 @@ var CLINIC = {
           ICON.chevron +
         '</a>' +
       '</div>' +
-      '<p class="foot">' + esc(CLINIC.clinicName) + '</p>';
+      '<p class="foot">' + esc(CLINIC.clinicName) + '</p>' +
+      '<a class="apk-link" id="apk-link" href="../clinic-apk/clinic.apk" download>حمّل التطبيق على الأندرويد</a>';
   }
 
   function viewBooking() {
