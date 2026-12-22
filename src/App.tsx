@@ -11,6 +11,7 @@ import stageData from './stages.json';
 import hero from './photos/giza.jpg';
 import themeMp3Url from './audio/theme.mp3';
 import { STAGE_IMAGES } from './stages/manifest';
+import { APP_VERSION } from './version';
 
 type Screen = 'menu' | 'map' | 'intro' | 'play' | 'result' | 'shop' | 'howto';
 type Sfx = 'correct' | 'wrong' | 'tick' | 'win' | 'lose' | 'tap' | 'coin';
@@ -30,6 +31,50 @@ const INSIDE_APP = typeof window !== 'undefined' && /appassets\.androidplatform\
 /** الجهاز اللي اللاعب فاتح منه — بنقدّم له الطريقة الأسهل ليه. */
 const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1));
+
+/**
+ * زرار تحديث اللعبة: بيقارن رقم النسخة اللي شغالة عند اللاعب بالرقم اللي على الموقع.
+ * على المتصفح بيعمل تحديث حقيقي (كاش + service worker)، وجوه التطبيق بيطلب من
+ * النسخة المثبتة تنزّل الحزمة الجديدة وتفتح شاشة التثبيت.
+ */
+const VERSION_BASE = INSIDE_APP ? 'https://belalkharoba.github.io/mawara-al-zaman/' : '';
+const VERSION_FILES = ['version.svg', 'version.json'];
+const APP_DOWNLOAD_URL = 'https://belalkharoba.github.io/mawara-al-zaman/apk/mawara-al-zaman.apk';
+
+type UpdateState = 'idle' | 'checking' | 'same' | 'found' | 'updating' | 'installing' | 'downloaded' | 'failed' | 'unknown';
+
+/** الجسر اللي نسخة التطبيق بتعرّفه للعبة عشان تنزّل وتفتح شاشة التثبيت. */
+type NativeUpdater = {
+    versionCode?: () => string | number;
+    downloadAndInstall?: (url: string) => void;
+};
+
+const nativeUpdater = (): NativeUpdater | undefined => (window as unknown as { MawarUpdate?: NativeUpdater }).MawarUpdate;
+
+const versionParts = (value: string) => value.split('.').map((part) => Number(part.replace(/\D/g, '')) || 0);
+
+/** بيقارن رقمين نسخة: بيرجّع true لو b أحدث من a. */
+function isNewer(a: string, b: string): boolean {
+    const left = versionParts(a);
+    const right = versionParts(b);
+    const length = Math.max(left.length, right.length);
+    for (let i = 0; i < length; i += 1) {
+        const one = left[i] ?? 0;
+        const two = right[i] ?? 0;
+        if (two > one) return true;
+        if (two < one) return false;
+    }
+    return false;
+}
+
+function isStandaloneApp(): boolean {
+    try {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+        return (navigator as unknown as { standalone?: boolean }).standalone === true;
+    } catch {
+        return false;
+    }
+}
 
 /**
  * صور المراحل: الصور بتتحط في src/stages/ بأسماء معرّفات المراحل،
@@ -326,6 +371,9 @@ export function App() {
     const progressRef = useRef<Progress>(progress);
 
     const sfx = useSfx();
+    const [updateState, setUpdateState] = useState<UpdateState>('idle');
+    const [latestVersion, setLatestVersion] = useState<string | null>(null);
+    const [downloadPct, setDownloadPct] = useState(0);
 
     useEffect(() => { progressRef.current = progress; }, [progress]);
     /**
@@ -758,6 +806,137 @@ export function App() {
     const nextHeartMs = hearts >= HEARTS ? 0 : Math.max(0, heartsAt + REGEN_MS - now);
     const heartClock = `${ar(Math.floor(nextHeartMs / 60000))}:${ar(String(Math.floor((nextHeartMs % 60000) / 1000)).padStart(2, '0'))}`;
     const heartTimer = hearts >= HEARTS ? 'قلوبك كاملة' : `قلب جاي كمان ${heartClock}`;
+    /** جوه التطبيق المثبت، التحديث بيتعمل بحزمة جديدة بدل إعادة تحميل الصفحة. */
+    const inApp = isStandaloneApp() || Boolean(nativeUpdater());
+
+    /** بيقرا رقم النسخة المنشورة على الموقع، وبيرجّع null لو مش متاح. */
+    const readLatestVersion = async (): Promise<{ version: string; code: number | null } | null> => {
+        for (const file of VERSION_FILES) {
+            try {
+                const response = await fetch(`${VERSION_BASE}${file}?t=${Date.now()}`, { cache: 'no-store' });
+                if (!response.ok) continue;
+                const text = await response.text();
+                const match = text.match(/data-version="([^"]+)"/);
+                if (match) {
+                    const codeMatch = text.match(/data-code="(\d+)"/);
+                    return { version: match[1].trim(), code: codeMatch ? Number(codeMatch[1]) : null };
+                }
+                try {
+                    const data = JSON.parse(text) as { version?: string; versionCode?: number };
+                    if (typeof data.version === 'string' && data.version.trim()) {
+                        return { version: data.version.trim(), code: typeof data.versionCode === 'number' ? data.versionCode : null };
+                    }
+                } catch {
+                    // مش JSON، بنجرّب الملف اللي بعده.
+                }
+            } catch {
+                // مفيش وصول للملف ده، بنجرّب اللي بعده.
+            }
+        }
+        return null;
+    };
+
+    /** رقم نسخة التطبيق المثبّت على الجهاز، لو اللعبة شغالة جوه التطبيق. */
+    const installedCode = (): number | null => {
+        const native = nativeUpdater();
+        if (!native || typeof native.versionCode !== 'function') return null;
+        try {
+            const value = Number(native.versionCode());
+            return Number.isFinite(value) && value > 0 ? value : null;
+        } catch {
+            return null;
+        }
+    };
+
+    const checkForUpdate = async () => {
+        sfx.play('tap');
+        setUpdateState('checking');
+        setDownloadPct(0);
+        const latest = await readLatestVersion();
+        if (!latest) {
+            setLatestVersion(null);
+            setUpdateState('unknown');
+            return;
+        }
+        setLatestVersion(latest.version);
+        const current = installedCode();
+        const newer = current !== null && latest.code !== null
+            ? latest.code > current
+            : isNewer(APP_VERSION, latest.version);
+        setUpdateState(newer ? 'found' : 'same');
+    };
+
+    /** تحديث النسخة اللي في المتصفح: كاش جديد + إعادة تحميل، والتقدم محفوظ في مكانه. */
+    const applyUpdate = async () => {
+        setUpdateState('updating');
+        try {
+            if ('caches' in window) {
+                const keys = await caches.keys();
+                await Promise.all(keys.map((key) => caches.delete(key)));
+            }
+            if ('serviceWorker' in navigator) {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(registrations.map(async (registration) => {
+                    try {
+                        await registration.update();
+                    } catch {
+                        // مفيش نت أو مفيش نسخة جديدة؛ بنكمل بالتحميل العادي.
+                    }
+                    registration.waiting?.postMessage({ type: 'SKIP_WAITING' });
+                }));
+            }
+        } catch {
+            // أي مشكلة هنا مش هتمنع إعادة التحميل.
+        }
+        window.setTimeout(() => { window.location.reload(); }, 600);
+    };
+
+    /** تحديث التطبيق: بنطلب من النسخة المثبتة تنزّل الحزمة الجديدة وتفتح شاشة التثبيت. */
+    const startAppUpdate = () => {
+        sfx.play('tap');
+        setDownloadPct(0);
+        setUpdateState('updating');
+        const native = nativeUpdater();
+        if (native && typeof native.downloadAndInstall === 'function') {
+            try {
+                native.downloadAndInstall(APP_DOWNLOAD_URL);
+                return;
+            } catch {
+                setUpdateState('failed');
+                return;
+            }
+        }
+        // مفيش جسر جوه الصفحة: بنفتح لينك الحزمة والجهاز هو اللي يسأل عن التثبيت.
+        try {
+            window.open(APP_DOWNLOAD_URL, '_blank', 'noopener');
+            setUpdateState('installing');
+        } catch {
+            setUpdateState('failed');
+        }
+    };
+
+    /** نسخة التطبيق بتبلّغ اللعبة بحالة التنزيل من خلال الكائن ده. */
+    useEffect(() => {
+        const hooks = {
+            progress: (percent: number) => {
+                setDownloadPct(Math.max(0, Math.min(100, Math.round(percent))));
+                setUpdateState('updating');
+            },
+            done: () => setUpdateState('downloaded'),
+            failed: () => setUpdateState('failed'),
+            installing: () => setUpdateState('installing'),
+        };
+        (window as unknown as { MawarUpdateHooks?: typeof hooks }).MawarUpdateHooks = hooks;
+        return () => {
+            delete (window as unknown as { MawarUpdateHooks?: typeof hooks }).MawarUpdateHooks;
+        };
+    }, []);
+
+    const reloadGame = () => {
+        sfx.play('tap');
+        window.location.reload();
+    };
+
     const heartsView = <span className="mwq-hearts" aria-label={`القلوب المتبقية ${ar(Math.max(0, hearts))} من ${ar(HEARTS)}`}>
         {Array.from({ length: HEARTS }, (_, i) => <span key={i} className={i < hearts ? 'mwq-heart' : 'mwq-heart mwq-heart--lost'}>♥</span>)}
     </span>;
@@ -1061,6 +1240,40 @@ export function App() {
                     <li>النجوم على حسب الإجابات الصح: ٦٠٪ نجمة، ٨٠٪ نجمتين، والمرحلة كاملة ٣ نجوم.</li>
                 </ul>
                 <p className="mwq-lead">نقاطك وذهبك وأحسن نتيجة ونجومك محفوظين على جهازك، وترجع تلاقيهم لما تفتح اللعبة تاني.</p>
+                <div className="mwq-update">
+                    <p className="mwq-update-title">تحديث اللعبة</p>
+                    <p className="mwq-update-note">نسختك الحالية: <bdi>{APP_VERSION}</bdi></p>
+                    {updateState === 'idle' && <button type="button" className="mwq-chip" onClick={() => void checkForUpdate()}>دوّر على تحديث</button>}
+                    {updateState === 'checking' && <p className="mwq-update-note"><span className="mwq-spinner" aria-hidden="true" /> بندوّر على تحديث…</p>}
+                    {updateState === 'same' && <p className="mwq-update-ok">انت على آخر نسخة.</p>}
+                    {updateState === 'unknown' && <>
+                        <p className="mwq-update-note">التحديث التلقائي مش متاح من هنا. اضغط «إعادة تحميل» عشان تفتح أحدث نسخة — تقدمك ونجومك وذهبك هيفضلوا زي ما هم.</p>
+                        <button type="button" className="mwq-chip" onClick={reloadGame}>إعادة تحميل اللعبة</button>
+                    </>}
+                    {updateState === 'found' && <>
+                        <p className="mwq-update-ok">فيه نسخة أحدث{latestVersion ? <> (<bdi>{latestVersion}</bdi>)</> : null}.</p>
+                        {inApp
+                            ? <>
+                                <p className="mwq-update-note">هننزّل النسخة الجديدة ونفتح شاشة التثبيت. تقدمك ونجومك وذهبك محفوظين، وهترجع لنفس السؤال لو كنت وقفت في نص مرحلة.</p>
+                                <button type="button" className="mwq-cta" onClick={startAppUpdate}>نزّل وثبّت التحديث</button>
+                            </>
+                            : <>
+                                <p className="mwq-update-note">هنحدّث اللعبة. تقدمك ونجومك وذهبك محفوظين، وهترجع لنفس السؤال لو كنت وقفت في نص مرحلة.</p>
+                                <button type="button" className="mwq-cta" onClick={() => void applyUpdate()}>حدّث دلوقتي</button>
+                                <button type="button" className="mwq-cta mwq-cta--ghost" onClick={() => setUpdateState('idle')}>مش دلوقتي</button>
+                            </>}
+                    </>}
+                    {updateState === 'updating' && <>
+                        <p className="mwq-update-note"><span className="mwq-spinner" aria-hidden="true" /> {inApp ? 'بينزّل النسخة الجديدة…' : 'بينزّل…'}{inApp && downloadPct > 0 ? <> <bdi>{ar(downloadPct)}٪</bdi></> : null}</p>
+                        {inApp && downloadPct > 0 && <span className="mwq-progress"><span className="mwq-progress-fill" style={{ width: `${downloadPct}%` }} /></span>}
+                    </>}
+                    {updateState === 'installing' && <p className="mwq-update-note">فتحنا شاشة التثبيت. كمّل التثبيت من عندك — تقدمك هيفضل زي ما هو.</p>}
+                    {updateState === 'downloaded' && <p className="mwq-update-ok">التنزيل خلص. كمّل التثبيت من شاشة الجهاز، وتقدمك هيفضل زي ما هو.</p>}
+                    {updateState === 'failed' && <>
+                        <p className="mwq-update-note">معرفناش ننزّل التحديث. اتأكد من النت وجرّب تاني.</p>
+                        <button type="button" className="mwq-chip" onClick={startAppUpdate}>جرّب تاني</button>
+                    </>}
+                </div>
                 <p className="mwq-about">لعبة «ما وراء الزمن» من إنشاء وملكية بلال خروبة، صاحب السلسلة.</p>
                 <p className="mwq-privacy">اللعبة بتسجّل عدد مرات الفتح وبدء اللعب وإكمال المراحل عند خدمة عدّ خارجية، من غير أي بيانات شخصية: مفيش اسم ولا إيميل ولا رقم، ومفيش تتبّع ليك ولا إعلانات. اللعب نفسه شغال من غير نت بعد أول فتح.</p>
                 <p className="mwq-version">نسخة الأسئلة {toArDigits(String(CONTENT_VERSION))} — آخر مراجعة: ديسمبر ٢٠٢٦</p>

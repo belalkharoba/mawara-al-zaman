@@ -84,6 +84,9 @@ public class MainActivity extends Activity {
             }
         });
 
+        // جسر التحديث: اللعبة بتسأل عن رقم النسخة المثبتة وتطلب تنزيل الحزمة الجديدة.
+        webView.addJavascriptInterface(new UpdateBridge(this), "MawarUpdate");
+
         webView.loadUrl(START_URL);
     }
 
