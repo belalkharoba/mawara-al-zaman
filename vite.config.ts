@@ -50,6 +50,7 @@ function offlinePlugin(): Plugin {
                 "    if (request.method !== 'GET') return;",
                 '    var url = new URL(request.url);',
                 '    if (url.origin !== self.location.origin) return;',
+                '    if (/\.apk$/i.test(url.pathname)) return;',
                 '    event.respondWith(caches.open(CACHE).then(function (cache) {',
                 '        return cache.match(request, { ignoreSearch: true }).then(function (hit) {',
                 '            if (hit) return hit;',
