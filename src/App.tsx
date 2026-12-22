@@ -17,7 +17,9 @@ type Sfx = 'correct' | 'wrong' | 'tick' | 'win' | 'lose' | 'tap' | 'coin';
 type HelperId = 'hint' | 'attempt' | 'heart' | 'skip';
 type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number; at?: Record<string, number> };
 
-type RawQuestion = { q: string; options: string[]; answer: number; explain: string; source?: string };
+type SourceKind = 'primary' | 'study' | 'museum' | 'encyclopedia';
+type QSource = { kind?: SourceKind; label: string; url?: string; ref?: string };
+type RawQuestion = { q: string; options: string[]; answer: number; explain: string; source?: string; sources?: QSource[] };
 type Stage = { id: string; title: string; intro: string; takeaway: string; group?: string; accent?: string; image?: string; questions: RawQuestion[] };
 
 const THEME_MP3 = themeMp3Url;
@@ -63,6 +65,41 @@ const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toArDigits = (value: string) => value.replace(/[0-9]/g, (digit) => AR_DIGITS[Number(digit)]);
 
 const isHttpUrl = (value: string) => /^https?:\/\/\S+$/i.test(value.trim());
+
+/**
+ * بنك المصادر: كل سؤال ممكن يكون معاه أكتر من مصدر، وكل مصدر بيتعلّم بنوعه
+ * عشان اللاعب يفرّق بين الأثر الأصلي والدراسة الحديثة والموسوعة.
+ * الحقل القديم `source` لسه شغال، وأي سؤال ليه `sources` بيتعرض بالشكل الجديد.
+ */
+const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
+    primary: 'مصدر أولي',
+    museum: 'متحف / وزارة',
+    encyclopedia: 'موسوعة',
+    study: 'دراسة حديثة',
+};
+
+const CONTENT_VERSION = (stageData as { version?: number }).version ?? 1;
+
+function SourceList({ question }: { question: RawQuestion }) {
+    const list = question.sources && question.sources.length ? question.sources : null;
+    if (!list) {
+        if (!question.source) return null;
+        return isHttpUrl(question.source)
+            ? <a className="mwq-srclink" href={question.source.trim()} target="_blank" rel="noreferrer">المصدر</a>
+            : <p className="mwq-srcnote"><span className="mwq-srclabel">المصدر</span><span dir="auto">{question.source}</span></p>;
+    }
+    return <div className="mwq-sources">
+        <p className="mwq-sources-title">المصادر</p>
+        <ul className="mwq-sources-list">
+            {list.map((item, index) => <li className="mwq-source" key={index}>
+                {item.kind ? <span className={`mwq-srckind mwq-srckind--${item.kind}`}>{SOURCE_KIND_LABEL[item.kind]}</span> : null}
+                <span className="mwq-source-label" dir="auto">{toArDigits(item.label)}</span>
+                {item.ref ? <span className="mwq-source-ref" dir="auto">{toArDigits(item.ref)}</span> : null}
+                {item.url ? <a className="mwq-srclink mwq-srclink--inline" href={item.url} target="_blank" rel="noreferrer">افتح المصدر ↗</a> : null}
+            </li>)}
+        </ul>
+    </div>;
+}
 
 const ACCENTS: Record<string, string> = {
     predynastic: '#c9a227',
@@ -290,6 +327,20 @@ export function App() {
     const sfx = useSfx();
 
     useEffect(() => { progressRef.current = progress; }, [progress]);
+    /**
+     * القلوب بتتحمّل من التخزين بعد ما يجهز، مش من أول رسم.
+     * من غير السطر ده كانت القلوب بترجع ٥ كل مرة اللاعب يفتح اللعبة أو يعمل تحديث للصفحة.
+     */
+    useEffect(() => {
+        if (!saved.ready) return;
+        const stored = Math.max(0, Math.min(HEARTS, typeof progress.hearts === 'number' ? progress.hearts : HEARTS));
+        const at = typeof progress.heartsAt === 'number' ? progress.heartsAt : Date.now();
+        heartsRef.current = { hearts: stored, at };
+        setHearts(stored);
+        setHeartsAt(at);
+        // مرة واحدة لما التخزين يبقى جاهز؛ بعد كده القلب بيتحكم فيه اللعب نفسه.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [saved.ready]);
     useEffect(() => { countOpen(); }, []);
     useEffect(() => {
         if (soundSaved.ready) sfx.setEnabled(Boolean(sound));
@@ -922,9 +973,7 @@ export function App() {
                         {solved && gain > 0 ? <span className="mwq-gain">+{ar(gain)} نقطة</span> : null}
                     </p>
                     <p className="mwq-why">{toArDigits(question.explain)}</p>
-                    {question.source ? (isHttpUrl(question.source)
-                        ? <a className="mwq-srclink" href={question.source.trim()} target="_blank" rel="noreferrer">المصدر</a>
-                        : <p className="mwq-srcnote"><span className="mwq-srclabel">المصدر</span><span dir="auto">{question.source}</span></p>) : null}
+                    <SourceList question={question} />
                     {!solved && hearts > 0 && <AdSlot kind="attempt" />}
                     <button type="button" className="mwq-cta" onClick={nextQuestion}>
                         {hearts <= 0 || qIndex + 1 >= questions.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}
@@ -1012,6 +1061,8 @@ export function App() {
                 </ul>
                 <p className="mwq-lead">نقاطك وذهبك وأحسن نتيجة ونجومك محفوظين على جهازك، وترجع تلاقيهم لما تفتح اللعبة تاني.</p>
                 <p className="mwq-about">لعبة «ما وراء الزمن» من إنشاء وملكية بلال خروبة، صاحب السلسلة.</p>
+                <p className="mwq-privacy">اللعبة بتسجّل عدد مرات الفتح وبدء اللعب وإكمال المراحل عند خدمة عدّ خارجية، من غير أي بيانات شخصية: مفيش اسم ولا إيميل ولا رقم، ومفيش تتبّع ليك ولا إعلانات. اللعب نفسه شغال من غير نت بعد أول فتح.</p>
+                <p className="mwq-version">نسخة الأسئلة {toArDigits(String(CONTENT_VERSION))} — آخر مراجعة: ديسمبر ٢٠٢٦</p>
                 <button type="button" className="mwq-cta mwq-cta--ghost" onClick={goMenu}>رجوع</button>
             </section>}
 

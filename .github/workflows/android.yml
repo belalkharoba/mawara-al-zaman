@@ -33,9 +33,17 @@ jobs:
         run: |
           rm -rf android/app/src/main/assets/www
           mkdir -p android/app/src/main/assets/www
-          cp docs/index.html android/app/src/main/assets/www/index.html
+          # كل الملفات اللي index.html بيشاور عليها لازم تكون جوه الـAPK،
+          # وإلا الـWebView بيطلب ملفات مش موجودة (manifest + أيقونات + sw.js).
+          cp docs/index.html docs/manifest.webmanifest docs/sw.js android/app/src/main/assets/www/
+          cp docs/icon-192.png docs/icon-512.png docs/icon-maskable-512.png docs/apple-touch-icon.png android/app/src/main/assets/www/
           cp -r docs/assets android/app/src/main/assets/www/assets
-          ls -la android/app/src/main/assets/www android/app/src/main/assets/www/assets
+          # فحص سريع: أي ملف مذكور في index.html ومش موجود = فشل البيلد بدري
+          cd android/app/src/main/assets/www
+          for f in manifest.webmanifest icon-192.png apple-touch-icon.png sw.js; do
+            test -f "$f" || { echo "ناقص: $f"; exit 1; }
+          done
+          ls -la . assets
 
       - name: تجهيز مفتاح التوقيع
         env:

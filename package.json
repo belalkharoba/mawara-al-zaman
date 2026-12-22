@@ -1,7 +1,7 @@
 {
   "name": "mawara-al-zaman-quiz",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "ما وراء الزمن — تحدي مصر القديمة: لعبة أسئلة عربية عن تاريخ مصر في ٢٨ مرحلة و٥٦٠ سؤال.",
   "author": "Belal Kharoba",
@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "stages": "node scripts/make-stage-manifest.mjs"
+    "stages": "node scripts/make-stage-manifest.mjs",
+    "sources": "node scripts/audit-sources.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

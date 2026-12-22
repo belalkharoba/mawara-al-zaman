@@ -1,0 +1,169 @@
+{
+  "batch": 1,
+  "contentVersion": 21,
+  "date": "2026-12-22",
+  "origin": "مراجعة خارجية وصلت من بلال خروبة (22 ديسمبر 2026) — تصحيحات مبدئية، والمراجعة الكاملة لسه شغالة",
+  "note": "كل نقطة اتفحصت من المصادر قبل التطبيق. الحكم هنا هو حكم المراجعة، ومش كل تصحيح اتطبق حرفيًا لو المصادر قالت حاجة أدق.",
+  "items": [
+    {
+      "id": 1,
+      "topic": "تأسيس مدينة الإسكندرية",
+      "claim": "الموجود ٣٣٢ ق.م، والصحيح ٣٣١ ق.م مع التمييز بين دخول مصر سنة ٣٣٢ والتأسيس سنة ٣٣١",
+      "verdict": "صح جزئيًا",
+      "finding": "التفريق صح: الإسكندر دخل مصر في أواخر ٣٣٢ ق.م، والتأسيس بيتأرّخ بسنة ٣٣١ ق.م (٢٥ توبي، يناير أو أبريل حسب القراءة). لكن بريتانيكا نفسها لسه بتكتب ٣٣٢ ق.م كسنة تأسيس، فالتاريخان موجودين في المراجع. الحل: السؤال بقى بينص على إن ٣٣٢ سنة الدخول، والإجابة الصح ٣٣١، والشرح بيوضّح الاختلاف.",
+      "evidence": [
+        {
+          "label": "UCL Digital Egypt — Alexander the Great: دخول مصر ٣٣٢ ق.م",
+          "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/alexandergreat.html"
+        },
+        {
+          "label": "دراسة عن تاريخ التأسيس: ٢٥ توبي، وسنة ٣٣١ ق.م",
+          "url": "https://archive.nyu.edu/bitstream/2451/63198/1/D45-Foundation%20of%20Alexandria.pdf"
+        },
+        {
+          "label": "Encyclopaedia Britannica — Alexandria: ٣٣٢ ق.م",
+          "url": "https://www.britannica.com/place/Alexandria-Egypt"
+        }
+      ],
+      "applied": [
+        "ptolemaic.questions[0] (نص السؤال + الإجابة الصح + الشرح + المصادر)",
+        "ptolemaic.intro (التمييز بين ٣٣٢ و٣٣١)"
+      ],
+      "status": "applied"
+    },
+    {
+      "id": 2,
+      "topic": "ظهور الخط الهيراطيقي",
+      "claim": "شيل تأريخ «أواخر عصر ما قبل الأسرات حوالي ٣٠٠٠ ق.م» وربطه ببدايات العصر الأسري والدولة القديمة",
+      "verdict": "صح",
+      "finding": "بريتانيكا بتأرّخ استخدام الهيراطيقي من الأسرة الأولى (حوالي ٢٩٢٥–٢٧٧٥ ق.م). الصور المختصرة بدأت مع الكتابة نفسها في أواخر الألف الرابع ق.م، لكن الخط الهيراطيقي المنظّم بيتنسب لبدايات العصر الأسري. اتشال التأريخ القاطع من السؤال والشرح.",
+      "evidence": [
+        {
+          "label": "Encyclopaedia Britannica — hieratic script: من الأسرة الأولى حوالي ٢٩٢٥ ق.م",
+          "url": "https://www.britannica.com/topic/hieratic-script"
+        },
+        {
+          "label": "UCL Digital Egypt — The Hieratic Script",
+          "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/writing/hieratic.html"
+        }
+      ],
+      "applied": [
+        "predynastic.questions[9] (نص السؤال + الشرح + المصادر)"
+      ],
+      "status": "applied"
+    },
+    {
+      "id": 3,
+      "topic": "مادة لوحة نارمر",
+      "claim": "«الأردواز» مش دقيق: الوزارة بتقول الشيست الأخضر والمتحف المصري بيسجلها siltstone، ولازم نذكر اختلاف التصنيف",
+      "verdict": "صح",
+      "finding": "المتحف المصري بالقاهرة بيسجّل المادة «Siltstone»، ووزارة السياحة والآثار بتكتب «Green schist». «الأردواز» (slate) تسمية قديمة غير دقيقة لأن الأردواز طبقي وبيتقشّر. الخيار الصح اتغيّر لـ«حجر غريني (سِلتستون)»، والشرح بيذكر التسميتين والاختلاف.",
+      "evidence": [
+        {
+          "label": "المتحف المصري بالقاهرة — بطاقة لوحة نارمر: Material: Siltstone",
+          "url": "https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/"
+        },
+        {
+          "label": "وزارة السياحة والآثار — لوحة نارمر: Medium: Green schist",
+          "url": "https://egymonuments.gov.eg/en/collections/narmer-palette-1"
+        }
+      ],
+      "applied": [
+        "predynastic.questions[14] (الخيار الصح + الشرح + المصادر)"
+      ],
+      "status": "applied"
+    },
+    {
+      "id": 4,
+      "topic": "تاريخ لوحة نارمر",
+      "claim": "الموجود حوالي ٢٩٢٥ ق.م، والصحيح حوالي ٣١٠٠ ق.م مع توضيح اختلاف المراجع",
+      "verdict": "صح جزئيًا",
+      "finding": "المراجع مختلفة فعلًا: الوزارة حوالي ٣١٠٠ ق.م (الأسرة الأولى)، المتحف المصري حوالي ٣٠٠٠ ق.م (أسرة صفر)، بريتانيكا حوالي ٢٩٢٥ ق.م، والدراسات الحديثة بتدي مدى ٣٢٠٠–٢٩٢٥ ق.م. اعتماد ٣١٠٠ لوحده كان هيبقى استبدال تاريخ بتاريخ؛ فالإجابة الصح بقت «حوالي ٣١٠٠ ق.م، أوائل العصر الأسري» والشرح بيذكر باقي التواريخ ومدى الاختلاف.",
+      "evidence": [
+        {
+          "label": "وزارة السياحة والآثار — حوالي ٣١٠٠ ق.م",
+          "url": "https://egymonuments.gov.eg/en/collections/narmer-palette-1"
+        },
+        {
+          "label": "المتحف المصري بالقاهرة — حوالي ٣٠٠٠ ق.م",
+          "url": "https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/"
+        },
+        {
+          "label": "Encyclopaedia Britannica — حوالي ٢٩٢٥ ق.م",
+          "url": "https://www.britannica.com/topic/Narmer-Palette"
+        }
+      ],
+      "applied": [
+        "predynastic.questions[15] (الخيار الصح + الشرح + المصادر)"
+      ],
+      "status": "applied"
+    },
+    {
+      "id": 5,
+      "topic": "اسم مرحلة العصر الروماني",
+      "claim": "تغيير الاسم لـ«العصر الروماني والبيزنطي في مصر»",
+      "verdict": "صح",
+      "finding": "الفترة ٣٠ ق.م–٦٤١ م بتشمل العصر الروماني وبعده البيزنطي (بعد انقسام الإمبراطورية سنة ٣٩٥ م)، والاسم القديم كان بيغطي نص الفترة بس. الاسم اتغيّر والكارت والشرح اتحدّثوا، والـid الداخلي فضل roman عشان التقدم المحفوظ عند اللاعبين ميتأثرش.",
+      "evidence": [
+        {
+          "label": "The Oxford Handbook of Roman Egypt (Riggs, 2012) — بيغطي ٣٠ ق.م–٦٤١ م",
+          "url": "https://academic.oup.com/edited-volume/28112"
+        },
+        {
+          "label": "The City in Roman and Byzantine Egypt (Alston, 2002) — العنوان نفسه بيميز الروماني عن البيزنطي",
+          "url": "https://doi.org/10.4324/9780203469262"
+        },
+        {
+          "label": "Egypt in the Byzantine World, 300–700 (Cambridge University Press) — صفحة الكتاب",
+          "url": "https://assets.cambridge.org/97805211/45879/frontmatter/9780521145879_frontmatter.pdf"
+        }
+      ],
+      "applied": [
+        "roman.title",
+        "roman.intro",
+        "roman.takeaway"
+      ],
+      "status": "applied"
+    },
+    {
+      "id": 6,
+      "topic": "تطوير نظام المصادر",
+      "claim": "رابط مباشر لكل سؤال، واسم الكتاب والمؤلف والصفحة، وعدم الاكتفاء باسم المؤسسة، والتمييز بين المصادر الأصلية والدراسات الحديثة",
+      "verdict": "صح",
+      "finding": "الآلية اتبنت: كل سؤال بقى يقدر يشيل قائمة مصادر، وكل مصدر له نوع (مصدر أولي / متحف أو وزارة / دراسة حديثة / موسوعة) ووصف ورابط مباشر ومرجع كتاب بصفحة. الأسئلة اللي اتعدلت في الدفعة دي اتملت بالكامل (١١ مصدر). الباقي ٥٥٦ سؤال محتاج مراجعة واحدة واحدة — الخطة والأرقام في corrections/sources-plan.md.",
+      "evidence": [
+        {
+          "label": "تقارير المصادر المولّدة: corrections/sources-plan.md و corrections/sources-report.json",
+          "url": ""
+        }
+      ],
+      "applied": [
+        "src/App.tsx (مكوّن قائمة المصادر + شارات النوع)",
+        "src/style.css",
+        "scripts/audit-sources.mjs + npm run sources",
+        "corrections/sources-plan.md"
+      ],
+      "status": "mechanism_done_content_pending"
+    },
+    {
+      "id": 7,
+      "topic": "تحسينات تقنية",
+      "claim": "ملفات PWA مش موجودة جوه الـAPK، مراجعة الصور والأيقونات، خدمة تسجيل الاستخدام وسياسة الخصوصية، اختبار الحفظ والاستعادة وكل الأزرار",
+      "verdict": "صح",
+      "finding": "الملفات كانت فعلًا ناقصة: جوه الـAPK فيه assets/www/index.html بس، وindex.html بيطلب manifest.webmanifest وicon-192.png وapple-touch-icon.png ويسجّل sw.js — الأربعة مش موجودين (اتأكدت بفك الـAPK). اتصلح مسار البيلد عشان يحطهم، واتزاد فحص يفشّل البيلد لو ناقص ملف. الأيقونات اتفحصت: ١٩٢×١٩٢ و٥١٢×٥١٢ وmaskable ٥١٢×٥١٢ — كلها سليمة ومطابقة للمعلن في manifest. عدّاد الاستخدام شغال فعلًا (خدمة خارجية بتسجّل فتح/بدء/إكمال من غير بيانات شخصية) فاتضاف سطر خصوصية واضح. الاختبارات كشفت باج حقيقي: القلوب كانت بترجع ٥ كل مرة اللعبة تتفتح (الحالة كانت بتتحمّل قبل ما التخزين يجهز) — اتصلح واتأكد.",
+      "evidence": [
+        {
+          "label": "فك الـAPK المنشور: assets/www فيه index.html + assets بس، ومفيش manifest ولا أيقونات ولا sw.js",
+          "url": "https://belalkharoba.github.io/mawara-al-zaman/apk/mawara-al-zaman.apk"
+        }
+      ],
+      "applied": [
+        ".github/workflows/android.yml (نسخ manifest + أيقونات + sw.js جوه الـAPK + فحص)",
+        "android/app/build.gradle.kts (versionCode 4 / 1.3)",
+        "src/App.tsx (سطر خصوصية + رقم نسخة الأسئلة)",
+        "src/App.tsx (إصلاح استعادة القلوب من التخزين)"
+      ],
+      "status": "applied_apk_rebuild_needed"
+    }
+  ]
+}
