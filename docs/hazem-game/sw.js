@@ -1,5 +1,5 @@
 /* تخزين مؤقت عشان اللعبة تشتغل من غير نت */
-const CACHE = "hazem-game-v4";
+const CACHE = "hazem-game-v5";
 const ASSETS = [
   "./",
   "index.html",
