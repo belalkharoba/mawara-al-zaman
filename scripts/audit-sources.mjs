@@ -11,7 +11,7 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'src/stages.json'), 'utf
 const isUrl = (v) => /^https?:\/\/\S+$/i.test(String(v || '').trim());
 
 const rows = [];
-const totals = { questions: 0, newSources: 0, legacyUrl: 0, legacyText: 0, booksNoPage: 0, withDirectUrl: 0 };
+const totals = { questions: 0, newSources: 0, legacyUrl: 0, legacyText: 0, booksNoPage: 0, withDirectUrl: 0, unverifiedBooks: 0 };
 
 for (const stage of data.stages) {
     for (let i = 0; i < stage.questions.length; i++) {
@@ -23,6 +23,7 @@ for (const stage of data.stages) {
             kind = 'new';
             totals.newSources++;
             if (list.some((s) => isUrl(s.url))) totals.withDirectUrl++;
+            totals.unverifiedBooks += list.filter((s) => s.unverified).length;
         } else if (isUrl(q.source)) {
             kind = 'legacy-url';
             totals.legacyUrl++;
@@ -80,6 +81,7 @@ lines.push(`- أسئلة بالمصادر الجديدة (أكتر من مصدر
 lines.push(`- أسئلة بالمصدر القديم — رابط مباشر: ${totals.legacyUrl}`);
 lines.push(`- أسئلة بالمصدر القديم — نص من غير رابط: ${totals.legacyText}`);
 lines.push(`- منها مصادر كتب/أبحاث من غير رقم صفحة: ${totals.booksNoPage}`);
+lines.push(`- مراجع كتابية متعلّم عليها «مش متحقق منه أونلاين»: ${totals.unverifiedBooks}`);
 lines.push(`- فاضل يتراجع: ${pending.length} سؤال، يعني ${Math.ceil(pending.length / BATCH)} دفعة من ${BATCH} سؤال.`);
 lines.push('');
 lines.push('## التوزيع على المراحل');

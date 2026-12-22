@@ -18,7 +18,7 @@ type HelperId = 'hint' | 'attempt' | 'heart' | 'skip';
 type Progress = { cleared: Record<string, number>; best: Record<string, number>; gold: number; hearts?: number; heartsAt?: number; at?: Record<string, number> };
 
 type SourceKind = 'primary' | 'study' | 'museum' | 'encyclopedia';
-type QSource = { kind?: SourceKind; label: string; url?: string; ref?: string };
+type QSource = { kind?: SourceKind; label: string; url?: string; ref?: string; unverified?: boolean };
 type RawQuestion = { q: string; options: string[]; answer: number; explain: string; source?: string; sources?: QSource[] };
 type Stage = { id: string; title: string; intro: string; takeaway: string; group?: string; accent?: string; image?: string; questions: RawQuestion[] };
 
@@ -95,6 +95,7 @@ function SourceList({ question }: { question: RawQuestion }) {
                 {item.kind ? <span className={`mwq-srckind mwq-srckind--${item.kind}`}>{SOURCE_KIND_LABEL[item.kind]}</span> : null}
                 <span className="mwq-source-label" dir="auto">{toArDigits(item.label)}</span>
                 {item.ref ? <span className="mwq-source-ref" dir="auto">{toArDigits(item.ref)}</span> : null}
+                {item.unverified ? <span className="mwq-srcflag">مرجع كتابي — مش متحقق منه أونلاين</span> : null}
                 {item.url ? <a className="mwq-srclink mwq-srclink--inline" href={item.url} target="_blank" rel="noreferrer">افتح المصدر ↗</a> : null}
             </li>)}
         </ul>

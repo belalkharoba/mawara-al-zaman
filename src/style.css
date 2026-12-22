@@ -627,6 +627,13 @@ body { background: var(--ds-page); }
 .mwq-source-label { flex: 1 1 100%; min-width: 0; }
 .mwq-source-ref { flex: 1 1 100%; min-width: 0; color: #8f8168; }
 .mwq-srclink--inline { align-self: auto; flex: none; font-size: 11px; }
+.mwq-srcflag {
+    flex: 1 1 100%;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #d8b48a;
+    opacity: 0.9;
+}
 .mwq-privacy { margin: 0; font-size: 12px; line-height: 1.75; color: #9b8b6f; }
 .mwq-version { margin: 0; font-size: 11px; letter-spacing: 0.4px; color: #7d7159; }
 .mwq-ad {

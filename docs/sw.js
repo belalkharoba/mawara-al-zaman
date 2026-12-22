@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-dbd311d4ba';
+var CACHE = 'mwz-4169a7a8c4';
 var ASSETS = [
   "./",
   "./index.html",
@@ -10,8 +10,8 @@ var ASSETS = [
   "./apple-touch-icon.png",
   "./assets/giza-K6ug0usH.jpg",
   "./assets/theme-5W7XS_7G.mp3",
-  "./assets/index-DemQ8bPq.css",
-  "./assets/index-DA6BP8jR.js"
+  "./assets/index-CC2_wzEe.css",
+  "./assets/index-BD9QcjWV.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.

@@ -1,18 +1,19 @@
 {
   "plan": {
-    "contentVersion": 26,
-    "contentBatch": 6,
+    "contentVersion": 28,
+    "contentBatch": 8,
     "updated": "2026-12-22",
     "totals": {
       "questions": 560,
-      "newSources": 191,
-      "legacyUrl": 31,
-      "legacyText": 338,
-      "booksNoPage": 71,
-      "withDirectUrl": 222
+      "newSources": 560,
+      "legacyUrl": 0,
+      "legacyText": 0,
+      "booksNoPage": 0,
+      "withDirectUrl": 221,
+      "unverifiedBooks": 384
     },
-    "pending": 369,
-    "batchesAt40": 10,
+    "pending": 339,
+    "batchesAt40": 9,
     "byStage": [
       {
         "id": "predynastic",
@@ -60,8 +61,8 @@
         "id": "roman",
         "title": "العصر الروماني والبيزنطي",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "arab-conquest",
@@ -116,15 +117,15 @@
         "id": "1970-2011",
         "title": "١٩٧٠–٢٠١١",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "2011-today",
         "title": "٢٠١١ حتى اليوم",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "rashidun",
@@ -216,2953 +217,3396 @@
     {
       "stage": "ptolemaic",
       "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+      "kind": "new",
+      "hasUrl": false,
+      "kinds": [
+        "primary"
+      ],
+      "source": "بوسانياس (Pausanias 1.8.6) عبر Smith's Dictionary of Greek and Roman Biography — لقب «سوتر» بعد مساعدة رودس ضد ديمتريوس"
     },
     {
       "stage": "roman",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Roman Egypt»؛ Alan K. Bowman, Egypt After the Pharaohs 332 BC–AD 642 (British Museum Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Roman Egypt» / Alan K. Bowman, Egypt After the Pharaohs 332 BC–AD 642 (British Museum Press)"
     },
     {
       "stage": "roman",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Alan K. Bowman, Egypt After the Pharaohs (British Museum Press)؛ The Oxford Handbook of Roman Egypt, ed. Christina Riggs (Oxford University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Alan K. Bowman, Egypt After the Pharaohs (British Museum Press) / The Oxford Handbook of Roman Egypt, ed. Christina Riggs (Oxford University Press)"
     },
     {
       "stage": "roman",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Tacitus, Histories, Book II (مصدر أولي)؛ Encyclopaedia Britannica, «Vespasian»"
+      "kinds": [
+        "primary",
+        "study"
+      ],
+      "source": "Tacitus, Histories, Book II (مصدر أولي) / Encyclopaedia Britannica, «Vespasian»"
     },
     {
       "stage": "roman",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Antinoöpolis»؛ The Encyclopedia of Ancient History (Wiley-Blackwell), «Antinoopolis»"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Antinoöpolis» / The Encyclopedia of Ancient History (Wiley-Blackwell), «Antinoopolis»"
     },
     {
       "stage": "roman",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Zenobia»؛ The Cambridge Ancient History, Vol. XII (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Zenobia» / The Cambridge Ancient History, Vol. XII (Cambridge University Press)"
     },
     {
       "stage": "roman",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Otto F. A. Meinardus, Two Thousand Years of Coptic Christianity (AUC Press)؛ Encyclopaedia Britannica, «Saint Mark»"
+      "kinds": [
+        "study"
+      ],
+      "source": "Otto F. A. Meinardus, Two Thousand Years of Coptic Christianity (AUC Press) / Encyclopaedia Britannica, «Saint Mark»"
     },
     {
       "stage": "roman",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Coptic Encyclopedia, «Calendar, Coptic» (Claremont)؛ Encyclopaedia Britannica, «Coptic Orthodox Church of Alexandria»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Coptic Encyclopedia, «Calendar, Coptic» (Claremont) / Encyclopaedia Britannica, «Coptic Orthodox Church of Alexandria»"
     },
     {
       "stage": "roman",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Council of Chalcedon»؛ The Cambridge History of Christianity, Vol. 2 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Council of Chalcedon» / The Cambridge History of Christianity, Vol. 2 (Cambridge University Press)"
     },
     {
       "stage": "roman",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Coptic Encyclopedia, «Pachomius, Saint» (Claremont)؛ Gawdat Gabra, Coptic Monasteries (AUC Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Coptic Encyclopedia, «Pachomius, Saint» (Claremont) / Gawdat Gabra, Coptic Monasteries (AUC Press)"
     },
     {
       "stage": "roman",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Hypatia»؛ Edward J. Watts, Hypatia: The Life and Legend of an Ancient Philosopher (Oxford University Press)"
-    },
-    {
-      "stage": "roman",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Diocletian"
-    },
-    {
-      "stage": "roman",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Diocletian"
-    },
-    {
-      "stage": "roman",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Diocletian"
-    },
-    {
-      "stage": "roman",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Saint-Anthony-of-Egypt"
-    },
-    {
-      "stage": "roman",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Saint-Anthony-of-Egypt"
-    },
-    {
-      "stage": "roman",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Saint-Anthony-of-Egypt"
-    },
-    {
-      "stage": "roman",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Coptic-Orthodox-Church-of-Alexandria"
-    },
-    {
-      "stage": "roman",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Coptic-Orthodox-Church-of-Alexandria"
-    },
-    {
-      "stage": "roman",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Coptic-Orthodox-Church-of-Alexandria"
-    },
-    {
-      "stage": "roman",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Caracalla"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Hypatia» / Edward J. Watts, Hypatia: The Life and Legend of an Ancient Philosopher (Oxford University Press)"
     },
     {
       "stage": "arab-conquest",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "المقريزي، الخطط (المواعظ والاعتبار)؛ وزارة السياحة والآثار المصرية، «الفسطاط (مصر القديمة)»"
+      "kinds": [
+        "primary",
+        "study"
+      ],
+      "source": "المقريزي، الخطط (المواعظ والاعتبار) / وزارة السياحة والآثار المصرية، «الفسطاط (مصر القديمة)»"
     },
     {
       "stage": "arab-conquest",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "وزارة السياحة والآثار المصرية، «مسجد عمرو بن العاص» (egymonuments.gov.eg)"
     },
     {
       "stage": "arab-conquest",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "المقريزي، الخطط؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
+      "kinds": [
+        "primary",
+        "study"
+      ],
+      "source": "المقريزي، الخطط / The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
       "stage": "arab-conquest",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ The Encyclopaedia of Islam, 2nd ed. (Brill), «Dīwān»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / The Encyclopaedia of Islam, 2nd ed. (Brill), «Dīwān»"
     },
     {
       "stage": "arab-conquest",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (AUC Press)"
     },
     {
       "stage": "arab-conquest",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "المقريزي، الخطط؛ Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
+      "kinds": [
+        "primary",
+        "study"
+      ],
+      "source": "المقريزي، الخطط / Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
     },
     {
       "stage": "arab-conquest",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ The Encyclopaedia of Islam, 2nd ed. (Brill), «Ikhshīdids»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / The Encyclopaedia of Islam, 2nd ed. (Brill), «Ikhshīdids»"
     },
     {
       "stage": "arab-conquest",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "وزارة السياحة والآثار المصرية، «مقياس النيل بالروضة»؛ Archnet, «Miqyas»"
+      "kinds": [
+        "study"
+      ],
+      "source": "وزارة السياحة والآثار المصرية، «مقياس النيل بالروضة» / Archnet, «Miqyas»"
     },
     {
       "stage": "fatimid",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Michael Brett, The Fatimid Empire (Edinburgh University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / Michael Brett, The Fatimid Empire (Edinburgh University Press)"
     },
     {
       "stage": "fatimid",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "المقريزي، الخطط؛ وزارة السياحة والآثار المصرية، «أسوار القاهرة»"
+      "kinds": [
+        "primary",
+        "study"
+      ],
+      "source": "المقريزي، الخطط / وزارة السياحة والآثار المصرية، «أسوار القاهرة»"
     },
     {
       "stage": "fatimid",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Archnet, «Jamiʿ al-Azhar»؛ Encyclopaedia Britannica, «al-Azhar University»"
+      "kinds": [
+        "study"
+      ],
+      "source": "Archnet, «Jamiʿ al-Azhar» / Encyclopaedia Britannica, «al-Azhar University»"
     },
     {
       "stage": "fatimid",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Institute of Ismaili Studies, «Dār al-Ḥikma»؛ Heinz Halm, The Fatimids and their Traditions of Learning (I.B. Tauris)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Institute of Ismaili Studies, «Dār al-Ḥikma» / Heinz Halm, The Fatimids and their Traditions of Learning (I.B. Tauris)"
     },
     {
       "stage": "fatimid",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "وزارة السياحة والآثار المصرية، «أسوار القاهرة» و«باب الفتوح»؛ Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "وزارة السياحة والآثار المصرية، «أسوار القاهرة» و«باب الفتوح» / Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
     },
     {
       "stage": "fatimid",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Michael Brett, The Fatimid Empire (Edinburgh University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / Michael Brett, The Fatimid Empire (Edinburgh University Press)"
     },
     {
       "stage": "fatimid",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Anne-Marie Eddé, Saladin (Harvard University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / Anne-Marie Eddé, Saladin (Harvard University Press)"
     },
     {
       "stage": "fatimid",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Khazaf»؛ Doris Behrens-Abouseif (ed.), The Arts of the Mamluks in Egypt and Syria (V&R unipress)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Khazaf» / Doris Behrens-Abouseif (ed.), The Arts of the Mamluks in Egypt and Syria (V&R unipress)"
     },
     {
       "stage": "fatimid",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Ṭirāz»؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Ṭirāz» / The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
       "stage": "fatimid",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Michael Brett, The Fatimid Empire (Edinburgh University Press)؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Michael Brett, The Fatimid Empire (Edinburgh University Press) / The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Anne-Marie Eddé, Saladin (Harvard University Press)؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Anne-Marie Eddé, Saladin (Harvard University Press) / The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Battle of Hattin»؛ Anne-Marie Eddé, Saladin (Harvard University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Battle of Hattin» / Anne-Marie Eddé, Saladin (Harvard University Press)"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Nasser O. Rabbat, The Citadel of Cairo (Brill)؛ وزارة السياحة والآثار المصرية، «قلعة صلاح الدين»"
+      "kinds": [
+        "study"
+      ],
+      "source": "Nasser O. Rabbat, The Citadel of Cairo (Brill) / وزارة السياحة والآثار المصرية، «قلعة صلاح الدين»"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ The Encyclopaedia of Islam, 2nd ed. (Brill), «Shadjar al-Durr»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / The Encyclopaedia of Islam, 2nd ed. (Brill), «Shadjar al-Durr»"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt»؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt» / The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "وزارة السياحة والآثار المصرية، «مدرسة وقبة وبيمارستان المنصور قلاوون»؛ Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "وزارة السياحة والآثار المصرية، «مدرسة وقبة وبيمارستان المنصور قلاوون» / Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "وزارة السياحة والآثار المصرية، «قلعة قايتباي»؛ Centre d'Études Alexandrines (CEAlex), «Qaitbay Fort»"
+      "kinds": [
+        "study"
+      ],
+      "source": "وزارة السياحة والآثار المصرية، «قلعة قايتباي» / Centre d'Études Alexandrines (CEAlex), «Qaitbay Fort»"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Doris Behrens-Abouseif (ed.), The Arts of the Mamluks in Egypt and Syria (V&R unipress)؛ The Encyclopaedia of Islam, 2nd ed. (Brill), «Zudjādj»"
+      "kinds": [
+        "study"
+      ],
+      "source": "Doris Behrens-Abouseif (ed.), The Arts of the Mamluks in Egypt and Syria (V&R unipress) / The Encyclopaedia of Islam, 2nd ed. (Brill), «Zudjādj»"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ The Encyclopaedia of Islam, 2nd ed. (Brill), «Iḳṭāʿ»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / The Encyclopaedia of Islam, 2nd ed. (Brill), «Iḳṭāʿ»"
     },
     {
       "stage": "ayyubid-mamluk",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) / Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)"
     },
     {
       "stage": "ottoman",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 2, ed. M. W. Daly (Cambridge University Press)؛ Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 2, ed. M. W. Daly (Cambridge University Press) / Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)"
     },
     {
       "stage": "ottoman",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Stanford J. Shaw, The Financial and Administrative Organization and Development of Ottoman Egypt 1517–1798 (Princeton University Press)؛ Michael Winter, Egyptian Society under Ottoman Rule 1517–1798 (Routledge)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Stanford J. Shaw, The Financial and Administrative Organization and Development of Ottoman Egypt 1517–1798 (Princeton University Press) / Michael Winter, Egyptian Society under Ottoman Rule 1517–1798 (Routledge)"
     },
     {
       "stage": "ottoman",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Michael Winter, Egyptian Society under Ottoman Rule 1517–1798 (Routledge)؛ Jane Hathaway (ed.), Al-Jabartī's History of Egypt (Markus Wiener)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Michael Winter, Egyptian Society under Ottoman Rule 1517–1798 (Routledge) / Jane Hathaway (ed.), Al-Jabartī's History of Egypt (Markus Wiener)"
     },
     {
       "stage": "ottoman",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Stanford J. Shaw, Ottoman Egypt (Princeton University Press)؛ The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Stanford J. Shaw, Ottoman Egypt (Princeton University Press) / The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
     },
     {
       "stage": "ottoman",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Archnet, «Masjid Sinan Basha»؛ Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Archnet, «Masjid Sinan Basha» / Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)"
     },
     {
       "stage": "ottoman",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Jane Hathaway, The Arab Lands under Ottoman Rule (Pearson)؛ The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Jane Hathaway, The Arab Lands under Ottoman Rule (Pearson) / The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
     },
     {
       "stage": "ottoman",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)؛ Darrell Dykstra, «The French Occupation of Egypt, 1798–1801» في المجلد نفسه"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press) / Darrell Dykstra, «The French Occupation of Egypt, 1798–1801» في المجلد نفسه"
     },
     {
       "stage": "ottoman",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "Bibliotheca Alexandrina, «L'Institut d'Égypte»؛ The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
+      "kinds": [
+        "study"
+      ],
+      "source": "Bibliotheca Alexandrina, «L'Institut d'Égypte» / The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
     },
     {
       "stage": "ottoman",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Khaled Fahmy, «The Era of Muhammad ʿAli Pasha, 1805–1848», The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)"
     },
     {
       "stage": "ottoman",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)؛ محافظة القاهرة، «مذبحة القلعة، ١ مارس ١٨١١»"
+      "kinds": [
+        "study"
+      ],
+      "source": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press) / محافظة القاهرة، «مذبحة القلعة، ١ مارس ١٨١١»"
     },
     {
       "stage": "muhammad-ali",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "muhammad-ali",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "muhammad-ali",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «محمد علي»: britannica.com (Scholars)"
     },
     {
       "stage": "muhammad-ali",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «عهد محمد علي وأسرته»: sis.gov.eg/Story/1668"
     },
     {
       "stage": "muhammad-ali",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "رئاسة الجمهورية: «محمد سعيد باشا»: presidency.eg"
     },
     {
       "stage": "muhammad-ali",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
     },
     {
       "stage": "muhammad-ali",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "muhammad-ali",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
     },
     {
       "stage": "muhammad-ali",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «قناة السويس»: britannica.com/topic/Suez-Canal"
     },
     {
       "stage": "muhammad-ali",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "occupation-1919",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "المتحف الوطني للجيش البريطاني: «معركة التل الكبير، 13 سبتمبر 1882»: collection.nam.ac.uk"
     },
     {
       "stage": "occupation-1919",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "دراسة أكاديمية: «الإعدامات في دنشواي» (الاتحاد العام للآثاريين العرب): doi.org/10.21608/jaauth.2018.47948"
     },
     {
       "stage": "occupation-1919",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "occupation-1919",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "مجلس العموم البريطاني (هانسارد)، 18 مارس 1919: api.parliament.uk"
     },
     {
       "stage": "occupation-1919",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "مجلس العموم البريطاني (هانسارد)، 28 فبراير 1922: api.parliament.uk"
     },
     {
       "stage": "occupation-1919",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175"
     },
     {
       "stage": "occupation-1919",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «المعاهدة المصرية البريطانية 1936»: britannica.com/event/Anglo-Egyptian-Treaty"
     },
     {
       "stage": "occupation-1919",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "occupation-1919",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "جامعة الدول العربية: «ميثاق الجامعة»: lasportal.org"
     },
     {
       "stage": "occupation-1919",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «المعاهدة المصرية البريطانية 1936»: britannica.com/event/Anglo-Egyptian-Treaty"
     },
     {
       "stage": "revolution-1952",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «جمال عبد الناصر»: britannica.com/biography/Gamal-Abdel-Nasser"
     },
     {
       "stage": "revolution-1952",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
     },
     {
       "stage": "revolution-1952",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "مجلس العموم البريطاني (هانسارد)، 25 أكتوبر 1954: api.parliament.uk"
     },
     {
       "stage": "revolution-1952",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
     },
     {
       "stage": "revolution-1952",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أزمة السويس»: britannica.com/event/Suez-Crisis"
     },
     {
       "stage": "revolution-1952",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «الجمهورية العربية المتحدة»: britannica.com/place/United-Arab-Republic"
     },
     {
       "stage": "revolution-1952",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «السد العالي»: britannica.com/topic/Aswan-High-Dam"
     },
     {
       "stage": "revolution-1952",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175"
     },
     {
       "stage": "revolution-1952",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords"
     },
     {
       "stage": "revolution-1952",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175"
     },
     {
       "stage": "1970-2011",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords"
     },
     {
       "stage": "1970-2011",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords"
     },
     {
       "stage": "1970-2011",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «عيد تحرير سيناء»: sis.gov.eg/Story/180082"
     },
     {
       "stage": "1970-2011",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "بي بي سي: نتائج انتخابات الرئاسة 2005: news.bbc.co.uk/2/hi/middle_east/4231338.stm"
     },
     {
       "stage": "1970-2011",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الاتحاد الأفريقي لكرة القدم (CAF): cafonline.com"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Anwar-Sadat"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Anwar-Sadat"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Anwar-Sadat"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hosni-Mubarak"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hosni-Mubarak"
-    },
-    {
-      "stage": "1970-2011",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Hosni-Mubarak"
     },
     {
       "stage": "2011-today",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "موسوعة بريتانيكا: «انتفاضة مصر 2011»: britannica.com/event/Egypt-Uprising-of-2011"
     },
     {
       "stage": "2011-today",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "مؤسسة الانتخابات الدولية (IFES): استفتاء 19 مارس 2011: electionguide.org/elections/id/165"
     },
     {
       "stage": "2011-today",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175"
     },
     {
       "stage": "2011-today",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
     },
     {
       "stage": "2011-today",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "صندوق النقد الدولي: بيان صحفي 16/375: imf.org"
     },
     {
       "stage": "2011-today",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الاتحاد الدولي لكرة القدم (FIFA): inside.fifa.com"
     },
     {
       "stage": "2011-today",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "الاتحاد الدولي لكرة القدم (FIFA): inside.fifa.com"
     },
     {
       "stage": "2011-today",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "اتفاقية الأمم المتحدة الإطارية لتغير المناخ: COP27: unfccc.int/cop27"
     },
     {
       "stage": "2011-today",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "وزارة الخارجية المصرية: «التجمعات والمحافل الدولية»: mfa.gov.eg"
     },
     {
       "stage": "2011-today",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "رويترز: افتتاح المتحف المصري الكبير، 1 نوفمبر 2025: reuters.com"
-    },
-    {
-      "stage": "2011-today",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Egypt-Uprising-of-2011"
-    },
-    {
-      "stage": "2011-today",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Egypt-Uprising-of-2011"
-    },
-    {
-      "stage": "2011-today",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Egypt-Uprising-of-2011"
-    },
-    {
-      "stage": "2011-today",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Egypt-Uprising-of-2011"
-    },
-    {
-      "stage": "2011-today",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "2011-today",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "2011-today",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "2011-today",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "2011-today",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "2011-today",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Abdel-Fattah-al-Sisi"
     },
     {
       "stage": "rashidun",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "rashidun",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAlī»"
     },
     {
       "stage": "rashidun",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "rashidun",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Kūfah»"
     },
     {
       "stage": "rashidun",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Kūfah»"
     },
     {
       "stage": "rashidun",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Kūfah»"
     },
     {
       "stage": "rashidun",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Yarmūk River»"
     },
     {
       "stage": "rashidun",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Yarmūk River»"
     },
     {
       "stage": "rashidun",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Yarmūk River»"
     },
     {
       "stage": "rashidun",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Fusṭāṭ»"
     },
     {
       "stage": "rashidun",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Fusṭāṭ»"
     },
     {
       "stage": "rashidun",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Mosque of ʿAmr ibn al-ʿĀṣ»"
     },
     {
       "stage": "rashidun",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Qurʾān»"
     },
     {
       "stage": "rashidun",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "rashidun",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Rashidun»"
     },
     {
       "stage": "umayyad",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Dome of the Rock»"
     },
     {
       "stage": "umayyad",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "umayyad",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Kairouan»"
     },
     {
       "stage": "umayyad",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "umayyad",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "umayyad",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "umayyad",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Umayyad dynasty»"
     },
     {
       "stage": "umayyad",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Baghdad»"
     },
     {
       "stage": "abbasid",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Baghdad»"
     },
     {
       "stage": "abbasid",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Bayt al-Hikmah»"
     },
     {
       "stage": "abbasid",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Bayt al-Hikmah»"
     },
     {
       "stage": "abbasid",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Khwārizmī»"
     },
     {
       "stage": "abbasid",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Khwārizmī»"
     },
     {
       "stage": "abbasid",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Baghdad»"
     },
     {
       "stage": "abbasid",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Baghdad»"
     },
     {
       "stage": "abbasid",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «ʿAbbasid caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "abbasid",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Bayt al-Hikmah»"
     },
     {
       "stage": "andalus",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "andalus",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «al-Andalus»"
     },
     {
       "stage": "andalus",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»"
     },
     {
       "stage": "andalus",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»"
     },
     {
       "stage": "andalus",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»"
     },
     {
       "stage": "andalus",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»"
     },
     {
       "stage": "andalus",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Alhambra»"
     },
     {
       "stage": "andalus",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Alhambra»"
     },
     {
       "stage": "andalus",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Almoravids»"
     },
     {
       "stage": "andalus",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Almoravids»"
     },
     {
       "stage": "andalus",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «taifa»"
     },
     {
       "stage": "andalus",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Almohads»"
     },
     {
       "stage": "andalus",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Almohads»"
     },
     {
       "stage": "andalus",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Almohads»"
     },
     {
       "stage": "andalus",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Alhambra»"
     },
     {
       "stage": "ottoman-empire",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Treaty of Carlowitz»"
     },
     {
       "stage": "ottoman-empire",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «decline of the Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Ottoman Empire»"
     },
     {
       "stage": "ottoman-empire",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Tanzimat»"
     },
     {
       "stage": "ottoman-empire",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Encyclopaedia Britannica, «Caliphate»"
     },
     {
       "stage": "ancient-world",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: cuneiform"
     },
     {
       "stage": "ancient-world",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Code of Hammurabi"
     },
     {
       "stage": "ancient-world",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Epic of Gilgamesh"
     },
     {
       "stage": "ancient-world",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Sargon"
     },
     {
       "stage": "ancient-world",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: ziggurat"
     },
     {
       "stage": "ancient-world",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Phoenician alphabet"
     },
     {
       "stage": "ancient-world",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Ugaritic alphabet"
     },
     {
       "stage": "ancient-world",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Carthage"
     },
     {
       "stage": "ancient-world",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Homer"
     },
     {
       "stage": "ancient-world",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Parthenon"
     },
     {
       "stage": "ancient-world",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Cleisthenes of Athens"
     },
     {
       "stage": "ancient-world",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: ancient Olympic Games"
     },
     {
       "stage": "ancient-world",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Alexander the Great"
     },
     {
       "stage": "ancient-world",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Appian Way"
     },
     {
       "stage": "ancient-world",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Colosseum"
     },
     {
       "stage": "ancient-world",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Augustus"
     },
     {
       "stage": "ancient-world",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Julius Caesar"
     },
     {
       "stage": "ancient-world",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Pompeii"
     },
     {
       "stage": "ancient-world",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Code of Justinian"
     },
     {
       "stage": "ancient-world",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Constantinople"
     },
     {
       "stage": "medieval-europe",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Romulus Augustulus"
     },
     {
       "stage": "medieval-europe",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Charlemagne"
     },
     {
       "stage": "medieval-europe",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: fief"
     },
     {
       "stage": "medieval-europe",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: University of Bologna"
     },
     {
       "stage": "medieval-europe",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Magna Carta"
     },
     {
       "stage": "medieval-europe",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Black Death"
     },
     {
       "stage": "medieval-europe",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Siege of Orleans"
     },
     {
       "stage": "medieval-europe",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Hundred Years War"
     },
     {
       "stage": "medieval-europe",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Mehmed II"
     },
     {
       "stage": "medieval-europe",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: serfdom"
     },
     {
       "stage": "medieval-europe",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Gothic architecture"
     },
     {
       "stage": "medieval-europe",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: St. Benedict of Nursia"
     },
     {
       "stage": "medieval-europe",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: St. Thomas Aquinas"
     },
     {
       "stage": "medieval-europe",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Otto I"
     },
     {
       "stage": "medieval-europe",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Leif Erikson"
     },
     {
       "stage": "medieval-europe",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Johannes Gutenberg"
     },
     {
       "stage": "medieval-europe",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Genoa"
     },
     {
       "stage": "medieval-europe",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Middle Ages"
     },
     {
       "stage": "medieval-europe",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Hanseatic League"
     },
     {
       "stage": "medieval-europe",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Latin language"
     },
     {
       "stage": "industrial-world-wars",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Industrial Revolution"
     },
     {
       "stage": "industrial-world-wars",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: James Watt"
     },
     {
       "stage": "industrial-world-wars",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: railroad"
     },
     {
       "stage": "industrial-world-wars",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Samuel F.B. Morse"
     },
     {
       "stage": "industrial-world-wars",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Alexander Graham Bell"
     },
     {
       "stage": "industrial-world-wars",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Thomas Edison"
     },
     {
       "stage": "industrial-world-wars",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Wright brothers"
     },
     {
       "stage": "industrial-world-wars",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: World War I"
     },
     {
       "stage": "industrial-world-wars",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: World War I"
     },
     {
       "stage": "industrial-world-wars",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Treaty of Versailles"
     },
     {
       "stage": "industrial-world-wars",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: World War II"
     },
     {
       "stage": "industrial-world-wars",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Pearl Harbor attack"
     },
     {
       "stage": "industrial-world-wars",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: D-Day"
     },
     {
       "stage": "industrial-world-wars",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Hiroshima"
     },
     {
       "stage": "industrial-world-wars",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Marshall Plan"
     },
     {
       "stage": "industrial-world-wars",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: League of Nations"
     },
     {
       "stage": "industrial-world-wars",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Great Depression"
     },
     {
       "stage": "industrial-world-wars",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Bessemer process"
     },
     {
       "stage": "industrial-world-wars",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Guglielmo Marconi"
     },
     {
       "stage": "industrial-world-wars",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Henry Ford"
     },
     {
       "stage": "world-1945-today",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Cold War"
     },
     {
       "stage": "world-1945-today",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: NATO"
     },
     {
       "stage": "world-1945-today",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Warsaw Pact"
     },
     {
       "stage": "world-1945-today",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "ميثاق الأمم المتحدة — un.org"
     },
     {
       "stage": "world-1945-today",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: World Health Organization"
     },
     {
       "stage": "world-1945-today",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Universal Declaration of Human Rights"
     },
     {
       "stage": "world-1945-today",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: UNESCO"
     },
     {
       "stage": "world-1945-today",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Independence Day (India)"
     },
     {
       "stage": "world-1945-today",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: ARPANET"
     },
     {
       "stage": "world-1945-today",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: space exploration"
     },
     {
       "stage": "world-1945-today",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: space exploration"
     },
     {
       "stage": "world-1945-today",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Apollo ١١"
     },
     {
       "stage": "world-1945-today",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Cuban missile crisis"
     },
     {
       "stage": "world-1945-today",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Berlin Wall"
     },
     {
       "stage": "world-1945-today",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: collapse of the Soviet Union"
     },
     {
       "stage": "world-1945-today",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Maastricht Treaty"
     },
     {
       "stage": "world-1945-today",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: euro"
     },
     {
       "stage": "world-1945-today",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Nelson Mandela"
     },
     {
       "stage": "world-1945-today",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: World Wide Web"
     },
     {
       "stage": "world-1945-today",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica: Paris Agreement"
     },
     {
       "stage": "geography",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Canberra"
     },
     {
       "stage": "geography",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Mount Everest"
     },
     {
       "stage": "geography",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Pacific Ocean"
     },
     {
       "stage": "geography",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Australia"
     },
     {
       "stage": "geography",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Sahara"
     },
     {
       "stage": "geography",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Dead Sea"
     },
     {
       "stage": "geography",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Algeria"
     },
     {
       "stage": "geography",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Ottawa"
     },
     {
       "stage": "geography",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Lake Superior"
     },
     {
       "stage": "geography",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Bab el-Mandeb"
     },
     {
       "stage": "geography",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "United Nations — World Population Prospects"
     },
     {
       "stage": "geography",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "UN DESA — India overtakes China as the world's most populous country"
     },
     {
       "stage": "geography",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Greenland"
     },
     {
       "stage": "geography",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Tigris River"
     },
     {
       "stage": "geography",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Mariana Trench"
     },
     {
       "stage": "geography",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Russia"
     },
     {
       "stage": "geography",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Amazon River"
     },
     {
       "stage": "geography",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — tropical climate"
     },
     {
       "stage": "geography",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — monsoon"
     },
     {
       "stage": "geography",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Jordan"
     },
     {
       "stage": "science-inventions",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NASA — Apollo 11"
     },
     {
       "stage": "science-inventions",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NASA — About the Planets"
     },
     {
       "stage": "science-inventions",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NASA — Jupiter"
     },
     {
       "stage": "science-inventions",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NASA — Sputnik"
     },
     {
       "stage": "science-inventions",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — speed of light"
     },
     {
       "stage": "science-inventions",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Isaac Newton"
     },
     {
       "stage": "science-inventions",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Albert Einstein"
     },
     {
       "stage": "science-inventions",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Alexander Fleming"
     },
     {
       "stage": "science-inventions",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "WHO — Smallpox / Britannica — Edward Jenner"
     },
     {
       "stage": "science-inventions",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "WHO — Smallpox"
     },
     {
       "stage": "science-inventions",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — DNA"
     },
     {
       "stage": "science-inventions",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NIH — National Human Genome Research Institute"
     },
     {
       "stage": "science-inventions",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — insulin"
     },
     {
       "stage": "science-inventions",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — skin"
     },
     {
       "stage": "science-inventions",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Johannes Gutenberg"
     },
     {
       "stage": "science-inventions",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Thomas Edison"
     },
     {
       "stage": "science-inventions",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Wright brothers"
     },
     {
       "stage": "science-inventions",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — atmosphere"
     },
     {
       "stage": "science-inventions",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "BIPM — SI Brochure"
     },
     {
       "stage": "science-inventions",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Archimedes"
     },
     {
       "stage": "arab-world-today",
       "index": 0,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Arab League"
     },
     {
       "stage": "arab-world-today",
       "index": 1,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Arab League"
     },
     {
       "stage": "arab-world-today",
       "index": 2,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "United Nations — Main Organs and Headquarters"
     },
     {
       "stage": "arab-world-today",
       "index": 3,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "United Nations — Member States"
     },
     {
       "stage": "arab-world-today",
       "index": 4,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "UNESCO"
     },
     {
       "stage": "arab-world-today",
       "index": 5,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "World Bank Group"
     },
     {
       "stage": "arab-world-today",
       "index": 6,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "World Health Organization"
     },
     {
       "stage": "arab-world-today",
       "index": 7,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Organisation of Islamic Cooperation"
     },
     {
       "stage": "arab-world-today",
       "index": 8,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Gulf Cooperation Council"
     },
     {
       "stage": "arab-world-today",
       "index": 9,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "African Union"
     },
     {
       "stage": "arab-world-today",
       "index": 10,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Suez Canal"
     },
     {
       "stage": "arab-world-today",
       "index": 11,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Aswan High Dam"
     },
     {
       "stage": "arab-world-today",
       "index": 12,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "NEOM"
     },
     {
       "stage": "arab-world-today",
       "index": 13,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Britannica — Burj Khalifa"
     },
     {
       "stage": "arab-world-today",
       "index": 14,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "FIFA — World Cup Qatar 2022"
     },
     {
       "stage": "arab-world-today",
       "index": 15,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "FIFA — World Cup Qatar 2022"
     },
     {
       "stage": "arab-world-today",
       "index": 16,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "CAF — Champions League"
     },
     {
       "stage": "arab-world-today",
       "index": 17,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Nobel Prize — Literature 1988"
     },
     {
       "stage": "arab-world-today",
       "index": 18,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "Nobel Prize — Chemistry 1999"
     },
     {
       "stage": "arab-world-today",
       "index": 19,
-      "kind": "legacy-text",
+      "kind": "new",
       "hasUrl": false,
-      "kinds": [],
+      "kinds": [
+        "study"
+      ],
       "source": "OPEC — Annual Statistical Bulletin"
     }
   ]
