@@ -313,6 +313,8 @@ button{font-family:inherit}
 /* ---------- photo hero ---------- */
 .hero-photo{
   margin:0 0 15px;
+  padding:10px;
+  background:var(--surface);
   border-radius:var(--r-xl);
   overflow:hidden;
   border:1px solid var(--gold-line);
@@ -320,7 +322,7 @@ button{font-family:inherit}
   background:#EFE7DC;
   line-height:0;
 }
-.hero-photo img{display:block;width:100%;height:auto}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:16px}
 
 /* ---------- brand ---------- */
 .brand{margin:0 4px 18px}
@@ -357,12 +359,13 @@ button{font-family:inherit}
 }
 .gallery__row::-webkit-scrollbar{display:none}
 .gallery__item{
-  flex:0 0 auto;height:208px;margin:0;scroll-snap-align:start;
-  border-radius:20px;overflow:hidden;background:#EFE7DC;
+  flex:0 0 auto;height:224px;margin:0;scroll-snap-align:start;
+  padding:8px;
+  border-radius:20px;overflow:hidden;background:var(--surface);
   border:1px solid var(--gold-line);box-shadow:var(--shadow);
   line-height:0;
 }
-.gallery__item img{display:block;height:100%;width:auto;max-width:none}
+.gallery__item img{display:block;height:100%;width:auto;max-width:none;border-radius:14px}
 
 /* ---------- tabbar: رخام غامق وذهبي ---------- */
 .tabbar{background:rgba(22,26,27,.97);border-top:1px solid #2A3031}
