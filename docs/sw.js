@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-753990366b';
+var CACHE = 'mwz-1e525f2dc5';
 var ASSETS = [
   "./",
   "./index.html",
@@ -10,8 +10,8 @@ var ASSETS = [
   "./apple-touch-icon.png",
   "./assets/giza-K6ug0usH.jpg",
   "./assets/theme-5W7XS_7G.mp3",
-  "./assets/index-BKmqWgqJ.css",
-  "./assets/index-Cy-_ajgm.js"
+  "./assets/index-CX55iT-N.css",
+  "./assets/index-BvitmhoV.js"
 ];
 
 self.addEventListener('install', function (event) {
