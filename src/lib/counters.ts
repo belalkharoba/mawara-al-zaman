@@ -4,7 +4,7 @@
  * اللعبة بتكمل عادي ومفيش أي إيرور بيظهر للاعب.
  */
 
-const BASE = 'https://abacus.jasoncameron.dev/hit/mawarazaman';
+const BASE = 'https://abacus.jasoncameron.dev/hit/mawarazaman-live';
 
 const fired = new Set<string>();
 
