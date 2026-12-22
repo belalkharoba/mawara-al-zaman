@@ -1,4 +1,4 @@
-var CACHE = 'clinic-shell-v6';
+var CACHE = 'clinic-shell-v7';
 var ASSETS = [
   './',
   './index.html',

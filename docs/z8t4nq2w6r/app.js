@@ -624,9 +624,23 @@ var LINKS = window.CLINIC_LINKS || { sectionTitle: '', sectionDesc: '', items: [
   window.addEventListener('hashchange', render);
   render();
 
+  /* جوه التطبيق الصفحة بتتقرا من ملفات مدمجة في الأبلكيشن نفسه،
+     فالـ service worker مالوش لازمة وهيفضل يقدّم نسخة قديمة من الكاش
+     بعد التحديث. بنلغيه لو كان متسجّل من نسخة قديمة. */
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
-    });
+    if (document.documentElement.classList.contains('in-app')) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) { r.unregister(); });
+      }).catch(function () {});
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { caches.delete(k); });
+        }).catch(function () {});
+      }
+    } else {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
   }
 })();
