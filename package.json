@@ -1,7 +1,7 @@
 {
   "name": "mawara-al-zaman-quiz",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.6.0",
   "type": "module",
   "description": "ما وراء الزمن — تحدي مصر القديمة: لعبة أسئلة عربية عن تاريخ مصر في ٢٨ مرحلة و٥٦٠ سؤال.",
   "author": "Belal Kharoba",

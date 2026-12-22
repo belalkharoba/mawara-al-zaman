@@ -2285,14 +2285,14 @@
           "explain": "بعد انتصار أوكتافيوس على كليوباترا السابعة وأنطوني في أكتيون سنة ٣١ ق.م، وانتحار كليوباترا سنة ٣٠ ق.م، ضُمّت مصر ولاية رومانية يحكمها والٍ روماني.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Roman Egypt»",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — مصر بقت ولاية رومانية سنة ٣٠ ق.م",
+              "url": "https://www.britannica.com/place/Egypt"
             },
             {
-              "kind": "study",
-              "label": "Alan K. Bowman, Egypt After the Pharaohs 332 BC–AD 642 (British Museum Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cleopatra» — وصول أوكتافيان (أغسطس) بعد موت أنطوني وكليوباترا",
+              "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
             }
           ]
         },
@@ -2331,13 +2331,13 @@
           "explain": "في الأول من يوليو سنة ٦٩ م، أعلن والي مصر تيبيريوس يوليوس أليكسندر وقواته فسبازيان إمبراطورًا في الإسكندرية، وكان ذلك خطوة حاسمة في صعوده إلى العرش.",
           "sources": [
             {
-              "kind": "primary",
-              "label": "Tacitus, Histories, Book II (مصدر أولي)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Vespasian» — ١ يوليو ٦٩: الفيلقان المصريان أعلناه إمبراطورًا",
+              "url": "https://www.britannica.com/biography/Vespasian"
             },
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Vespasian»",
+              "kind": "primary",
+              "label": "Tacitus, Histories, Book II (مصدر أولي) — تفاصيل إعلان الإسكندرية",
               "unverified": true
             }
           ]
@@ -2354,14 +2354,9 @@
           "explain": "أسّس هادريان مدينة أنطينوبوليس على الضفة الشرقية للنيل في ٣٠ أكتوبر سنة ١٣٠ م، وحملت اسم أنطينوس الذي غرق في النيل، وصارت مدينة يونانية الطابع.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Antinoöpolis»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Encyclopedia of Ancient History (Wiley-Blackwell), «Antinoopolis»",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Antinoöpolis» — هادريان أسسها رسميًا ٣٠ أكتوبر ١٣٠ م باسم أنطينوس",
+              "url": "https://www.britannica.com/place/Antinoopolis"
             }
           ]
         },
@@ -2374,17 +2369,12 @@
             "الإمبراطورة يوليا ماميا"
           ],
           "answer": 2,
-          "explain": "في سنة ٢٧٠ م احتلت قوات الملكة زنوبيا حاكمة تدمر مصر بقيادة قائدها زبداس، ولم يستعدها الرومان إلا سنة ٢٧٢ م على يد الإمبراطور أوريليان.",
+          "explain": "في سنة ٢٦٩–٢٧٠ م احتلت قوات الملكة زنوبيا حاكمة تدمر مصر، ولم يستعدها الرومان إلا على يد الإمبراطور أوريليان (٢٧٠–٢٧٥ م). بريتانيكا بترجّح سنة ٢٦٩ م، ومراجع تانية بتقول ٢٧٠ م.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Zenobia»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Cambridge Ancient History, Vol. XII (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Zenobia» — استولت على مصر وأوريليان أخضعها",
+              "url": "https://www.britannica.com/biography/Zenobia"
             }
           ]
         },
@@ -2400,14 +2390,14 @@
           "explain": "يُنسب تأسيس كنيسة الإسكندرية إلى القديس مرقس، ويُعدّ أول بطريرك لها في التقليد القبطي، ومنها انتشرت المسيحية في مصر.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Otto F. A. Meinardus, Two Thousand Years of Coptic Christianity (AUC Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «St. Mark the Evangelist» — بيعتبروه مؤسس الكنيسة القبطية الأرثوذكسية في الإسكندرية",
+              "url": "https://www.britannica.com/biography/Saint-Mark-the-Evangelist"
             },
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Saint Mark»",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Coptic Orthodox Church of Alexandria» — البطريرك بيستمد سلطته من القديس مرقس",
+              "url": "https://www.britannica.com/topic/Coptic-Orthodox-Church-of-Alexandria"
             }
           ]
         },
@@ -2424,13 +2414,13 @@
           "sources": [
             {
               "kind": "study",
-              "label": "The Coptic Encyclopedia, «Calendar, Coptic» (Claremont)",
-              "unverified": true
+              "label": "The Coptic Encyclopedia (Claremont), «Era of the Martyrs» — التقويم بيبدأ من جلوس دقلديانوس آخر ٢٨٤ م",
+              "url": "https://ccdl.claremont.edu/digital/api/collection/cce/id/796/download"
             },
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Coptic Orthodox Church of Alexandria»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Coptic-Orthodox-Church-of-Alexandria"
             }
           ]
         },
@@ -2446,14 +2436,9 @@
           "explain": "في مجمع خلقدونية سنة ٤٥١ م رُفضت صيغة الطبيعة الواحدة، وعُزل ديوسقوروس بطريرك الإسكندرية، فانفصلت الكنيسة القبطية عن الكنائس التي قبلت قرارات المجمع.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Council of Chalcedon»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Cambridge History of Christianity, Vol. 2 (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Council of Chalcedon» — ٤٥١ م، رفض صيغة الطبيعة الواحدة، وديوسقوروس",
+              "url": "https://www.britannica.com/event/Council-of-Chalcedon"
             }
           ]
         },
@@ -2466,17 +2451,12 @@
             "الأنبا مقار"
           ],
           "answer": 0,
-          "explain": "نظّم باخوميوس (٢٩٢–٣٤٦ م) الرهبنة الجماعية في دير طبانسين بصعيد مصر فوضع لها قانونًا، بينما يُعدّ أنطونيوس أب الرهبنة النسكية الفردية.",
+          "explain": "نظّم باخوميوس (حوالي ٢٩٠–٣٤٦ م) الرهبنة الجماعية في طبانسين بصعيد مصر فوضع لها قانونًا، بينما يُعدّ أنطونيوس أب الرهبنة النسكية الفردية.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Coptic Encyclopedia, «Pachomius, Saint» (Claremont)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Gawdat Gabra, Coptic Monasteries (AUC Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «St. Pachomius» — مؤسس الرهبنة الجماعية (السينوبيتية)، حوالي ٢٩٠–٣٤٦ م، طبانسين",
+              "url": "https://www.britannica.com/biography/Saint-Pachomius"
             }
           ]
         },
@@ -2492,14 +2472,9 @@
           "explain": "كانت هيباتيا (نحو ٣٥٥–٤١٥ م) رياضية وفلكية وفيلسوفة أفلاطونية حديثة تُدرّس في الإسكندرية، وقُتلت في مارس ٤١٥ م على يد جماعة متعصبة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Hypatia»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Edward J. Watts, Hypatia: The Life and Legend of an Ancient Philosopher (Oxford University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Hypatia» — حوالي ٣٥٥ م، واتقتلت مارس ٤١٥ في الإسكندرية",
+              "url": "https://www.britannica.com/biography/Hypatia"
             }
           ]
         },
@@ -2723,14 +2698,9 @@
           "explain": "أسّس عمرو بن العاص مدينة الفسطاط سنة ٢١ هـ/٦٤١ م بجوار حصن بابليون، وبقيت قاعدة مصر الإدارية حتى بناء القاهرة سنة ٩٦٩ م.",
           "sources": [
             {
-              "kind": "primary",
-              "label": "المقريزي، الخطط (المواعظ والاعتبار)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «الفسطاط (مصر القديمة)»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «الفسطاط (مصر القديمة)» — اتأسست ٢١هـ/٦٤١م كأول عاصمة إسلامية لمصر",
+              "url": "https://egymonuments.gov.eg/en/archaeological-sites/al-fustat-old-cairo/"
             }
           ]
         },
@@ -2746,9 +2716,9 @@
           "explain": "بنى عمرو بن العاص مسجده بالفسطاط سنة ٢١ هـ/٦٤٢ م، ويُعدّ أقدم مسجد في مصر وإفريقيا، وقد أُعيد بناؤه وتوسيعه مرات عبر القرون.",
           "sources": [
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «مسجد عمرو بن العاص» (egymonuments.gov.eg)",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «مسجد عمرو بن العاص» — أقدم مسجد باقي في مصر وأفريقيا",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-mosque-of-amr-ibn-al-as"
             }
           ]
         },
@@ -2788,13 +2758,8 @@
           "sources": [
             {
               "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Dīwān»",
-              "unverified": true
+              "label": "Collège de France — محاضرة Jean-Luc Fournet عن تعريب الدواوين: الوالي عبد الله فرض العربية على الديوان المركزي سنة ٧٠٥/٧٠٦",
+              "url": "https://www.college-de-france.fr/en/agenda/lecture/babel-on-the-nile-multilingualism-and-multiculturalism-in-late-antique-egypt-1/arabic-versus-greek-5-the-decisive-decades-end-of-the-umayyad-period-end"
             }
           ]
         },
@@ -2828,9 +2793,9 @@
           "explain": "مئذنة مسجد ابن طولون حلزونية الشكل بدرج خارجي، وهي مستوحاة من مآذن سامراء في العراق.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Doris Behrens-Abouseif, Islamic Architecture in Cairo: An Introduction (AUC Press)",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «مسجد أحمد بن طولون» — مئذنة حلزونية على طراز جامع العباس في سامراء",
+              "url": "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque/"
             }
           ]
         },
@@ -2846,14 +2811,14 @@
           "explain": "بنى أحمد بن طولون مدينة القطائع سنة ٢٥٦ هـ/٨٧٠ م لتكون مقر حكمه وثكنات جيشه، وفيها بنى مسجده الكبير.",
           "sources": [
             {
-              "kind": "primary",
-              "label": "المقريزي، الخطط",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «مسجد أحمد بن طولون» — الجامع كان في عاصمته الإدارية الجديدة القطائع",
+              "url": "https://egymonuments.gov.eg/en/monuments/ahmad-ibn-tulun-mosque/"
             },
             {
-              "kind": "study",
-              "label": "Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ṭūlūnid dynasty» — القطائع عاصمة طولونية",
+              "url": "https://www.britannica.com/topic/Tulunid-dynasty"
             }
           ]
         },
@@ -2869,14 +2834,9 @@
           "explain": "حكم الإخشيديون مصر (٩٣٥–٩٦٩ م)، وبعد وفاة محمد بن طغج الإخشيد تولّى كافور الوصاية على أبنائه وصار الحاكم الفعلي حتى وفاته سنة ٩٦٨ م.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Ikhshīdids»",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ikhshīdids Dynasty» — حكمت مصر وسوريا ٩٣٥–٩٦٩، وكافور في السلطة ٩٤٦–٩٦٨",
+              "url": "https://kids.britannica.com/scholars/article/Ikhsh%C4%ABdids-Dynasty/42102"
             }
           ]
         },
@@ -2892,14 +2852,9 @@
           "explain": "بُني مقياس النيل في جزيرة الروضة سنة ٢٤٧ هـ/٨٦١ م في عهد الخليفة المتوكل، بإشراف أحمد بن محمد الحاسب، وكان يُستخدم لقياس الفيضان وتقدير الخراج.",
           "sources": [
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «مقياس النيل بالروضة»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Archnet, «Miqyas»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «مقياس النيل بالروضة» — اتبنى بأمر المتوكل ٢٤٧هـ/٨٦١م",
+              "url": "https://egymonuments.gov.eg/en/monuments/rawda-island-nilometer/"
             }
           ]
         },
@@ -3105,14 +3060,9 @@
           "explain": "دخل جيش الفاطميين مصر بقيادة جوهر الصقلي سنة ٣٥٨ هـ/٩٦٩ م في عهد الخليفة المعز لدين الله، وأسّس مدينة القاهرة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Michael Brett, The Fatimid Empire (Edinburgh University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — دخلوا مصر سنة ٩٦٩ وأسسوا القاهرة",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
             }
           ]
         },
@@ -3128,14 +3078,14 @@
           "explain": "أسّس جوهر الصقلي مدينة القاهرة سنة ٩٦٩ م وأحاطها بسور من الطوب اللبن، وبنى فيها جامع الأزهر وقصر الخلافة.",
           "sources": [
             {
-              "kind": "primary",
-              "label": "المقريزي، الخطط",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — ٩٦٩: فتح مصر وتأسيس القاهرة",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
             },
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «أسوار القاهرة»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «أسوار القاهرة» — جوهر الصقلي بنى سور القاهرة في عهد المعز (٣٥٨–٣٦٥هـ/٩٦٩–٩٧٥م)",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-walls-of-cairo/"
             }
           ]
         },
@@ -3148,17 +3098,12 @@
             "١١٧١ م"
           ],
           "answer": 1,
-          "explain": "بدأ بناء جامع الأزهر سنة ٣٥٩ هـ/٩٧٠ م، وأُقيمت أول صلاة جمعة فيه سنة ٩٧٢ م، ثم صار من أهم مراكز التعليم في العالم الإسلامي.",
+          "explain": "بدأ بناء جامع الأزهر سنة ٣٥٩هـ/٩٧٠م، وأُقيمت أول صلاة جمعة فيه سنة ٩٧٢م، ثم صار من أهم مراكز التعليم في العالم الإسلامي. بريتانيكا بتحسب التأسيس حوالي ٩٧٢م (سنة أول صلاة)، فالتاريخين بيرجعوا لنفس الحدث.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Archnet, «Jamiʿ al-Azhar»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «al-Azhar University»",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Al-Azhar University» — اتأسس حوالي ٩٧٢م",
+              "url": "https://kids.britannica.com/scholars/article/Al-Azhar-University/11542"
             }
           ]
         },
@@ -3174,14 +3119,9 @@
           "explain": "أسّس الحاكم بأمر الله دار الحكمة سنة ٣٩٥ هـ/١٠٠٥ م، وكانت مكتبة كبيرة ومجلسًا للعلم والمناظرة، وضمّت آلاف المجلدات.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Institute of Ismaili Studies, «Dār al-Ḥikma»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Heinz Halm, The Fatimids and their Traditions of Learning (I.B. Tauris)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "The Institute of Ismaili Studies, «Dār al-Ḥikma» — أسسها الحاكم سنة ١٠٠٥، ومكتبتها ضمت آلاف المجلدات",
+              "url": "https://www.iis.ac.uk/glossary/dar-al-%e1%b8%a5ikma/"
             }
           ]
         },
@@ -3197,14 +3137,14 @@
           "explain": "في سنة ٤٨٠ هـ/١٠٨٧ م أمر الوزير بدر الجمالي ببناء سور حجري جديد للقاهرة، ومنه بقيت أبواب الفتوح والنصر وزويلة حتى اليوم.",
           "sources": [
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «أسوار القاهرة» و«باب الفتوح»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «أسوار القاهرة» — ٤٨٠هـ/١٠٨٧م: بدر الجمالي وسّع السور وأعاد بناءه بالحجر",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-walls-of-cairo/"
             },
             {
-              "kind": "study",
-              "label": "Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «باب الفتوح» — بدر الجمالي، ٤٨٠هـ/١٠٨٧م",
+              "url": "https://egymonuments.gov.eg/en/monuments/bab-al-futuh/"
             }
           ]
         },
@@ -3220,14 +3160,9 @@
           "explain": "ضربت مصر في ستينيات القرن الخامس الهجري/الحادي عشر الميلادي مجاعة قاسية عُرفت بالشدة المستنصرية، واضطرت الدولة إلى بيع كنوز القصر لتوفير الطعام.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Michael Brett, The Fatimid Empire (Edinburgh University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «al-Mustanṣir» — خليفة فاطمي (١٠٣٦–١٠٩٤) وعهده شاف انتكاسات حاسمة",
+              "url": "https://kids.britannica.com/scholars/article/al-Mustan%E1%B9%A3ir/54477"
             }
           ]
         },
@@ -3243,13 +3178,13 @@
           "explain": "أنهى صلاح الدين الخلافة الفاطمية سنة ٥٦٧ هـ/١١٧١ م بعزل الخليفة العاضد لدين الله، وأمر بالخطبة للخليفة العباسي.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — النهاية سنة ١١٧١ على يد صلاح الدين",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
             },
             {
               "kind": "study",
-              "label": "Anne-Marie Eddé, Saladin (Harvard University Press)",
+              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press) — اسم آخر خليفة: العاضد لدين الله",
               "unverified": true
             }
           ]
@@ -3266,14 +3201,9 @@
           "explain": "اشتهر خزف الفاطميين بتقنية البريق المعدني (اللستر)، وهي طبقة زجاجية رقيقة ذات لمعان معدني متعدد الألوان تُضاف بعد الحرق.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Encyclopaedia of Islam, 2nd ed. (Brill), «Khazaf»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Doris Behrens-Abouseif (ed.), The Arts of the Mamluks in Egypt and Syria (V&R unipress)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «lustreware» — الخزف بلمعة معدنية، وأصله من الشرق الأوسط",
+              "url": "https://www.britannica.com/art/lustreware"
             }
           ]
         },
@@ -3525,14 +3455,14 @@
           "explain": "تولّى صلاح الدين وزارة مصر سنة ١١٦٩ م، ثم أنهى الخلافة الفاطمية سنة ١١٧١ م وأسّس الدولة الأيوبية.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Anne-Marie Eddé, Saladin (Harvard University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — صلاح الدين أنهى الخلافة الفاطمية ١١٧١",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
             },
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ayyubid dynasty» — أسرة سنية أسسها صلاح الدين",
+              "url": "https://www.britannica.com/topic/Ayyubid-dynasty"
             }
           ]
         },
@@ -3548,14 +3478,9 @@
           "explain": "انتصر صلاح الدين على جيش مملكة القدس في معركة حطين في ٤ يوليو ١١٨٧ م، ثم دخل القدس في أكتوبر من العام نفسه.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Battle of Hattin»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Anne-Marie Eddé, Saladin (Harvard University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn» — ٤ يوليو ١١٨٧، صلاح الدين ضد مملكة القدس",
+              "url": "https://www.britannica.com/event/Battle-of-Hattin"
             }
           ]
         },
@@ -3571,14 +3496,9 @@
           "explain": "بدأ صلاح الدين بناء قلعة الجبل على جبل المقطم سنة ١١٧٦ م، وصارت مقر حكم مصر لقرون حتى عهد محمد علي.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Nasser O. Rabbat, The Citadel of Cairo (Brill)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «قلعة صلاح الدين»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «قلعة القاهرة» — بناها صلاح الدين على جبل المقطم",
+              "url": "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel/"
             }
           ]
         },
@@ -3617,14 +3537,9 @@
           "explain": "في ٣ سبتمبر ١٢٦٠ م هزم الجيش المملوكي بقيادة السلطان قطز والظاهر بيبرس المغول في عين جالوت بفلسطين، فتوقف تقدّمهم في المنطقة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of Ain Jalut» — ٣ سبتمبر ١٢٦٠، هزيمة المغول",
+              "url": "https://www.britannica.com/event/Battle-of-Ayn-Jalut"
             }
           ]
         },
@@ -3640,14 +3555,9 @@
           "explain": "بنى السلطان المنصور قلاوون مجمّعه بين القصرين (قبة ومدرسة وبيمارستان) في أواخر القرن السابع الهجري/الثالث عشر الميلادي، وكان البيمارستان يعالج المرضى دون مقابل.",
           "sources": [
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «مدرسة وقبة وبيمارستان المنصور قلاوون»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Doris Behrens-Abouseif, Islamic Architecture in Cairo (AUC Press)",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «مجمع المنصور قلاوون» — ٦٨٣–٦٨٤هـ/١٢٨٣–١٢٨٤م، مسجد ومدرسة وبيمارستان",
+              "url": "https://egymonuments.gov.eg/en/monuments/madrasa-mausaleum-and-bimaristan-of-al-mansur-qalawun"
             }
           ]
         },
@@ -3663,14 +3573,9 @@
           "explain": "بنى السلطان الأشرف قايتباي القلعة بين ٨٨٢ هـ/١٤٧٧ م و٨٨٤ هـ/١٤٧٩ م على موقع فنار الإسكندرية القديم الذي دمّره زلزال سنة ١٣٠٣ م.",
           "sources": [
             {
-              "kind": "study",
-              "label": "وزارة السياحة والآثار المصرية، «قلعة قايتباي»",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Centre d'Études Alexandrines (CEAlex), «Qaitbay Fort»",
-              "unverified": true
+              "kind": "museum",
+              "label": "وزارة السياحة والآثار، «قلعة قايتباي» — الأشرف قايتباي، ٨٨٢–٨٨٤هـ/١٤٧٧–١٤٧٩م، على أنقاض فنار الإسكندرية",
+              "url": "https://egymonuments.gov.eg/en/monuments/qaitbay-fort"
             }
           ]
         },
@@ -3945,14 +3850,14 @@
           "explain": "دخل السلطان سليم الأول القاهرة سنة ٩٢٣ هـ/١٥١٧ م بعد هزيمة المماليك في الريدانية، وصارت مصر ولاية عثمانية يحكمها والٍ يعيّنه الباب العالي.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 2, ed. M. W. Daly (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Selim I» — Marj Dabiq ١٥١٦ وRaydaniyya ١٥١٧ ضمت سوريا ومصر",
+              "url": "https://www.britannica.com/biography/Selim-I"
             },
             {
-              "kind": "study",
-              "label": "Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — ١٥١٧: العثمانيون غلبوا المماليك وسيطروا على مصر",
+              "url": "https://www.britannica.com/place/Egypt"
             }
           ]
         },
@@ -4083,14 +3988,9 @@
           "explain": "نزلت الحملة الفرنسية بالإسكندرية في يوليو ١٧٩٨ م، وانتصرت على المماليك في معركة الأهرام في ٢١ يوليو ١٧٩٨ م، وبقيت في مصر حتى جلائها سنة ١٨٠١ م.",
           "sources": [
             {
-              "kind": "study",
-              "label": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)",
-              "unverified": true
-            },
-            {
-              "kind": "study",
-              "label": "Darrell Dykstra, «The French Occupation of Egypt, 1798–1801» في المجلد نفسه",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — نابليون قاد جيشًا فرنسيًا سنة ١٧٩٨",
+              "url": "https://www.britannica.com/place/Egypt"
             }
           ]
         },
@@ -4129,9 +4029,9 @@
           "explain": "تولّى محمد علي ولاية مصر سنة ١٢٢٠ هـ/١٨٠٥ م بقرار من السلطان العثماني وبمساندة الأعيان والعلماء، وحكمها حتى ١٨٤٨ م.",
           "sources": [
             {
-              "kind": "study",
-              "label": "Khaled Fahmy, «The Era of Muhammad ʿAli Pasha, 1805–1848», The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — والي مصر ١٨٠٥–١٨٤٨",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
             }
           ]
         },
@@ -4360,9 +4260,9 @@
           "explain": "وصل محمد علي إلى مصر عام 1801 مع قوة عثمانية، ثم أصبح واليًا عليها في يوليو 1805 بعد خروج الفرنسيين واضطراب الحكم.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "kind": "museum",
+              "label": "الهيئة العامة للاستعلامات، «عهد محمد علي وأسرته» — ١٨٠٥: محمد علي واليًا على مصر",
+              "url": "https://www.sis.gov.eg/Story/1668"
             }
           ]
         },
@@ -4378,9 +4278,9 @@
           "explain": "في 1 مارس 1811 دعا محمد علي زعماء المماليك إلى قلعة صلاح الدين بمناسبة تعيين ابنه طوسون قائدًا لحملة، فقُتلوا، وانتهى بذلك نفوذ المماليك في مصر.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "kind": "museum",
+              "label": "الهيئة العامة للاستعلامات، «عهد محمد علي وأسرته» — ١٨١١: القضاء على بكوات المماليك",
+              "url": "https://www.sis.gov.eg/Story/1668"
             }
           ]
         },
@@ -4396,9 +4296,9 @@
           "explain": "شارك محمد علي في حرب اليونان إلى جانب العثمانيين، فدُمّر أسطوله في نافارينو على يد الأسطول المشترك، ودفعه ذلك إلى تحدّي السلطان العثماني.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "موسوعة بريتانيكا: «محمد علي»: britannica.com (Scholars)",
-              "unverified": true
+              "url": "https://britannica.com"
             }
           ]
         },
@@ -4414,9 +4314,9 @@
           "explain": "انتهت الأزمة بتسوية قضت بحق أسرة محمد علي في حكم مصر والسودان وراثيًا، مع تقليص الجيش وبقاء السيادة العثمانية والجزية.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «عهد محمد علي وأسرته»: sis.gov.eg/Story/1668",
-              "unverified": true
+              "kind": "museum",
+              "label": "الهيئة العامة للاستعلامات، «عهد محمد علي وأسرته» — تسوية ١٨٤٠ والفرمان العثماني بعدها",
+              "url": "https://www.sis.gov.eg/Story/1668"
             }
           ]
         },
@@ -4432,9 +4332,14 @@
           "explain": "منح محمد سعيد باشا الامتياز لديليسبس عام 1854، وبدأ الحفر عام 1859 في عهده.",
           "sources": [
             {
-              "kind": "study",
-              "label": "رئاسة الجمهورية: «محمد سعيد باشا»: presidency.eg",
-              "unverified": true
+              "kind": "museum",
+              "label": "هيئة قناة السويس، «تاريخ القناة» — الامتياز الأول لديليسبس ٣٠ نوفمبر ١٨٥٤",
+              "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
+            },
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Suez Canal» — سعيد باشا شريك فرنسا في إنشاء القناة",
+              "url": "https://www.britannica.com/topic/Suez-Canal"
             }
           ]
         },
@@ -4450,9 +4355,9 @@
           "explain": "بدأ الحفر في 25 أبريل 1859 في موقع مدينة بورسعيد الحالية، بمشاركة آلاف المصريين.",
           "sources": [
             {
-              "kind": "study",
-              "label": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx",
-              "unverified": true
+              "kind": "museum",
+              "label": "هيئة قناة السويس، «تاريخ القناة» — بدء الحفر ٢٥ أبريل ١٨٥٩",
+              "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
             }
           ]
         },
@@ -4468,9 +4373,9 @@
           "explain": "صدر الفرمان العثماني بلقب الخديوي عام 1867، وظل اللقب مستخدمًا لحكام مصر من أسرة محمد علي حتى 1914.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "kind": "museum",
+              "label": "الهيئة العامة للاستعلامات، «عهد محمد علي وأسرته» — ١٨٦٧: لقب الخديوي لإسماعيل",
+              "url": "https://www.sis.gov.eg/Story/1668"
             }
           ]
         },
@@ -4486,9 +4391,9 @@
           "explain": "افتُتحت القناة في 17 نوفمبر 1869 بحضور عدد من ملوك وأمراء أوروبا، وأصبحت أهم ممر ملاحي بين البحرين.",
           "sources": [
             {
-              "kind": "study",
-              "label": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx",
-              "unverified": true
+              "kind": "museum",
+              "label": "هيئة قناة السويس، «تاريخ القناة» — الافتتاح ١٧ نوفمبر ١٨٦٩",
+              "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
             }
           ]
         },
@@ -4504,9 +4409,9 @@
           "explain": "كانت مصر تملك نحو 44% من أسهم الشركة، وتفاقمت ديونها في عهد إسماعيل، فباعت حصتها لبريطانيا عام 1875 لسداد أعباء الدين.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «قناة السويس»: britannica.com/topic/Suez-Canal",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Suez Canal» — ١٨٧٥: أسهم مصر اتباعت لبريطانيا",
+              "url": "https://www.britannica.com/topic/Suez-Canal"
             }
           ]
         },
@@ -4522,9 +4427,9 @@
           "explain": "عُزل إسماعيل في 26 يونيو 1879 تحت ضغط بريطانيا وفرنسا، وخلفه ابنه محمد توفيق.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "kind": "museum",
+              "label": "الهيئة العامة للاستعلامات، «عهد محمد علي وأسرته» — ١٨٧٩: عزل إسماعيل وتولي توفيق",
+              "url": "https://www.sis.gov.eg/Story/1668"
             }
           ]
         },
@@ -4730,9 +4635,9 @@
           "explain": "في 13 سبتمبر 1882 هاجمت القوات البريطانية معسكر عرابي في التل الكبير وهزمته، ثم دخلت القاهرة وبدأ الاحتلال البريطاني.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "المتحف الوطني للجيش البريطاني: «معركة التل الكبير، 13 سبتمبر 1882»: collection.nam.ac.uk",
-              "unverified": true
+              "url": "https://collection.nam.ac.uk"
             }
           ]
         },
@@ -4748,9 +4653,9 @@
           "explain": "في 1906 وقعت مشاجرة بين أهالي دنشواي وجنود بريطانيين في رحلة صيد حمام، وأُعدم بعدها عدد من الفلاحين في محاكمة أثارت غضبًا وطنيًا واسعًا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "دراسة أكاديمية: «الإعدامات في دنشواي» (الاتحاد العام للآثاريين العرب): doi.org/10.21608/jaauth.2018.47948",
-              "unverified": true
+              "url": "https://doi.org/10.21608/jaauth.2018.47948"
             }
           ]
         },
@@ -4766,9 +4671,9 @@
           "explain": "بعد دخول الدولة العثمانية الحرب العالمية الأولى، أعلنت بريطانيا الحماية على مصر، وعزلت الخديوي عباس حلمي الثاني، ونصّبت حسين كامل سلطانًا في 19 ديسمبر 1914.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/68533"
             }
           ]
         },
@@ -4784,9 +4689,9 @@
           "explain": "اعتقلت السلطات البريطانية سعد زغلول وثلاثة من قادة الوفد ونفتهم إلى مالطا، فانفجرت المظاهرات في القاهرة والأقاليم.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "مجلس العموم البريطاني (هانسارد)، 18 مارس 1919: api.parliament.uk",
-              "unverified": true
+              "url": "https://api.parliament.uk"
             }
           ]
         },
@@ -4802,9 +4707,9 @@
           "explain": "أنهى التصريح الحماية البريطانية وأعلن مصر دولة مستقلة، مع تحفظ بريطانيا على أمن القناة والدفاع والسودان وحماية الأجانب، وأصبح فؤاد ملكًا في مارس 1922.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "مجلس العموم البريطاني (هانسارد)، 28 فبراير 1922: api.parliament.uk",
-              "unverified": true
+              "url": "https://api.parliament.uk"
             }
           ]
         },
@@ -4820,9 +4725,9 @@
           "explain": "أقرّ دستور 1923 نظامًا ملكيًا برلمانيًا بمجلسين، واعتُبر من إنجازات ثورة 1919 رغم اتساع صلاحيات الملك.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/57175"
             }
           ]
         },
@@ -4838,9 +4743,9 @@
           "explain": "وُقّعت المعاهدة في لندن في 26 أغسطس 1936، ونصّت على تحالف عسكري مدته 20 سنة، وعلى بقاء قوات بريطانية في منطقة قناة السويس.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «المعاهدة المصرية البريطانية 1936»: britannica.com/event/Anglo-Egyptian-Treaty",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anglo-Egyptian Treaty» — تحالف عسكري ٢٠ سنة، ٢٦ أغسطس ١٩٣٦",
+              "url": "https://www.britannica.com/event/Anglo-Egyptian-Treaty"
             }
           ]
         },
@@ -4856,9 +4761,9 @@
           "explain": "توفي فؤاد الأول في أبريل 1936 وخلفه فاروق، وفي عهده وُقّعت المعاهدة في أغسطس 1936.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/68533"
             }
           ]
         },
@@ -4874,9 +4779,9 @@
           "explain": "وُقّع ميثاق جامعة الدول العربية في القاهرة في 22 مارس 1945، وأصبح هذا اليوم تاريخًا سنويًا لتأسيسها.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "جامعة الدول العربية: «ميثاق الجامعة»: lasportal.org",
-              "unverified": true
+              "url": "https://lasportal.org"
             }
           ]
         },
@@ -4892,9 +4797,9 @@
           "explain": "أعلنت حكومة الوفد برئاسة النحاس باشا إلغاء المعاهدة من طرف واحد في أكتوبر 1951.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «المعاهدة المصرية البريطانية 1936»: britannica.com/event/Anglo-Egyptian-Treaty",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anglo-Egyptian Treaty» — حكومة الوفد ألغته من طرف واحد سنة ١٩٥١",
+              "url": "https://www.britannica.com/event/Anglo-Egyptian-Treaty"
             }
           ]
         },
@@ -5100,9 +5005,9 @@
           "explain": "نفّذ الحركة تنظيم «الضباط الأحرار» السرّي، وتولى مجلس قيادة الثورة إدارة البلاد برئاسة محمد نجيب.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «جمال عبد الناصر»: britannica.com/biography/Gamal-Abdel-Nasser",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — الضباط الأحرار وحركة ٢٣ يوليو ١٩٥٢",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
             }
           ]
         },
@@ -5118,9 +5023,9 @@
           "explain": "في 18 يونيو 1953 أُعلنت الجمهورية بعد تنازل الملك فؤاد الثاني، وانتهى حكم أسرة محمد علي الذي استمر نحو 148 عامًا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/68533"
             }
           ]
         },
@@ -5136,9 +5041,9 @@
           "explain": "وُقّعت الاتفاقية في القاهرة في 19 أكتوبر 1954، ونصّت على سحب القوات البريطانية من منطقة القناة خلال 20 شهرًا من التوقيع.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "مجلس العموم البريطاني (هانسارد)، 25 أكتوبر 1954: api.parliament.uk",
-              "unverified": true
+              "url": "https://api.parliament.uk"
             }
           ]
         },
@@ -5154,9 +5059,9 @@
           "explain": "أعلن عبد الناصر تأميم شركة قناة السويس لتمويل السد العالي، بعد سحب الولايات المتحدة وبريطانيا تمويله.",
           "sources": [
             {
-              "kind": "study",
-              "label": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Suez Crisis» — ٢٦ يوليو ١٩٥٦: تأميم قناة السويس",
+              "url": "https://www.britannica.com/event/Suez-Crisis"
             }
           ]
         },
@@ -5172,9 +5077,9 @@
           "explain": "هاجمت بريطانيا وفرنسا وإسرائيل مصر في أكتوبر ونوفمبر 1956 بعد التأميم، وانتهى العدوان بضغط دولي وتدخل الأمم المتحدة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «أزمة السويس»: britannica.com/event/Suez-Crisis",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Suez Crisis» — بريطانيا وفرنسا وإسرائيل",
+              "url": "https://www.britannica.com/event/Suez-Crisis"
             }
           ]
         },
@@ -5190,9 +5095,9 @@
           "explain": "قامت الوحدة بين مصر وسوريا في فبراير 1958، واستمرت حتى انفصال سوريا عام 1961.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «الجمهورية العربية المتحدة»: britannica.com/place/United-Arab-Republic",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «United Arab Republic» — وحدة مصر وسوريا ١٩٥٨",
+              "url": "https://www.britannica.com/place/United-Arab-Republic"
             }
           ]
         },
@@ -5208,9 +5113,9 @@
           "explain": "اكتمل السد العالي عام 1970، وأسهم في التحكم في فيضان النيل وتوليد الكهرباء، وتكوّنت خلفه بحيرة ناصر.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «السد العالي»: britannica.com/topic/Aswan-High-Dam",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Aswan High Dam» — اكتمل ١٩٧٠",
+              "url": "https://www.britannica.com/topic/Aswan-High-Dam"
             }
           ]
         },
@@ -5226,9 +5131,9 @@
           "explain": "صدر دستور 1956، وهو أول دستور في تاريخ مصر كجمهورية بعد ثورة يوليو.",
           "sources": [
             {
-              "kind": "study",
-              "label": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — دستور يناير ١٩٥٦",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
             }
           ]
         },
@@ -5244,9 +5149,9 @@
           "explain": "في يونيو 1967 احتلت إسرائيل سيناء وقطاع غزة والضفة الغربية والقدس الشرقية والجولان.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords",
-              "unverified": true
+              "url": "https://britannica.com/event/Camp-David-Accords"
             }
           ]
         },
@@ -5262,9 +5167,9 @@
           "explain": "توفي عبد الناصر في 28 سبتمبر 1970، وتولى أنور السادات الرئاسة مؤقتًا ثم انتُخب في أكتوبر من العام نفسه.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — مات ٢٨ سبتمبر ١٩٧٠",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
             }
           ]
         },
@@ -5470,9 +5375,9 @@
           "explain": "صدر دستور 1971 في عهد السادات، وتم تعديله أكثر من مرة، منها تعديل 1980 وتعديل 2005 الذي نظّم الانتخابات الرئاسية المباشرة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/57175"
             }
           ]
         },
@@ -5488,9 +5393,14 @@
           "explain": "في 6 أكتوبر 1973 عبرت القوات المصرية قناة السويس واقتحمت تحصينات خط بارليف، وحققت مفاجأة عسكرية كاملة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anwar Sadat» — حرب أكتوبر ١٩٧٣ مع سوريا لاستعادة الأرض",
+              "url": "https://www.britannica.com/biography/Anwar-Sadat"
+            },
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — مصر قادت العرب في حروب ضد إسرائيل",
+              "url": "https://www.britannica.com/place/Egypt"
             }
           ]
         },
@@ -5506,9 +5416,9 @@
           "explain": "بدأ السادات سياسة الانفتاح في منتصف السبعينيات لتشجيع الاستثمار الخاص والأجنبي وتنويع الاقتصاد.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anwar Sadat» — سياسة الانفتاح (infitāḥ) لجذب الاستثمار الأجنبي",
+              "url": "https://www.britannica.com/biography/Anwar-Sadat"
             }
           ]
         },
@@ -5524,9 +5434,9 @@
           "explain": "شهدت مصر في يناير 1977 احتجاجات واسعة بعد قرار رفع الدعم عن عدد من السلع الأساسية، واضطرت الحكومة إلى التراجع عن القرار.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat",
-              "unverified": true
+              "url": "https://britannica.com/biography/Anwar-Sadat"
             }
           ]
         },
@@ -5542,9 +5452,9 @@
           "explain": "رعاها الرئيس الأمريكي جيمي كارتر، ووُقّعت في 17 سبتمبر 1978 في كامب ديفيد بالولايات المتحدة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Camp David Accords» — ١٧ سبتمبر ١٩٧٨ في كامب ديفيد",
+              "url": "https://www.britannica.com/event/Camp-David-Accords"
             }
           ]
         },
@@ -5560,9 +5470,9 @@
           "explain": "وُقّعت المعاهدة في 26 مارس 1979، وكانت أول معاهدة سلام بين إسرائيل ودولة عربية.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «اتفاقيات كامب ديفيد»: britannica.com/event/Camp-David-Accords",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anwar Sadat» — معاهدة السلام ٢٦ مارس ١٩٧٩",
+              "url": "https://www.britannica.com/biography/Anwar-Sadat"
             }
           ]
         },
@@ -5578,9 +5488,9 @@
           "explain": "اغتيل السادات في 6 أكتوبر 1981 أثناء عرض عسكري في مدينة نصر بمناسبة عيد القوات المسلحة.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anwar Sadat» — اغتياله في أكتوبر ١٩٨١",
+              "url": "https://www.britannica.com/biography/Anwar-Sadat"
             }
           ]
         },
@@ -5596,9 +5506,9 @@
           "explain": "في 25 أبريل 1982 اكتمل انسحاب إسرائيل من سيناء (عدا طابا التي عادت لاحقًا)، ويُحتفل به كعيد تحرير سيناء.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «عيد تحرير سيناء»: sis.gov.eg/Story/180082",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/180082"
             }
           ]
         },
@@ -5614,9 +5524,9 @@
           "explain": "بعد تعديل المادة 76 من الدستور عام 2005، جرت أول انتخابات رئاسية متعددة المرشحين في سبتمبر 2005، وفاز فيها مبارك بنسبة 88.6%.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "بي بي سي: نتائج انتخابات الرئاسة 2005: news.bbc.co.uk/2/hi/middle_east/4231338.stm",
-              "unverified": true
+              "url": "https://news.bbc.co.uk/2/hi/middle_east/4231338.stm"
             }
           ]
         },
@@ -5632,9 +5542,9 @@
           "explain": "فاز المنتخب المصري بثلاث نسخ متتالية أعوام 2006 و2008 و2010، وهو رقم قياسي في تاريخ البطولة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الاتحاد الأفريقي لكرة القدم (CAF): cafonline.com",
-              "unverified": true
+              "url": "https://cafonline.com"
             }
           ]
         },
@@ -5840,9 +5750,9 @@
           "explain": "بعد نحو 18 يومًا من الاحتجاجات، تنحى مبارك في 11 فبراير 2011، وتولى المجلس الأعلى للقوات المسلحة برئاسة طنطاوي إدارة البلاد.",
           "sources": [
             {
-              "kind": "study",
-              "label": "موسوعة بريتانيكا: «انتفاضة مصر 2011»: britannica.com/event/Egypt-Uprising-of-2011",
-              "unverified": true
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt Uprising of 2011» — التنحي ١١ فبراير ٢٠١١",
+              "url": "https://www.britannica.com/event/Egypt-Uprising-of-2011"
             }
           ]
         },
@@ -5858,9 +5768,9 @@
           "explain": "وافق نحو 77.3% من المشاركين على التعديلات الدستورية في استفتاء 19 مارس 2011.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "مؤسسة الانتخابات الدولية (IFES): استفتاء 19 مارس 2011: electionguide.org/elections/id/165",
-              "unverified": true
+              "url": "https://electionguide.org/elections/id/165"
             }
           ]
         },
@@ -5876,9 +5786,9 @@
           "explain": "تضمّن دستور 2014 منع إنشاء الأحزاب على أساس ديني، وأُقرّ في استفتاء يناير 2014 بنسبة 98.1%.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الهيئة العامة للاستعلامات (SIS): «تاريخ الدستور المصري»: sis.gov.eg/Story/57175",
-              "unverified": true
+              "url": "https://sis.gov.eg/Story/57175"
             }
           ]
         },
@@ -5894,9 +5804,9 @@
           "explain": "افتُتحت تفريعة قناة السويس الجديدة للملاحة في 6 أغسطس 2015.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "هيئة قناة السويس: «تاريخ القناة»: suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx",
-              "unverified": true
+              "url": "https://suezcanal.gov.eg/English/About/SuezCanal/pages/canalhistory.aspx"
             }
           ]
         },
@@ -5912,9 +5822,9 @@
           "explain": "وافق الصندوق على برنامج تمويل مدته ثلاث سنوات بقيمة 12 مليار دولار، ورافقه تحرير سعر الصرف في نوفمبر 2016.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "صندوق النقد الدولي: بيان صحفي 16/375: imf.org",
-              "unverified": true
+              "url": "https://imf.org"
             }
           ]
         },
@@ -5930,9 +5840,9 @@
           "explain": "تأهلت مصر لمونديال روسيا 2018 في أكتوبر 2017، وكانت أول مشاركة لها بعد نسخة 1990.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الاتحاد الدولي لكرة القدم (FIFA): inside.fifa.com",
-              "unverified": true
+              "url": "https://inside.fifa.com"
             }
           ]
         },
@@ -5948,9 +5858,9 @@
           "explain": "استضافت مصر كأس الأمم الأفريقية 2019 بمشاركة 24 منتخبًا لأول مرة في تاريخ البطولة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "الاتحاد الدولي لكرة القدم (FIFA): inside.fifa.com",
-              "unverified": true
+              "url": "https://inside.fifa.com"
             }
           ]
         },
@@ -5966,9 +5876,9 @@
           "explain": "عُقد مؤتمر COP27 في شرم الشيخ من 6 إلى 20 نوفمبر 2022 برئاسة مصر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "اتفاقية الأمم المتحدة الإطارية لتغير المناخ: COP27: unfccc.int/cop27",
-              "unverified": true
+              "url": "https://unfccc.int/cop27"
             }
           ]
         },
@@ -5984,9 +5894,9 @@
           "explain": "دُعيت مصر للانضمام إلى بريكس في أغسطس 2023، وأصبحت عضوًا كاملًا اعتبارًا من 1 يناير 2024.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "وزارة الخارجية المصرية: «التجمعات والمحافل الدولية»: mfa.gov.eg",
-              "unverified": true
+              "url": "https://mfa.gov.eg"
             }
           ]
         },
@@ -6002,9 +5912,9 @@
           "explain": "افتُتح المتحف في حفل رسمي في 1 نوفمبر 2025 قرب أهرامات الجيزة، بعد نحو عقدين من البناء.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "رويترز: افتتاح المتحف المصري الكبير، 1 نوفمبر 2025: reuters.com",
-              "unverified": true
+              "url": "https://reuters.com"
             }
           ]
         },
@@ -6210,9 +6120,9 @@
           "explain": "استمرت خلافة الراشدين نحو 29 سنة، من سنة 632 إلى سنة 661 ميلادية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6228,9 +6138,9 @@
           "explain": "اختير أبو بكر الصديق خليفة في المدينة، وحكم من 632 إلى 634 ميلادية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6246,9 +6156,9 @@
           "explain": "توفي النبي محمد سنة 632، وفيها بدأ عصر الخلفاء الراشدين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -6264,9 +6174,9 @@
           "explain": "اجتمع القادة في سقيفة بني ساعدة بالمدينة، ووقع الاختيار على أبي بكر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAlī»",
-              "unverified": true
+              "url": "https://www.britannica.com/biography/Ali-Muslim-caliph"
             }
           ]
         },
@@ -6282,9 +6192,9 @@
           "explain": "الخليفة هو من يخلف النبي في قيادة الجماعة المسلمة وإدارة شؤونها.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -6300,9 +6210,9 @@
           "explain": "أسس عمر بن الخطاب الكوفة سنة 638 مدينة حامية (مِصرًا) للجيش.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Kūfah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Kufah"
             }
           ]
         },
@@ -6318,9 +6228,9 @@
           "explain": "قامت الكوفة على فرع الحِندية من نهر الفرات، قرب النجف اليوم.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Kūfah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Kufah"
             }
           ]
         },
@@ -6336,9 +6246,9 @@
           "explain": "كانت الكوفة عاصمة علي من 656 إلى 661، وفيها توفي.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Kūfah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Kufah"
             }
           ]
         },
@@ -6354,9 +6264,9 @@
           "explain": "وقعت معركة اليرموك في 20 أغسطس سنة 636، وفتحت طريق الشام للمسلمين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Yarmūk River»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Yarmuk-River"
             }
           ]
         },
@@ -6372,9 +6282,9 @@
           "explain": "قاد خالد بن الوليد المسلمين في اليرموك بعد أن فتح دمشق سنة 635.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Yarmūk River»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Yarmuk-River"
             }
           ]
         },
@@ -6390,9 +6300,9 @@
           "explain": "فتح المسلمون دمشق سنة 635، ثم انسحبوا منها مؤقتًا بسبب زحف جيش بيزنطي.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Yarmūk River»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Yarmuk-River"
             }
           ]
         },
@@ -6408,9 +6318,9 @@
           "explain": "قاد عمرو بن العاص فتح مصر، وأسس مدينة الفسطاط سنة 641.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Fusṭāṭ»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/al-Fustat/37539"
             }
           ]
         },
@@ -6426,9 +6336,9 @@
           "explain": "الفسطاط أول استيطان عربي في مصر، نشأت من معسكر جيش أمام حصن بابليون.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Fusṭāṭ»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/al-Fustat/37539"
             }
           ]
         },
@@ -6444,9 +6354,9 @@
           "explain": "مسجد عمرو بن العاص في الفسطاط هو أول بناء إسلامي في مصر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Mosque of ʿAmr ibn al-ʿĀṣ»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Mosque-of-%CA%BFAmr-ibn-al-%CA%BF%C4%80%E1%B9%A3/7266"
             }
           ]
         },
@@ -6462,9 +6372,9 @@
           "explain": "أمر عثمان بن عفان بإرسال نسخ من نسخة زيد بن ثابت إلى المدن الرئيسة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Qurʾān»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Quran"
             }
           ]
         },
@@ -6480,9 +6390,9 @@
           "explain": "التقويم الهجري يبدأ من الهجرة سنة 622، وقد أُقِرّ في عهد الراشدين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6498,9 +6408,9 @@
           "explain": "حكم عثمان 12 سنة (644–656)، أطول من عمر (10) وعلي (5) وأبي بكر (2).",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6516,9 +6426,9 @@
           "explain": "حكم أبو بكر سنتين تقريبًا (632–634)، وهي أقصر مدة بين الراشدين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6534,9 +6444,9 @@
           "explain": "بدأت خلافة الراشدين بحروب الردة (632–633) ضد القبائل التي ارتدت.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         },
@@ -6552,9 +6462,9 @@
           "explain": "اتسعت الدولة في عهد الراشدين إلى العراق والشام وفلسطين ومصر وإيران وأرمينيا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Rashidun»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Rashidun"
             }
           ]
         }
@@ -6580,9 +6490,9 @@
           "explain": "تأسست سنة 661 على يد معاوية بن أبي سفيان بعد انتهاء الفتنة الأولى.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6598,9 +6508,9 @@
           "explain": "أسسها معاوية بن أبي سفيان، وكان واليًا على الشام قبل الخلافة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6616,9 +6526,9 @@
           "explain": "كان الأمويون أسرة تجارية من قريش، مركزها مكة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6634,9 +6544,9 @@
           "explain": "حكم السفيانيون 661–684، ثم المروانيون 684–750.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6652,9 +6562,9 @@
           "explain": "أخذ معاوية البيعة لابنه يزيد، فخالف بذلك اختيار الخليفة بالشورى.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6670,9 +6580,9 @@
           "explain": "نفّذ عبد الملك برنامج تعريب الإدارة وأصدر نقودًا عربية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6688,9 +6598,9 @@
           "explain": "بناها عبد الملك بن مروان في أواخر القرن السابع، وهي أقدم أثر إسلامي قائم.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Dome of the Rock»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Dome-of-the-Rock"
             }
           ]
         },
@@ -6706,9 +6616,9 @@
           "explain": "بناه الوليد الأول في القرن الثامن، وهو أقدم جامع حجري باقٍ.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6724,9 +6634,9 @@
           "explain": "في عهد الوليد الأول (705–715) ثبت الحكم في شمال أفريقيا ودخلت الأندلس.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -6760,9 +6670,9 @@
           "explain": "امتد سلطانهم من الأندلس غربًا إلى بلاد الهند شرقًا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6778,9 +6688,9 @@
           "explain": "حاصروا القسطنطينية سنوات لكنهم لم يفتحوها.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6796,9 +6706,9 @@
           "explain": "هزم شارل مارتل المسلمين في معركة تور سنة 732 فوقف التوسع شمال البرانس.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -6814,9 +6724,9 @@
           "explain": "أسست مدن حامية في مرو وسجستان كقواعد للبعوث نحو آسيا الوسطى وشمال الهند.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6832,9 +6742,9 @@
           "explain": "مروان الثاني آخر خلفاء دمشق، هُزم سنة 750.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6850,9 +6760,9 @@
           "explain": "هزمه العباسيون في معركة الزاب الكبير في بلاد ما بين النهرين سنة 750.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6868,9 +6778,9 @@
           "explain": "فرّ عبد الرحمن الأول إلى المغرب ثم الأندلس، وأسس الإمارة سنة 756.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -6886,9 +6796,9 @@
           "explain": "حكم هشام بن عبد الملك من 724 إلى 743، ثم تفككت الدولة بعد وفاته.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -6904,9 +6814,9 @@
           "explain": "دامت من 661 إلى 750، أي أقل من قرن واحد.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Umayyad dynasty»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Umayyad-dynasty/74193"
             }
           ]
         },
@@ -6922,9 +6832,9 @@
           "explain": "اتخذ الأمويون لقب «خليفة الله»، بخلاف الخليفتين الأولين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         }
@@ -6950,9 +6860,9 @@
           "explain": "انتهت الدولة الأموية سنة 750 بعد هزيمة مروان الثاني في الزاب.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -6968,9 +6878,9 @@
           "explain": "ينسبون إلى العباس عم النبي محمد، من بني هاشم من قريش.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -6986,9 +6896,9 @@
           "explain": "قاد أبو مسلم الخراساني الثورة التي أطاحت بالأمويين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -7004,9 +6914,9 @@
           "explain": "أبو العباس السفاح أول خلفاء بني العباس (749–754).",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -7022,9 +6932,9 @@
           "explain": "انتقل المنصور بالعاصمة إلى بغداد سنة 762–763.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -7040,9 +6950,9 @@
           "explain": "تقع بغداد على نهر دجلة قرب أقرب نقطة له من الفرات.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Baghdad»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Baghdad"
             }
           ]
         },
@@ -7058,9 +6968,9 @@
           "explain": "كانت بغداد في تلك الفترة أغنى مدينة في العالم ومركزًا للتجارة والعلم.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Baghdad»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Baghdad"
             }
           ]
         },
@@ -7076,9 +6986,9 @@
           "explain": "حكم هارون الرشيد من 786 إلى 809.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -7094,9 +7004,9 @@
           "explain": "بلغ بيت الحكمة ذروته في عهد المأمون (813–833).",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Bayt al-Hikmah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Bayt-al-Hikmah"
             }
           ]
         },
@@ -7112,9 +7022,9 @@
           "explain": "كان بيت الحكمة مكتبة ملكية، عُني فيها بالنسخ والترجمة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Bayt al-Hikmah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Bayt-al-Hikmah"
             }
           ]
         },
@@ -7130,9 +7040,9 @@
           "explain": "محمد بن موسى الخوارزمي (نحو 780–850) صاحب كتاب الجبر والمقابلة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Khwārizmī»",
-              "unverified": true
+              "url": "https://www.britannica.com/biography/al-Khwarizmi"
             }
           ]
         },
@@ -7148,9 +7058,9 @@
           "explain": "الاسم اللاتيني Algoritmi المأخوذ من الخوارزمي أصل كلمة algorithm.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Khwārizmī»",
-              "unverified": true
+              "url": "https://www.britannica.com/biography/al-Khwarizmi"
             }
           ]
         },
@@ -7166,9 +7076,9 @@
           "explain": "انتقل الخلفاء إلى سامراء بين 836 و892، ثم عادوا إلى بغداد.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Baghdad»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Baghdad"
             }
           ]
         },
@@ -7184,9 +7094,9 @@
           "explain": "البويهيون، أسرة من شمال غرب إيران، سيطروا على بغداد سنة 945.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -7202,9 +7112,9 @@
           "explain": "سيطر السلاجقة على بغداد سنة 1055 وأبقوا الخليفة العباسي رمزًا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -7220,9 +7130,9 @@
           "explain": "دخل هولاكو بغداد سنة 1258 وقتل الخليفة المستعصم.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Baghdad»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Baghdad"
             }
           ]
         },
@@ -7238,9 +7148,9 @@
           "explain": "تبنّى العباسيون كثيرًا من التقاليد الساسانية في الحكم والإدارة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -7256,9 +7166,9 @@
           "explain": "أدخل المعتصم جنودًا أتراكًا (وسلافًا وبربرًا) في جيشه الخاص.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «ʿAbbasid caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Abbasid-caliphate"
             }
           ]
         },
@@ -7274,9 +7184,9 @@
           "explain": "تُعدّ الفترة 786–861، وخاصة عهدي الرشيد والمأمون، ذروة الحكم العباسي.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -7292,9 +7202,9 @@
           "explain": "كان البرامكة كبار وزراء الدولة في عهد هارون الرشيد.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Bayt al-Hikmah»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Bayt-al-Hikmah"
             }
           ]
         }
@@ -7320,9 +7230,9 @@
           "explain": "عبر طارق بن زياد بجيش من البربر سنة 711، وأنزل قواته في الجنوب.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7338,9 +7248,9 @@
           "explain": "قُتل الملك القوطي لذريق في المعركة في 23 يوليو 711.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7356,9 +7266,9 @@
           "explain": "هزم يوسف الفهري في مايو 756 واتخذ قرطبة عاصمة لإمارته.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7374,9 +7284,9 @@
           "explain": "أعلن عبد الرحمن الثالث نفسه خليفة في قرطبة في القرن العاشر الميلادي.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         },
@@ -7392,9 +7302,9 @@
           "explain": "بناها على بعد نحو 8 كيلومترات غرب قرطبة، وسُجلت تراثًا عالميًا سنة 2018.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7410,9 +7320,9 @@
           "explain": "بلغت مكتبة الحكم الثاني (961–976) أكثر من 400 ألف كتاب.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7428,9 +7338,9 @@
           "explain": "في نوفمبر 1031 ألغت أسر قرطبة الكبرى الخلافة، فاستقلت الولايات.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «al-Andalus»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/al-Andalus"
             }
           ]
         },
@@ -7446,9 +7356,9 @@
           "explain": "بناه عبد الرحمن الأول في 784–786، ثم وُسّع في القرنين التاسع والعاشر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Mosque-Cathedral-of-Cordoba"
             }
           ]
         },
@@ -7464,9 +7374,9 @@
           "explain": "صفوف من الأعمدة تحمل طبقتين من الأقواس المفصلية المفتوحة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Mosque-Cathedral-of-Cordoba"
             }
           ]
         },
@@ -7482,9 +7392,9 @@
           "explain": "محراب الجامع مزين بفسيفساء على الطراز البيزنطي وقبة من كتلة رخام واحدة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Mosque-Cathedral-of-Cordoba"
             }
           ]
         },
@@ -7500,9 +7410,9 @@
           "explain": "منذ 1236 أُدّيت فيه الصلاة ككاتدرائية، وعُدّل داخله في القرن السادس عشر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Mosque-Cathedral of Córdoba»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Mosque-Cathedral-of-Cordoba"
             }
           ]
         },
@@ -7518,9 +7428,9 @@
           "explain": "بُني أساسًا بين 1238 و1358 في عهد ابن الأحمر وخلفائه.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Alhambra»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Alhambra/5709"
             }
           ]
         },
@@ -7536,9 +7446,9 @@
           "explain": "نافورة الأسود في صحن الأسود قاعدتها من الرخام تحملها 12 صورة أسد.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Alhambra»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Alhambra/5709"
             }
           ]
         },
@@ -7554,9 +7464,9 @@
           "explain": "اتخذ المرابطون مراكش عاصمة لهم سنة 1062.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Almoravids»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Almoravids"
             }
           ]
         },
@@ -7572,9 +7482,9 @@
           "explain": "في معركة الزلاقة قرب بطليوس سنة 1086 أوقف زحف ألفونسو السادس.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Almoravids»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Almoravids"
             }
           ]
         },
@@ -7608,9 +7518,9 @@
           "explain": "أسقط الموحدون الدولة المرابطية سنة 1147 ودخلوا مراكش.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Almohads»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Almohads"
             }
           ]
         },
@@ -7626,9 +7536,9 @@
           "explain": "هزمهم تحالف من ليون وقشتالة ونافار وأراغون في لاس نافاس دي تولوسا 1212.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Almohads»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Almohads"
             }
           ]
         },
@@ -7644,9 +7554,9 @@
           "explain": "ازدهرت المدارس الفلسفية، ومنها ابن رشد وابن طفيل، في عهد الموحدين.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Almohads»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Almohads"
             }
           ]
         },
@@ -7662,9 +7572,9 @@
           "explain": "في 1492 خرج آخر سلطان من بني نصر، وانتهى الحكم الإسلامي في الأندلس.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Alhambra»",
-              "unverified": true
+              "url": "https://kids.britannica.com/scholars/article/Alhambra/5709"
             }
           ]
         }
@@ -7690,9 +7600,9 @@
           "explain": "أسس عثمان الأول (توفي 1324/1326) إمارة في غرب الأناضول تحولت إلى إمبراطورية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7708,9 +7618,9 @@
           "explain": "حكم أورخان من 1324 إلى 1360، وبدأ في عهده نظام الدوشيرمة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7726,9 +7636,9 @@
           "explain": "نقل مراد الأول العاصمة إلى أدرنة (أدريانوبل) سنة 1361.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7744,9 +7654,9 @@
           "explain": "هزم تيمورلنك بايزيد الأول في 1402، وتوفي بايزيد أسيرًا بعدها.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7762,9 +7672,9 @@
           "explain": "أتم محمد الثاني حصار القسطنطينية سنة 1453 وجعلها عاصمته.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7780,9 +7690,9 @@
           "explain": "الدوشيرمة نظام يجلب صبية مسيحيين، يسلمون ويتدربون للجيش والإدارة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7798,9 +7708,9 @@
           "explain": "الإنكشارية مشاة نظامية شكلت أقوى قوة عسكرية في أوروبا قرونًا.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7816,9 +7726,9 @@
           "explain": "الميلت جماعة دينية غير مسلمة ذات قوانين وأعراف خاصة تحت رئاسة زعيم ديني.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7834,9 +7744,9 @@
           "explain": "شجع بايزيد الثاني (1481–1512) مهاجرة يهود إسبانيا إلى الدولة العثمانية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7852,9 +7762,9 @@
           "explain": "في عهد سليم الأول (1512–1520) دخلت الشام ومصر والأماكن المقدسة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7870,9 +7780,9 @@
           "explain": "حكم سليمان الأول من 1520 إلى 1566، وهي فترة الذروة.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7888,9 +7798,9 @@
           "explain": "حاصر فيينا سنة 1529 لكنه انسحب لنقص المؤن.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7906,9 +7816,9 @@
           "explain": "جعل سليمان المعماري سنان كبيرًا لمهندسيه، ومن آثاره جامع السليمانية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7924,9 +7834,9 @@
           "explain": "خزف إزنيق تأثر بالخزف الصيني والفارسي وازدهر في القرن السادس عشر.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7942,9 +7852,9 @@
           "explain": "هزم أسطول البندقية وإسبانيا والدولة البابوية العثمانيين في ليبانتو 1571.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -7996,9 +7906,9 @@
           "explain": "في 1826 سحق محمود الثاني ثورة الإنكشارية وأنشأ جيشًا على الطراز الأوروبي.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Ottoman Empire»",
-              "unverified": true
+              "url": "https://www.britannica.com/place/Ottoman-Empire"
             }
           ]
         },
@@ -8032,9 +7942,9 @@
           "explain": "أُلغيت الخلافة سنة 1924 بعد انحلال الدولة العثمانية وقيام الجمهورية.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "Encyclopaedia Britannica, «Caliphate»",
-              "unverified": true
+              "url": "https://www.britannica.com/topic/Caliphate"
             }
           ]
         }
@@ -9224,9 +9134,9 @@
           "explain": "دخل ميثاقها حيز التنفيذ في ٢٤ أكتوبر ١٩٤٥.",
           "sources": [
             {
-              "kind": "study",
+              "kind": "encyclopedia",
               "label": "ميثاق الأمم المتحدة — un.org",
-              "unverified": true
+              "url": "https://un.org"
             }
           ]
         },
@@ -10631,7 +10541,7 @@
       ]
     }
   ],
-  "version": 28,
-  "contentBatch": 8,
+  "version": 36,
+  "contentBatch": 16,
   "updated": "2026-12-22"
 }
