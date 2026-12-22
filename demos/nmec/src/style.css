@@ -913,3 +913,9 @@ body { background: #160f29; }
 .mwq-hero img { border-radius: 18px; }
 .mwq-stat--gold .mwq-coins { justify-content: center; }
 .mwq-footer { margin-top: 22px; }
+
+/* الخلفية تتغطى على الشاشات الطويلة (مكانش فيه لون تحت المحتوى القصير) */
+html { background: #1c2452; }
+body { background: #1c2452; min-height: 100vh; }
+#root { min-height: 100vh; }
+.file-card { min-height: 100vh; }
