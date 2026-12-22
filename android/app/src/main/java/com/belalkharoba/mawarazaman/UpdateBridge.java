@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
@@ -41,10 +40,9 @@ public class UpdateBridge {
         try {
             android.content.pm.PackageInfo info = activity.getPackageManager()
                     .getPackageInfo(activity.getPackageName(), 0);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                return (int) info.longVersionCode;
-            }
-            return info.versionCode;
+            @SuppressWarnings("deprecation")
+            int code = info.versionCode;
+            return code;
         } catch (Exception error) {
             return 0;
         }
