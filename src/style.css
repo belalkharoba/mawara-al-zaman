@@ -736,3 +736,6 @@ body { background: var(--ds-page); }
     color: #9b8b6f;
 }
 
+
+/* خلفية الصفحة كلها غامقة (كانت بتفضل بيضاء تحت الكارت) */
+html, body { background-color: #100d09; }
