@@ -271,7 +271,7 @@ body { background: var(--ds-page); }
 .mwq-hearttimer { font-size: 10px; line-height: 1.2; color: #9b8b6f; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .mwq-progressrow { display: flex; align-items: center; gap: 10px; }
-.mwq-qcount { font-size: 13px; color: #9b8b6f; min-width: 44px; }
+.mwq-qcount { font-size: 14px; color: #c8b795; min-width: 84px; white-space: nowrap; }
 .mwq-dots { display: flex; flex: 1; gap: 5px; }
 .mwq-dot { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); }
 .mwq-dot--done { background: var(--accent, #d9a94b); opacity: 0.75; }

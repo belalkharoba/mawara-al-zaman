@@ -237,7 +237,7 @@ export function App() {
                 <p className="mwq-lead">{ar(STAGES.length)} مراحل و{ar(totalQuestions)} سؤال عن متحف الحضارة: حكايته، ومبناه، والموكب الذهبي، وقاعة المومياوات الملكية. محاولتين لكل سؤال، ٥ قلوب، و٢٠ ثانية — وكل إجابة صح بتجيب نقاط وذهب.</p>
                 <div className="mwq-stats">
                     <div className="mwq-stat"><span className="mwq-stat-value">{ar(totalPoints)}</span><span className="mwq-stat-label">إجمالي نقاطك</span></div>
-                    <div className="mwq-stat"><span className="mwq-stat-value">{ar(clearedCount)} / {ar(STAGES.length)}</span><span className="mwq-stat-label">مراحل خلصتها</span></div>
+                    <div className="mwq-stat"><span className="mwq-stat-value">{ar(clearedCount)} من {ar(STAGES.length)}</span><span className="mwq-stat-label">مراحل خلصتها</span></div>
                     <div className="mwq-stat mwq-stat--gold">{coins(true)}<span className="mwq-stat-label">ذهبك</span></div>
                 </div>
                 <button type="button" className="mwq-cta" onClick={() => openIntro(continueIndex)}>
@@ -308,7 +308,7 @@ export function App() {
                     <span className="mwq-score">{ar(points)} نقطة</span>
                 </div>
                 <div className="mwq-progressrow">
-                    <span className="mwq-qcount">{ar(qIndex + 1)} / {ar(questions.length)}</span>
+                    <span className="mwq-qcount">السؤال {ar(qIndex + 1)} من {ar(questions.length)}</span>
                     <span className="mwq-dots" aria-hidden="true">
                         {questions.map((_, index) => <span key={index} className={index < qIndex ? 'mwq-dot mwq-dot--done' : index === qIndex ? 'mwq-dot mwq-dot--now' : 'mwq-dot'} />)}
                     </span>
