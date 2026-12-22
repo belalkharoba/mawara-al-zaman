@@ -114,8 +114,20 @@
     return body;
   }
 
-  /* يكتب ملفات/يمسح ملفات في كوميت واحد */
+  /* يكتب ملفات/يمسح ملفات في كوميت واحد — وبعيد المحاولة لو الفرع اتحرك */
   async function commit(files, deletions, message, token) {
+    try {
+      return await commitOnce(files, deletions, message, token);
+    } catch (e) {
+      if (e.status === 422 || e.status === 409) {
+        await new Promise(function (r) { setTimeout(r, 800); });
+        return await commitOnce(files, deletions, message, token);
+      }
+      throw e;
+    }
+  }
+
+  async function commitOnce(files, deletions, message, token) {
     var base = '/repos/' + CFG.owner + '/' + CFG.repo;
     var ref = await ghGet(base + '/git/ref/heads/' + CFG.branch, token);
     var parent = ref.object.sha;
