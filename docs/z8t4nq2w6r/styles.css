@@ -360,6 +360,11 @@ button{font-family:inherit}
   font-size:17px;font-weight:700;margin:0 4px 10px;color:var(--teal-deep);
 }
 .gallery__title svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gallery__count{
+  margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;
+  padding:2px 11px;letter-spacing:0;
+}
 .gallery__row{
   display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -367,7 +372,7 @@ button{font-family:inherit}
 }
 .gallery__row::-webkit-scrollbar{display:none}
 .gallery__item{
-  flex:0 0 auto;height:224px;margin:0;scroll-snap-align:start;
+  flex:0 0 auto;height:184px;margin:0;scroll-snap-align:start;
   padding:8px;
   border-radius:20px;overflow:hidden;background:var(--surface);
   border:1px solid var(--gold-line);box-shadow:var(--shadow);

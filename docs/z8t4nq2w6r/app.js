@@ -209,11 +209,12 @@ var LINKS = window.CLINIC_LINKS || { sectionTitle: '', sectionDesc: '', items: [
 
       (photos.length
         ? '<section class="gallery">' +
-            '<h2 class="gallery__title">' + ICON.spark + 'صور العيادة</h2>' +
+            '<h2 class="gallery__title">' + ICON.spark + 'صور العيادة' +
+              ' <span class="gallery__count">' + photos.length + ' صور</span></h2>' +
             '<div class="gallery__row">' +
               photos.map(function (p) {
                 return '<figure class="gallery__item"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) +
-                  '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"></figure>';
+                  '" width="' + p.w + '" height="' + p.h + '" loading="eager" decoding="async"></figure>';
               }).join('') +
             '</div>' +
           '</section>'
