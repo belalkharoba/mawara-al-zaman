@@ -1931,7 +1931,13 @@
           ],
           "answer": 3,
           "explain": "أمر الإسكندر بأن يخططها المعماري الرودسي دينوقراطس، على موقع بين البحر وبحيرة مريوط تحميه جزيرة فاروس.",
-          "source": "https://www.britannica.com/biography/Alexander-the-Great"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Alexandria» — الإسكندر خططها بمعماره الشخصي دينوقراطس",
+              "url": "https://www.britannica.com/place/Alexandria-Egypt"
+            }
+          ]
         },
         {
           "q": "ما كان منصب بطلميوس الأول في مصر قبل أن يتخذ لقب الملك سنة 305 ق.م؟",
@@ -1943,7 +1949,13 @@
           ],
           "answer": 3,
           "explain": "كان ساتراب مصر من 323 إلى 305 ق.م، ثم أعلن نفسه ملكًا وحكم حتى 285 ق.م وأسس الأسرة البطلمية.",
-          "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemy I Soter» — ساتراب مصر ٣٢٣–٣٠٥ ق.م، وبعدها ملك ٣٠٥–٢٨٥",
+              "url": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+            }
+          ]
         },
         {
           "q": "أي مؤسستين علميتين قامتا في الإسكندرية في عهد البطالمة الأوائل؟",
@@ -1955,7 +1967,13 @@
           ],
           "answer": 1,
           "explain": "قامت مكتبة الإسكندرية داخل معهد بحثي يُسمى الموسيون، أي مزار ربات الفنون، قرب القصر الملكي.",
-          "source": "https://www.britannica.com/topic/Library-of-Alexandria"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Library of Alexandria» — المكتبة كانت جزء من الموسيون (مزار ربات الفنون) قرب القصر الملكي",
+              "url": "https://www.britannica.com/topic/Library-of-Alexandria"
+            }
+          ]
         },
         {
           "q": "من يُنسب إليه تأسيس المكتبة والموسيون حوالي 295 ق.م؟",
@@ -1967,7 +1985,13 @@
           ],
           "answer": 0,
           "explain": "ديمتريوس الفاليروني، مستشار بطلميوس الأول، يُنسب إليه تأسيس المكتبة والموسيون حوالي 295 ق.م.",
-          "source": "https://www.britannica.com/topic/Library-of-Alexandria"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Library of Alexandria» — ديمتريوس الفاليروني مستشار بطلميوس الأول، حوالي ٢٩٥ ق.م",
+              "url": "https://www.britannica.com/topic/Library-of-Alexandria"
+            }
+          ]
         },
         {
           "q": "ماذا كانت منارة الإسكندرية (فاروس)؟",
@@ -1979,7 +2003,13 @@
           ],
           "answer": 3,
           "explain": "بناها سوستراتوس القنيدي حوالي 280 ق.م، وكانت إحدى عجائب الدنيا السبع، وربما تجاوز ارتفاعها 110 أمتار.",
-          "source": "https://www.britannica.com/topic/Pharos-of-Alexandria"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Pharos of Alexandria» — سوستراتوس القنيدي حوالي ٢٨٠ ق.م، إحدى عجائب الدنيا السبع، وربما تجاوزت ١١٠ أمتار",
+              "url": "https://www.britannica.com/topic/Pharos-of-Alexandria"
+            }
+          ]
         },
         {
           "q": "بأي مناسبة كُتب نص حجر رشيد؟",
@@ -1991,7 +2021,13 @@
           ],
           "answer": 1,
           "explain": "النص مرسوم كهنة منف يلخص أعمال بطلميوس الخامس، وكُتب في سنته التاسعة حوالي 196 ق.م.",
-          "source": "https://www.britannica.com/topic/Rosetta-Stone"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Rosetta Stone» — مرسوم كهنة منف، السنة التاسعة لبطلميوس الخامس، ١٩٦ ق.م",
+              "url": "https://www.britannica.com/topic/Rosetta-Stone"
+            }
+          ]
         },
         {
           "q": "بكم لغة وبكم نظام كتابة كُتب حجر رشيد؟",
@@ -2003,7 +2039,13 @@
           ],
           "answer": 2,
           "explain": "كُتب بالهيروغليفية والديموطيقية واليونانية، أي لغتين وثلاثة أنظمة كتابة، فكان مفتاح فك الهيروغليفية.",
-          "source": "https://www.britannica.com/topic/Rosetta-Stone"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Rosetta Stone» — لغتان (المصرية واليونانية) وثلاثة أنظمة كتابة",
+              "url": "https://www.britannica.com/topic/Rosetta-Stone"
+            }
+          ]
         },
         {
           "q": "ما الاكتشاف الذي توصّل إليه شامبليون في 1821–1822؟",
@@ -2015,7 +2057,13 @@
           ],
           "answer": 0,
           "explain": "شامبليون أول من أدرك أن بعض العلامات أبجدية وبعضها مقطعية وبعضها دالة على معنى كامل، وأسس بذلك علم المصريات.",
-          "source": "https://www.britannica.com/biography/Jean-Francois-Champollion"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Jean-François Champollion» — أول من أدرك أن بعض العلامات أبجدية وبعضها مقطعية وبعضها دالة على معنى",
+              "url": "https://www.britannica.com/biography/Jean-Francois-Champollion"
+            }
+          ]
         },
         {
           "q": "ماذا نعرف عن نهاية كليوباترا السابعة؟",
@@ -2027,7 +2075,13 @@
           ],
           "answer": 1,
           "explain": "كليوباترا السابعة، ملكة الأسرة البطلمية وحليفة يوليوس قيصر ثم مارك أنطونيوس، توفيت في الإسكندرية في 30 أغسطس سنة 30 ق.م.",
-          "source": "https://www.britannica.com/biography/Cleopatra-Queen-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cleopatra» — وفاتها في ٣٠ أغسطس ٣٠ ق.م في الإسكندرية",
+              "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+            }
+          ]
         },
         {
           "q": "فين اتولد بطلميوس الأول، وفي أي سنة تقريبًا؟",
@@ -2039,7 +2093,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بطلميوس الأول سوتر اتولد في مقدونيا سنة ٣٦٧/٣٦٦ ق.م، وكان قائدًا موثوقًا عند الإسكندر الأكبر.",
-          "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemy I Soter» — اتولد في مقدونيا ٣٦٧/٣٦٦ ق.م",
+              "url": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+            }
+          ]
         },
         {
           "q": "إيه اللي حصل لبطلميوس بعد موت الإسكندر سنة ٣٢٣ ق.م؟",
@@ -2051,7 +2111,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بعد موت الإسكندر سنة ٣٢٣ ق.م بقى بطلميوس حاكم مصر وأسس الأسرة البطلمية.",
-          "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemy I Soter» — بعد موت الإسكندر ٣٢٣ ق.م بقى حاكم مصر وأسس الأسرة البطلمية",
+              "url": "https://www.britannica.com/biography/Ptolemy-I-Soter"
+            }
+          ]
         },
         {
           "q": "إزاي أخد بطلميوس الأول لقب «سوتر» (المنقذ)؟",
@@ -2075,7 +2141,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الأسرة البطلمية، أسرة مقدونية يونانية، حكمت مصر من ٣٠٥ لـ٣٠ ق.م.",
-          "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemaic dynasty» — أسرة مقدونية يونانية حكمت مصر ٣٠٥–٣٠ ق.م",
+              "url": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+            }
+          ]
         },
         {
           "q": "إزاي حوّل البطالمة مصر لأغنى ممالك العصر الهلنستي؟",
@@ -2087,7 +2159,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: البطالمة حوّلوا مصر لأغنى ممالك العصر الهلنستي بزيادة الأراضي المزروعة وإدخال محاصيل جديدة.",
-          "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemaic dynasty» — زيادة الأراضي المزروعة وإدخال محاصيل جديدة",
+              "url": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+            }
+          ]
         },
         {
           "q": "إيه اللي حافظ عليه البطالمة في هويتهم وحكمهم؟",
@@ -2099,7 +2177,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: البطالمة حافظوا على طابعهم المقدوني-اليوناني وكانت الإسكندرية عاصمتهم، وفي نفس الوقت دعموا المؤسسات الدينية المصرية ونشروا الثقافة اليونانية.",
-          "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ptolemaic dynasty» — حافظوا على الطابع المقدوني-اليوناني والإسكندرية عاصمتهم، ودعموا المؤسسات الدينية المصرية",
+              "url": "https://www.britannica.com/topic/Ptolemaic-dynasty"
+            }
+          ]
         },
         {
           "q": "كليوباترا السابعة اتولدت سنة كام تقريبًا؟",
@@ -2111,7 +2195,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كليوباترا السابعة اتولدت سنة ٧٠/٦٩ ق.م وماتت في ٣٠ أغسطس ٣٠ ق.م في الإسكندرية.",
-          "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cleopatra» — اتولدت ٧٠/٦٩ ق.م",
+              "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+            }
+          ]
         },
         {
           "q": "في أي فترة حكمت كليوباترا السابعة مصر؟",
@@ -2123,7 +2213,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كليوباترا كانت ملكة مصر من ٥١ لـ٣٠ ق.م.",
-          "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cleopatra» — ملكة مصر ٥١–٣٠ ق.م",
+              "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+            }
+          ]
         },
         {
           "q": "إيه الاسم الكامل واللقب الرسمي لكليوباترا السابعة؟",
@@ -2135,7 +2231,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: اسمها الكامل كليوباترا السابعة ثيا فيلوباتور، ومعناه «كليوباترا المحبة لأبيها الإلهة».",
-          "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Cleopatra» — الاسم الكامل: كليوباترا السابعة ثيا فيلوباتور",
+              "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+            }
+          ]
         },
         {
           "q": "حجر رشيد: من أي مادة، وكام طوله، وفين موجود دلوقتي؟",
@@ -2146,8 +2248,14 @@
             "حجر جيري، ٢٠٠ سم، في متحف تورينو"
           ],
           "answer": 0,
-          "explain": "بريتانيكا: حجر رشيد حجر جرانيت أسود غير منتظم الشكل طوله ١١٤ سم وعرضه ٧٢ سم، ومعروض في المتحف البريطاني بلندن بعد ما انتقل لإيد بريطانيا بعد استسلام الفرنسيين في مصر سنة ١٨٠١.",
-          "source": "https://www.britannica.com/topic/Rosetta-Stone"
+          "explain": "بريتانيكا: حجر رشيد حجر جرانيت أسود غير منتظم الشكل طوله ١١٤ سم وعرضه ٧٢ سم، ومعروض في المتحف البريطاني بلندن بعد ما انتقل لإيد بريطانيا بعد استسلام الفرنسيين في مصر سنة ١٨٠١. وفي وصف تاني في نفس المصدر بيتسمى «حجر بازلت»، والدراسات الجيولوجية الحديثة بتصنفه جرانوديوريت، فالاسم الشائع في المراجع مختلف.",
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Rosetta Stone» — حجر جرانيت أسود غير منتظم، ١١٤ × ٧٢ سم، في المتحف البريطاني بعد ١٨٠١",
+              "url": "https://www.britannica.com/topic/Rosetta-Stone"
+            }
+          ]
         }
       ]
     },
@@ -2419,7 +2527,13 @@
           ],
           "answer": 3,
           "explain": "بدأ فتح مصر سنة ٢٠ هـ/٦٤٠ م في خلافة عمر بن الخطاب بقيادة عمرو بن العاص، وانتهى بالصلح على الإسكندرية سنة ٦٤١ م ودخولها سنة ٦٤٢ م.",
-          "source": "ابن عبد الحكم، فتوح مصر وأخبارها (مصدر أولي)؛ The Cambridge History of Egypt, Vol. 1, ed. Carl F. Petry (Cambridge University Press)"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — قاد فتح مصر، ودخل الإسكندرية سنة ٦٤٢",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "أي مدينة أسّسها العرب عاصمةً لمصر بعد الفتح؟",
@@ -2479,7 +2593,13 @@
           ],
           "answer": 2,
           "explain": "استقلّ أحمد بن طولون بمصر سنة ٢٥٤ هـ/٨٦٨ م وأسّس الدولة الطولونية (٨٦٨–٩٠٥ م)، وضمّ إليها الشام.",
-          "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Encyclopaedia Britannica, «Ṭūlūnid dynasty»"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ṭūlūnid dynasty» — أحمد بن طولون أسس أول أسرة محلية مستقلة عن العباسيين، ٨٦٨–٩٠٥",
+              "url": "https://www.britannica.com/topic/Tulunid-dynasty"
+            }
+          ]
         },
         {
           "q": "بماذا تميّزت مئذنة مسجد أحمد بن طولون من الناحية المعمارية؟",
@@ -2539,7 +2659,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عمرو بن العاص، من بني سهم من قريش، أسلم سنة ٦٢٩–٦٣٠ م.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — أسلم سنة ٦٢٩–٦٣٠ م",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "عمرو بن العاص كان من أي قبيلة وبطن؟",
@@ -2551,7 +2677,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كان عضوًا ثريًا في بطن بني سهم من قبيلة قريش المهمة.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — من بني سهم من قبيلة قريش",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "إيه أول مهمة بعتها النبي محمد لعمرو بن العاص؟",
@@ -2563,7 +2695,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: النبي بعته لعُمان في جنوب شرق الجزيرة، ونجح في أول مهمة له بتحويل حكامها للإسلام.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — أول مهمة: عُمان، ونجح في تحويل حكامها للإسلام",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "في أي معركتين شارك عمرو في فلسطين قبل فتح مصر؟",
@@ -2575,7 +2713,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عمرو قاد واحدة من تلات قوات بعتها الخليفة أبو بكر لفلسطين، وشارك في أجنادين (٦٣٤) واليرموك (٦٣٦)، وكان مسؤولًا عن فتح جنوب غرب فلسطين.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — أجنادين ٦٣٤ واليرموك ٦٣٦",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "في أي سنة هزم عمرو القوات البيزنطية الكبيرة في هليوبوليس (عين شمس)؟",
@@ -2587,7 +2731,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بعد هزيمة قوات بيزنطية كبيرة في هليوبوليس سنة ٦٤٠، دخل عمرو بعدها حصن بابليون سنة ٦٤١.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — هزيمة البيزنطيين في هليوبوليس ٦٤٠",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "في أي سنة سقط حصن بابليون (موقع القاهرة القديمة) في يد عمرو؟",
@@ -2599,7 +2749,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عمرو هزم القوات البيزنطية في هليوبوليس سنة ٦٤٠ وبابليون سنة ٦٤١.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — بابليون ٦٤١",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "في أي سنة دخل عمرو بن العاص الإسكندرية؟",
@@ -2611,7 +2767,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: دخل عمرو العاصمة الإسكندرية سنة ٦٤٢ م.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — دخول الإسكندرية ٦٤٢",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "فين مات عمرو بن العاص، وفي أي سنة؟",
@@ -2623,7 +2785,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عمرو بن العاص مات سنة ٦٦٣ في الفسطاط بمصر، وكان واليًا على مصر ٦٦١–٦٦٣.",
-          "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «ʿAmr ibn al-ʿĀṣ» — مات ٦٦٣ في الفسطاط، وواليًا على مصر ٦٦١–٦٦٣",
+              "url": "https://www.britannica.com/biography/Amr-ibn-al-As"
+            }
+          ]
         },
         {
           "q": "الدولة الطولونية حكمت من سنة كام لكام، وإيه اللي ميّزها؟",
@@ -2635,7 +2803,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الدولة الطولونية (٨٦٨–٩٠٥ م) كانت أول أسرة محلية في مصر والشام مستقلة عن الخلافة العباسية في بغداد، ومؤسسها أحمد بن طولون تركي وصل مصر سنة ٨٦٨ كنائب والي.",
-          "source": "https://www.britannica.com/topic/Tulunid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ṭūlūnid dynasty» — أول أسرة محلية مستقلة عن العباسيين، ٨٦٨–٩٠٥",
+              "url": "https://www.britannica.com/topic/Tulunid-dynasty"
+            }
+          ]
         },
         {
           "q": "جامع أحمد بن طولون اتبنى على طراز أي جامع، ومن أي مواد؟",
@@ -2647,7 +2821,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: جامع ابن طولون اتبنى على طراز جامع المتوكل الكبير في سامراء، ومن الطوب والجص، وهي مواد كانت نادرة في العمارة المصرية قبل كده وشائعة في العراق.",
-          "source": "https://www.britannica.com/topic/Tulunid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ṭūlūnid dynasty» — الجامع على طراز جامع المتوكل في سامراء، ومن الطوب والجص",
+              "url": "https://www.britannica.com/topic/Tulunid-dynasty"
+            }
+          ]
         }
       ]
     },
@@ -2789,7 +2969,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الدولة الفاطمية حكمت إمبراطورية كبيرة في شمال أفريقيا والشرق الأوسط من ٩٠٩ لـ١١٧١ م.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — إمبراطورية كبيرة في شمال أفريقيا والشرق الأوسط ٩٠٩–١١٧١ م",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         },
         {
           "q": "الفاطميون كانوا بيدّعوا النسب لمين؟",
@@ -2801,7 +2987,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الفاطميون ادّعوا النسب لفاطمة بنت النبي محمد.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — ادّعاء النسب لفاطمة بنت النبي محمد",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         },
         {
           "q": "الفاطميون كانوا تابعين لأي مذهب؟",
@@ -2813,7 +3005,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الفاطميون كانوا إسماعيلية شيعة، وده اللي فرّقهم عن الخلفاء العباسيين السنة اللي كانوا عايزين يحلّوا محلهم.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — إسماعيلية شيعة، وده اللي فرّقهم عن العباسيين السنة",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         },
         {
           "q": "إيه الهدف السياسي الكبير للفاطميين؟",
@@ -2825,7 +3023,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: استراتيجية الفاطميين جمعت بين أهداف العقيدة الإسماعيلية والطموح الإمبراطوري، وكانوا عايزين يحلّوا محل الخلفاء العباسيين السنة كقادة للعالم الإسلامي.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — هدفهم يحلّوا محل العباسيين كقادة للعالم الإسلامي",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         },
         {
           "q": "إيه السياسة الاقتصادية اللي ركّز عليها الفاطميون؟",
@@ -2837,7 +3041,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: من سياساتهم الاقتصادية التوسع التجاري وتنمية تجارة البحر الأحمر بين آسيا والشرق الأدنى.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — التوسع التجاري وتنمية تجارة البحر الأحمر",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         },
         {
           "q": "الحاكم بأمر الله كان الخليفة الفاطمي رقم كام، وحكم من كام لكام؟",
@@ -2849,7 +3059,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الحاكم بأمر الله (اتولد ٩٨٥، مات ١٠٢١؟) كان سادس حكام الدولة الفاطمية، واتسمى خليفة سنة ٩٩٦.",
-          "source": "https://www.britannica.com/biography/al-Hakim"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «al-Ḥākim» — سادس حكام الدولة الفاطمية، خليفة من ٩٩٦ لـ١٠٢١",
+              "url": "https://www.britannica.com/biography/al-Hakim"
+            }
+          ]
         },
         {
           "q": "إيه مكانة الحاكم بأمر الله عند الدروز؟",
@@ -2861,7 +3077,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أتباع الديانة الدرزية بيعتبروا الحاكم بأمر الله تجسيدًا إلهيًا.",
-          "source": "https://www.britannica.com/biography/al-Hakim"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «al-Ḥākim» — الدروز بيعتبروه تجسيدًا إلهيًا",
+              "url": "https://www.britannica.com/biography/al-Hakim"
+            }
+          ]
         },
         {
           "q": "أي إجراءات غريبة اتّخذها الحاكم بأمر الله؟",
@@ -2873,7 +3095,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سياساته كانت متقلبة وقاسية؛ أمر بنهب الفسطاط وقتل كل الكلاب (لأن نباحها كان بيضايقه) ومنع أنواع من الخضار والمحار، واضطهد السنة والمسيحيين واليهود.",
-          "source": "https://www.britannica.com/biography/al-Hakim"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «al-Ḥākim» — نهب الفسطاط وقتل الكلاب ومنع خضار ومحار، واضطهاد السنة والمسيحيين واليهود",
+              "url": "https://www.britannica.com/biography/al-Hakim"
+            }
+          ]
         },
         {
           "q": "إيه اللي عمله الحاكم بأمر الله في أوقات المجاعات؟",
@@ -2885,7 +3113,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في أوقات كان حكمه متسامح؛ ففي المجاعات كان بيوزّع الطعام ويحاول يثبّت الأسعار، وبنى مساجد ورعى العلماء والشعراء.",
-          "source": "https://www.britannica.com/biography/al-Hakim"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «al-Ḥākim» — في المجاعات وزّع طعام وحاول تثبيت الأسعار",
+              "url": "https://www.britannica.com/biography/al-Hakim"
+            }
+          ]
         },
         {
           "q": "ليه فشل مشروع الفاطميين في قيادة العالم الإسلامي؟",
@@ -2897,7 +3131,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: محاولة الفاطميين للقيادة فشلت في الآخر لأن عقيدتهم الدينية كانت غير مقبولة عند الأغلبية السنية، بالإضافة لانتكاسات عسكرية في فلسطين وسوريا.",
-          "source": "https://www.britannica.com/topic/Fatimid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Fatimid dynasty» — فشل القيادة بسبب رفض الأغلبية السنية والانتكاسات العسكرية",
+              "url": "https://www.britannica.com/topic/Fatimid-dynasty"
+            }
+          ]
         }
       ]
     },
@@ -3039,7 +3279,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الدولة الأيوبية أسرة سنية أسسها صلاح الدين، وحكمت في أواخر القرن ١٢ وأوائل القرن ١٣ على مصر وأعالي العراق ومعظم سوريا واليمن.",
-          "source": "https://www.britannica.com/topic/Ayyubid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ayyubid dynasty» — أسرة سنية أسسها صلاح الدين، وحكمت مصر وأعالي العراق ومعظم سوريا واليمن",
+              "url": "https://www.britannica.com/topic/Ayyubid-dynasty"
+            }
+          ]
         },
         {
           "q": "الدولة الأيوبية اتسمّت على اسم مين؟",
@@ -3051,7 +3297,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الأسرة اتسمّت على اسم أيوب (نجم الدين أيوب بن شاذي) والد صلاح الدين، وكان من أسرة كردية من جنود الحظ دخلت خدمة السلاجقة في القرن ١٢.",
-          "source": "https://www.britannica.com/topic/Ayyubid-dynasty"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Ayyubid dynasty» — الاسم من أيوب والد صلاح الدين، من أسرة كردية من جنود الحظ",
+              "url": "https://www.britannica.com/topic/Ayyubid-dynasty"
+            }
+          ]
         },
         {
           "q": "دولة المماليك حكمت مصر والشام من سنة كام لكام؟",
@@ -3063,7 +3315,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: دولة المماليك حكمت مصر وسوريا من ١٢٥٠ لـ١٥١٧ م.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — حكم مصر وسوريا ١٢٥٠–١٥١٧",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إزاي وصل المماليك للحكم؟",
@@ -3075,7 +3333,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المماليك كانوا طبقة عسكرية قوية، أصلهم جنود مماليك، وكسبوا سلطة سياسية وعسكرية كبيرة لحد ما أطاحوا بحكامهم الأيوبيين.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — أصلهم جنود مماليك، وقوّوا سلطتهم لحد ما أطاحوا بالأيوبيين",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "دولة المماليك بتنقسم لفترتين، إيه هما؟",
@@ -3087,7 +3351,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: دولة المماليك بتنقسم تقليديًا لفترتين: المماليك التركية (١٢٥٠–١٣٨٢) والشركسية (١٣٨٢–١٥١٧).",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — المماليك التركية ١٢٥٠–١٣٨٢ والشركسية ١٣٨٢–١٥١٧",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إيه اللي اتعرف بيه المماليك التركية؟",
@@ -3099,7 +3369,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المماليك التركية اتعرفوا بطرد الصليبيين وهزيمة المغول، وبكده حموا الحضارة الإسلامية.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — التركية اتعرفوا بطرد الصليبيين وهزيمة المغول",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إيه اللي حصل للأزهر في العصر المملوكي؟",
@@ -3111,7 +3387,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الأزهر اتجدّد في العصر المملوكي (١٢٥٠–١٥١٧) واترقّى ليبقى من أبرز مراكز العلم السني في العالم، واتضرر من زلزال في أوائل القرن الـ١٤ واتصلّح.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — الأزهر اتجدد في العصر المملوكي وبقى من أبرز مراكز العلم السني",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إيه الطابع الزخرفي المميز للعمارة المملوكية؟",
@@ -3123,7 +3405,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: مباني المماليك في القرنين ١٣ و١٥ بتتميز بزخرفة المقرنصات («ستالاكتيت» أو «خلية النحل»).",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — زخرفة المقرنصات «ستالاكتيت/خلية النحل» في مباني القرنين ١٣ و١٥",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إيه أصل المماليك العرقي؟",
@@ -3135,7 +3423,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المماليك كانوا في الأساس أتراكًا وشراكسة مستعبدين من القوقاز وآسيا الوسطى، وكوّنوا الجيش المرتزق للدول الإقطاعية في سوريا ومصر.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — أتراك وشراكسة من القوقاز وآسيا الوسطى",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         },
         {
           "q": "إيه اللي أنهى الصراع بين المماليك وإيلخانات المغول نهائيًا؟",
@@ -3147,7 +3441,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الصراع بين الإيلخانات والمماليك ما اتحلّش إلا سنة ١٣٢٣ بمعاهدة سلام بين السلطان الملك الناصر وأبو سعيد (١٣١٦–٣٥)، آخر إيلخان فعّال.",
-          "source": "https://www.britannica.com/topic/Mamluk"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Mamluk» — معاهدة ١٣٢٣ بين الملك الناصر وأبو سعيد أنهت الصراع مع الإيلخانات",
+              "url": "https://www.britannica.com/topic/Mamluk"
+            }
+          ]
         }
       ]
     },
@@ -3289,7 +3589,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في ١٥١٧ غلبت الدولة العثمانية المماليك وأقامت سيطرتها على مصر، اللي استمرت لحد ١٧٩٨ لما قاد نابليون جيشًا فرنسيًا واحتل البلد لفترة قصيرة.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — سيطرة عثمانية من ١٥١٧ لحد ١٧٩٨، لما قاد نابليون حملته",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "في أي سنة دخل نابليون مصر على رأس جيش فرنسي؟",
@@ -3301,7 +3607,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سنة ١٧٩٨ قاد نابليون الأول جيشًا فرنسيًا في احتلال قصير لمصر.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — نابليون قاد جيشًا فرنسيًا سنة ١٧٩٨",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "الاحتلال الفرنسي لمصر انتهى في أي سنة؟",
@@ -3313,7 +3625,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الاحتلال الفرنسي لمصر انتهى سنة ١٨٠١.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — الاحتلال الفرنسي انتهى سنة ١٨٠١",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "إيه أهمية الاحتلال الفرنسي لمصر في تاريخها الحديث؟",
@@ -3325,7 +3643,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الاحتلال الفرنسي (اللي انتهى ١٨٠١) كان أول مرة تقهر فيها قوة أوروبية مصر وتحكمها، ومهّد الطريق لمزيد من التدخل الأوروبي.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — أول مرة قوة أوروبية تحتل مصر وتهيمن عليها، ومهّد لتدخل أوروبي أوسع",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "معركة النيل (أبو قير) حصلت في أي تاريخ؟",
@@ -3337,7 +3661,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: معركة النيل حصلت في ١ أغسطس ١٧٩٨ في خليج أبو قير قرب الإسكندرية.",
-          "source": "https://www.britannica.com/event/Battle-of-the-Nile"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of the Nile» — ١ أغسطس ١٧٩٨ في خليج أبو قير قرب الإسكندرية",
+              "url": "https://www.britannica.com/event/Battle-of-the-Nile"
+            }
+          ]
         },
         {
           "q": "مين قاد الأسطول البريطاني في معركة النيل؟",
@@ -3349,7 +3679,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الأدميرال البريطاني هوراشيو نيلسون قاد أسطوله لانتصار حاسم على الفرنسيين اللي كانوا تحت قيادة الأدميرال بروييس.",
-          "source": "https://www.britannica.com/event/Battle-of-the-Nile"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of the Nile» — الأدميرال هوراشيو نيلسون ضد الأسطول الفرنسي بقيادة بروييس",
+              "url": "https://www.britannica.com/event/Battle-of-the-Nile"
+            }
+          ]
         },
         {
           "q": "إيه النتيجة العسكرية لمعركة النيل؟",
@@ -3361,7 +3697,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: المعركة انتهت بتدمير معظم الأسطول الفرنسي.",
-          "source": "https://www.britannica.com/event/Battle-of-the-Nile"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of the Nile» — تدمير معظم الأسطول الفرنسي",
+              "url": "https://www.britannica.com/event/Battle-of-the-Nile"
+            }
+          ]
         },
         {
           "q": "إيه الأثر الاستراتيجي لمعركة النيل؟",
@@ -3373,7 +3715,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الأثر الاستراتيجي كان ضخمًا: عزل جيش نابليون في مصر وأمّن السيطرة البريطانية على البحر المتوسط.",
-          "source": "https://www.britannica.com/event/Battle-of-the-Nile"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Battle of the Nile» — عزل جيش نابليون وتأمين السيطرة البريطانية على البحر المتوسط",
+              "url": "https://www.britannica.com/event/Battle-of-the-Nile"
+            }
+          ]
         },
         {
           "q": "السلطان سليم الأول حكم من كام لكام، ووسّع الدولة لحد فين؟",
@@ -3385,7 +3733,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سليم الأول كان سلطانًا عثمانيًا (١٥١٢–١٥٢٠) ووسّع الإمبراطورية لسوريا ومصر وفلسطين والحجاز، ورفع العثمانيين لقيادة العالم الإسلامي.",
-          "source": "https://www.britannica.com/biography/Selim-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Selim I» — سلطان ١٥١٢–١٥٢٠، ووسّع الدولة لسوريا ومصر وفلسطين والحجاز",
+              "url": "https://www.britannica.com/biography/Selim-I"
+            }
+          ]
         },
         {
           "q": "مين اللي فضل وريثًا لسليم الأول بعد ما شال كل المنافسين؟",
@@ -3397,7 +3751,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سليم الأول شال كل المطالبين بالعرش، وساب ابنه الأكفأ سليمان بس وريثًا للسلطنة.",
-          "source": "https://www.britannica.com/biography/Selim-I"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Selim I» — شال كل المطالبين بالعرش وساب ابنه سليمان وريثًا",
+              "url": "https://www.britannica.com/biography/Selim-I"
+            }
+          ]
         }
       ]
     },
@@ -3539,7 +3899,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: محمد علي اتولد سنة ١٧٦٩ في كافالا بمقدونيا (وقتها ضمن الدولة العثمانية، ودلوقتي في اليونان).",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — اتولد ١٧٦٩ في كافالا بمقدونيا",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "محمد علي مات في أي تاريخ وفين؟",
@@ -3551,7 +3917,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: مات في ٢ أغسطس ١٨٤٩ في الإسكندرية.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — مات ٢ أغسطس ١٨٤٩ في الإسكندرية",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "محمد علي كان واليًا على مصر من كام لكام؟",
@@ -3563,7 +3935,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كان باشا ووالي مصر من ١٨٠٥ لـ١٨٤٨، ومؤسس الأسرة اللي حكمت مصر من بداية القرن ١٩ لحد نص القرن ٢٠.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — باشا ووالي مصر ١٨٠٥–١٨٤٨",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "إيه أصل محمد علي على الأرجح؟",
@@ -3575,7 +3953,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أصوله العرقية غير معروفة بدقة، لكنه كان على الأرجح ألبانيًا، ومسلمًا ومن رعايا الدولة العثمانية.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — أصوله غير معروفة بدقة، ومرجّح ألباني ومسلم من رعايا الدولة العثمانية",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "محمد علي وصل مصر سنة ١٨٠١ في إيه؟",
@@ -3587,7 +3971,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: وصل مصر سنة ١٨٠١ كتاني قائد في فوج ألباني من ٣٠٠ راجل بعتته الحكومة العثمانية لطرد الفرنسيين.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — وصل مصر ١٨٠١ تاني قائد فوج ألباني من ٣٠٠ راجل لطرد الفرنسيين",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "إيه اللي عمله محمد علي مع المماليك؟",
@@ -3599,7 +3989,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: قضى على المماليك (الطبقة الحاكمة القديمة)، وصادر أراضي كبار الملاك، وحدّ من نشاط التجار والصنّاع المصريين.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — قضى على المماليك وصادر أراضي كبار الملاك وحدّ من التجار والصنّاع",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "إيه اللي عمله محمد علي بالطبقة الدينية؟",
@@ -3611,7 +4007,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حوّل الطبقة الدينية لمعاشات (pensioners) من الحكومة.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — حوّل الطبقة الدينية لمعاشات من الحكومة",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "إزاي تعامل محمد علي مع البدو وثورات الفلاحين؟",
@@ -3623,7 +4025,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حيّد البدو، وسحق كل حركات التمرد بين الفلاحين.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — حيّد البدو وسحق تمرد الفلاحين",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "محمد علي خلف كام ابن؟",
@@ -3635,7 +4043,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: اتجوز وهو عنده ١٨ سنة من قريبة والي كافالا، وهي أم خمسة من أولاده الـ٩٥.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — ٩٥ ابن، وخمسة منهم من زوجته الأولى",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         },
         {
           "q": "إيه اللي ميّز حكم محمد علي في نظر المؤرخين؟",
@@ -3647,7 +4061,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: محمد علي شجّع ظهور الدولة المصرية الحديثة، وكان مؤسس الأسرة اللي حكمت مصر لحد نص القرن العشرين.",
-          "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Muḥammad ʿAlī» — شجّع ظهور الدولة المصرية الحديثة ومؤسس الأسرة",
+              "url": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
+            }
+          ]
         }
       ]
     },
@@ -3789,7 +4209,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سعد زغلول اتولد في يوليو ١٨٥٧ في إبيانة في دلتا النيل، من أسرة فلاحين ميسورة.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — اتولد يوليو ١٨٥٧ في إبيانة بالدلتا",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول مات في أي تاريخ؟",
@@ -3801,7 +4227,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: مات في ٢٣ أغسطس ١٩٢٧ في القاهرة.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — مات ٢٣ أغسطس ١٩٢٧ في القاهرة",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول كان زعيم أي حزب؟",
@@ -3813,7 +4245,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كان زعيم حزب الوفد وزعيم الحركة الوطنية ١٩١٨–١٩، اللي أدّت لاستقلال مصر الاسمي سنة ١٩٢٢.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — زعيم الوفد والحركة الوطنية ١٩١٨–١٩",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "الحركة الوطنية اللي قادها سعد زغلول أدّت لإيه سنة ١٩٢٢؟",
@@ -3825,7 +4263,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الحركة الوطنية ١٩١٨–١٩ قادت بريطانيا لمنح مصر استقلالًا اسميًا سنة ١٩٢٢.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — الحركة أدّت لاستقلال اسمي سنة ١٩٢٢",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول كان رئيس وزراء مصر لفترة قصيرة في أي سنة؟",
@@ -3837,7 +4281,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: كان رئيس وزراء مصر لفترة قصيرة سنة ١٩٢٤.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — رئيس وزراء لفترة قصيرة سنة ١٩٢٤",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول اتعلم فين؟",
@@ -3849,7 +4299,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: اتعلم في جامعة الأزهر بالقاهرة ومدرسة الحقوق المصرية، واشتغل محاميًا وصحفيًا.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — الأزهر ومدرسة الحقوق المصرية",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول بقى قاضيًا في محكمة الاستئناف في أي سنة؟",
@@ -3861,7 +4317,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بقى قاضيًا في محكمة الاستئناف سنة ١٨٩٢، واتجوز سنة ١٨٩٥ بنت مصطفى باشا فهمي رئيس وزراء مصر.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — قاضي محكمة الاستئناف ١٨٩٢، وجوازه ١٨٩٥",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول رأس أي وزارة جديدة سنة ١٩٠٦؟",
@@ -3873,7 +4335,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: سنة ١٩٠٦ بقى رئيس وزارة المعارف اللي اتأسست حديثًا، وبعدها شارك في تأسيس حزب الأمة.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — رئيس وزارة المعارف سنة ١٩٠٦",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "سعد زغلول دخل المجلس التشريعي سنة ١٩١٣ وبقى إيه فيه؟",
@@ -3885,7 +4353,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: انتخب في المجلس التشريعي سنة ١٩١٣ وبقى وكيله (vice president)، وقدر يستعيد ثقة الوطنيين بانتقاداته للحكومة.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — المجلس التشريعي ١٩١٣ ووكيل المجلس",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         },
         {
           "q": "إيه اللي حصل لمصر مع بداية الحرب العالمية الأولى سنة ١٩١٤؟",
@@ -3897,7 +4371,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: مع بداية الحرب العالمية الأولى سنة ١٩١٤ بقت مصر محمية بريطانية، واتعزل الخديوي، وأُعلنت الأحكام العرفية، وحُلّ المجلس التشريعي.",
-          "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Saad Zaghloul» — ١٩١٤: محمية بريطانية، عزل الخديوي، أحكام عرفية، حل المجلس",
+              "url": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
+            }
+          ]
         }
       ]
     },
@@ -4039,7 +4519,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عبد الناصر اتولد في ١٥ يناير ١٩١٨ في الإسكندرية، واتربى في حي الختاطبة.",
-          "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — اتولد ١٥ يناير ١٩١٨ في الإسكندرية",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+            }
+          ]
         },
         {
           "q": "عبد الناصر كان رئيسًا لمصر في أي فترة؟",
@@ -4051,7 +4537,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عبد الناصر كان رئيس مصر من ١٩٥٦ لـ١٩٧٠، ورئيس وزرائها من ١٩٥٤ لـ١٩٥٦.",
-          "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — رئيس ١٩٥٦–١٩٧٠ ورئيس وزراء ١٩٥٤–١٩٥٦",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+            }
+          ]
         },
         {
           "q": "عبد الناصر مات في أي تاريخ، وكام كان عمره؟",
@@ -4063,7 +4555,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: مات في ٢٨ سبتمبر ١٩٧٠ في القاهرة وعمره ٥٢ سنة.",
-          "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — مات ٢٨ سبتمبر ١٩٧٠ في القاهرة وعمره ٥٢",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+            }
+          ]
         },
         {
           "q": "حركة ١٩٥٢ عملت إيه في النظام السياسي؟",
@@ -4075,7 +4573,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: حركة ١٩٥٢ العسكرية أنهت الملكية، وألغت كل الأحزاب السياسية، وأقامت جمهورية مصر.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — انقلاب ١٩٥٢ أنهى الملكية وألغى الأحزاب وأقام الجمهورية",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "إيه المحاور اللي ركّز عليها عبد الناصر في حكمه؟",
@@ -4087,7 +4591,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: عبد الناصر برز كقائد وركّز على التحديث والاشتراكية (بما فيها تأميم قناة السويس) والقومية العربية، وشكّل اتجاه مصر السياسي قرابة عقدين.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — التحديث والاشتراكية (تأميم قناة السويس) والقومية العربية",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "إيه اللي أشعل أزمة السويس سنة ١٩٥٦؟",
@@ -4099,7 +4609,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: الخطاب السياسي الحاد للنظام الجديد وتأميم شركة قناة السويس أدّوا لأزمة السويس سنة ١٩٥٦.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — تأميم شركة قناة السويس أشعل أزمة ١٩٥٦",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "مين اللي حسم أزمة السويس سنة ١٩٥٦؟",
@@ -4111,7 +4627,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: أزمة السويس ما اتحلّتش إلا بتدخل الولايات المتحدة والاتحاد السوفيتي.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — الأزمة اتحلت بتدخل الولايات المتحدة والاتحاد السوفيتي",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "إيه اللي ميّز موقع مصر في الحرب الباردة؟",
@@ -4123,7 +4645,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: في الحرب الباردة، دور مصر المركزي في العالم الناطق بالعربية زوّد أهميتها الجيوسياسية مع صعود القومية العربية.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Egypt» — الدور المركزي في العالم العربي زوّد أهميتها الجيوسياسية في الحرب الباردة",
+              "url": "https://www.britannica.com/place/Egypt"
+            }
+          ]
         },
         {
           "q": "في أي سنة اتعمل أول دستور لمصر بعد إعلان الجمهورية؟",
@@ -4135,7 +4663,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: بعد إعلان الجمهورية سنة ١٩٥٣، صدر دستور ١٩٥٦ كأول دستور للجمهورية، واتعتمد في نفس السنة اللي اتولّى فيها عبد الناصر الرئاسة.",
-          "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Gamal Abdel Nasser» — دستور يناير ١٩٥٦، واتعتمد في نفس سنة توليه الرئاسة",
+              "url": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
+            }
+          ]
         },
         {
           "q": "إيه اللي حصل في مصر بعد وفاة عبد الناصر سنة ١٩٧٠؟",
@@ -4147,7 +4681,13 @@
           ],
           "answer": 0,
           "explain": "بريتانيكا: السادات بقى رئيس مصر من ١٩٧٠ لحد اغتياله سنة ١٩٨١.",
-          "source": "https://www.britannica.com/biography/Anwar-Sadat"
+          "sources": [
+            {
+              "kind": "encyclopedia",
+              "label": "Encyclopaedia Britannica, «Anwar Sadat» — رئيس مصر ١٩٧٠–١٩٨١",
+              "url": "https://www.britannica.com/biography/Anwar-Sadat"
+            }
+          ]
         }
       ]
     },
@@ -7652,7 +8192,7 @@
       ]
     }
   ],
-  "version": 23,
-  "contentBatch": 3,
+  "version": 26,
+  "contentBatch": 6,
   "updated": "2026-12-22"
 }

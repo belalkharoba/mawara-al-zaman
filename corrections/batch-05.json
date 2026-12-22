@@ -1,0 +1,55 @@
+{
+  "batch": 5,
+  "type": "sources-review",
+  "contentVersion": 25,
+  "date": "2026-12-22",
+  "origin": "مراجعة داخلية لبنك المصادر (الدفعة الخامسة)",
+  "scope": {
+    "stages": [
+      "fatimid",
+      "ayyubid-mamluk",
+      "ottoman"
+    ],
+    "questions": 30
+  },
+  "method": "اتحولت الأسئلة اللي مصادرها صفحات مباشرة اتأكدت منها. مفيش إجابة اتغيرت.",
+  "corrections": [],
+  "deferred": [
+    {
+      "id": "أسئلة المصادر الكتابية في المراحل التلاتة (٣٠ سؤال)",
+      "reason": "مصادرها كتب ومراجع من غير روابط؛ محتاجة دفعة مخصوصة بروابط أو أرقام صفحات."
+    }
+  ],
+  "questions": [
+    "fatimid#10",
+    "fatimid#11",
+    "fatimid#12",
+    "fatimid#13",
+    "fatimid#14",
+    "fatimid#15",
+    "fatimid#16",
+    "fatimid#17",
+    "fatimid#18",
+    "fatimid#19",
+    "ayyubid-mamluk#10",
+    "ayyubid-mamluk#11",
+    "ayyubid-mamluk#12",
+    "ayyubid-mamluk#13",
+    "ayyubid-mamluk#14",
+    "ayyubid-mamluk#15",
+    "ayyubid-mamluk#16",
+    "ayyubid-mamluk#17",
+    "ayyubid-mamluk#18",
+    "ayyubid-mamluk#19",
+    "ottoman#10",
+    "ottoman#11",
+    "ottoman#12",
+    "ottoman#13",
+    "ottoman#14",
+    "ottoman#15",
+    "ottoman#16",
+    "ottoman#17",
+    "ottoman#18",
+    "ottoman#19"
+  ]
+}

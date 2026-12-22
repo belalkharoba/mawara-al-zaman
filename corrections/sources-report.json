@@ -1,18 +1,18 @@
 {
   "plan": {
-    "contentVersion": 23,
-    "contentBatch": 3,
+    "contentVersion": 26,
+    "contentBatch": 6,
     "updated": "2026-12-22",
     "totals": {
       "questions": 560,
-      "newSources": 101,
-      "legacyUrl": 119,
-      "legacyText": 340,
-      "booksNoPage": 73,
-      "withDirectUrl": 220
+      "newSources": 191,
+      "legacyUrl": 31,
+      "legacyText": 338,
+      "booksNoPage": 71,
+      "withDirectUrl": 222
     },
-    "pending": 459,
-    "batchesAt40": 12,
+    "pending": 369,
+    "batchesAt40": 10,
     "byStage": [
       {
         "id": "predynastic",
@@ -53,8 +53,8 @@
         "id": "ptolemaic",
         "title": "العصر البطلمي",
         "total": 20,
-        "done": 1,
-        "pending": 19
+        "done": 19,
+        "pending": 1
       },
       {
         "id": "roman",
@@ -67,50 +67,50 @@
         "id": "arab-conquest",
         "title": "الفتح العربي",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 12,
+        "pending": 8
       },
       {
         "id": "fatimid",
         "title": "الفاطمي",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "ayyubid-mamluk",
         "title": "الأيوبي والمملوكي",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "ottoman",
         "title": "العثماني",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "muhammad-ali",
         "title": "محمد علي والأسرة العلوية",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "occupation-1919",
         "title": "الاحتلال وثورة ١٩١٩",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "revolution-1952",
         "title": "ثورة ١٩٥٢",
         "total": 20,
-        "done": 0,
-        "pending": 20
+        "done": 10,
+        "pending": 10
       },
       {
         "id": "1970-2011",
@@ -215,155 +215,11 @@
   "pending": [
     {
       "stage": "ptolemaic",
-      "index": 1,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Alexander-the-Great"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 2,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 3,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Library-of-Alexandria"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 4,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Library-of-Alexandria"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 5,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Pharos-of-Alexandria"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 6,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Rosetta-Stone"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 7,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Rosetta-Stone"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 8,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Jean-Francois-Champollion"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 9,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Cleopatra-Queen-of-Egypt"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
-    },
-    {
-      "stage": "ptolemaic",
       "index": 12,
       "kind": "legacy-url",
       "hasUrl": true,
       "kinds": [],
       "source": "https://www.britannica.com/biography/Ptolemy-I-Soter"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Ptolemaic-dynasty"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
-    },
-    {
-      "stage": "ptolemaic",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Rosetta-Stone"
     },
     {
       "stage": "roman",
@@ -527,14 +383,6 @@
     },
     {
       "stage": "arab-conquest",
-      "index": 0,
-      "kind": "legacy-text",
-      "hasUrl": false,
-      "kinds": [],
-      "source": "ابن عبد الحكم، فتوح مصر وأخبارها (مصدر أولي)؛ The Cambridge History of Egypt, Vol. 1, ed. Carl F. Petry (Cambridge University Press)"
-    },
-    {
-      "stage": "arab-conquest",
       "index": 1,
       "kind": "legacy-text",
       "hasUrl": false,
@@ -567,14 +415,6 @@
     },
     {
       "stage": "arab-conquest",
-      "index": 5,
-      "kind": "legacy-text",
-      "hasUrl": false,
-      "kinds": [],
-      "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Encyclopaedia Britannica, «Ṭūlūnid dynasty»"
-    },
-    {
-      "stage": "arab-conquest",
       "index": 6,
       "kind": "legacy-text",
       "hasUrl": false,
@@ -604,86 +444,6 @@
       "hasUrl": false,
       "kinds": [],
       "source": "وزارة السياحة والآثار المصرية، «مقياس النيل بالروضة»؛ Archnet, «Miqyas»"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Amr-ibn-al-As"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Tulunid-dynasty"
-    },
-    {
-      "stage": "arab-conquest",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Tulunid-dynasty"
     },
     {
       "stage": "fatimid",
@@ -766,86 +526,6 @@
       "source": "Michael Brett, The Fatimid Empire (Edinburgh University Press)؛ The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)"
     },
     {
-      "stage": "fatimid",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
-      "stage": "fatimid",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
-      "stage": "fatimid",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
-      "stage": "fatimid",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
-      "stage": "fatimid",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
-      "stage": "fatimid",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/al-Hakim"
-    },
-    {
-      "stage": "fatimid",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/al-Hakim"
-    },
-    {
-      "stage": "fatimid",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/al-Hakim"
-    },
-    {
-      "stage": "fatimid",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/al-Hakim"
-    },
-    {
-      "stage": "fatimid",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Fatimid-dynasty"
-    },
-    {
       "stage": "ayyubid-mamluk",
       "index": 0,
       "kind": "legacy-text",
@@ -924,86 +604,6 @@
       "hasUrl": false,
       "kinds": [],
       "source": "The Cambridge History of Egypt, Vol. 1 (Cambridge University Press)؛ Jane Hathaway, The Arab Lands under Ottoman Rule 1517–1800 (Pearson)"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Ayyubid-dynasty"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Ayyubid-dynasty"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
-    },
-    {
-      "stage": "ayyubid-mamluk",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/topic/Mamluk"
     },
     {
       "stage": "ottoman",
@@ -1086,86 +686,6 @@
       "source": "The Cambridge History of Egypt, Vol. 2 (Cambridge University Press)؛ محافظة القاهرة، «مذبحة القلعة، ١ مارس ١٨١١»"
     },
     {
-      "stage": "ottoman",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "ottoman",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "ottoman",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "ottoman",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "ottoman",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Battle-of-the-Nile"
-    },
-    {
-      "stage": "ottoman",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Battle-of-the-Nile"
-    },
-    {
-      "stage": "ottoman",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Battle-of-the-Nile"
-    },
-    {
-      "stage": "ottoman",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/event/Battle-of-the-Nile"
-    },
-    {
-      "stage": "ottoman",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Selim-I"
-    },
-    {
-      "stage": "ottoman",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Selim-I"
-    },
-    {
       "stage": "muhammad-ali",
       "index": 0,
       "kind": "legacy-text",
@@ -1244,86 +764,6 @@
       "hasUrl": false,
       "kinds": [],
       "source": "الهيئة العامة للاستعلامات (SIS): «العصر الحديث»: sis.gov.eg/Story/68533"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
-    },
-    {
-      "stage": "muhammad-ali",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Mu%E1%B8%A5ammad-%CA%BFAl%C4%AB/54166"
     },
     {
       "stage": "occupation-1919",
@@ -1406,86 +846,6 @@
       "source": "موسوعة بريتانيكا: «المعاهدة المصرية البريطانية 1936»: britannica.com/event/Anglo-Egyptian-Treaty"
     },
     {
-      "stage": "occupation-1919",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
-      "stage": "occupation-1919",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://kids.britannica.com/scholars/article/Saad-Zaghloul/78193"
-    },
-    {
       "stage": "revolution-1952",
       "index": 0,
       "kind": "legacy-text",
@@ -1564,86 +924,6 @@
       "hasUrl": false,
       "kinds": [],
       "source": "موسوعة بريتانيكا: «أنور السادات»: britannica.com/biography/Anwar-Sadat"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 10,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 11,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 12,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 13,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 14,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 15,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 16,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 17,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/place/Egypt"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 18,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Gamal-Abdel-Nasser"
-    },
-    {
-      "stage": "revolution-1952",
-      "index": 19,
-      "kind": "legacy-url",
-      "hasUrl": true,
-      "kinds": [],
-      "source": "https://www.britannica.com/biography/Anwar-Sadat"
     },
     {
       "stage": "1970-2011",

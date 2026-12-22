@@ -1,0 +1,55 @@
+{
+  "batch": 6,
+  "type": "sources-review",
+  "contentVersion": 26,
+  "date": "2026-12-22",
+  "origin": "مراجعة داخلية لبنك المصادر (الدفعة السادسة)",
+  "scope": {
+    "stages": [
+      "muhammad-ali",
+      "occupation-1919",
+      "revolution-1952"
+    ],
+    "questions": 30
+  },
+  "method": "اتحولت الأسئلة اللي مصادرها صفحات مباشرة اتأكدت منها. مفيش إجابة اتغيرت.",
+  "corrections": [],
+  "deferred": [
+    {
+      "id": "باقي أسئلة المراحل التلاتة (٣٠ سؤال)",
+      "reason": "مصادرها كتب ومراجع من غير روابط."
+    }
+  ],
+  "questions": [
+    "muhammad-ali#10",
+    "muhammad-ali#11",
+    "muhammad-ali#12",
+    "muhammad-ali#13",
+    "muhammad-ali#14",
+    "muhammad-ali#15",
+    "muhammad-ali#16",
+    "muhammad-ali#17",
+    "muhammad-ali#18",
+    "muhammad-ali#19",
+    "occupation-1919#10",
+    "occupation-1919#11",
+    "occupation-1919#12",
+    "occupation-1919#13",
+    "occupation-1919#14",
+    "occupation-1919#15",
+    "occupation-1919#16",
+    "occupation-1919#17",
+    "occupation-1919#18",
+    "occupation-1919#19",
+    "revolution-1952#10",
+    "revolution-1952#11",
+    "revolution-1952#12",
+    "revolution-1952#13",
+    "revolution-1952#14",
+    "revolution-1952#15",
+    "revolution-1952#16",
+    "revolution-1952#17",
+    "revolution-1952#18",
+    "revolution-1952#19"
+  ]
+}

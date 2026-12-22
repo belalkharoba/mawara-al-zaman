@@ -1,0 +1,69 @@
+{
+  "batch": 4,
+  "type": "sources-review",
+  "contentVersion": 24,
+  "date": "2026-12-22",
+  "origin": "مراجعة داخلية لبنك المصادر (الدفعة الرابعة)",
+  "scope": {
+    "stages": [
+      "ptolemaic",
+      "arab-conquest"
+    ],
+    "questions": 30
+  },
+  "method": "كل سؤال اتفتح مصدره واتأكد إن الصفحة بتقول اللي السؤال بيقوله. مفيش إجابة اتغيرت.",
+  "corrections": [
+    {
+      "id": "ptolemaic#19",
+      "finding": "بريتانيكا بتوصف الحجر في النص الرئيسي «جرانيت أسود» وفي تعليق الصورة «بازلت»، والدراسات الجيولوجية بتصنفه جرانوديوريت.",
+      "change": "اتضاف للشرح إن وصف المادة مختلف بين المراجع، والإجابة فضلت زي ما هي."
+    },
+    {
+      "id": "ptolemaic#1",
+      "finding": "صفحة الإسكندر الأكبر مش بتذكر المعماري، لكن صفحة «Alexandria» بتقول إن دينوقراطس صممها.",
+      "change": "المصدر اتغير لصفحة الإسكندرية."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "ptolemaic#12",
+      "reason": "لقب سوتر بعد مساعدة رودس: صفحة بطلميوس الأول مش بتذكر رودس، محتاج مصدر أدق."
+    },
+    {
+      "id": "arab-conquest#1,2,3,4,6,7,8,9 + fatimid#0",
+      "reason": "مصادرها كتب من غير روابط؛ محتاجة دفعة مخصوصة بروابط مباشرة أو أرقام صفحات، ومش هخترع أرقام صفحات."
+    }
+  ],
+  "questions": [
+    "ptolemaic#1",
+    "ptolemaic#2",
+    "ptolemaic#3",
+    "ptolemaic#4",
+    "ptolemaic#5",
+    "ptolemaic#6",
+    "ptolemaic#7",
+    "ptolemaic#8",
+    "ptolemaic#9",
+    "ptolemaic#10",
+    "ptolemaic#11",
+    "ptolemaic#13",
+    "ptolemaic#14",
+    "ptolemaic#15",
+    "ptolemaic#16",
+    "ptolemaic#17",
+    "ptolemaic#18",
+    "ptolemaic#19",
+    "arab-conquest#0",
+    "arab-conquest#5",
+    "arab-conquest#10",
+    "arab-conquest#11",
+    "arab-conquest#12",
+    "arab-conquest#13",
+    "arab-conquest#14",
+    "arab-conquest#15",
+    "arab-conquest#16",
+    "arab-conquest#17",
+    "arab-conquest#18",
+    "arab-conquest#19"
+  ]
+}
