@@ -24,6 +24,10 @@ const THEME_MP3 = themeMp3Url;
 /** جوه تطبيق الأندرويد مش بنعرض زرار التحميل (مفيش ملف APK جوه التطبيق نفسه). */
 const INSIDE_APP = typeof window !== 'undefined' && /appassets\.androidplatform\.net$/i.test(window.location.hostname);
 
+/** الجهاز اللي اللاعب فاتح منه — بنقدّم له الطريقة الأسهل ليه. */
+const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1));
+
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toArDigits = (value: string) => value.replace(/[0-9]/g, (digit) => AR_DIGITS[Number(digit)]);
 
@@ -683,21 +687,26 @@ export function App() {
                     </button>
                 </div>
                 <button type="button" className="mwq-chip mwq-chip--wide" onClick={() => { sfx.play('tap'); setScreen('howto'); }}>إزاي تلعب</button>
-                {!INSIDE_APP && <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
-                    <span className="mwq-download-icon" aria-hidden="true">↓</span>
-                    <span className="mwq-download-text">
-                        <span className="mwq-download-title">حمّل التطبيق</span>
-                        <span className="mwq-download-sub">نسخة الموبايل — تشتغل من غير نت</span>
-                    </span>
-                </a>}
-                {!INSIDE_APP && <div className="mwq-steps">
-                    <p className="mwq-steps-title">إزاي تسطّب التطبيق؟</p>
-                    <ol className="mwq-steps-list">
-                        <li><span className="mwq-step-n">١</span><span>دوس «حمّل التطبيق».</span></li>
-                        <li><span className="mwq-step-n">٢</span><span>استنى التحميل يخلص، وبعدين دوس على الإشعار اللي فوق.</span></li>
-                        <li><span className="mwq-step-n">٣</span><span>لو مفيش إشعار: افتح «الملفات» ← «التنزيلات»، دوس على الملف، وبعدين «تثبيت».</span></li>
-                    </ol>
-                    <p className="mwq-steps-hint">أسهل طريقة: من متصفح الموبايل دوس ⋮ ← «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»)، وهتلاقي اللعبة على الشاشة من غير أي ملف.</p>
+                {!INSIDE_APP && <div className={IS_IOS ? 'mwq-install mwq-install--ios' : 'mwq-install mwq-install--android'}>
+                    <a className="mwq-download" href="./apk/mawara-al-zaman.apk" download>
+                        <span className="mwq-download-icon" aria-hidden="true">↓</span>
+                        <span className="mwq-download-text">
+                            <span className="mwq-download-title">تحميل للأندرويد — ملف التطبيق</span>
+                            <span className="mwq-download-sub">نسخة الموبايل — تشتغل من غير نت</span>
+                        </span>
+                    </a>
+                    <div className="mwq-ios">
+                        <p className="mwq-ios-title">آيفون؟</p>
+                        <p className="mwq-ios-text">افتح اللعبة من سفاري، وبعدين زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» — من غير أي ملف.</p>
+                    </div>
+                    <div className="mwq-steps">
+                        <p className="mwq-steps-title">أندرويد — إزاي تسطّب الملف؟</p>
+                        <ol className="mwq-steps-list">
+                            <li><span className="mwq-step-n">١</span><span>دوس «تحميل للأندرويد».</span></li>
+                            <li><span className="mwq-step-n">٢</span><span>استنى التحميل يخلص، وبعدين دوس على الإشعار اللي فوق.</span></li>
+                            <li><span className="mwq-step-n">٣</span><span>لو مفيش إشعار: افتح «الملفات» ← «التنزيلات»، دوس على الملف، وبعدين «تثبيت».</span></li>
+                        </ol>
+                    </div>
                 </div>}
                 <p className="mwq-about">لعبة «ما وراء الزمن» من إنشاء وملكية بلال خروبة، صاحب السلسلة.</p>
                 <p className="mwq-credit">صورة الغلاف من ويكيميديا كومنز، تصوير <bdi>Douwe C. van der Zee</bdi>، رخصة <bdi>CC BY-SA 4.0</bdi></p>

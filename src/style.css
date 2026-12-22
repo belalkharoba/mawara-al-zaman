@@ -552,6 +552,37 @@ body { background: var(--ds-page); }
 .mwq-download-title { font-size: 17px; font-weight: 700; color: #ecc886; }
 .mwq-download-sub { font-size: 12.5px; color: #9b8b6f; }
 
+.mwq-install {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+.mwq-install--ios .mwq-ios { order: -1; }
+.mwq-ios {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 169, 75, 0.22);
+    background: rgba(255, 255, 255, 0.02);
+}
+.mwq-ios-title { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #c8b795; }
+.mwq-ios-text { margin: 0; font-size: 12.5px; line-height: 1.7; color: #9b8b6f; }
+.mwq-install--ios .mwq-ios { border-color: rgba(217, 169, 75, 0.55); background: rgba(217, 169, 75, 0.08); }
+.mwq-install--ios .mwq-ios-title { font-size: 16px; color: #ecc886; }
+.mwq-install--ios .mwq-ios-text { font-size: 13.5px; color: #e6d9bd; }
+.mwq-install--ios .mwq-download {
+    border-color: rgba(217, 169, 75, 0.2);
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+.mwq-install--ios .mwq-download-icon {
+    background: rgba(217, 169, 75, 0.18);
+    color: #ecc886;
+}
+
 .mwq-steps {
     box-sizing: border-box;
     width: 100%;
