@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#100d09" />
+        <meta name="robots" content="noindex, nofollow, noarchive" />
+        <title>جدول العملاء — ما وراء الزمن</title>
+        <!--
+            جدول عملاء لعبة ما وراء الزمن — صفحة داخلية مش مربوطة بأي مكان.
+            بتقرا ../c/clients.json وبتقرا config.json بتاع كل عميل عشان تعرض حالته الحقيقية.
+            المالك: بلال خروبة (Belal Kharoba) — 2026.
+        -->
+        <style>
+            :root {
+                --page: #100d09;
+                --raised: #1d1913;
+                --ink: #f7edd9;
+                --ink-2: #c8b795;
+                --gold: #d9a94b;
+                --hairline: rgba(217, 169, 75, 0.25);
+                --green: #4fbf7a;
+                --red: #e0604d;
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: var(--page);
+                color: var(--ink);
+                font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+                padding: 24px 16px 48px;
+            }
+            .wrap { max-width: 900px; margin: 0 auto; }
+            h1 { font-size: 22px; margin: 0 0 4px; font-weight: 700; }
+            p.sub { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
+            table { width: 100%; border-collapse: collapse; background: var(--raised); border-radius: 12px; overflow: hidden; }
+            th, td { padding: 12px 10px; text-align: right; font-size: 15px; border-bottom: 1px solid var(--hairline); }
+            th { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .2px; }
+            tr:last-child td { border-bottom: 0; }
+            code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; direction: ltr; display: inline-block; color: var(--ink); }
+            .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+            .pill--on { background: rgba(79, 191, 122, .14); color: var(--green); }
+            .pill--off { background: rgba(224, 96, 77, .14); color: var(--red); }
+            .pill--wait { background: rgba(200, 183, 149, .14); color: var(--ink-2); }
+            a.link { color: var(--gold); text-decoration: none; font-size: 13px; direction: ltr; display: inline-block; word-break: break-all; }
+            a.link:hover { text-decoration: underline; }
+            button.copy { background: transparent; border: 1px solid var(--hairline); color: var(--ink-2); border-radius: 8px; padding: 4px 8px; font-size: 12px; cursor: pointer; margin-inline-start: 6px; font-family: inherit; }
+            button.copy:hover { color: var(--ink); border-color: var(--gold); }
+            .empty { color: var(--ink-2); padding: 24px; text-align: center; }
+            .foot { margin-top: 18px; color: var(--ink-2); font-size: 12px; line-height: 1.7; }
+            .err { color: var(--red); font-size: 13px; margin-top: 12px; }
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <h1>جدول العملاء</h1>
+            <p class="sub">لعبة ما وراء الزمن — لينك منفصل لكل عميل، وقفل فردي.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الكود</th>
+                        <th>اسم العميل</th>
+                        <th>الحالة</th>
+                        <th>اللينك</th>
+                    </tr>
+                </thead>
+                <tbody id="rows">
+                    <tr><td class="empty" colspan="4">جاري التحميل…</td></tr>
+                </tbody>
+            </table>
+            <div class="foot">
+                الحالة بتتقري من <code>config.json</code> بتاع كل عميل، مش من الجدول ده.
+                عشان تقفل عميل: غيّر <code>active</code> لـ <code>false</code> في <code>/c/&lt;code&gt;/config.json</code>.
+            </div>
+            <div class="err" id="err"></div>
+        </div>
+        <script>
+            (function () {
+                var rows = document.getElementById('rows');
+                var errBox = document.getElementById('err');
+
+                function pill(active) {
+                    if (active === null) return '<span class="pill pill--wait">؟</span>';
+                    return active
+                        ? '<span class="pill pill--on">شغال</span>'
+                        : '<span class="pill pill--off">مقفول</span>';
+                }
+
+                function linkCell(code) {
+                    var href = '../c/' + code + '/';
+                    return '<a class="link" href="' + href + '" target="_blank" rel="noreferrer">' + href +
+                        '</a><button class="copy" data-path="' + href + '">نسخ</button>';
+                }
+
+                function render(list) {
+                    if (!list.length) {
+                        rows.innerHTML = '<tr><td class="empty" colspan="4">مفيش عملاء لسه.</td></tr>';
+                        return;
+                    }
+                    rows.innerHTML = list.map(function (client) {
+                        return '<tr>' +
+                            '<td><code>' + client.code + '</code></td>' +
+                            '<td>' + (client.name || '—') + '</td>' +
+                            '<td>' + pill(client.active) + '</td>' +
+                            '<td>' + linkCell(client.code) + '</td>' +
+                            '</tr>';
+                    }).join('');
+
+                    Array.prototype.forEach.call(rows.querySelectorAll('button.copy'), function (btn) {
+                        btn.addEventListener('click', function () {
+                            var full = new URL(btn.getAttribute('data-path'), window.location.href).href;
+                            navigator.clipboard.writeText(full).then(function () {
+                                btn.textContent = 'اتنسخ';
+                                setTimeout(function () { btn.textContent = 'نسخ'; }, 1500);
+                            }).catch(function () { window.prompt('انسخ اللينك:', full); });
+                        });
+                    });
+                }
+
+                fetch('../c/clients.json', { cache: 'no-store' })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('clients.json رجع ' + r.status);
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        var clients = (data && data.clients) || [];
+                        return Promise.all(clients.map(function (client) {
+                            return fetch('../c/' + client.code + '/config.json', { cache: 'no-store' })
+                                .then(function (r) { return r.ok ? r.json() : null; })
+                                .then(function (cfg) {
+                                    return {
+                                        code: client.code,
+                                        name: (cfg && cfg.name) || client.name || '—',
+                                        active: cfg ? cfg.active !== false : null
+                                    };
+                                })
+                                .catch(function () {
+                                    return { code: client.code, name: client.name || '—', active: null };
+                                });
+                        }));
+                    })
+                    .then(render)
+                    .catch(function (error) {
+                        rows.innerHTML = '<tr><td class="empty" colspan="4">مقدرتش أقرا clients.json</td></tr>';
+                        errBox.textContent = String(error && error.message ? error.message : error);
+                    });
+            })();
+        </script>
+    </body>
+</html>

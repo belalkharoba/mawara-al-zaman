@@ -1,0 +1,10 @@
+{
+  "clients": [
+    {
+      "code": "demo",
+      "name": "نسخة تجريبية",
+      "active": true
+    }
+  ],
+  "updated": "2026-12-23"
+}

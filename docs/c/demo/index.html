@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-client="demo">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="theme-color" content="#100d09" />
+        <meta name="robots" content="noindex" />
+        <title>ما وراء الزمن — تحدي مصر القديمة</title>
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+        <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="ما وراء الزمن" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <!--
+            ما وراء الزمن — تحدي مصر القديمة
+            المؤلف والمالك: بلال خروبة (Belal Kharoba) — 2026
+            كل الحقوق محفوظة.
+        -->
+      
+      <link rel="stylesheet" crossorigin href="./assets/index-C1r_54rq.css">
+    </head>
+    <body>
+        <div id="root"></div>
+<script>
+    // بوابة القفل: بنقرا config.json الأول (من غير كاش) وبعدين نشغّل اللعبة.
+    (function () {
+        var SRC = './assets/index-Ce8ulbW5.js';
+        function start() {
+            var s = document.createElement('script');
+            s.type = 'module';
+            s.crossOrigin = 'anonymous';
+            s.src = SRC;
+            document.head.appendChild(s);
+        }
+        function lock() {
+            document.title = 'ما وراء الزمن';
+            document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#100d09;color:#e8dcc0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;font-size:20px;text-align:center;padding:24px">اللعبة غير متاحة حاليًا</div>';
+        }
+        fetch('./config.json', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : { active: true }; })
+            .then(function (cfg) {
+                if (cfg && cfg.active === false) { lock(); return; }
+                start();
+            })
+            .catch(function () { lock(); });
+    })();
+</script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+                });
+                var mwzReloaded = false;
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    if (mwzReloaded) return;
+                    mwzReloaded = true;
+                    window.location.reload();
+                });
+            }
+        </script>
+    </body>
+</html>
