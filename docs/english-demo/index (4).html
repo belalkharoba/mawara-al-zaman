@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنجليزي ببساطة — نسخة تجريبية</title>
+<meta name="theme-color" content="#0e7490">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#0f172a; --muted:#5b7183; --line:#e3edf1; --bg:#eef6f8; --card:#ffffff;
+  --brand:#0d9488; --brand-d:#0f766e; --brand-l:#ccfbf1; --sky:#0e7490; --gold:#f59e0b;
+  --shadow:0 6px 20px rgba(15,60,80,.08); --shadow-s:0 2px 8px rgba(15,60,80,.06);
+  --r:20px;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#dceef2 0%,#eef6f8 40%,#f7fbfc 100%);
+  color:var(--ink); min-height:100vh; direction:rtl;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(600px 300px at 110% -10%, rgba(13,148,136,.14), transparent 70%),
+    radial-gradient(500px 260px at -20% 10%, rgba(14,116,144,.12), transparent 70%);
+}
+#app{position:relative; z-index:1; max-width:520px; margin:0 auto; min-height:100vh;
+  background:var(--bg); box-shadow:0 0 40px rgba(15,60,80,.06); overflow:hidden}
+@media (min-width:560px){ #app{border-radius:0} }
+.screen{display:none; padding:18px 16px 32px; animation:fade .22s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; gap:10px; margin:2px 0 16px}
+.topbar h2{font-size:17px; margin:0; font-weight:800; flex:1; text-align:center; line-height:1.5}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--brand-d);flex:0 0 auto;
+  box-shadow:var(--shadow-s); transition:transform .12s}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:18px;height:18px}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;
+  font-family:inherit;font-size:16px;font-weight:800;padding:15px 18px;border-radius:16px;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--sky) 100%); color:#fff;
+  box-shadow:0 8px 18px rgba(13,148,136,.28); transition:transform .12s, box-shadow .12s}
+.btn:active{transform:translateY(1px) scale(.995); box-shadow:0 4px 12px rgba(13,148,136,.24)}
+.btn.ghost{background:#fff;color:var(--brand-d);border:1.5px solid var(--brand-l);box-shadow:var(--shadow-s)}
+.btn.small{font-size:14px;padding:11px 14px;border-radius:13px;width:auto}
+
+/* ---------- splash ---------- */
+#s-splash{min-height:100vh; display:none; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:32px 24px; background:linear-gradient(165deg,#0f766e 0%,#0e7490 55%,#155e75 100%)}
+#s-splash.active{display:flex}
+#s-splash .glow{position:absolute;inset:0;background:radial-gradient(400px 300px at 80% 15%,rgba(255,255,255,.18),transparent 70%)}
+.logo-wrap{position:relative;margin-bottom:22px}
+.logo{width:112px;height:112px;border-radius:32px;background:rgba(255,255,255,.14);
+  border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.22); backdrop-filter:blur(6px)}
+.logo svg{width:62px;height:62px}
+.app-name{position:relative;font-size:34px;font-weight:800;color:#fff;margin:0 0 6px; letter-spacing:-.5px}
+.app-sub{position:relative;font-size:15px;color:rgba(255,255,255,.82);margin:0 0 4px;font-weight:600}
+.app-tag{position:relative;font-size:13px;color:rgba(255,255,255,.62);margin:0 0 30px;line-height:1.9;max-width:280px}
+#s-splash .btn{position:relative;background:#fff;color:var(--brand-d);box-shadow:0 12px 26px rgba(0,0,0,.18);max-width:300px}
+#s-splash .demo-badge{position:relative;margin-top:18px;font-size:11px;letter-spacing:.4px;
+  color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:20px}
+
+/* ---------- home / stages ---------- */
+.hello{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hello .who{font-size:13px;color:var(--muted);font-weight:600}
+.hello .big{font-size:22px;font-weight:800;margin:2px 0 0}
+.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand-l),#e0f2fe);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--brand-d);font-size:16px;
+  border:1px solid #d7ecef}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.section-title h3{font-size:16px;margin:0;font-weight:800}
+.section-title span{font-size:12px;color:var(--muted);font-weight:600}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stage-tile{position:relative;background:var(--card);border-radius:var(--r);padding:14px 12px 13px;
+  border:1px solid var(--line);box-shadow:var(--shadow-s);cursor:pointer;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;transition:transform .14s, box-shadow .14s;
+  font-family:inherit;text-align:right}
+.stage-tile:active{transform:scale(.97)}
+.stage-tile .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff}
+.stage-tile .ic svg{width:24px;height:24px}
+.stage-tile .nm{font-size:13.5px;font-weight:800;line-height:1.35;color:var(--ink)}
+.stage-tile .en{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.2px;direction:ltr}
+.stage-tile .cnt{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;color:var(--muted);
+  background:#f1f7f9;border:1px solid var(--line);border-radius:8px;padding:2px 6px}
+.stage-tile::after{content:"";position:absolute;bottom:-30px;left:-30px;width:80px;height:80px;border-radius:50%;
+  opacity:.10;background:currentColor}
+
+/* today's words card */
+.today{background:linear-gradient(135deg,#0f766e,#0e7490);border-radius:22px;padding:16px;color:#fff;
+  box-shadow:0 10px 24px rgba(13,120,130,.25);cursor:pointer;position:relative;overflow:hidden}
+.today::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08);
+  top:-60px;left:-40px}
+.today .lbl{font-size:11px;font-weight:700;opacity:.8;letter-spacing:.3px}
+.today .h{font-size:17px;font-weight:800;margin:3px 0 8px;display:flex;align-items:center;gap:8px}
+.today .chips{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.today .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:9px;
+  padding:4px 8px;font-size:11.5px;font-weight:600;direction:ltr}
+
+/* ---------- stage screen ---------- */
+.stage-head{border-radius:22px;padding:16px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+.stage-head::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12);
+  top:-70px;left:-30px}
+.stage-head .row{display:flex;align-items:center;gap:11px;position:relative}
+.stage-head .ic{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28)}
+.stage-head .ic svg{width:26px;height:26px}
+.stage-head h1{font-size:19px;margin:0;font-weight:800}
+.stage-head .sub{font-size:11.5px;opacity:.85;font-weight:600;margin-top:2px}
+.stage-head .stats{display:flex;gap:8px;margin-top:14px;position:relative}
+.stage-head .stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:7px 9px;text-align:center;
+  border:1px solid rgba(255,255,255,.16)}
+.stage-head .stat b{display:block;font-size:15px;font-weight:800}
+.stage-head .stat span{font-size:10px;opacity:.85}
+
+.tabs{display:flex;gap:6px;background:#e4eff2;border-radius:16px;padding:5px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:700;
+  color:var(--muted);padding:10px 4px;border-radius:12px;cursor:pointer;transition:all .15s}
+.tabs button.on{background:#fff;color:var(--brand-d);box-shadow:var(--shadow-s)}
+
+.unit{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:var(--shadow-s);transition:transform .12s;font-family:inherit;
+  width:100%;text-align:right}
+.unit:active{transform:scale(.985)}
+.unit .num{width:38px;height:38px;border-radius:12px;background:#eef7f8;color:var(--brand-d);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.unit .txt{flex:1;min-width:0}
+.unit .txt b{display:block;font-size:13.5px;font-weight:800;line-height:1.4}
+.unit .txt span{font-size:11px;color:var(--muted);font-weight:600}
+.unit .go{color:#b6cbd2;flex:0 0 auto}
+.unit .go svg{width:16px;height:16px;transform:scaleX(-1)}
+.unit.exam .num{background:#fef3e2;color:#b45309}
+
+/* ---------- lesson ---------- */
+.lesson-head{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;
+  box-shadow:var(--shadow-s)}
+.lesson-head .kick{font-size:10.5px;font-weight:800;color:var(--brand);letter-spacing:.3px;margin-bottom:3px}
+.lesson-head h1{font-size:17px;margin:0 0 3px;font-weight:800;line-height:1.4}
+.lesson-head p{font-size:11.5px;color:var(--muted);margin:0;font-weight:600}
+.word{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;
+  box-shadow:var(--shadow-s)}
+.word .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.word .en{font-size:16px;font-weight:800;direction:ltr;color:var(--ink)}
+.word .ar{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.word .pos{font-size:9.5px;color:var(--brand-d);background:var(--brand-l);border-radius:6px;padding:2px 6px;
+  font-weight:700;direction:ltr}
+.word .acts{display:flex;gap:6px;margin-top:10px}
+.wbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--brand-l);
+  background:#f4fdfb;color:var(--brand-d);border-radius:11px;padding:8px 6px;font-family:inherit;font-size:11.5px;
+  font-weight:700;cursor:pointer;transition:background .12s}
+.wbtn:active{background:var(--brand-l)}
+.wbtn.alt{background:#fff;border-color:var(--line);color:#3f5d6b}
+.wbtn svg{width:14px;height:14px}
+
+/* ---------- summary ---------- */
+.sum-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;
+  box-shadow:var(--shadow-s)}
+.sum-card h3{font-size:14px;margin:0 0 9px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--brand-d)}
+.sum-card h3 svg{width:16px;height:16px}
+.sum-card p{font-size:13px;line-height:2;color:#2b4652;margin:0;font-weight:500}
+.sum-card ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:2;color:#2b4652;font-weight:500}
+.grammar{background:linear-gradient(160deg,#ecfdf9,#e8f6fb);border:1px solid #cdeee9}
+.grammar .rule{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.95;
+  margin-top:9px;border:1px solid #d9eef0}
+.grammar .rule b{color:var(--brand-d)}
+.grammar .ex{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.grammar .ex div{font-size:12px;direction:ltr;text-align:left;background:#fff;border-radius:9px;padding:7px 10px;
+  border:1px solid #e3f0f2;font-weight:600;color:#21404c}
+.grammar .ex div span{color:var(--brand);font-weight:800}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px;
+  color:#3f5d6b}
+
+/* ---------- exam ---------- */
+.progress-wrap{margin-bottom:14px}
+.progress-meta{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.progress{height:8px;background:#e2eef1;border-radius:20px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,var(--brand),#22b8c4);transition:width .3s ease}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow-s)}
+.q-card .qn{font-size:10.5px;font-weight:800;color:var(--brand);letter-spacing:.4px;margin-bottom:6px}
+.q-card .q{font-size:15px;font-weight:800;line-height:1.7;margin:0 0 14px;direction:ltr;text-align:left}
+.q-card .q .en{display:block;direction:ltr;text-align:left;font-size:15.5px;color:var(--ink);margin-top:5px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:12px;margin-bottom:8px;font-family:inherit;font-size:13.5px;font-weight:700;
+  color:#24404c;cursor:pointer;text-align:right;transition:all .14s}
+.opt .k{width:24px;height:24px;border-radius:8px;background:#f1f7f9;border:1px solid var(--line);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--muted)}
+.opt:active{transform:scale(.99)}
+.opt.right{border-color:#34d399;background:#ecfdf5;color:#065f46}
+.opt.right .k{background:#34d399;border-color:#34d399;color:#fff}
+.opt.wrong{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.opt.wrong .k{background:#f87171;border-color:#f87171;color:#fff}
+.opt:disabled{cursor:default}
+.feedback{display:none;align-items:flex-start;gap:9px;border-radius:13px;padding:11px 12px;margin-top:4px;font-size:12px;
+  line-height:1.9;font-weight:600}
+.feedback.show{display:flex}
+.feedback.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.feedback.no{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.feedback svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px}
+
+/* ---------- result ---------- */
+#s-result{text-align:center;padding-top:18px}
+#s-result .result-badge{margin-top:10px}
+.result-badge{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;
+  justify-content:center;background:linear-gradient(135deg,#fef3c7,#fde68a);box-shadow:0 12px 30px rgba(245,158,11,.28);
+  border:3px solid #fff}
+.result-badge svg{width:46px;height:46px;color:#b45309}
+#s-result h1{font-size:24px;margin:0 0 6px;font-weight:800}
+#s-result .msg{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 18px}
+.stars{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.stars svg{width:34px;height:34px;color:#e2e8f0;transition:transform .25s, color .25s}
+.stars svg.on{color:var(--gold);transform:scale(1.06)}
+.score-row{display:flex;gap:10px;margin-bottom:18px}
+.score-box{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px;
+  box-shadow:var(--shadow-s)}
+.score-box b{display:block;font-size:19px;font-weight:800;color:var(--brand-d)}
+.score-box span{font-size:10.5px;color:var(--muted);font-weight:700}
+.score-box.gold b{color:#b45309}
+.score-box.gold{background:linear-gradient(160deg,#fffbeb,#fff)}
+#s-result .btn{margin-bottom:9px}
+
+/* ---------- words screen ---------- */
+.dayword{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;
+  box-shadow:var(--shadow-s);display:flex;align-items:center;gap:11px}
+.dayword .idx{width:30px;height:30px;border-radius:10px;background:#eef7f8;color:var(--brand-d);font-weight:800;
+  font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.dayword .txt{flex:1;min-width:0}
+.dayword .en{display:block;font-size:15px;font-weight:800;direction:ltr;text-align:right}
+.dayword .ar{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.dayword .spk{width:36px;height:36px;border-radius:12px;border:1px solid var(--brand-l);background:#f4fdfb;
+  color:var(--brand-d);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.dayword .spk svg{width:16px;height:16px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;
+  font-size:12px;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;
+  transition:opacity .2s, transform .2s;z-index:99;max-width:320px;text-align:center;line-height:1.7}
+#toast.on{opacity:.95;transform:translate(-50%,0)}
+.demo-note{display:flex;gap:8px;align-items:flex-start;background:#fff8e7;border:1px solid #fde9bd;
+  border-radius:13px;padding:10px 12px;font-size:11px;line-height:1.9;color:#8a5a05;font-weight:600;margin-bottom:14px}
+.demo-note svg{width:14px;height:14px;flex:0 0 auto;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<style>
+.brand-mini{width:30px;height:30px;border-radius:9px;background:linear-gradient(150deg,#0f766e,#0e7490);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(13,120,130,.28);flex:0 0 auto}
+.brand-mini svg{width:17px;height:17px}
+.hdr{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.hdr .t{font-size:13px;font-weight:800;color:var(--brand-d)}
+.hdr .s{font-size:10.5px;color:var(--muted);font-weight:600}
+.stage-tile .ic{box-shadow:0 6px 14px rgba(15,60,80,.14)}
+.stage-tile .ic svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unit .go svg{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn svg{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stage-head .ic svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+const ORDER=["p5","p6","p1","p2","p3","s1","s2","s3"];
+const DATA={};
+
+DATA.p5={name:"خامسة ابتدائي",en:"Primary 5",color:"#0f766e",
+icon:'<path d="M4 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20z"/>',
+units:[
+ {name:"My Day",ar:"يومي",words:[
+  {en:"wake up",ar:"يصحى من النوم",pos:"verb"},
+  {en:"breakfast",ar:"فطار",pos:"noun"},
+  {en:"homework",ar:"واجب",pos:"noun"},
+  {en:"uniform",ar:"زي مدرسي",pos:"noun"},
+  {en:"sleep",ar:"ينام",pos:"verb"}],
+  summary:{t:"الوحدة دي بتعلّمك تحكي عن يومك بالترتيب من الصبح لحد بالليل، وتستخدم أفعال بسيطة زي wake up و go و eat.",
+   pts:["أفعال اليوم: wake up, eat, go, study, sleep","ظروف التكرار: always, usually, sometimes, never"]},
+  grammar:{rule:"الـ <b>Present Simple</b> بنستخدمه للروتين اليومي. مع I / you / we / they الفعل يفضل زي ما هو، ومع he / she / it بنزود <b>s</b> في آخر الفعل.",
+   ex:[{en:"I <span>wake</span> up at seven.",ar:"أنا بصحى الساعة سبعة."},
+       {en:"She <span>goes</span> to school by bus.",ar:"هي بتروح المدرسة بالأتوبيس."}],
+   pills:["always","usually","never"]},
+  questions:[
+   {q:"I ______ up at seven o'clock every day.",opts:["wake","wakes","waking"],a:0},
+   {q:"She ______ her breakfast before school.",opts:["eat","eats","eating"],a:1},
+   {q:"What does “homework” mean?",opts:["الواجب","الفطار","الزي المدرسي"],a:0}]},
+ {name:"Animals",ar:"الحيوانات",words:[
+  {en:"camel",ar:"جمل",pos:"noun"},
+  {en:"dolphin",ar:"دولفين",pos:"noun"},
+  {en:"feather",ar:"ريشة",pos:"noun"},
+  {en:"wing",ar:"جناح",pos:"noun"},
+  {en:"wild",ar:"بري",pos:"adj"}],
+  summary:{t:"الوحدة دي بتعرّفك أسماء حيوانات وصفاتها، وتفرّق بين الحيوانات الأليفة والحيوانات البرية.",
+   pts:["wild animals = حيوانات برية","farm animals = حيوانات المزرعة"]},
+  grammar:{rule:"الجمع: بنزود <b>s</b> في العادي، و<b>es</b> بعد s, sh, ch, x، ولو الفعل/الاسم آخره حرف ساكن + y بنحوّل الـ y لـ <b>ies</b>.",
+   ex:[{en:"one box → two <span>boxes</span>",ar:"صندوق ← صندوقين"},
+       {en:"one city → two <span>cities</span>",ar:"مدينة ← مدينتين"}],
+   pills:["s","es","ies"]},
+  questions:[
+   {q:"A bird has two ______.",opts:["wing","wings","winges"],a:1},
+   {q:"Choose the plural of “city”.",opts:["citys","cities","cityes"],a:1},
+   {q:"Which animal lives in the desert?",opts:["camel","dolphin","penguin"],a:0}]},
+ {name:"Food and Drink",ar:"الأكل والشرب",words:[
+  {en:"bread",ar:"عيش",pos:"noun"},
+  {en:"cheese",ar:"جبنة",pos:"noun"},
+  {en:"juice",ar:"عصير",pos:"noun"},
+  {en:"hungry",ar:"جعان",pos:"adj"},
+  {en:"delicious",ar:"لذيذ",pos:"adj"}],
+  summary:{t:"الوحدة دي بتعلّمك تطلب أكل وشرب، وتوصف الطعم، وتسأل عن الكمية.",
+   pts:["I'm hungry = أنا جعان","I'd like = أنا عايز (بأدب)"]},
+  grammar:{rule:"<b>some</b> بنستخدمها في الإثبات، و<b>any</b> في النفي والسؤال. الاتنين مع الأسماء اللي مش بنعدّها زي bread و juice.",
+   ex:[{en:"I have <span>some</span> bread.",ar:"عندي شوية عيش."},
+       {en:"We don't have <span>any</span> juice.",ar:"معندناش عصير."}],
+   pills:["some","any","much","many"]},
+  questions:[
+   {q:"I'm ______. Can I have some bread?",opts:["hungry","thirsty","sleepy"],a:0},
+   {q:"There isn't ______ cheese in the fridge.",opts:["some","any","many"],a:1},
+   {q:"The cake is very ______.",opts:["delicious","wild","early"],a:0}]}
+]};
+DATA.p6={name:"سادسة ابتدائي",en:"Primary 6",color:"#0e7490",
+icon:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>',
+units:[
+ {name:"School Subjects",ar:"مواد الدراسة",words:[
+  {en:"science",ar:"علوم",pos:"noun"},
+  {en:"history",ar:"تاريخ",pos:"noun"},
+  {en:"geography",ar:"جغرافيا",pos:"noun"},
+  {en:"library",ar:"مكتبة",pos:"noun"},
+  {en:"break",ar:"فسحة",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك أسماء المواد الدراسية وأماكن المدرسة، وتحكي عن اللي بتعمله دلوقتي.",
+   pts:["school subjects = المواد الدراسية","timetable = جدول الحصص"]},
+  grammar:{rule:"الـ <b>Present Continuous</b> = am / is / are + فعل + <b>ing</b>، بنستخدمه للحاجة اللي بتحصل دلوقتي.",
+   ex:[{en:"We <span>are studying</span> science now.",ar:"إحنا بندرس علوم دلوقتي."},
+       {en:"She <span>is reading</span> in the library.",ar:"هي بتقرأ في المكتبة."}],
+   pills:["now","at the moment","look!"]},
+  questions:[
+   {q:"Look! The teacher ______ on the board.",opts:["writes","is writing","write"],a:1},
+   {q:"We study maps and countries in ______.",opts:["geography","history","science"],a:0},
+   {q:"Where do we borrow books?",opts:["library","canteen","playground"],a:0}]},
+ {name:"Places in Town",ar:"أماكن في البلد",words:[
+  {en:"hospital",ar:"مستشفى",pos:"noun"},
+  {en:"bakery",ar:"فرن",pos:"noun"},
+  {en:"market",ar:"سوق",pos:"noun"},
+  {en:"bridge",ar:"كوبري",pos:"noun"},
+  {en:"museum",ar:"متحف",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تسمّي الأماكن في المدينة وتوصف مكانها بالنسبة لحاجات تانية.",
+   pts:["places in town = أماكن في المدينة","ask for directions = تسأل عن الطريق"]},
+  grammar:{rule:"حروف المكان: <b>in</b> جوّه، <b>on</b> على، <b>next to</b> جانب، <b>between</b> بين، <b>opposite</b> قصاد.",
+   ex:[{en:"The bakery is <span>next to</span> the market.",ar:"الفرن جانب السوق."},
+       {en:"The bank is <span>between</span> two shops.",ar:"البنك بين محلين."}],
+   pills:["in","on","next to","between","opposite"]},
+  questions:[
+   {q:"The pharmacy is ______ the hospital and the bakery.",opts:["between","on","under"],a:0},
+   {q:"We buy bread from the ______.",opts:["bakery","museum","bridge"],a:0},
+   {q:"The opposite of “far from” is ______.",opts:["next to","behind","above"],a:0}]},
+ {name:"The Weather",ar:"الطقس",words:[
+  {en:"cloudy",ar:"غايم",pos:"adj"},
+  {en:"windy",ar:"فيه رياح",pos:"adj"},
+  {en:"storm",ar:"عاصفة",pos:"noun"},
+  {en:"umbrella",ar:"شمسية",pos:"noun"},
+  {en:"temperature",ar:"درجة الحرارة",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك توصف الطقس وتتكلم عنه في الماضي، وتسأل: إيه الجو النهاردة؟",
+   pts:["What's the weather like? = الجو عامل إيه؟","It's raining = بتشتي"]},
+  grammar:{rule:"الـ <b>Past Simple</b> للأفعال المنتظمة بنزود <b>ed</b>، والسؤال والنهي بنستخدم <b>did</b> والفعل يفضل في المصدر.",
+   ex:[{en:"It <span>rained</span> all day yesterday.",ar:"شتي طول اليوم امبارح."},
+       {en:"<span>Did</span> you take an umbrella?",ar:"خدت شمسية؟"}],
+   pills:["yesterday","last week","ago"]},
+  questions:[
+   {q:"It ______ a lot last night.",opts:["rains","rained","raining"],a:1},
+   {q:"It's very hot. The ______ is 38 degrees.",opts:["temperature","storm","windy"],a:0},
+   {q:"You need an ______ when it rains.",opts:["umbrella","onion","engine"],a:0}]}
+]};
+
+DATA.p1={name:"أولى إعدادي",en:"Prep 1",color:"#155e75",
+icon:'<path d="M16.5 3.6a2.2 2.2 0 0 1 3.1 3.1L7.4 18.9 3.5 20l1.1-3.9z"/><path d="M14.5 5.6l3.1 3.1"/>',
+units:[
+ {name:"Free Time",ar:"وقت الفراغ",words:[
+  {en:"hobby",ar:"هواية",pos:"noun"},
+  {en:"collect",ar:"يجمع",pos:"verb"},
+  {en:"join",ar:"ينضم",pos:"verb"},
+  {en:"prefer",ar:"يفضّل",pos:"verb"},
+  {en:"competition",ar:"مسابقة",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تحكي عن هواياتك وإيه اللي بتحب تعمله في وقت فراغك.",
+   pts:["free time = وقت الفراغ","take up a hobby = تبدأ هواية"]},
+  grammar:{rule:"بعد أفعال الإعجاب زي <b>like / enjoy / love / hate</b> بنستخدم الفعل + <b>ing</b>.",
+   ex:[{en:"I enjoy <span>collecting</span> stamps.",ar:"أنا بحب أجمع طوابع."},
+       {en:"She hates <span>losing</span> a game.",ar:"هي بتكره تخسر في لعبة."}],
+   pills:["like","enjoy","love","hate"]},
+  questions:[
+   {q:"I enjoy ______ football with my friends.",opts:["play","playing","to play"],a:1},
+   {q:"A ______ is something you do for fun in your free time.",opts:["hobby","salary","uniform"],a:0},
+   {q:"She ______ reading to watching TV.",opts:["prefers","collects","joins"],a:0}]},
+ {name:"Healthy Habits",ar:"عادات صحية",words:[
+  {en:"exercise",ar:"تمارين",pos:"noun"},
+  {en:"balanced diet",ar:"أكل متوازن",pos:"noun"},
+  {en:"avoid",ar:"يتجنّب",pos:"verb"},
+  {en:"energy",ar:"طاقة",pos:"noun"},
+  {en:"habit",ar:"عادة",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن الصحة والنصيحة: إيه اللي لازم تعمله وإيه اللي لازم تتجنبه.",
+   pts:["healthy = صحي","stay fit = تفضل في شكل"]},
+  grammar:{rule:"<b>should</b> للنصيحة، و<b>shouldn't</b> للنصيحة بعدم العمل. بعدهم الفعل في المصدر من غير to.",
+   ex:[{en:"You <span>should</span> sleep eight hours.",ar:"لازم تنام تمن ساعات."},
+       {en:"You <span>shouldn't</span> eat too much sugar.",ar:"ماينفعش تاكل سكر كتير."}],
+   pills:["should","shouldn't","had better"]},
+  questions:[
+   {q:"You ______ drink more water every day.",opts:["should","shouldn't","mustn't"],a:0},
+   {q:"A ______ diet has vegetables, fruit and protein.",opts:["balanced","wild","ancient"],a:0},
+   {q:"You should ______ junk food.",opts:["avoid","join","collect"],a:0}]},
+ {name:"Travel",ar:"السفر",words:[
+  {en:"ticket",ar:"تذكرة",pos:"noun"},
+  {en:"luggage",ar:"شنط السفر",pos:"noun"},
+  {en:"passport",ar:"جواز سفر",pos:"noun"},
+  {en:"arrive",ar:"يوصل",pos:"verb"},
+  {en:"journey",ar:"رحلة",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن خطط السفر، وتجهّز نفسك للمطار والرحلة.",
+   pts:["book a ticket = تحجز تذكرة","check in = تعمل إجراءات السفر"]},
+  grammar:{rule:"<b>going to</b> للخطط المستقبلية: am / is / are + going to + فعل.",
+   ex:[{en:"We <span>are going to</span> travel next week.",ar:"إحنا مسافرين الأسبوع الجاي."},
+       {en:"I'm <span>going to</span> pack my luggage tonight.",ar:"هجهّز شنطي الليلة."}],
+   pills:["going to","will","next week"]},
+  questions:[
+   {q:"We ______ visit Alexandria next Friday.",opts:["are going to","go to","went to"],a:0},
+   {q:"You need a ______ to travel to another country.",opts:["passport","ticket office","journey"],a:0},
+   {q:"The plane will ______ at 6 p.m.",opts:["arrive","avoid","prefer"],a:0}]}
+]};
+DATA.p2={name:"تانية إعدادي",en:"Prep 2",color:"#0d9488",
+icon:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v6A2.5 2.5 0 0 1 17.5 15H9l-5 4z"/>',
+units:[
+ {name:"Communication",ar:"التواصل",words:[
+  {en:"message",ar:"رسالة",pos:"noun"},
+  {en:"reply",ar:"يرد",pos:"verb"},
+  {en:"download",ar:"ينزّل",pos:"verb"},
+  {en:"share",ar:"يشارك",pos:"verb"},
+  {en:"connect",ar:"يتواصل",pos:"verb"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التواصل الرقمي: الرسايل، التطبيقات، والمشاركة.",
+   pts:["send / receive a message","social media = السوشيال ميديا"]},
+  grammar:{rule:"الـ <b>Present Perfect</b> = have / has + التصريف التالت، بنستخدمه لحاجة حصلت ومش مهم إمتى بالظبط.",
+   ex:[{en:"I <span>have sent</span> the message.",ar:"أنا بعتت الرسالة."},
+       {en:"She <span>has downloaded</span> the file.",ar:"هي نزّلت الملف."}],
+   pills:["already","yet","just","ever"]},
+  questions:[
+   {q:"I ______ just sent you a message.",opts:["have","has","am"],a:0},
+   {q:"He hasn't ______ to my email yet.",opts:["reply","replied","replying"],a:1},
+   {q:"To copy a file from the internet is to ______ it.",opts:["download","arrive","prefer"],a:0}]},
+ {name:"Environment",ar:"البيئة",words:[
+  {en:"pollution",ar:"تلوث",pos:"noun"},
+  {en:"recycle",ar:"يعيد التدوير",pos:"verb"},
+  {en:"plastic",ar:"بلاستيك",pos:"noun"},
+  {en:"waste",ar:"مخلّفات",pos:"noun"},
+  {en:"protect",ar:"يحمي",pos:"verb"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن مشاكل البيئة وإيه اللي لازم ومينفعش نعمله.",
+   pts:["global warming = الاحتباس الحراري","save energy = نوفّر الطاقة"]},
+  grammar:{rule:"<b>must</b> = لازم (إلزام)، و<b>mustn't</b> = ممنوع. الاتنين بعدهم الفعل في المصدر.",
+   ex:[{en:"We <span>must</span> protect the sea.",ar:"لازم نحمي البحر."},
+       {en:"You <span>mustn't</span> throw plastic in the street.",ar:"ممنوع ترمي بلاستيك في الشارع."}],
+   pills:["must","mustn't","have to"]},
+  questions:[
+   {q:"We ______ throw rubbish in the sea.",opts:["must","mustn't","should"],a:1},
+   {q:"______ is a big problem in Cairo in winter.",opts:["Pollution","Journey","Salary"],a:0},
+   {q:"We ______ paper, glass and plastic.",opts:["recycle","arrive","reply"],a:0}]},
+ {name:"Jobs",ar:"الوظايف",words:[
+  {en:"engineer",ar:"مهندس",pos:"noun"},
+  {en:"nurse",ar:"ممرض/ة",pos:"noun"},
+  {en:"design",ar:"يصمم",pos:"verb"},
+  {en:"repair",ar:"يصلّح",pos:"verb"},
+  {en:"salary",ar:"مرتّب",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن المهن، إيه اللي بيعمله كل واحد، وتوصف وظيفة بجملة واحدة.",
+   pts:["apply for a job = تتقدّم لوظيفة","full time / part time"]},
+  grammar:{rule:"الـ <b>relative clauses</b>: بنستخدم <b>who</b> للأشخاص و<b>which</b> للأشياء.",
+   ex:[{en:"A nurse is a person <span>who</span> helps patients.",ar:"الممرض شخص بيساعد المرضى."},
+       {en:"This is a tool <span>which</span> repairs cars.",ar:"دي أداة بتصلّح العربيات."}],
+   pills:["who","which","where"]},
+  questions:[
+   {q:"An engineer is someone ______ designs machines.",opts:["who","which","where"],a:0},
+   {q:"A ______ takes care of patients in hospital.",opts:["nurse","engineer","salary"],a:0},
+   {q:"He ______ broken phones for a living.",opts:["repairs","replies","recycles"],a:0}]}
+]};
+
+DATA.p3={name:"تالتة إعدادي",en:"Prep 3",color:"#1e6f7f",
+icon:'<path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5v2.1h6.8v-2.1A5.8 5.8 0 0 0 12 3.2z"/><path d="M9.4 18.6h5.2M10.4 21h3.2"/>',
+units:[
+ {name:"Technology",ar:"التكنولوجيا",words:[
+  {en:"device",ar:"جهاز",pos:"noun"},
+  {en:"screen",ar:"شاشة",pos:"noun"},
+  {en:"battery",ar:"بطارية",pos:"noun"},
+  {en:"charge",ar:"يشحن",pos:"verb"},
+  {en:"update",ar:"تحديث",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن الأجهزة والمشاكل التقنية، وتشرح إزاي الحاجة بتتعمل من غير ما تقول مين عملها.",
+   pts:["charge the battery = تشحن البطارية","install an update = تنزّل تحديث"]},
+  grammar:{rule:"الـ <b>Passive</b> في المضارع = am / is / are + التصريف التالت. بنستخدمه لما الفاعل مش مهم أو مش معروف.",
+   ex:[{en:"The app <span>is updated</span> every month.",ar:"التطبيق بيتحدّث كل شهر."},
+       {en:"Phones <span>are made</span> in factories.",ar:"الموبايلات بتتصنع في مصانع."}],
+   pills:["is made","are used","was built"]},
+  questions:[
+   {q:"The battery ______ every night.",opts:["charges","is charged","charging"],a:1},
+   {q:"You should ______ your phone before the trip.",opts:["charge","reply","recycle"],a:0},
+   {q:"A small electronic machine is called a ______.",opts:["device","salary","habit"],a:0}]},
+ {name:"Culture and Heritage",ar:"الثقافة والتراث",words:[
+  {en:"heritage",ar:"تراث",pos:"noun"},
+  {en:"ancient",ar:"قديم جدًا",pos:"adj"},
+  {en:"celebrate",ar:"يحتفل",pos:"verb"},
+  {en:"tradition",ar:"تقليد",pos:"noun"},
+  {en:"monument",ar:"أثر/نصب",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التراث المصري والعادات اللي كانت موجودة زمان ومش موجودة دلوقتي.",
+   pts:["cultural heritage = التراث الثقافي","pass down = يتوارث"]},
+  grammar:{rule:"<b>used to</b> + مصدر = كان بيعمل حاجة زمان وبطّل. النفي: didn't use to.",
+   ex:[{en:"People <span>used to</span> write letters.",ar:"الناس زمان كانوا بيكتبوا جوابات."},
+       {en:"We <span>didn't use to</span> have smartphones.",ar:"إحنا ماكانش عندنا موبايلات ذكية."}],
+   pills:["used to","didn't use to"]},
+  questions:[
+   {q:"My grandfather ______ walk to school.",opts:["used to","uses to","is used to"],a:0},
+   {q:"The Pyramids are an ancient ______.",opts:["monument","device","salary"],a:0},
+   {q:"A custom passed from parents to children is a ______.",opts:["tradition","battery","message"],a:0}]},
+ {name:"Making Decisions",ar:"اتخاذ القرار",words:[
+  {en:"decide",ar:"يقرر",pos:"verb"},
+  {en:"choose",ar:"يختار",pos:"verb"},
+  {en:"advice",ar:"نصيحة",pos:"noun"},
+  {en:"responsible",ar:"مسؤول",pos:"adj"},
+  {en:"opinion",ar:"رأي",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تسأل عن رأي، تدّي نصيحة، وتتكلم عن نتيجة قرار في المستقبل.",
+   pts:["in my opinion = في رأيي","make a decision = تاخد قرار"]},
+  grammar:{rule:"<b>First conditional</b>: If + مضارع بسيط , will + مصدر. بنستخدمه لاحتمال حقيقي في المستقبل.",
+   ex:[{en:"If you study hard, you <span>will pass</span>.",ar:"لو درست كويس، هتنجح."},
+       {en:"If it rains, we <span>will stay</span> at home.",ar:"لو شتت، هنقعد في البيت."}],
+   pills:["if","will","unless"]},
+  questions:[
+   {q:"If you practise every day, you ______ better.",opts:["will get","got","getting"],a:0},
+   {q:"Can you give me some ______ about the exam?",opts:["advice","advices","advising"],a:0},
+   {q:"In my ______, this is the best choice.",opts:["opinion","battery","heritage"],a:0}]}
+]};
+DATA.s1={name:"أولى ثانوي",en:"Secondary 1",color:"#134e5e",
+icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+units:[
+ {name:"Learning Skills",ar:"مهارات التعلّم",words:[
+  {en:"memorize",ar:"يحفظ",pos:"verb"},
+  {en:"revise",ar:"يراجع",pos:"verb"},
+  {en:"focus",ar:"يركّز",pos:"verb"},
+  {en:"summary",ar:"ملخص",pos:"noun"},
+  {en:"progress",ar:"تقدّم",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن طريقة مذاكرتك، وتفرّق بين الأفعال اللي بعدها ing والأفعال اللي بعدها to.",
+   pts:["take notes = تدوّن ملاحظات","make progress = تحقق تقدم"]},
+  grammar:{rule:"أفعال زي <b>want / decide / hope</b> بعدها <b>to</b> + مصدر، وأفعال زي <b>enjoy / avoid / suggest</b> بعدها فعل + <b>ing</b>.",
+   ex:[{en:"I decided <span>to revise</span> tonight.",ar:"قررت أراجع الليلة."},
+       {en:"Avoid <span>memorizing</span> without understanding.",ar:"اتجنّب تحفظ من غير ما تفهم."}],
+   pills:["to + verb","verb + ing"]},
+  questions:[
+   {q:"I want ______ my notes before the test.",opts:["revise","to revise","revising"],a:1},
+   {q:"She avoids ______ late at night.",opts:["study","to study","studying"],a:2},
+   {q:"A short version of a text is a ______.",opts:["summary","salary","device"],a:0}]},
+ {name:"Media",ar:"الإعلام",words:[
+  {en:"headline",ar:"عنوان الخبر",pos:"noun"},
+  {en:"broadcast",ar:"يبث",pos:"verb"},
+  {en:"source",ar:"مصدر",pos:"noun"},
+  {en:"audience",ar:"جمهور",pos:"noun"},
+  {en:"accurate",ar:"دقيق",pos:"adj"}],
+  summary:{t:"الوحدة دي بتعلّمك تحلّل الخبر: مين قاله، ومين سمعه، وهل المصدر موثوق.",
+   pts:["breaking news = خبر عاجل","check the source = تتأكد من المصدر"]},
+  grammar:{rule:"الـ <b>Reported speech</b>: بننقل كلام حد. المضارع بيرجع ماضي، والضمائر بتتغير.",
+   ex:[{en:"He said he <span>was</span> tired.",ar:"قال إنه كان تعبان."},
+       {en:"She told me she <span>would</span> come.",ar:"قالتلي إنها هتيجي."}],
+   pills:["said","told","that"]},
+  questions:[
+   {q:"He said he ______ busy that day.",opts:["is","was","will be"],a:1},
+   {q:"The person who reads or watches the news is the ______.",opts:["audience","source","headline"],a:0},
+   {q:"Information that is correct is ______.",opts:["accurate","ancient","wild"],a:0}]},
+ {name:"Sports and Health",ar:"الرياضة والصحة",words:[
+  {en:"training",ar:"تدريب",pos:"noun"},
+  {en:"injury",ar:"إصابة",pos:"noun"},
+  {en:"recover",ar:"يتعافى",pos:"verb"},
+  {en:"stamina",ar:"تحمّل",pos:"noun"},
+  {en:"coach",ar:"مدرّب",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التدريب والإصابات، وتقارن بين لاعبين ومستويات.",
+   pts:["warm up = تسخين","work out = تتمرن"]},
+  grammar:{rule:"المقارنة: <b>adjective + er</b> أو <b>more + adjective</b>، والتفضيل: <b>the + est</b> أو <b>the most</b>.",
+   ex:[{en:"He is <span>faster</span> than his teammate.",ar:"هو أسرع من زميله."},
+       {en:"This is <span>the most</span> important match.",ar:"دي أهم ماتش."}],
+   pills:["than","the most","as … as"]},
+  questions:[
+   {q:"She runs ______ than me.",opts:["fast","faster","fastest"],a:1},
+   {q:"A player who gets better after an injury ______.",opts:["recovers","repairs","replies"],a:0},
+   {q:"The person who trains a team is the ______.",opts:["coach","audience","nurse"],a:0}]}
+]};
+
+DATA.s2={name:"تانية ثانوي",en:"Secondary 2",color:"#0b7285",
+icon:'<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/>',
+units:[
+ {name:"Work and Career",ar:"الشغل والمستقبل",words:[
+  {en:"apply",ar:"يتقدّم بطلب",pos:"verb"},
+  {en:"interview",ar:"مقابلة",pos:"noun"},
+  {en:"experience",ar:"خبرة",pos:"noun"},
+  {en:"skill",ar:"مهارة",pos:"noun"},
+  {en:"promotion",ar:"ترقية",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التقديم لوظيفة، والخبرة، وإزاي توصف حاجة بدأت زمان ولسه مستمرة.",
+   pts:["CV = السيرة الذاتية","apply for a job = تتقدّم لوظيفة"]},
+  grammar:{rule:"الـ <b>Present Perfect Continuous</b> = have / has been + فعل + ing، لحاجة بدأت ولسه شغالة.",
+   ex:[{en:"I <span>have been working</span> here for two years.",ar:"أنا بشتغل هنا من سنتين."},
+       {en:"She <span>has been learning</span> English since 2020.",ar:"هي بتتعلم إنجليزي من ٢٠٢٠."}],
+   pills:["for","since","lately"]},
+  questions:[
+   {q:"He ______ been working here since March.",opts:["have","has","is"],a:1},
+   {q:"A meeting to see if you fit a job is an ______.",opts:["interview","injury","update"],a:0},
+   {q:"A move to a higher position is a ______.",opts:["promotion","tradition","headline"],a:0}]},
+ {name:"Science and Discovery",ar:"العلم والاكتشاف",words:[
+  {en:"research",ar:"بحث",pos:"noun"},
+  {en:"experiment",ar:"تجربة",pos:"noun"},
+  {en:"evidence",ar:"دليل",pos:"noun"},
+  {en:"theory",ar:"نظرية",pos:"noun"},
+  {en:"discover",ar:"يكتشف",pos:"verb"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن خطوات البحث العلمي، وتوصف حاجة حصلت قبل حاجة تانية في الماضي.",
+   pts:["carry out research = تعمل بحث","prove a theory = تثبت نظرية"]},
+  grammar:{rule:"الـ <b>Past Perfect</b> = had + التصريف التالت، للحاجة اللي حصلت قبل حدث تاني في الماضي.",
+   ex:[{en:"They <span>had finished</span> the experiment before noon.",ar:"كانوا خلصوا التجربة قبل الضهر."},
+       {en:"She <span>had</span> never <span>seen</span> that result.",ar:"هي ماكانتش شافت النتيجة دي قبل كده."}],
+   pills:["had + p.p.","before","after"]},
+  questions:[
+   {q:"The team ______ the study before the deadline.",opts:["had completed","has completed","completes"],a:0},
+   {q:"Proof that something is true is ______.",opts:["evidence","stamina","luggage"],a:0},
+   {q:"A test done to prove an idea is an ______.",opts:["experiment","interview","opinion"],a:0}]},
+ {name:"Global Issues",ar:"قضايا عالمية",words:[
+  {en:"poverty",ar:"فقر",pos:"noun"},
+  {en:"equality",ar:"مساواة",pos:"noun"},
+  {en:"charity",ar:"جمعية خيرية",pos:"noun"},
+  {en:"sustainable",ar:"مستدام",pos:"adj"},
+  {en:"awareness",ar:"وعي",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن مشاكل العالم، وتتخيل حلول بصيغة الشرط التاني.",
+   pts:["raise awareness = تزوّد الوعي","donate = تتبرع"]},
+  grammar:{rule:"<b>Second conditional</b>: If + ماضي بسيط , would + مصدر. للحالة الخيالية أو غير المحتملة.",
+   ex:[{en:"If we had more time, we <span>would help</span> more.",ar:"لو كان عندنا وقت أكتر، كنا ساعدنا أكتر."},
+       {en:"If I were you, I <span>would donate</span>.",ar:"لو كنت مكانك، كنت تبرعت."}],
+   pills:["if","would","were"]},
+  questions:[
+   {q:"If I had more money, I ______ donate to charity.",opts:["will","would","am"],a:1},
+   {q:"The state of being extremely poor is ______.",opts:["poverty","equality","awareness"],a:0},
+   {q:"Development that doesn't harm the future is ______.",opts:["sustainable","ancient","accurate"],a:0}]}
+]};
+DATA.s3={name:"تالتة ثانوي",en:"Secondary 3",color:"#116466",
+icon:'<path d="M3.5 9 12 4.5 20.5 9 12 13.5z"/><path d="M7 11.2V16c0 1.5 2.2 2.8 5 2.8s5-1.3 5-2.8v-4.8"/>',
+units:[
+ {name:"Critical Thinking",ar:"التفكير النقدي",words:[
+  {en:"argue",ar:"يجادل",pos:"verb"},
+  {en:"evidence",ar:"دليل",pos:"noun"},
+  {en:"assume",ar:"يفترض",pos:"verb"},
+  {en:"conclude",ar:"يستنتج",pos:"verb"},
+  {en:"bias",ar:"تحيّز",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تبني حجة، تفرّق بين الرأي والدليل، وتستنتج نتيجة من المعلومات.",
+   pts:["point of view = وجهة نظر","on the other hand = من ناحية تانية"]},
+  grammar:{rule:"<b>Modal perfect</b>: must have / might have / can't have + التصريف التالت، للاستنتاج عن حاجة حصلت في الماضي.",
+   ex:[{en:"He <span>must have forgotten</span> the meeting.",ar:"أكيد نسي الاجتماع."},
+       {en:"She <span>can't have seen</span> the message.",ar:"مستحيل تكون شافت الرسالة."}],
+   pills:["must have","might have","can't have"]},
+  questions:[
+   {q:"The lights are off. They ______ left already.",opts:["must have","must","have"],a:0},
+   {q:"A personal opinion that affects judgement is a ______.",opts:["bias","source","theory"],a:0},
+   {q:"To reach a decision after thinking is to ______.",opts:["conclude","assume","broadcast"],a:0}]},
+ {name:"Literature",ar:"الأدب",words:[
+  {en:"novel",ar:"رواية",pos:"noun"},
+  {en:"plot",ar:"حبكة",pos:"noun"},
+  {en:"character",ar:"شخصية",pos:"noun"},
+  {en:"theme",ar:"فكرة رئيسية",pos:"noun"},
+  {en:"narrator",ar:"راوي",pos:"noun"}],
+  summary:{t:"الوحدة دي بتعلّمك تحلّل قصة: الشخصيات، الحبكة، والفكرة، وتعبّر عن أمنية أو أسف.",
+   pts:["main idea = الفكرة الرئيسية","setting = مكان وزمان الأحداث"]},
+  grammar:{rule:"<b>wish / if only</b> + ماضي بسيط للتعبير عن أمنية في الحاضر، و+ had + p.p. للأسف على حاجة في الماضي.",
+   ex:[{en:"I <span>wish</span> I <span>had</span> more time to read.",ar:"ياريت كان عندي وقت أكتر أقرأ."},
+       {en:"If only she <span>had listened</span>.",ar:"ياريتها كانت سمعت الكلام."}],
+   pills:["wish","if only"]},
+  questions:[
+   {q:"I wish I ______ the ending before I read the book.",opts:["knew","know","known"],a:0},
+   {q:"The series of events in a story is the ______.",opts:["plot","theme","novel"],a:0},
+   {q:"The person who tells the story is the ______.",opts:["narrator","character","audience"],a:0}]},
+ {name:"The Future of Work",ar:"مستقبل الشغل",words:[
+  {en:"automate",ar:"يؤتمت",pos:"verb"},
+  {en:"remote",ar:"عن بُعد",pos:"adj"},
+  {en:"freelance",ar:"مستقل",pos:"adj"},
+  {en:"adapt",ar:"يتكيّف",pos:"verb"},
+  {en:"innovate",ar:"يبتكر",pos:"verb"}],
+  summary:{t:"الوحدة دي بتعلّمك تتكلم عن شكل الشغل بعد سنين، والمهارات اللي هتحتاجها.",
+   pts:["work from home = تشتغل من البيت","keep up with = تواكب"]},
+  grammar:{rule:"<b>Future perfect</b> = will have + التصريف التالت، لحاجة هتكون خلصت قبل وقت معين في المستقبل.",
+   ex:[{en:"By 2030, many jobs <span>will have changed</span>.",ar:"بحلول ٢٠٣٠، وظايف كتير هتكون اتغيرت."},
+       {en:"I <span>will have finished</span> the course by June.",ar:"هكون خلصت الكورس بحلول يونيو."}],
+   pills:["by","by the time","will have"]},
+  questions:[
+   {q:"By next year, she ______ her degree.",opts:["will have finished","will finish","has finished"],a:0},
+   {q:"Working from home is called ______ work.",opts:["remote","wild","ancient"],a:0},
+   {q:"To change with new conditions is to ______.",opts:["adapt","argue","apply"],a:0}]}
+]};
+
+/* ---------------- app icon + today's words ---------------- */
+const APPI=(c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="4.2" width="19.6" height="15.6" rx="3" fill="#fff"/><rect x="11.45" y="4.2" width="1.1" height="15.6" fill="${c}"/><g fill="${c}"><rect x="4.6" y="7.4" width="4.9" height="1.35" rx=".68"/><rect x="4.6" y="10.9" width="4.9" height="1.35" rx=".68"/><rect x="4.6" y="14.4" width="3.4" height="1.35" rx=".68"/><rect x="14.5" y="7.4" width="4.9" height="1.35" rx=".68"/><rect x="14.5" y="10.9" width="4.9" height="1.35" rx=".68"/><rect x="14.5" y="14.4" width="3.4" height="1.35" rx=".68"/></g></svg>`;
+const TODAY=[{en:"improve",ar:"يحسّن",pos:"verb"},{en:"challenge",ar:"تحدي",pos:"noun"},{en:"curious",ar:"فضولي",pos:"adj"},{en:"practise",ar:"يتمرّن",pos:"verb"},{en:"confident",ar:"واثق",pos:"adj"}];
+
+/* ---------------- state + router ---------------- */
+const app=document.getElementById("app");
+let st={screen:"splash",stage:null,tab:"lessons",unit:0,qi:0,right:0,locked:false};
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("on"),1900);}
+const N=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const BACKICON='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const ARROW='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+
+function topbar(title,back){
+  return `<div class="topbar">
+    <button class="iconbtn" data-act="back" data-to="${back}" aria-label="رجوع">${BACKICON}</button>
+    <h2>${title}</h2>
+    <div class="brand-mini">${APPI("#0f766e")}</div>
+  </div>`;
+}
+function render(){
+  const s=st.screen;
+  if(s==="splash") return splash();
+  if(s==="home") return home();
+  if(s==="stage") return stage();
+  if(s==="lesson") return lesson();
+  if(s==="summary") return summary();
+  if(s==="exam") return exam();
+  if(s==="result") return result();
+  if(s==="words") return words();
+  return home();
+}
+function splash(){
+  return `<section class="screen active" id="s-splash">
+    <div class="glow"></div>
+    <div class="logo-wrap"><div class="logo">${APPI("#0f766e")}</div></div>
+    <h1 class="app-name">إنجليزي ببساطة</h1>
+    <p class="app-sub">English, step by step</p>
+    <p class="app-tag">دروس وكلمات وملخصات وامتحانات لكل مرحلة، من خامسة ابتدائي لتالتة ثانوي.</p>
+    <button class="btn" data-act="start">ابدأ</button>
+    <div class="demo-badge">نسخة تجريبية — المحتوى نموذج</div>
+  </section>`;
+}
+function home(){
+  const tiles=ORDER.map(id=>{const d=DATA[id];
+    return `<button class="stage-tile" data-act="openStage" data-id="${id}" style="color:${d.color}">
+      <span class="ic" style="background:linear-gradient(140deg,${d.color},${shade(d.color,-14)})">${svgIcon(d.icon)}</span>
+      <span class="nm">${d.name}</span>
+      <span class="en">${d.en}</span>
+      <span class="cnt">${N(d.units.length)} وحدات</span>
+    </button>`;}).join("");
+  return `<section class="screen active">
+    <div class="hdr"><div class="brand-mini">${APPI("#0f766e")}</div>
+      <div><div class="t">إنجليزي ببساطة</div><div class="s">اختار مرحلتك وابدأ</div></div></div>
+    <div class="hello">
+      <div><div class="who">أهلاً بيك 👋</div><div class="big">هنتعلم النهاردة إيه؟</div></div>
+      <div class="avatar">EN</div>
+    </div>
+    <div class="today" data-act="words">
+      <div class="lbl">كلمات النهاردة</div>
+      <div class="h">٥ كلمات جديدة <span style="font-size:12px;opacity:.8">اضغط للتفاصيل</span></div>
+      <div class="chips">${TODAY.map(w=>`<span class="chip">${w.en}</span>`).join("")}</div>
+    </div>
+    <div class="section-title"><h3>المراحل الدراسية</h3><span>٨ مراحل</span></div>
+    <div class="grid">${tiles}</div>
+  </section>`;
+}
+function svgIcon(inner){return `<svg viewBox="0 0 24 24">${inner}</svg>`;}
+function shade(hex,p){let n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
+  const f=(v)=>Math.max(0,Math.min(255,Math.round(v+ (p/100)*255)));
+  return "#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("");}
+function unitRow(u,i,kind){
+  const meta = kind==="lesson"? `${N(u.words.length)} كلمات` : kind==="summary"? "ملخص + قاعدة" : `${N(u.questions.length)} أسئلة`;
+  const cls = kind==="exam" ? "unit exam" : "unit";
+  return `<button class="${cls}" data-act="open" data-kind="${kind}" data-i="${i}">
+    <span class="num">${N(i+1)}</span>
+    <span class="txt"><b>${u.name}</b><span>${u.ar} · ${meta}</span></span>
+    <span class="go">${ARROW}</span>
+  </button>`;
+}
+function stage(){
+  const d=DATA[st.stage];
+  const words=d.units.reduce((n,u)=>n+u.words.length,0);
+  const qs=d.units.reduce((n,u)=>n+u.questions.length,0);
+  const tabs=[["lessons","الدروس"],["summaries","الملخصات"],["exams","الامتحانات"]];
+  const kind = st.tab==="lessons"?"lesson":st.tab==="summaries"?"summary":"exam";
+  const list=d.units.map((u,i)=>unitRow(u,i,kind)).join("");
+  return `<section class="screen active">
+    ${topbar("المرحلة","home")}
+    <div class="stage-head" style="background:linear-gradient(140deg,${d.color},${shade(d.color,-16)})">
+      <div class="row">
+        <div class="ic">${svgIcon(d.icon)}</div>
+        <div><h1>${d.name}</h1><div class="sub">${d.en}</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${N(d.units.length)}</b><span>وحدات</span></div>
+        <div class="stat"><b>${N(words)}</b><span>كلمة</span></div>
+        <div class="stat"><b>${N(qs)}</b><span>سؤال</span></div>
+      </div>
+    </div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="${st.tab===k?"on":""}" data-act="tab" data-tab="${k}">${l}</button>`).join("")}</div>
+    ${list}
+  </section>`;
+}
+function lesson(){
+  const d=DATA[st.stage],u=d.units[st.unit];
+  const w=u.words.map(x=>`<div class="word">
+      <div class="top"><div><div class="en">${x.en}</div><div class="ar">${x.ar}</div></div><span class="pos">${x.pos}</span></div>
+      <div class="acts">
+        <button class="wbtn" data-act="speak" data-w="${x.en}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3l4 4V6L7 10z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg>اسمع</button>
+        <button class="wbtn alt" data-act="speak" data-w="${x.en}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>اسمع وكرر</button>
+      </div></div>`).join("");
+  return `<section class="screen active">
+    ${topbar("الدرس","stage")}
+    <div class="lesson-head">
+      <div class="kick">الوحدة ${N(st.unit+1)} · ${u.name}</div>
+      <h1>${u.ar}</h1>
+      <p>${N(u.words.length)} كلمات أساسية في الدرس</p>
+    </div>
+    ${w}
+    <button class="btn ghost" style="margin-top:6px" data-act="open" data-kind="summary" data-i="${st.unit}">الملخص والقاعدة</button>
+    <button class="btn" style="margin-top:9px" data-act="open" data-kind="exam" data-i="${st.unit}">ابدأ الامتحان</button>
+  </section>`;
+}
+function summary(){
+  const d=DATA[st.stage],u=d.units[st.unit];
+  return `<section class="screen active">
+    ${topbar("الملخص","stage")}
+    <div class="lesson-head">
+      <div class="kick">الوحدة ${N(st.unit+1)} · ${u.name}</div>
+      <h1>${u.ar}</h1>
+      <p>ملخص سريع + قاعدة الجرامر بالمصري</p>
+    </div>
+    <div class="sum-card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5h14M5 12h14M5 19h9"/></svg>الملخص</h3>
+      <p>${u.summary.t}</p>
+      <ul>${u.summary.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+    </div>
+    <div class="sum-card grammar">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.4 6 .9-4.4 4.2 1 6-5.2-2.8L6.8 19.5l1-6L3.4 9.3l6-.9z"/></svg>قاعدة الجرامر</h3>
+      <div class="rule">${u.grammar.rule}</div>
+      <div class="ex">${u.grammar.ex.map(e=>`<div>${e.en}<br><span style="font-size:11px;color:#5b7183;direction:rtl;display:block;text-align:right">${e.ar}</span></div>`).join("")}</div>
+      <div class="pill-row">${u.grammar.pills.map(p=>`<span class="pill">${p}</span>`).join("")}</div>
+    </div>
+    <button class="btn" data-act="open" data-kind="exam" data-i="${st.unit}">امتحن نفسك</button>
+  </section>`;
+}
+function exam(){
+  const d=DATA[st.stage],u=d.units[st.unit],q=u.questions[st.qi];
+  const done=st.qi+(st.locked?1:0); const pct=Math.max(8,Math.round((done/u.questions.length)*100));
+  const opts=q.opts.map((o,i)=>{
+    let cls="opt";
+    if(st.locked){ if(i===q.a) cls+=" right"; else if(i===st.choice) cls+=" wrong"; }
+    return `<button class="${cls}" data-act="answer" data-i="${i}" ${st.locked?"disabled":""}>
+      <span class="k">${["أ","ب","ج","د"][i]}</span><span>${o}</span></button>`;}).join("");
+  const fb = st.locked?`<div class="feedback ${st.choice===q.a?"ok":"no"} show">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${st.choice===q.a?'<path d="M5 13l4 4L19 7"/>':'<path d="M6 6l12 12M18 6L6 18"/>'}</svg>
+      <span>${st.choice===q.a?"صح عليك! ":"الإجابة الصح: "}<b><bdi>${q.opts[q.a]}</bdi></b></span></div>`:"";
+  const last=st.qi===u.questions.length-1;
+  return `<section class="screen active">
+    ${topbar("امتحان قصير","stage")}
+    <div class="progress-wrap">
+      <div class="progress-meta"><span>سؤال ${N(st.qi+1)} من ${N(u.questions.length)}</span><span>${u.name}</span></div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+    </div>
+    <div class="q-card">
+      <div class="qn">اختر الإجابة الصحيحة</div>
+      <p class="q">${q.q}</p>
+      ${opts}
+      ${fb}
+    </div>
+    ${st.locked?`<button class="btn" style="margin-top:12px" data-act="${last?"finish":"next"}">${last?"شوف النتيجة":"السؤال اللي بعده"}</button>`:`<p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px">دوس على إجابة عشان تعرف صح ولا غلط على طول</p>`}
+  </section>`;
+}
+function result(){
+  const d=DATA[st.stage],u=d.units[st.unit];
+  const total=u.questions.length, pct=Math.round(st.right/total*100);
+  const stars=pct>=90?3:pct>=60?2:pct>=30?1:0;
+  const gold=st.right*10;
+  const starSvg=on=>`<svg viewBox="0 0 24 24" class="${on?"on":""}" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
+  return `<section class="screen active" id="s-result">
+    ${topbar("النتيجة","stage")}
+    <div class="result-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h2.5a2.5 2.5 0 0 1-2.5 4M7 5H4.5A2.5 2.5 0 0 0 7 9"/></svg></div>
+    <h1>${pct>=60?"تمام يا بطل!":"محاولة كويسة"}</h1>
+    <p class="msg">${u.name} · ${u.ar}</p>
+    <div class="stars">${starSvg(stars>0)}${starSvg(stars>1)}${starSvg(stars>2)}</div>
+    <div class="score-row">
+      <div class="score-box"><b>${N(st.right)}/${N(total)}</b><span>إجابات صح</span></div>
+      <div class="score-box"><b>${N(pct)}%</b><span>النسبة</span></div>
+      <div class="score-box gold"><b>${N(gold)}</b><span>ذهب</span></div>
+    </div>
+    <button class="btn" data-act="retry">حاول تاني</button>
+    <button class="btn ghost" data-act="back" data-to="stage">رجوع للمرحلة</button>
+  </section>`;
+}
+function words(){
+  return `<section class="screen active">
+    ${topbar("كلمات النهاردة","home")}
+    <div class="demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>٥ كلمات بتتغير كل يوم. الصوت مش مضاف في النسخة التجريبية، بس الزرار موجود في مكانه.</span></div>
+    ${TODAY.map((w,i)=>`<div class="dayword">
+      <span class="idx">${N(i+1)}</span>
+      <span class="txt"><span class="en">${w.en}</span><span class="ar">${w.ar} · ${w.pos}</span></span>
+      <button class="spk" data-act="speak" data-w="${w.en}" aria-label="اسمع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3l4 4V6L7 10z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg></button>
+    </div>`).join("")}
+  </section>`;
+}
+
+/* ---------------- events ---------------- */
+app.addEventListener("click",(e)=>{
+  const t=e.target.closest("[data-act]"); if(!t) return;
+  const a=t.dataset.act;
+  if(a==="start"){ st.screen="home"; }
+  else if(a==="back"){ st.screen=t.dataset.to||"home"; if(st.screen==="stage"){st.qi=0;st.right=0;st.locked=false;st.choice=null;} }
+  else if(a==="openStage"){ st.stage=t.dataset.id; st.screen="stage"; st.tab="lessons"; }
+  else if(a==="tab"){ st.tab=t.dataset.tab; }
+  else if(a==="open"){ const k=t.dataset.kind; st.unit=+t.dataset.i;
+    if(k==="lesson") st.screen="lesson";
+    else if(k==="summary") st.screen="summary";
+    else { st.screen="exam"; st.qi=0; st.right=0; st.locked=false; st.choice=null; } }
+  else if(a==="answer"){ if(st.locked) return; const d=DATA[st.stage],u=d.units[st.unit];
+    st.choice=+t.dataset.i; st.locked=true; if(st.choice===u.questions[st.qi].a) st.right++; }
+  else if(a==="next"){ st.qi++; st.locked=false; st.choice=null; }
+  else if(a==="finish"){ st.screen="result"; }
+  else if(a==="retry"){ st.qi=0; st.right=0; st.locked=false; st.choice=null; st.screen="exam"; }
+  else if(a==="words"){ st.screen="words"; }
+  else if(a==="speak"){ toast("الصوت هيتضاف في النسخة الكاملة — دي نسخة شكل بس"); return; }
+  app.innerHTML=render(); window.scrollTo(0,0);
+});
+app.innerHTML=render();
+</script>
+</body>
+</html>
