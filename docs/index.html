@@ -17,8 +17,8 @@
             المؤلف والمالك: بلال خروبة (Belal Kharoba) — 2026
             كل الحقوق محفوظة.
         -->
-      <script type="module" crossorigin src="./assets/index-BnmUd8mY.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-9pTUVh9O.css">
+      <script type="module" crossorigin src="./assets/index-TbKd0beW.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-Pwb4XjYg.css">
     </head>
     <body>
         <div id="root"></div>
@@ -26,6 +26,12 @@
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function () {
                     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+                });
+                var mwzReloaded = false;
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    if (mwzReloaded) return;
+                    mwzReloaded = true;
+                    window.location.reload();
                 });
             }
         </script>

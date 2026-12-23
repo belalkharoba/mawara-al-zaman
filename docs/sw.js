@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'mwz-f360dced15';
+var CACHE = 'mwz-eae035ee61';
 var ASSETS = [
   "./",
   "./index.html",
@@ -29,8 +29,8 @@ var ASSETS = [
   "./assets/science-inventions-CCQl6yNe.jpg",
   "./assets/umayyad-BqZJ545V.jpg",
   "./assets/world-1945-today-D7owtgJ7.jpg",
-  "./assets/index-9pTUVh9O.css",
-  "./assets/index-BnmUd8mY.js"
+  "./assets/index-Pwb4XjYg.css",
+  "./assets/index-TbKd0beW.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
@@ -68,6 +68,18 @@ self.addEventListener('fetch', function (event) {
     if (request.method !== 'GET') return;
     var url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
+    if (request.mode === 'navigate') {
+        event.respondWith(fetch(request, { cache: 'no-store' }).then(function (response) {
+            if (response && response.ok) {
+                var copy = response.clone();
+                caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy).catch(function () { return undefined; }); });
+            }
+            return response;
+        }).catch(function () {
+            return caches.match('./index.html').then(function (hit) { return hit || caches.match('./'); });
+        }));
+        return;
+    }
     if (!SHELL[url.pathname]) return;
     event.respondWith(caches.open(CACHE).then(function (cache) {
         return cache.match(request, { ignoreSearch: true }).then(function (hit) {
