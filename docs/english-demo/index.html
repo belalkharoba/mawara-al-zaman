@@ -82,6 +82,7 @@ body::before{
 .section-title span{font-size:12px;color:var(--muted);font-weight:600}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid>.stage-tile:nth-child(5){grid-column:1/-1;width:calc(50% - 6px);margin:0 auto}
 .stage-tile{position:relative;background:var(--card);border-radius:var(--r);padding:14px 12px 13px;
   border:1px solid var(--line);box-shadow:var(--shadow-s);cursor:pointer;overflow:hidden;
   display:flex;flex-direction:column;align-items:flex-start;gap:9px;transition:transform .14s, box-shadow .14s;
@@ -269,7 +270,7 @@ body::before{
 .stage-head .ic svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script>
-const ORDER=["p5","p6","p1","p2","p3","s1","s2","s3"];
+const ORDER=["p5","p6","p1","p2","p3"];
 const DATA={};
 
 DATA.p5={name:"خامسة ابتدائي",en:"Primary 5",color:"#0f766e",
@@ -731,7 +732,7 @@ function splash(){
     <div class="logo-wrap"><div class="logo">${APPI("#0f766e")}</div></div>
     <h1 class="app-name">بساطة</h1>
     <p class="app-sub">خطوة بخطوة</p>
-    <p class="app-tag">دروس وكلمات وملخصات وامتحانات لكل مرحلة، من خامسة ابتدائي لتالتة ثانوي.</p>
+    <p class="app-tag">دروس وكلمات وملخصات وامتحانات لكل مرحلة، من خامسة ابتدائي لتالتة إعدادي.</p>
     <button class="btn" data-act="start">ابدأ</button>
     <div class="demo-badge">نسخة تجريبية — المحتوى نموذج</div>
   </section>`;
@@ -756,7 +757,7 @@ function home(){
       <div class="h">٥ كلمات جديدة <span style="font-size:12px;opacity:.8">اضغط للتفاصيل</span></div>
       <div class="chips">${TODAY.map(w=>`<span class="chip">${w.en}</span>`).join("")}</div>
     </div>
-    <div class="section-title"><h3>المراحل الدراسية</h3><span>٨ مراحل</span></div>
+    <div class="section-title"><h3>المراحل الدراسية</h3><span>٥ مراحل</span></div>
     <div class="grid">${tiles}</div>
   </section>`;
 }
