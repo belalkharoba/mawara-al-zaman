@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'play2-4-cb23c857b2';
+var CACHE = 'play2-5-420e6d3c73';
 var ASSETS = [
   "./",
   "./index.html",
@@ -17,8 +17,8 @@ var ASSETS = [
   "./assets/andalus-CnP294Xo.jpg",
   "./assets/arab-conquest-BZfWLwJD.jpg",
   "./assets/arab-world-today-CKF9db3C.jpg",
-  "./assets/fatimid-Ez6xJJCT.jpg",
   "./assets/ayyubid-mamluk-zcPX5LBx.jpg",
+  "./assets/fatimid-Ez6xJJCT.jpg",
   "./assets/geography-ChXVnqfP.jpg",
   "./assets/industrial-world-wars-GK27X_qd.jpg",
   "./assets/late-period-CcKebOcU.jpg",
@@ -28,18 +28,18 @@ var ASSETS = [
   "./assets/new-kingdom-CUV8-Qm5.jpg",
   "./assets/occupation-1919-Dwy0oo8v.jpg",
   "./assets/old-kingdom-CWs1TJ70.jpg",
+  "./assets/ottoman-empire-773LtPRO.jpg",
   "./assets/ottoman-DbaRgRGT.jpg",
   "./assets/predynastic-CVbbWYSa.jpg",
-  "./assets/ottoman-empire-773LtPRO.jpg",
   "./assets/ptolemaic-CV2Fsf8o.jpg",
   "./assets/rashidun-CQuZsm0v.jpg",
   "./assets/revolution-1952-DZU-6z2a.jpg",
   "./assets/roman-xQoguDYx.jpg",
   "./assets/science-inventions-CCQl6yNe.jpg",
-  "./assets/umayyad-BqZJ545V.jpg",
   "./assets/world-1945-today-D7owtgJ7.jpg",
+  "./assets/umayyad-BqZJ545V.jpg",
   "./assets/index-C1r_54rq.css",
-  "./assets/index-C18ctFiU.js"
+  "./assets/index-Ce8ulbW5.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
