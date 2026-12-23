@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'play-1-eae035ee61';
+var CACHE = 'play-2-e17de81954';
 var ASSETS = [
   "./",
   "./index.html",
@@ -16,21 +16,30 @@ var ASSETS = [
   "./assets/ancient-world-CIup4r41.jpg",
   "./assets/andalus-CnP294Xo.jpg",
   "./assets/arab-conquest-BZfWLwJD.jpg",
+  "./assets/arab-world-today-CKF9db3C.jpg",
   "./assets/ayyubid-mamluk-zcPX5LBx.jpg",
   "./assets/fatimid-Ez6xJJCT.jpg",
   "./assets/geography-ChXVnqfP.jpg",
   "./assets/industrial-world-wars-GK27X_qd.jpg",
+  "./assets/late-period-CcKebOcU.jpg",
   "./assets/medieval-europe-C6INArma.jpg",
+  "./assets/middle-kingdom-BhVar4oQ.jpg",
   "./assets/muhammad-ali-DP3QRjFB.jpg",
+  "./assets/new-kingdom-CUV8-Qm5.jpg",
   "./assets/occupation-1919-Dwy0oo8v.jpg",
+  "./assets/old-kingdom-CWs1TJ70.jpg",
+  "./assets/ottoman-empire-773LtPRO.jpg",
   "./assets/ottoman-DbaRgRGT.jpg",
+  "./assets/predynastic-CVbbWYSa.jpg",
+  "./assets/ptolemaic-CV2Fsf8o.jpg",
   "./assets/rashidun-CQuZsm0v.jpg",
   "./assets/revolution-1952-DZU-6z2a.jpg",
+  "./assets/roman-xQoguDYx.jpg",
   "./assets/science-inventions-CCQl6yNe.jpg",
   "./assets/umayyad-BqZJ545V.jpg",
   "./assets/world-1945-today-D7owtgJ7.jpg",
-  "./assets/index-Pwb4XjYg.css",
-  "./assets/index-TbKd0beW.js"
+  "./assets/index-PdVBX938.css",
+  "./assets/index-C0LGgjIw.js"
 ];
 
 // الملفات اللي بتخص اللعبة بس — أي مسار تاني على نفس الموقع مش بنلمسه.
@@ -49,18 +58,8 @@ self.addEventListener('install', function (event) {
 
 self.addEventListener('activate', function (event) {
     event.waitUntil(caches.keys().then(function (keys) {
-        var old = keys.filter(function (key) { return key !== CACHE && key.indexOf('play-') === 0; });
-        return Promise.all(old.map(function (key) { return caches.delete(key); })).then(function () { return old.length; });
-    }).then(function (removed) {
-        return self.clients.claim().then(function () {
-            if (!removed) return undefined;
-            return self.clients.matchAll({ type: 'window' }).then(function (list) {
-                list.forEach(function (client) {
-                    try { client.navigate(client.url); } catch (error) { /* تجاهل */ }
-                });
-            });
-        });
-    }));
+        return Promise.all(keys.filter(function (key) { return key !== CACHE && key.indexOf('play-') === 0; }).map(function (key) { return caches.delete(key); }));
+    }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (event) {
