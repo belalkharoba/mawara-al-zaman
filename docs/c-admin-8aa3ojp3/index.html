@@ -88,7 +88,7 @@
                 }
 
                 function linkCell(code) {
-                    var href = '../c/' + code + '/';
+                    var href = new URL('../c/' + code + '/', window.location.href).href;
                     return '<a class="link" href="' + href + '" target="_blank" rel="noreferrer">' + href +
                         '</a><button class="copy" data-path="' + href + '">نسخ</button>';
                 }
