@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>إنجليزي ببساطة — نسخة تجريبية</title>
+<title>بساطة — نسخة تجريبية</title>
 <meta name="theme-color" content="#0e7490">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -600,7 +600,7 @@ units:[
    pts:["CV = السيرة الذاتية","apply for a job = تتقدّم لوظيفة"]},
   grammar:{rule:"الـ <b>Present Perfect Continuous</b> = have / has been + فعل + ing، لحاجة بدأت ولسه شغالة.",
    ex:[{en:"I <span>have been working</span> here for two years.",ar:"أنا بشتغل هنا من سنتين."},
-       {en:"She <span>has been learning</span> English since 2020.",ar:"هي بتتعلم إنجليزي من ٢٠٢٠."}],
+       {en:"She <span>has been studying</span> medicine since 2020.",ar:"هي بتدرس طب من ٢٠٢٠."}],
    pills:["for","since","lately"]},
   questions:[
    {q:"He ______ been working here since March.",opts:["have","has","is"],a:1},
@@ -729,8 +729,8 @@ function splash(){
   return `<section class="screen active" id="s-splash">
     <div class="glow"></div>
     <div class="logo-wrap"><div class="logo">${APPI("#0f766e")}</div></div>
-    <h1 class="app-name">إنجليزي ببساطة</h1>
-    <p class="app-sub">English, step by step</p>
+    <h1 class="app-name">بساطة</h1>
+    <p class="app-sub">خطوة بخطوة</p>
     <p class="app-tag">دروس وكلمات وملخصات وامتحانات لكل مرحلة، من خامسة ابتدائي لتالتة ثانوي.</p>
     <button class="btn" data-act="start">ابدأ</button>
     <div class="demo-badge">نسخة تجريبية — المحتوى نموذج</div>
@@ -746,10 +746,10 @@ function home(){
     </button>`;}).join("");
   return `<section class="screen active">
     <div class="hdr"><div class="brand-mini">${APPI("#0f766e")}</div>
-      <div><div class="t">إنجليزي ببساطة</div><div class="s">اختار مرحلتك وابدأ</div></div></div>
+      <div><div class="t">بساطة</div><div class="s">اختار مرحلتك وابدأ</div></div></div>
     <div class="hello">
       <div><div class="who">أهلاً بيك 👋</div><div class="big">هنتعلم النهاردة إيه؟</div></div>
-      <div class="avatar">EN</div>
+      <div class="avatar">ب</div>
     </div>
     <div class="today" data-act="words">
       <div class="lbl">كلمات النهاردة</div>
@@ -881,7 +881,7 @@ function result(){
     <div class="stars">${starSvg(stars>0)}${starSvg(stars>1)}${starSvg(stars>2)}</div>
     <div class="score-row">
       <div class="score-box"><b>${N(st.right)}/${N(total)}</b><span>إجابات صح</span></div>
-      <div class="score-box"><b>${N(pct)}%</b><span>النسبة</span></div>
+      <div class="score-box"><b dir="ltr">${N(pct)}%</b><span>النسبة</span></div>
       <div class="score-box gold"><b>${N(gold)}</b><span>ذهب</span></div>
     </div>
     <button class="btn" data-act="retry">حاول تاني</button>
@@ -891,7 +891,7 @@ function result(){
 function words(){
   return `<section class="screen active">
     ${topbar("كلمات النهاردة","home")}
-    <div class="demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>٥ كلمات بتتغير كل يوم. الصوت مش مضاف في النسخة التجريبية، بس الزرار موجود في مكانه.</span></div>
+    <div class="demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>٥ كلمات جديدة كل يوم. الصوت لسه مش متضاف في النسخة التجريبية.</span></div>
     ${TODAY.map((w,i)=>`<div class="dayword">
       <span class="idx">${N(i+1)}</span>
       <span class="txt"><span class="en">${w.en}</span><span class="ar">${w.ar} · ${w.pos}</span></span>
