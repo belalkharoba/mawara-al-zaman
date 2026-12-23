@@ -1,7 +1,7 @@
 {
   "code": "demo",
   "name": "نسخة تجريبية",
-  "active": true,
+  "active": false,
   "cache": "mwzc-demo-6-420e6d3c73",
   "build": "v63",
   "updated": "2026-12-23"
