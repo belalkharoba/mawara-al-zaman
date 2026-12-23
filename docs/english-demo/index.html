@@ -273,7 +273,7 @@ body::before{
 const ORDER=["p5","p6","p1","p2","p3"];
 const DATA={};
 
-DATA.p5={name:"خامسة ابتدائي",en:"Primary 5",color:"#0f766e",
+DATA.p5={name:"خامسة ابتدائي",color:"#0f766e",
 icon:'<path d="M4 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20z"/>',
 units:[
  {name:"My Day",ar:"يومي",words:[
@@ -325,7 +325,7 @@ units:[
    {q:"There isn't ______ cheese in the fridge.",opts:["some","any","many"],a:1},
    {q:"The cake is very ______.",opts:["delicious","wild","early"],a:0}]}
 ]};
-DATA.p6={name:"سادسة ابتدائي",en:"Primary 6",color:"#0e7490",
+DATA.p6={name:"سادسة ابتدائي",color:"#0e7490",
 icon:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>',
 units:[
  {name:"School Subjects",ar:"مواد الدراسة",words:[
@@ -378,7 +378,7 @@ units:[
    {q:"You need an ______ when it rains.",opts:["umbrella","onion","engine"],a:0}]}
 ]};
 
-DATA.p1={name:"أولى إعدادي",en:"Prep 1",color:"#155e75",
+DATA.p1={name:"أولى إعدادي",color:"#155e75",
 icon:'<path d="M16.5 3.6a2.2 2.2 0 0 1 3.1 3.1L7.4 18.9 3.5 20l1.1-3.9z"/><path d="M14.5 5.6l3.1 3.1"/>',
 units:[
  {name:"Free Time",ar:"وقت الفراغ",words:[
@@ -430,7 +430,7 @@ units:[
    {q:"You need a ______ to travel to another country.",opts:["passport","ticket office","journey"],a:0},
    {q:"The plane will ______ at 6 p.m.",opts:["arrive","avoid","prefer"],a:0}]}
 ]};
-DATA.p2={name:"تانية إعدادي",en:"Prep 2",color:"#0d9488",
+DATA.p2={name:"تانية إعدادي",color:"#0d9488",
 icon:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v6A2.5 2.5 0 0 1 17.5 15H9l-5 4z"/>',
 units:[
  {name:"Communication",ar:"التواصل",words:[
@@ -483,7 +483,7 @@ units:[
    {q:"He ______ broken phones for a living.",opts:["repairs","replies","recycles"],a:0}]}
 ]};
 
-DATA.p3={name:"تالتة إعدادي",en:"Prep 3",color:"#1e6f7f",
+DATA.p3={name:"تالتة إعدادي",color:"#1e6f7f",
 icon:'<path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5v2.1h6.8v-2.1A5.8 5.8 0 0 0 12 3.2z"/><path d="M9.4 18.6h5.2M10.4 21h3.2"/>',
 units:[
  {name:"Technology",ar:"التكنولوجيا",words:[
@@ -535,164 +535,6 @@ units:[
    {q:"Can you give me some ______ about the exam?",opts:["advice","advices","advising"],a:0},
    {q:"In my ______, this is the best choice.",opts:["opinion","battery","heritage"],a:0}]}
 ]};
-DATA.s1={name:"أولى ثانوي",en:"Secondary 1",color:"#134e5e",
-icon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-units:[
- {name:"Learning Skills",ar:"مهارات التعلّم",words:[
-  {en:"memorize",ar:"يحفظ",pos:"verb"},
-  {en:"revise",ar:"يراجع",pos:"verb"},
-  {en:"focus",ar:"يركّز",pos:"verb"},
-  {en:"summary",ar:"ملخص",pos:"noun"},
-  {en:"progress",ar:"تقدّم",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن طريقة مذاكرتك، وتفرّق بين الأفعال اللي بعدها ing والأفعال اللي بعدها to.",
-   pts:["take notes = تدوّن ملاحظات","make progress = تحقق تقدم"]},
-  grammar:{rule:"أفعال زي <b>want / decide / hope</b> بعدها <b>to</b> + مصدر، وأفعال زي <b>enjoy / avoid / suggest</b> بعدها فعل + <b>ing</b>.",
-   ex:[{en:"I decided <span>to revise</span> tonight.",ar:"قررت أراجع الليلة."},
-       {en:"Avoid <span>memorizing</span> without understanding.",ar:"اتجنّب تحفظ من غير ما تفهم."}],
-   pills:["to + verb","verb + ing"]},
-  questions:[
-   {q:"I want ______ my notes before the test.",opts:["revise","to revise","revising"],a:1},
-   {q:"She avoids ______ late at night.",opts:["study","to study","studying"],a:2},
-   {q:"A short version of a text is a ______.",opts:["summary","salary","device"],a:0}]},
- {name:"Media",ar:"الإعلام",words:[
-  {en:"headline",ar:"عنوان الخبر",pos:"noun"},
-  {en:"broadcast",ar:"يبث",pos:"verb"},
-  {en:"source",ar:"مصدر",pos:"noun"},
-  {en:"audience",ar:"جمهور",pos:"noun"},
-  {en:"accurate",ar:"دقيق",pos:"adj"}],
-  summary:{t:"الوحدة دي بتعلّمك تحلّل الخبر: مين قاله، ومين سمعه، وهل المصدر موثوق.",
-   pts:["breaking news = خبر عاجل","check the source = تتأكد من المصدر"]},
-  grammar:{rule:"الـ <b>Reported speech</b>: بننقل كلام حد. المضارع بيرجع ماضي، والضمائر بتتغير.",
-   ex:[{en:"He said he <span>was</span> tired.",ar:"قال إنه كان تعبان."},
-       {en:"She told me she <span>would</span> come.",ar:"قالتلي إنها هتيجي."}],
-   pills:["said","told","that"]},
-  questions:[
-   {q:"He said he ______ busy that day.",opts:["is","was","will be"],a:1},
-   {q:"The person who reads or watches the news is the ______.",opts:["audience","source","headline"],a:0},
-   {q:"Information that is correct is ______.",opts:["accurate","ancient","wild"],a:0}]},
- {name:"Sports and Health",ar:"الرياضة والصحة",words:[
-  {en:"training",ar:"تدريب",pos:"noun"},
-  {en:"injury",ar:"إصابة",pos:"noun"},
-  {en:"recover",ar:"يتعافى",pos:"verb"},
-  {en:"stamina",ar:"تحمّل",pos:"noun"},
-  {en:"coach",ar:"مدرّب",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التدريب والإصابات، وتقارن بين لاعبين ومستويات.",
-   pts:["warm up = تسخين","work out = تتمرن"]},
-  grammar:{rule:"المقارنة: <b>adjective + er</b> أو <b>more + adjective</b>، والتفضيل: <b>the + est</b> أو <b>the most</b>.",
-   ex:[{en:"He is <span>faster</span> than his teammate.",ar:"هو أسرع من زميله."},
-       {en:"This is <span>the most</span> important match.",ar:"دي أهم ماتش."}],
-   pills:["than","the most","as … as"]},
-  questions:[
-   {q:"She runs ______ than me.",opts:["fast","faster","fastest"],a:1},
-   {q:"A player who gets better after an injury ______.",opts:["recovers","repairs","replies"],a:0},
-   {q:"The person who trains a team is the ______.",opts:["coach","audience","nurse"],a:0}]}
-]};
-
-DATA.s2={name:"تانية ثانوي",en:"Secondary 2",color:"#0b7285",
-icon:'<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/>',
-units:[
- {name:"Work and Career",ar:"الشغل والمستقبل",words:[
-  {en:"apply",ar:"يتقدّم بطلب",pos:"verb"},
-  {en:"interview",ar:"مقابلة",pos:"noun"},
-  {en:"experience",ar:"خبرة",pos:"noun"},
-  {en:"skill",ar:"مهارة",pos:"noun"},
-  {en:"promotion",ar:"ترقية",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن التقديم لوظيفة، والخبرة، وإزاي توصف حاجة بدأت زمان ولسه مستمرة.",
-   pts:["CV = السيرة الذاتية","apply for a job = تتقدّم لوظيفة"]},
-  grammar:{rule:"الـ <b>Present Perfect Continuous</b> = have / has been + فعل + ing، لحاجة بدأت ولسه شغالة.",
-   ex:[{en:"I <span>have been working</span> here for two years.",ar:"أنا بشتغل هنا من سنتين."},
-       {en:"She <span>has been studying</span> medicine since 2020.",ar:"هي بتدرس طب من ٢٠٢٠."}],
-   pills:["for","since","lately"]},
-  questions:[
-   {q:"He ______ been working here since March.",opts:["have","has","is"],a:1},
-   {q:"A meeting to see if you fit a job is an ______.",opts:["interview","injury","update"],a:0},
-   {q:"A move to a higher position is a ______.",opts:["promotion","tradition","headline"],a:0}]},
- {name:"Science and Discovery",ar:"العلم والاكتشاف",words:[
-  {en:"research",ar:"بحث",pos:"noun"},
-  {en:"experiment",ar:"تجربة",pos:"noun"},
-  {en:"evidence",ar:"دليل",pos:"noun"},
-  {en:"theory",ar:"نظرية",pos:"noun"},
-  {en:"discover",ar:"يكتشف",pos:"verb"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن خطوات البحث العلمي، وتوصف حاجة حصلت قبل حاجة تانية في الماضي.",
-   pts:["carry out research = تعمل بحث","prove a theory = تثبت نظرية"]},
-  grammar:{rule:"الـ <b>Past Perfect</b> = had + التصريف التالت، للحاجة اللي حصلت قبل حدث تاني في الماضي.",
-   ex:[{en:"They <span>had finished</span> the experiment before noon.",ar:"كانوا خلصوا التجربة قبل الضهر."},
-       {en:"She <span>had</span> never <span>seen</span> that result.",ar:"هي ماكانتش شافت النتيجة دي قبل كده."}],
-   pills:["had + p.p.","before","after"]},
-  questions:[
-   {q:"The team ______ the study before the deadline.",opts:["had completed","has completed","completes"],a:0},
-   {q:"Proof that something is true is ______.",opts:["evidence","stamina","luggage"],a:0},
-   {q:"A test done to prove an idea is an ______.",opts:["experiment","interview","opinion"],a:0}]},
- {name:"Global Issues",ar:"قضايا عالمية",words:[
-  {en:"poverty",ar:"فقر",pos:"noun"},
-  {en:"equality",ar:"مساواة",pos:"noun"},
-  {en:"charity",ar:"جمعية خيرية",pos:"noun"},
-  {en:"sustainable",ar:"مستدام",pos:"adj"},
-  {en:"awareness",ar:"وعي",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن مشاكل العالم، وتتخيل حلول بصيغة الشرط التاني.",
-   pts:["raise awareness = تزوّد الوعي","donate = تتبرع"]},
-  grammar:{rule:"<b>Second conditional</b>: If + ماضي بسيط , would + مصدر. للحالة الخيالية أو غير المحتملة.",
-   ex:[{en:"If we had more time, we <span>would help</span> more.",ar:"لو كان عندنا وقت أكتر، كنا ساعدنا أكتر."},
-       {en:"If I were you, I <span>would donate</span>.",ar:"لو كنت مكانك، كنت تبرعت."}],
-   pills:["if","would","were"]},
-  questions:[
-   {q:"If I had more money, I ______ donate to charity.",opts:["will","would","am"],a:1},
-   {q:"The state of being extremely poor is ______.",opts:["poverty","equality","awareness"],a:0},
-   {q:"Development that doesn't harm the future is ______.",opts:["sustainable","ancient","accurate"],a:0}]}
-]};
-DATA.s3={name:"تالتة ثانوي",en:"Secondary 3",color:"#116466",
-icon:'<path d="M3.5 9 12 4.5 20.5 9 12 13.5z"/><path d="M7 11.2V16c0 1.5 2.2 2.8 5 2.8s5-1.3 5-2.8v-4.8"/>',
-units:[
- {name:"Critical Thinking",ar:"التفكير النقدي",words:[
-  {en:"argue",ar:"يجادل",pos:"verb"},
-  {en:"evidence",ar:"دليل",pos:"noun"},
-  {en:"assume",ar:"يفترض",pos:"verb"},
-  {en:"conclude",ar:"يستنتج",pos:"verb"},
-  {en:"bias",ar:"تحيّز",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تبني حجة، تفرّق بين الرأي والدليل، وتستنتج نتيجة من المعلومات.",
-   pts:["point of view = وجهة نظر","on the other hand = من ناحية تانية"]},
-  grammar:{rule:"<b>Modal perfect</b>: must have / might have / can't have + التصريف التالت، للاستنتاج عن حاجة حصلت في الماضي.",
-   ex:[{en:"He <span>must have forgotten</span> the meeting.",ar:"أكيد نسي الاجتماع."},
-       {en:"She <span>can't have seen</span> the message.",ar:"مستحيل تكون شافت الرسالة."}],
-   pills:["must have","might have","can't have"]},
-  questions:[
-   {q:"The lights are off. They ______ left already.",opts:["must have","must","have"],a:0},
-   {q:"A personal opinion that affects judgement is a ______.",opts:["bias","source","theory"],a:0},
-   {q:"To reach a decision after thinking is to ______.",opts:["conclude","assume","broadcast"],a:0}]},
- {name:"Literature",ar:"الأدب",words:[
-  {en:"novel",ar:"رواية",pos:"noun"},
-  {en:"plot",ar:"حبكة",pos:"noun"},
-  {en:"character",ar:"شخصية",pos:"noun"},
-  {en:"theme",ar:"فكرة رئيسية",pos:"noun"},
-  {en:"narrator",ar:"راوي",pos:"noun"}],
-  summary:{t:"الوحدة دي بتعلّمك تحلّل قصة: الشخصيات، الحبكة، والفكرة، وتعبّر عن أمنية أو أسف.",
-   pts:["main idea = الفكرة الرئيسية","setting = مكان وزمان الأحداث"]},
-  grammar:{rule:"<b>wish / if only</b> + ماضي بسيط للتعبير عن أمنية في الحاضر، و+ had + p.p. للأسف على حاجة في الماضي.",
-   ex:[{en:"I <span>wish</span> I <span>had</span> more time to read.",ar:"ياريت كان عندي وقت أكتر أقرأ."},
-       {en:"If only she <span>had listened</span>.",ar:"ياريتها كانت سمعت الكلام."}],
-   pills:["wish","if only"]},
-  questions:[
-   {q:"I wish I ______ the ending before I read the book.",opts:["knew","know","known"],a:0},
-   {q:"The series of events in a story is the ______.",opts:["plot","theme","novel"],a:0},
-   {q:"The person who tells the story is the ______.",opts:["narrator","character","audience"],a:0}]},
- {name:"The Future of Work",ar:"مستقبل الشغل",words:[
-  {en:"automate",ar:"يؤتمت",pos:"verb"},
-  {en:"remote",ar:"عن بُعد",pos:"adj"},
-  {en:"freelance",ar:"مستقل",pos:"adj"},
-  {en:"adapt",ar:"يتكيّف",pos:"verb"},
-  {en:"innovate",ar:"يبتكر",pos:"verb"}],
-  summary:{t:"الوحدة دي بتعلّمك تتكلم عن شكل الشغل بعد سنين، والمهارات اللي هتحتاجها.",
-   pts:["work from home = تشتغل من البيت","keep up with = تواكب"]},
-  grammar:{rule:"<b>Future perfect</b> = will have + التصريف التالت، لحاجة هتكون خلصت قبل وقت معين في المستقبل.",
-   ex:[{en:"By 2030, many jobs <span>will have changed</span>.",ar:"بحلول ٢٠٣٠، وظايف كتير هتكون اتغيرت."},
-       {en:"I <span>will have finished</span> the course by June.",ar:"هكون خلصت الكورس بحلول يونيو."}],
-   pills:["by","by the time","will have"]},
-  questions:[
-   {q:"By next year, she ______ her degree.",opts:["will have finished","will finish","has finished"],a:0},
-   {q:"Working from home is called ______ work.",opts:["remote","wild","ancient"],a:0},
-   {q:"To change with new conditions is to ______.",opts:["adapt","argue","apply"],a:0}]}
-]};
-
 /* ---------------- app icon + today's words ---------------- */
 const APPI=(c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="4.2" width="19.6" height="15.6" rx="3" fill="#fff"/><rect x="11.45" y="4.2" width="1.1" height="15.6" fill="${c}"/><g fill="${c}"><rect x="4.6" y="7.4" width="4.9" height="1.35" rx=".68"/><rect x="4.6" y="10.9" width="4.9" height="1.35" rx=".68"/><rect x="4.6" y="14.4" width="3.4" height="1.35" rx=".68"/><rect x="14.5" y="7.4" width="4.9" height="1.35" rx=".68"/><rect x="14.5" y="10.9" width="4.9" height="1.35" rx=".68"/><rect x="14.5" y="14.4" width="3.4" height="1.35" rx=".68"/></g></svg>`;
 const TODAY=[{en:"improve",ar:"يحسّن",pos:"verb"},{en:"challenge",ar:"تحدي",pos:"noun"},{en:"curious",ar:"فضولي",pos:"adj"},{en:"practise",ar:"يتمرّن",pos:"verb"},{en:"confident",ar:"واثق",pos:"adj"}];
@@ -742,7 +584,6 @@ function home(){
     return `<button class="stage-tile" data-act="openStage" data-id="${id}" style="color:${d.color}">
       <span class="ic" style="background:linear-gradient(140deg,${d.color},${shade(d.color,-14)})">${svgIcon(d.icon)}</span>
       <span class="nm">${d.name}</span>
-      <span class="en">${d.en}</span>
       <span class="cnt">${N(d.units.length)} وحدات</span>
     </button>`;}).join("");
   return `<section class="screen active">
@@ -786,7 +627,7 @@ function stage(){
     <div class="stage-head" style="background:linear-gradient(140deg,${d.color},${shade(d.color,-16)})">
       <div class="row">
         <div class="ic">${svgIcon(d.icon)}</div>
-        <div><h1>${d.name}</h1><div class="sub">${d.en}</div></div>
+        <div><h1>${d.name}</h1></div>
       </div>
       <div class="stats">
         <div class="stat"><b>${N(d.units.length)}</b><span>وحدات</span></div>
