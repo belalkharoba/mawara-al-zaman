@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'docs/basata/build.txt'
+      - 'docs/basata/**'
       - '.github/workflows/basata-apk16.yml'
 
 permissions:
@@ -40,7 +40,13 @@ jobs:
             if [ -f docs/basata/$f ]; then cp docs/basata/$f $P/app/src/main/assets/www/$f; fi
           done
           test -f $P/app/src/main/assets/www/index.html
+          mkdir -p $P/app/src/main/assets/www/assets
+          cp -f docs/basata/assets/* $P/app/src/main/assets/www/assets/ 2>/dev/null || true
+          NA=$(ls -1 $P/app/src/main/assets/www/assets | wc -l)
+          echo "assets copied: $NA"
+          if [ "$NA" -lt 10 ]; then echo "::error::الأصول المشتركة مش موجودة في الـAPK"; exit 1; fi
           ls -l $P/app/src/main/assets/www/
+          ls -l $P/app/src/main/assets/www/assets | head -30
 
           cat > $P/settings.gradle.kts <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -58,6 +64,12 @@ jobs:
           android.useAndroidX=false
           EOF
 
+          VC=$(cut -d' ' -f1 docs/basata/version.txt 2>/dev/null || echo 9)
+          VN=$(cut -d' ' -f2 docs/basata/version.txt 2>/dev/null || echo 1.9)
+          echo "versionCode=$VC versionName=$VN"
+          echo "VC=$VC" >> $GITHUB_ENV
+          echo "VN=$VN" >> $GITHUB_ENV
+
           cat > $P/app/build.gradle.kts <<'EOF'
           plugins { id("com.android.application") }
           android {
@@ -67,8 +79,8 @@ jobs:
               applicationId = "com.hebahosny.basata"
               minSdk = 24
               targetSdk = 34
-              versionCode = 8
-              versionName = "1.8"
+              versionCode = __VC__
+              versionName = "__VN__"
             }
             signingConfigs {
               create("rel") {
@@ -90,6 +102,23 @@ jobs:
             }
           }
           EOF
+
+          sed -i "s/__VC__/$VC/; s/__VN__/$VN/" $P/app/build.gradle.kts
+
+          mkdir -p $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi-v26
+          cat > $P/app/src/main/res/values/colors.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><color name="ic_launcher_background">#FDF6E7</color></resources>
+          EOF
+          for n in ic_launcher ic_launcher_round; do
+            cat > $P/app/src/main/res/mipmap-anydpi-v26/$n.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_launcher_background"/>
+            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          done
 
           shopt -s nullglob
           for f in docs/basata/icons/mipmap-*.png; do
@@ -252,7 +281,10 @@ jobs:
           ls -l docs/basata-apk/basata.apk
           git config user.name "Belal Kharoba"
           git config user.email "bhazem570@gmail.com"
-          git add docs/basata-apk/basata.apk
+          NVC=$((VC+1)); NVN="1.$NVC"
+          echo "$NVC $NVN" > docs/basata/version.txt
+          echo "next version: $NVC / $NVN"
+          git add docs/basata-apk/basata.apk docs/basata/version.txt
           if git diff --cached --quiet; then
             echo "مفيش تغيير في الـAPK"
           else
