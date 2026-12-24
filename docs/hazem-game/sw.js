@@ -1,5 +1,5 @@
 /* تخزين مؤقت عشان اللعبة تشتغل من غير نت */
-const CACHE = "hazem-game-v8";
+const CACHE = "hazem-game-v9";
 const ASSETS = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "religion.css",
   "theme.css",
   "fx.js",
+  "icons.js",
   "manifest.webmanifest",
   "img/cover-bg.svg",
   "img/bg-soft.svg",
