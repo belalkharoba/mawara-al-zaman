@@ -124,12 +124,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2A2620;
 .fb.ok{color:#0F5C52} .fb.no{color:#8E2B2B}
 
 /* chrome */
-.bar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;
-  justify-content:center;gap:18px;background:linear-gradient(180deg,rgba(247,241,227,0),rgba(247,241,227,.96) 45%);z-index:5}
-.nav{border:0;background:transparent;font-size:26px;color:var(--teal);padding:6px 14px;cursor:pointer;opacity:.85}
-.nav[disabled]{opacity:.2}
-.pnum{font-size:12.5px;color:#8A7F68;font-weight:700;letter-spacing:1px}
-.hint{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:11.5px;color:#A99C82;transition:opacity .4s}
+.bar{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;
+  justify-content:center;gap:26px;background:linear-gradient(180deg,rgba(247,241,227,0),rgba(247,241,227,.96) 45%);z-index:5}
+.nav{border:1px solid var(--line);background:#FFFDF7;width:52px;height:52px;border-radius:50%;font-size:30px;line-height:1;color:var(--teal);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,70,30,.14)}
+.nav[disabled]{opacity:.28;box-shadow:none}
+.pnum{font-size:16px;color:var(--teal);font-weight:800;background:#FFFDF7;border:1px solid var(--line);border-radius:999px;padding:9px 18px;min-width:86px;text-align:center;box-shadow:0 4px 14px rgba(90,70,30,.10)}
+.hintline{position:absolute;left:0;right:0;bottom:98px;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .45s,transform .45s;z-index:6}
+.hintline.off{opacity:0;transform:translateY(8px)}
+.hpill{display:flex;align-items:center;gap:9px;background:rgba(15,92,82,.95);color:#F3EFE2;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.harw{display:inline-block;animation:sw 1.15s ease-in-out infinite;font-size:16px}
+@keyframes sw{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+.chip-demo{display:inline-block;background:#F1E5C6;color:#7A5A12;border:1px solid #DFCF9F;border-radius:999px;padding:5px 15px;font-size:12px;font-weight:800;margin-bottom:16px}
 /* arabic */
 @font-face {
   font-family: 'Cairo';
@@ -249,13 +254,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2A2620;
     <h1 class="cv-t">بساطة</h1>
     <p class="cv-s">الصف الخامس الابتدائي · الترم الأول</p>
     <button class="cv-btn" id="openBtn">افتح الكتاب</button>
-    <div class="cv-note">درس تجريبي — الوحدة الأولى، الدرس الأول</div>
+    <div class="cv-note">درس تجريبي</div>
   </div>
 
   <div id="book">
     <div class="sheet" id="sheet">
 <section class="page" data-title="الغلاف">
   <div class="lesson-cover">
+    <div class="chip-demo">درس تجريبي</div>
     <div class="lc-unit">Unit 1 · الوحدة الأولى</div>
     <h1 class="lc-title">Life Along The Nile</h1>
     <p class="lc-ar">الحياة على ضفاف النيل</p>
@@ -389,7 +395,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2A2620;
 </div></div>
 </section>
 </div>
-    <div class="hint" id="hint">اسحب أو دوس على السهم لتقلب الصفحة</div>
+    <div class="hintline" id="hintline"><span class="hpill">اسحب لقلب الصفحة <span class="harw">←</span></span></div>
     <div class="bar">
       <button class="nav" id="prev">‹</button>
       <span class="pnum" id="pnum">١ / ٦</span>
@@ -421,8 +427,10 @@ function render(){
   pages[idx].scrollTop = 0;
 }
 
+function hideHint(){ const h=document.getElementById("hintline"); if(h) h.classList.add("off"); }
 function go(n){
   if(busy || n<0 || n>=pages.length || n===idx) return;
+  hideHint();
   busy = true;
   const cur = pages[idx], nxt = pages[n];
   nxt.style.display='block';
@@ -511,7 +519,6 @@ document.querySelectorAll('.q').forEach(q=>{
 document.getElementById('openBtn').onclick = ()=>{
   document.getElementById('cover').classList.add('hide');
   render();
-  setTimeout(()=>document.getElementById('hint').style.opacity=0, 3600);
 };
 render();
 const _p = new URLSearchParams(location.search).get('p');
@@ -520,7 +527,7 @@ if(_p!==null){
   cv.classList.add('hide'); cv.style.display='none';
   idx = Math.max(0, Math.min(pages.length-1, parseInt(_p,10)||0));
   render();
-  document.getElementById('hint').style.opacity = 0;
+  hideHint();
 }
 </script>
 </body>
