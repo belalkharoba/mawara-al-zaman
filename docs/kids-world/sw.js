@@ -1,5 +1,5 @@
 /* تخزين مؤقت عشان اللعبة تشتغل من غير نت */
-const CACHE = "abtal-game-v1";
+const CACHE = "kids-world-v3";
 const ASSETS = [
   "./",
   "index.html",
@@ -33,7 +33,7 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE && k.indexOf('abtal-game-') === 0; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && (k.indexOf('kids-world-') === 0 || k.indexOf('abtal-game-') === 0); }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });

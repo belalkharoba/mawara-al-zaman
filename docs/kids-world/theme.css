@@ -317,6 +317,8 @@ body{
 #screen-quiz .quiz-body{flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-evenly; gap:clamp(8px,2vh,16px); padding-top:8px}
 #screen-quiz #options{display:flex; flex-direction:column; justify-content:space-evenly; gap:clamp(8px,1.8vh,14px); flex:1 1 auto; min-height:0}
 #screen-quiz .opt{min-height:64px; font-size:clamp(19px,5.2vw,26px)}
+#screen-quiz #options.few{flex:1 1 0; min-height:0; justify-content:space-between; padding-top:2px}
+#screen-quiz #options.few .opt{flex:1 1 0; min-height:clamp(96px,16vh,140px); font-size:clamp(26px,7.4vw,32px); border-radius:30px}
 #screen-quiz .question{font-size:clamp(22px,6.2vw,32px); padding:clamp(12px,3vw,20px); margin:2px 0}
 .quiz-scene{position:relative; flex:0 0 auto; height:clamp(110px,20vh,210px); display:flex; align-items:flex-end; justify-content:center; margin-top:4px}
 .quiz-scene::before{content:""; position:absolute; left:-14%; right:-14%; bottom:-26px; height:78%; border-radius:50%;

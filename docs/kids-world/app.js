@@ -292,6 +292,7 @@
 
     quiz.perm = shuffle([0, 1, 2]);
     var opts = $("options");
+    opts.className = "options";
     opts.innerHTML = "";
     quiz.perm.forEach(function (orig) {
       var pair = q.o[orig];
@@ -529,6 +530,7 @@
     vis.className = "visual";
 
     var opts = $("options");
+    opts.className = "options" + (q.o.length <= 2 ? " few" : "");
     opts.innerHTML = "";
     q.o.forEach(function (text, idx) {
       var btn = document.createElement("button");
@@ -588,7 +590,8 @@
     $("done-burst").textContent = ["\ud83c\udf89", "\ud83c\udfc5", "\ud83c\udf1f", "\ud83e\udd73"][Math.floor(Math.random() * 4)];
     $("done-title").textContent = "خلصت قسم " + g.name + "!";
     doneStarsHtml(fmt(score) + '</span> من ' + fmt(total));
-    $("done-line").textContent = score >= 28 ? "ما شاء الله عليك! \ud83c\udf1f" : (score >= 20 ? "شغل حلو يا بطل \ud83d\udc4f" : "جرّب تاني وهتبقى أحسن \ud83d\udcaa");
+    var pct = total ? (score / total) : 0;
+    $("done-line").textContent = pct >= 0.9 ? "ما شاء الله عليك! \ud83c\udf1f" : (pct >= 0.65 ? "شغل حلو يا بطل \ud83d\udc4f" : "جرّب تاني وهتبقى أحسن \ud83d\udcaa");
     sfx("win");
     show("screen-done");
     paintStars();
