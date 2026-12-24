@@ -1,172 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عالم حازم وحمزة</title>
-<meta name="description" content="لعبة أطفال بالعربي: أسئلة بالصور ولعبة ذاكرة">
-<meta name="theme-color" content="#2f7d6d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="حازم وحمزة">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="religion.css">
-</head>
-<body>
-<div class="app" id="app">
-
-  <!-- ===== الرئيسية ===== -->
-  <section class="screen active" id="screen-home">
-    <header class="home-top">
-      <div class="star-pill" id="home-stars" aria-live="polite"><span class="ico">⭐</span><span class="num">0</span></div>
-      <button class="sound-btn" id="sound-toggle" type="button" aria-label="الصوت">
-        <span class="snd-on">🔊</span><span class="snd-off" hidden>🔇</span>
-      </button>
-    </header>
-
-    <div class="home-hero">
-      <div class="cover-card">
-        <img class="cover-photo" src="img/hazem-cover.jpg" alt="حازم" width="720" height="960" decoding="async">
-        <span class="cover-badge" aria-hidden="true">🥋</span>
-      </div>
-      <h1 class="title">عالم حازم وحمزة</h1>
-      <p class="subtitle">العب واتعلم يا بطل</p>
-    </div>
-
-    <div class="home-actions">
-      <button class="big-btn primary" id="btn-continue" type="button" hidden>
-        <span class="big-btn-ico">▶️</span>
-        <span class="big-btn-text">كمّل من حيث ما وقفت</span>
-      </button>
-
-      <p class="home-done" id="home-done" hidden>خلصت اللعبة كلها! 🎉 انت بطل بجد</p>
-      <button class="big-btn teal" id="btn-quiz" type="button">
-        <span class="big-btn-ico">🧩</span>
-        <span class="big-btn-text">أسئلة بالصور<span class="big-btn-note">٤ أقسام كبار</span></span>
-      </button>
-
-      <button class="big-btn religion" id="btn-religion" type="button">
-        <span class="big-btn-ico">📖</span>
-        <span class="big-btn-text">التربية الدينية<span class="big-btn-note">٥ أقسام · ٣٠ سؤال لكل قسم</span></span>
-      </button>
-      <button class="big-btn ghost" id="btn-restart" type="button" hidden>
-        <span class="big-btn-ico">🔄</span>
-        <span class="big-btn-text">ابدأ من الأول</span>
-      </button>
-      <button class="big-btn amber" id="btn-memory" type="button">
-        <span class="big-btn-ico">🃏</span>
-        <span class="big-btn-text">لعبة الذاكرة<span class="big-btn-note">لاقي الصور المتشابهة</span></span>
-      </button>
-    </div>
-    <div class="home-foot">اعمل أحسن ما عندك، كل إجابة صح = نجمة ⭐</div>
-
-    <a class="apk-link" id="apk-link" href="../hazem-game-apk/hazem-game.apk" download>حمّل اللعبة على الأندرويد</a>
-  </section>
-
-  <!-- ===== اختيار القسم ===== -->
-  <section class="screen" id="screen-sections">
-    <header class="bar">
-      <button class="back-btn" id="sections-back" type="button" aria-label="رجوع">→</button>
-      <h2 class="bar-title">اختار القسم</h2>
-      <div class="star-pill small" id="sections-stars"><span class="ico">⭐</span><span class="num">0</span></div>
-    </header>
-    <div class="section-grid" id="section-grid"></div>
-  </section>
-
-  <!-- ===== أقسام التربية الدينية ===== -->
-  <section class="screen" id="screen-religion">
-    <header class="bar">
-      <button class="back-btn" id="religion-back" type="button" aria-label="رجوع">←</button>
-      <h2 class="bar-title">التربية الدينية</h2>
-      <div class="star-pill small" id="religion-stars"><span class="ico">⭐</span><span class="num">0</span></div>
-    </header>
-    <p class="levels-hint">اختار القسم اللي تحبه</p>
-    <div class="section-grid" id="religion-grid"></div>
-  </section>
-
-  <!-- ===== شاشة السؤال ===== -->
-  <section class="screen" id="screen-quiz">
-    <header class="bar">
-      <button class="back-btn" id="quiz-back" type="button" aria-label="رجوع">→</button>
-      <div class="quiz-meta">
-        <span class="quiz-cat" id="quiz-cat">الحيوانات</span>
-        <span class="quiz-progress" id="quiz-progress">١ / ٣٠</span>
-      </div>
-      <div class="star-pill small" id="quiz-stars"><span class="ico">⭐</span><span class="num">0</span></div>
-    </header>
-
-    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-
-    <div class="quiz-body">
-      <h2 class="question" id="question-text">السؤال</h2>
-      <div class="visual" id="question-visual" aria-hidden="true"></div>
-      <div class="options" id="options"></div>
-      <div class="nudge" id="nudge" role="status" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ===== شاشة نهاية القسم ===== -->
-  <section class="screen" id="screen-done">
-    <div class="done-card">
-      <div class="done-burst" id="done-burst">🎉</div>
-      <h2 class="done-title" id="done-title">خلصت القسم!</h2>
-      <p class="done-stars"><span class="ico">⭐</span><span id="done-star-count">0</span> نجمة في القسم ده</p>
-      <p class="done-line" id="done-line">انت شاطر يا بطل</p>
-      <div class="done-actions">
-        <button class="big-btn primary" id="done-again" type="button">العب القسم تاني</button>
-        <button class="big-btn ghost" id="done-home" type="button">الرئيسية</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== مستويات الذاكرة ===== -->
-  <section class="screen" id="screen-levels">
-    <header class="bar">
-      <button class="back-btn" id="levels-back" type="button" aria-label="رجوع">→</button>
-      <h2 class="bar-title">لعبة الذاكرة</h2>
-      <div class="star-pill small" id="levels-stars"><span class="ico">⭐</span><span class="num">0</span></div>
-    </header>
-    <p class="levels-hint">اختار عدد الكروت وابدأ</p>
-    <div class="level-grid" id="level-grid"></div>
-  </section>
-
-  <!-- ===== لوحة الذاكرة ===== -->
-  <section class="screen" id="screen-memory">
-    <header class="bar">
-      <button class="back-btn" id="memory-back" type="button" aria-label="رجوع">→</button>
-      <div class="quiz-meta">
-        <span class="quiz-cat" id="memory-title">الذاكرة</span>
-        <span class="quiz-progress" id="memory-status">٠ / ٣ أزواج</span>
-      </div>
-      <div class="star-pill small" id="memory-stars"><span class="ico">⭐</span><span class="num">0</span></div>
-    </header>
-    <p class="levels-hint">اقلّب الكروت ولاقي كل صورتين متشابهين</p>
-    <div class="board-wrap">
-      <div class="board" id="board"></div>
-      <div class="nudge" id="memory-nudge" role="status" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ===== فوز الذاكرة ===== -->
-  <section class="screen" id="screen-memory-done">
-    <div class="done-card">
-      <div class="done-burst">🏆</div>
-      <h2 class="done-title">كل الأزواج طلعت!</h2>
-      <p class="done-stars"><span class="ico">⭐</span><span id="mem-done-stars">0</span> نجمة</p>
-      <div class="done-actions">
-        <button class="big-btn primary" id="mem-again" type="button">العب تاني</button>
-        <button class="big-btn ghost" id="mem-next" type="button">المستوى اللي بعده</button>
-        <button class="big-btn ghost" id="mem-home" type="button">الرئيسية</button>
-      </div>
-    </div>
-  </section>
-
-</div>
-<script src="questions.js"></script>
-<script src="religion.js"></script>
-<script src="app.js"></script>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="theme-color" content="#100d09" />
+        <title>ما وراء الزمن — تحدي مصر القديمة</title>
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+        <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="ما وراء الزمن" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <!--
+            ما وراء الزمن — تحدي مصر القديمة
+            المؤلف والمالك: بلال خروبة (Belal Kharoba) — 2026
+            كل الحقوق محفوظة.
+        -->
+      <script type="module" crossorigin src="./assets/index-TbKd0beW.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-Pwb4XjYg.css">
+    </head>
+    <body>
+        <div id="root"></div>
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+                });
+                var mwzReloaded = false;
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    if (mwzReloaded) return;
+                    mwzReloaded = true;
+                    window.location.reload();
+                });
+            }
+        </script>
+    </body>
 </html>
