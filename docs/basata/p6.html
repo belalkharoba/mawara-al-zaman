@@ -422,7 +422,9 @@ let pages=[], idx=0, busy=false, lesson=null, unit=null;
 
 /* ---------- router ---------- */
 const S={level:'grades',unit:null,stage:null};
-const LSKEY='mhh-place-v1';
+const LSKEY='mhh-place-v2';
+const keyFor=id=>LSKEY+':'+id;
+let ansStore={};
 const SELFSTAGE=(function(){
   try{
     const norm=u=>String(u||'').replace(/index\.html$/,'').replace(/\/+$/,'/');
@@ -433,7 +435,9 @@ function savePlace(){
   try{
     if(!SELFSTAGE) return;
     const li=(unit&&unit.lessons)?unit.lessons.indexOf(lesson):-1;
-    localStorage.setItem(LSKEY,JSON.stringify({p:SELFSTAGE.id,lvl:S.level,u:unit?unit.n:null,li:li}));
+    const rec={p:SELFSTAGE.id,lvl:S.level,u:unit?unit.n:null,li:li,scores:pageScores||{},ans:ansStore||{}};
+    localStorage.setItem(keyFor(SELFSTAGE.id),JSON.stringify(rec));
+    localStorage.setItem(LSKEY+':last',SELFSTAGE.id);
   }catch(e){}
 }
 function go(level,unit){ S.level=level; if(unit!==undefined) S.unit=unit; savePlace(); render(); }
@@ -456,8 +460,8 @@ function render(){
   document.getElementById('topbar').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>go(b.dataset.up,null));
   const hb=document.getElementById('homeBtn');
   if(hb) hb.onclick=()=>{
-    if(!U.home && SELFSTAGE){ try{ localStorage.removeItem(LSKEY); }catch(e){} location.href='index.html'; return; }
-    closeBook(); S.level='grades'; try{ localStorage.removeItem(LSKEY); }catch(e){} render();
+    if(!U.home && SELFSTAGE){ savePlace(); location.href='index.html'; return; }
+    closeBook(); S.level='grades'; render();
   };
   const v=document.getElementById('view');
   v.classList.remove('in');
@@ -750,16 +754,31 @@ function openLesson(i){
   document.getElementById('home').classList.add('hide');
   document.getElementById('book').classList.add('on');
   document.getElementById('hintline').classList.remove('off');
-  bindPage(); renderBook();
+  bindPage(); renderBook(); replayAnswers();
+}
+function replayAnswers(){
+  try{
+    if(!ansStore||!Object.keys(ansStore).length) return;
+    RESTORING=true;
+    sheet.querySelectorAll('.page').forEach((p,pi)=>{
+      p.querySelectorAll('.q').forEach((q,qi)=>{
+        const rec=ansStore[pi+'|'+qi]; if(!rec) return;
+        if(rec.i!=null){ const b=q.querySelectorAll('.opt')[rec.i]; if(b&&b.onclick) b.onclick(); }
+        else if(rec.v!=null){ const inp=q.querySelector('.inp'), chk=q.querySelector('.chk'); if(inp&&chk&&chk.onclick){ inp.value=rec.v; chk.onclick(); } }
+      });
+    });
+  }catch(e){}
+  RESTORING=false;
 }
 function bindPage(){
   sheet.querySelectorAll('.page').forEach(p=>{
-    p.querySelectorAll('.q').forEach(q=>{
+    p.querySelectorAll('.q').forEach((q,qi)=>{
       const a=+q.dataset.a;
       q.querySelectorAll('.opt').forEach(o=>{
         o.onclick=()=>{
           if(q.dataset.done) return; q.dataset.done='1';
           const pick=+o.dataset.i, fb=q.querySelector('.fb');
+          ansStore[idx+'|'+qi]={i:pick}; savePlace();
           if(pick===a){ o.classList.add('ok'); fb.textContent='Correct ✓'; fb.className='fb ok'; addScore(1); }
           else{ o.classList.add('no'); q.querySelectorAll('.opt')[a].classList.add('ok');
             fb.textContent='Answer: '+q.querySelectorAll('.opt')[a].textContent; fb.className='fb no'; addScore(0); }
@@ -771,6 +790,7 @@ function bindPage(){
         chk.onclick=()=>{
           if(q.dataset.done) return; q.dataset.done='1';
           const norm=s=>String(s).toLowerCase().replace(/[.,!?;:"']/g,'').replace(/\s+/g,' ').trim();
+          ansStore[idx+'|'+qi]={v:inp.value}; savePlace();
           const ok=norm(inp.value)===norm(q.dataset.ans);
           fb.textContent=ok?'Correct ✓':'See the answer below'; fb.className='fb '+(ok?'ok':'no');
           rev.style.display='block'; addScore(ok?1:0);
@@ -783,14 +803,16 @@ function bindPage(){
   });
 }
 let score=0, scoreMax=0, curRev=null, prevRev=null, pageScores={};
-function addScore(v){ score+=v; if(pageScores[idx]) pageScores[idx].score=score; const el=document.getElementById('score'); if(el) el.textContent='Score '+toAr(score)+' of '+toAr(scoreMax); }
+let RESTORING=false;
+function addScore(v){ if(RESTORING) return; score+=v; if(pageScores[idx]) pageScores[idx].score=score; const el=document.getElementById('score'); if(el) el.textContent='Score '+toAr(score)+' of '+toAr(scoreMax); }
 function closeBook(){ document.getElementById('book').classList.remove('on'); document.getElementById('home').classList.remove('hide'); savePlace(); }
 document.getElementById('backIdx').onclick=closeBook;
 (function restorePlace(){
   try{
     if(!SELFSTAGE) return;
-    const raw=localStorage.getItem(LSKEY);
+    const raw=localStorage.getItem(keyFor(SELFSTAGE.id));
     const o=raw?JSON.parse(raw):null;
+    if(o){ pageScores=o.scores||{}; ansStore=o.ans||{}; }
     S.stage=SELFSTAGE;
     if(!o||o.p!==SELFSTAGE.id){ if(!U.home){ S.level='terms'; render(); } return; }
     if(o.lvl==='lessons'&&o.u!=null){
@@ -804,7 +826,7 @@ document.getElementById('backIdx').onclick=closeBook;
 (function autoGrade(){
   try{
     if(U.home||!SELFSTAGE) return;
-    const raw=localStorage.getItem(LSKEY);
+    const raw=localStorage.getItem(keyFor(SELFSTAGE.id));
     if(raw){ try{ const o=JSON.parse(raw); if(o&&o.p===SELFSTAGE.id) return; }catch(e){} }
     S.stage=SELFSTAGE; S.level='terms'; render();
   }catch(e){}
