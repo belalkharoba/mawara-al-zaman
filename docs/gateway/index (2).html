@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بوابة خروبة</title>
+<meta name="theme-color" content="#0d1117">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#2b3440;--tx:#f0f3f7;--mut:#9aa7b6;--acc:#2ea043;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:18px/1.6 -apple-system,"Segoe UI",Tahoma,Arial;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:0 0 auto}
+#status{flex:1;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px;min-width:0}
+#dot{width:12px;height:12px;border-radius:50%;background:var(--mut);flex:0 0 auto}
+#dot.on{background:var(--acc)}#dot.wait{background:var(--warn);animation:p 1s infinite}
+@keyframes p{50%{opacity:.3}}
+header button{width:48px;height:48px;font-size:22px;border:0;border-radius:12px;background:#21262d;color:var(--tx)}
+main{flex:1 1 auto;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:18px}
+.me{align-self:flex-start;background:#1f6feb;border-bottom-right-radius:6px}
+.ai{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.meta{align-self:flex-end;font-size:13px;color:var(--mut);padding:0 4px}
+.err{align-self:center;font-size:14px;color:var(--bad);background:#2d1416;padding:8px 12px;border-radius:10px;max-width:100%}
+form{flex:0 0 auto;display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line);align-items:flex-end}
+textarea{flex:1;resize:none;min-height:52px;max-height:130px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0b0f14;color:var(--tx);font:18px/1.4 inherit}
+#send{min-width:92px;height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700}
+#send:disabled{opacity:.5}
+#set{position:fixed;inset:0;background:var(--bg);z-index:9;overflow-y:auto;padding:14px;display:none}
+#set.show{display:block}
+#set h2{margin:6px 0 14px;font-size:22px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.row .top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.row .nm{font-weight:700;font-size:19px;flex:1}
+.badge{font-size:12px;padding:3px 8px;border-radius:8px;background:#21262d;color:var(--mut)}
+.badge.ok{background:#0f2f1a;color:#3fb950}.badge.no{background:#2d1416;color:var(--bad)}
+input[type=password],input[type=text]{width:100%;height:52px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b0f14;color:var(--tx);font:16px/1 monospace}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btns button{flex:1;height:48px;border:0;border-radius:12px;background:#21262d;color:var(--tx);font-size:17px;font-weight:600}
+.btns button:disabled{opacity:.5}
+.btns .test{background:#1f6feb;color:#fff}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+.note.warn{color:var(--warn)}
+#close{width:100%;height:52px;border:0;border-radius:14px;background:#21262d;color:var(--tx);font-size:18px;font-weight:700;margin:4px 0 20px}
+</style>
+</head>
+<body>
+<header><span id="dot"></span><div id="status">جاهز</div><button id="gear" aria-label="الإعدادات">⚙️</button></header>
+<main id="chat"></main>
+<form id="bar"><textarea id="in" rows="1" placeholder="اكتب اللي عايزه هنا..."></textarea><button id="send">إرسال</button></form>
+<section id="set">
+  <h2>الإعدادات</h2>
+  <button id="close">رجوع</button>
+  <div id="rows"></div>
+  <p class="note">المفاتيح بتتخزن على جهازك بس (localStorage). مفيش مفتاح مكتوب في الصفحة ولا بيتبعت لحد غير المزود نفسه.</p>
+</section>
+<script>
+const $=s=>document.querySelector(s);
+const LSK='gw_keys_v1';
+let K={};try{K=JSON.parse(localStorage.getItem(LSK)||'{}')}catch(e){K={}}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(K))}catch(e){}};
+const chat=$('#chat'),dot=$('#dot'),statusEl=$('#status');
+function msg(cls,t){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9;return d}
+function meta(t){const d=document.createElement('div');d.className='meta';d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
+function errBox(t){const d=document.createElement('div');d.className='err';d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
+function setStatus(t,s){statusEl.textContent=t;dot.className=s||''}
+let TMO=30000;
+async function jf(url,opt){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),TMO);
+  let r;try{r=await fetch(url,Object.assign({},opt,{signal:ctl.signal}))}catch(e){clearTimeout(tm);throw{net:1,msg:(e&&e.name==='AbortError')?'مردش في الوقت':'مقدرتش أوصل'}}
+  clearTimeout(tm);
+  const txt=await r.text();let j=null;try{j=JSON.parse(txt)}catch(_){}
+  if(!r.ok){let m=(j&&j.error&&(j.error.message||j.error.code))||(j&&(j.detail||j.message))||txt.slice(0,120);throw{status:r.status,msg:String(m)}}
+  return j||{}
+}
+function oa(id,name,base,keyHdr,keep,rank){return{id,name,
+  models:async k=>{const j=await jf(base+'/models',{headers:keyHdr(k)});const ids=((j&&j.data)||[]).map(m=>m.id).filter(keep);ids.sort((a,b)=>rank(a)-rank(b));return ids},
+  chat:async(k,m,t)=>{const j=await jf(base+'/chat/completions',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},keyHdr(k)),body:JSON.stringify({model:m,messages:[{role:'user',content:t}]})});const c=j&&j.choices&&j.choices[0]&&j.choices[0].message;return (c&&c.content)||''}}}
+const gemini={id:'gemini',name:'Gemini',
+  models:async k=>{const j=await jf('https://generativelanguage.googleapis.com/v1beta/models',{headers:{'x-goog-api-key':k}});const ids=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace('models/','')).filter(id=>!/embedding|aqa|imagen|veo|lyria|tts|image/i.test(id));ids.sort((a,b)=>(/flash/i.test(b)?1:0)-(/flash/i.test(a)?1:0));return ids},
+  chat:async(k,m,t)=>{const j=await jf('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:t}]}]})});const c=(j.candidates||[])[0];if(!c)throw{msg:'رد فاضي'};return ((c.content&&c.content.parts)||[]).map(p=>p.text||'').join('')}};
+const PROV=[
+ oa('groq','Groq','https://api.groq.com/openai/v1',k=>({Authorization:'Bearer '+k}),id=>!/whisper|tts|guard|orpheus|playai/i.test(id),id=>/gpt-oss-120b/.test(id)?0:/gpt-oss-20b/.test(id)?1:/llama-3\.3-70b|llama-4/.test(id)?2:3),
+ oa('openrouter','OpenRouter','https://openrouter.ai/api/v1',k=>({Authorization:'Bearer '+k}),id=>/:free$/.test(id),id=>/gpt-oss|llama-3\.3|qwen|deepseek|glm|nemotron/i.test(id)?0:1),
+ gemini,
+ oa('mistral','Mistral','https://api.mistral.ai/v1',k=>({Authorization:'Bearer '+k}),id=>/^(mistral|open-mistral|ministral|codestral|magistral)/.test(id),()=>0)
+];
+const LINKS={groq:'https://console.groq.com/keys',openrouter:'https://openrouter.ai/keys',gemini:'https://aistudio.google.com/apikey',mistral:'https://console.mistral.ai/api-keys'};
+let cool={},modelList={},busy=false;
+function active(){return PROV.filter(p=>K[p.id]&&(p.id!=='mistral'||K.mistralOn))}
+async function ask(text){
+  if(busy)return;busy=1;TMO=30000;$('#send').disabled=1;$('#send').textContent='...';
+  msg('me',text);setStatus('بيسأل...','wait');
+  const list=active();
+  if(!list.length){errBox('مفيش مزود مفعّل. اضغط ⚙️ وحط مفتاح واحد على الأقل.');return done()}
+  const notes=[];
+  for(const p of list){
+    if(cool[p.id]&&cool[p.id]>Date.now()){notes.push(p.name+' مستريح لحد ما حدّه يرجع');continue}
+    setStatus('بيسأل '+p.name+'...','wait');
+    try{
+      let ms=modelList[p.id];
+      if(!ms||!ms.length){ms=await p.models(K[p.id]);modelList[p.id]=ms}
+      if(!ms.length)throw{msg:'مفيش موديل متاح'};
+      let out=null,used=null,last=null;
+      for(const m of ms.slice(0,3)){
+        try{out=await p.chat(K[p.id],m,text);used=m;break}catch(e){last=e;if(e.status&&[400,404,429,401,403].indexOf(e.status)>=0)break}
+      }
+      if(out===null)throw last||{msg:'مفيش رد'};
+      msg('ai',out);meta(p.name+' · '+used);setStatus('آخر رد من '+p.name,'on');return done();
+    }catch(e){
+      if(e.status===429){cool[p.id]=Date.now()+300000;notes.push(p.name+' خلص حدّه')}
+      else if(e.status===401||e.status===403){notes.push(p.name+' رفض المفتاح')}
+      else if(e.net){notes.push(p.name+' '+(e.msg==='مردش في الوقت'?'مردش في الوقت':'مش واصل'))}
+      else notes.push(p.name+': '+(e.msg||'مشكلة'))
+    }
+  }
+  errBox('محدش رد. '+notes.join(' · '));setStatus('كل المزودين تعبوا','');done();
+}
+function done(){busy=0;TMO=30000;$('#send').disabled=0;$('#send').textContent='إرسال'}
+async function test(p,r,b,btn){
+  const note=r.querySelector('.res');
+  if(!K[p.id]){b.textContent='مفيش مفتاح';b.className='badge no';return}
+  if(btn.disabled)return;
+  btn.disabled=1;btn.textContent='بيختبر…';b.textContent='…';b.className='badge';note.textContent='';note.className='note';TMO=15000;
+  try{
+    const ms=await p.models(K[p.id]);if(!ms.length)throw{msg:'مفيش موديل متاح للمفتاح ده'};
+    modelList[p.id]=ms;
+    const out=await p.chat(K[p.id],ms[0],'اكتب كلمة: تمام');
+    b.textContent='شغال';b.className='badge ok';
+    note.textContent='شغال · '+ms.length+' موديل · بستخدم '+ms[0]+' · رد: '+String(out).replace(/\s+/g,' ').slice(0,40);
+    setStatus(p.name+' شغال','on');
+  }catch(e){
+    b.textContent=e.status?('خطأ '+e.status):'فشل';b.className='badge no';
+    note.textContent=(e.status?'HTTP '+e.status+' · ':'')+(e.msg||'مش عارف السبب')+(e.net?' — جرّب تاني':'')+(e.status===429?' (الحد خلص)':'');
+    note.className='note warn';
+  }
+  btn.disabled=0;btn.textContent='جرّب';TMO=30000;
+}
+function rows(){
+  const box=$('#rows');box.innerHTML='';
+  PROV.forEach(p=>{
+    const r=document.createElement('div');r.className='row';
+    r.innerHTML='<div class="top"><span class="nm">'+p.name+'</span><span class="badge">—</span></div>';
+    const b=r.querySelector('.badge');
+    const inp=document.createElement('input');inp.type='password';inp.placeholder='الصق المفتاح هنا';inp.autocomplete='off';inp.value=K[p.id]||'';
+    inp.oninput=()=>{K[p.id]=inp.value.trim();save();b.textContent='—';b.className='badge'};
+    r.appendChild(inp);
+    const btns=document.createElement('div');btns.className='btns';
+    const t=document.createElement('button');t.className='test';t.textContent='جرّب';t.onclick=()=>test(p,r,b,t);
+    const a=document.createElement('a');a.href=LINKS[p.id];a.target='_blank';a.rel='noopener';a.textContent='هات مفتاح';
+    a.style.cssText='flex:1;height:48px;border-radius:12px;background:#21262d;color:#f0f3f7;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;font-weight:600';
+    btns.appendChild(t);btns.appendChild(a);r.appendChild(btns);
+    if(p.id==='mistral'){
+      const w=document.createElement('label');w.className='note warn';w.style.display='block';
+      w.innerHTML='<input type="checkbox" '+(K.mistralOn?'checked':'')+' style="width:22px;height:22px;vertical-align:-5px"> شغّله. المجاني بتاع Mistral مش بيشغّل الموديلات الأساسية، غالبًا هيرجع حد صفر.';
+      w.querySelector('input').onchange=e=>{K.mistralOn=e.target.checked;save()};
+      r.appendChild(w);
+    }
+    const res=document.createElement('div');res.className='note res';r.appendChild(res);
+    box.appendChild(r);
+  });
+}
+$('#gear').onclick=()=>{rows();$('#set').classList.add('show')};
+$('#close').onclick=()=>$('#set').classList.remove('show');
+const ta=$('#in');
+ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,130)+'px'});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+$('#send').onclick=e=>{e.preventDefault();go()};
+function go(){const v=ta.value.trim();if(!v)return;ta.value='';ta.style.height='auto';ask(v)}
+const n=active().length;
+msg('ai','أهلاً يا خروبة 👋\nاكتب اللي عايزه وأنا أوزّعه على المزودين المجانيين لوحدي. لو مزود خلص حدّه بانتقل للتاني.');
+if(n===0){setStatus('محتاج مفتاح واحد على الأقل','');errBox('اضغط ⚙️ فوق وحط مفتاح واحد على الأقل (Groq أسهل واحد).')}
+else setStatus(n+' مزود جاهز','on');
+</script>
+</body>
+</html>
