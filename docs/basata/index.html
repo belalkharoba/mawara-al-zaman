@@ -469,7 +469,7 @@ function buildPages(l){
 
 /* ---------- book engine ---------- */
 function openLesson(i){
-  lesson=unit.lessons[i];
+  unit=S.unit; lesson=S.unit.lessons[i];
   pages=buildPages(lesson);
   idx=0; sheet.innerHTML=pages.join('');
   document.getElementById('home').classList.add('hide');
