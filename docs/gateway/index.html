@@ -63,8 +63,11 @@ function msg(cls,t){const d=document.createElement('div');d.className='msg '+cls
 function meta(t){const d=document.createElement('div');d.className='meta';d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
 function errBox(t){const d=document.createElement('div');d.className='err';d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
 function setStatus(t,s){statusEl.textContent=t;dot.className=s||''}
+let TMO=30000;
 async function jf(url,opt){
-  let r;try{r=await fetch(url,opt)}catch(e){throw{net:1,msg:'مقدرتش أوصل'}}
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),TMO);
+  let r;try{r=await fetch(url,Object.assign({},opt,{signal:ctl.signal}))}catch(e){clearTimeout(tm);throw{net:1,msg:(e&&e.name==='AbortError')?'مردش في الوقت':'مقدرتش أوصل'}}
+  clearTimeout(tm);
   const txt=await r.text();let j=null;try{j=JSON.parse(txt)}catch(_){}
   if(!r.ok){let m=(j&&j.error&&(j.error.message||j.error.code))||(j&&(j.detail||j.message))||txt.slice(0,120);throw{status:r.status,msg:String(m)}}
   return j||{}
@@ -85,7 +88,7 @@ const LINKS={groq:'https://console.groq.com/keys',openrouter:'https://openrouter
 let cool={},modelList={},busy=false;
 function active(){return PROV.filter(p=>K[p.id]&&(p.id!=='mistral'||K.mistralOn))}
 async function ask(text){
-  if(busy)return;busy=1;$('#send').disabled=1;
+  if(busy)return;busy=1;TMO=30000;$('#send').disabled=1;$('#send').textContent='...';
   msg('me',text);setStatus('بيسأل...','wait');
   const list=active();
   if(!list.length){errBox('مفيش مزود مفعّل. اضغط ⚙️ وحط مفتاح واحد على الأقل.');return done()}
@@ -106,17 +109,18 @@ async function ask(text){
     }catch(e){
       if(e.status===429){cool[p.id]=Date.now()+300000;notes.push(p.name+' خلص حدّه')}
       else if(e.status===401||e.status===403){notes.push(p.name+' رفض المفتاح')}
-      else if(e.net){notes.push(p.name+' مش واصل')}
+      else if(e.net){notes.push(p.name+' '+(e.msg==='مردش في الوقت'?'مردش في الوقت':'مش واصل'))}
       else notes.push(p.name+': '+(e.msg||'مشكلة'))
     }
   }
   errBox('محدش رد. '+notes.join(' · '));setStatus('كل المزودين تعبوا','');done();
 }
-function done(){busy=0;$('#send').disabled=0}
+function done(){busy=0;TMO=30000;$('#send').disabled=0;$('#send').textContent='إرسال'}
 async function test(p,r,b){
   const note=r.querySelector('.res');
   if(!K[p.id]){b.textContent='مفيش مفتاح';b.className='badge no';return}
-  b.textContent='بيختبر...';b.className='badge';note.textContent='';note.className='note';
+  if(b.disabled)return;
+  b.textContent='بيختبر…';b.className='badge';b.disabled=1;note.textContent='';note.className='note';TMO=15000;
   try{
     const ms=await p.models(K[p.id]);if(!ms.length)throw{msg:'مفيش موديل متاح للمفتاح ده'};
     modelList[p.id]=ms;
@@ -126,9 +130,10 @@ async function test(p,r,b){
     setStatus(p.name+' شغال','on');
   }catch(e){
     b.textContent=e.status?('خطأ '+e.status):'فشل';b.className='badge no';
-    note.textContent=(e.status?'HTTP '+e.status+' · ':'')+(e.msg||'مش عارف السبب')+(e.status===429?' (الحد خلص)':'');
+    note.textContent=(e.status?'HTTP '+e.status+' · ':'')+(e.msg||'مش عارف السبب')+(e.net?' — جرّب تاني':'')+(e.status===429?' (الحد خلص)':'');
     note.className='note warn';
   }
+  b.disabled=0;TMO=30000;
 }
 function rows(){
   const box=$('#rows');box.innerHTML='';
