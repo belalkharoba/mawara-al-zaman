@@ -1,5 +1,5 @@
 /* تخزين مؤقت عشان اللعبة تشتغل من غير نت */
-const CACHE = "kids-world-v3";
+const CACHE = "kids-world-v4";
 const ASSETS = [
   "./",
   "index.html",
