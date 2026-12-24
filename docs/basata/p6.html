@@ -804,7 +804,7 @@ function bindPage(){
 }
 let score=0, scoreMax=0, curRev=null, prevRev=null, pageScores={};
 let RESTORING=false;
-function addScore(v){ if(RESTORING) return; score+=v; if(pageScores[idx]) pageScores[idx].score=score; const el=document.getElementById('score'); if(el) el.textContent='Score '+toAr(score)+' of '+toAr(scoreMax); }
+function addScore(v){ if(RESTORING) return; score+=v; if(pageScores[idx]) pageScores[idx].score=score; const el=document.getElementById('score'); if(el) el.textContent='Score '+toAr(score)+' of '+toAr(scoreMax);  try{savePlace();}catch(e){} }
 function closeBook(){ document.getElementById('book').classList.remove('on'); document.getElementById('home').classList.remove('hide'); savePlace(); }
 document.getElementById('backIdx').onclick=closeBook;
 (function restorePlace(){
