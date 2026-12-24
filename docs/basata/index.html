@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بساطة — الوحدة الأولى</title>
+<title>Miss Heba — Ms. Heba Hosny</title>
 <style>
 @font-face {
   font-family: 'Cairo';
@@ -270,6 +270,9 @@ html,body{direction:ltr;text-align:left;margin:0;height:100%;overflow:hidden;bac
 #view{width:100%;max-width:100%;box-sizing:border-box}
 #home.hide{display:none}
 .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;direction:ltr}
+.bname{display:flex;flex-direction:column;line-height:1.05}
+.bn1{font-size:15.5px;font-weight:800;color:#F7F1E3;letter-spacing:.2px}
+.bn2{font-size:9.5px;font-weight:600;color:#BFDCD5;margin-top:1px}
 .brand{display:flex;align-items:center;gap:8px;color:#F7F1E3;font-weight:800;font-size:16px}
 .brand svg{width:26px;height:26px}
 .crumbs{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
@@ -373,7 +376,7 @@ function crumb(){
 }
 function render(){
   document.getElementById('topbar').innerHTML =
-    `<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F1E3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.2 8.4 4.6 6 4.7c-.7 0-1.2.6-1.2 1.3v10.4c0 .7.6 1.3 1.3 1.2 2.2-.1 4 .5 5.4 1.7"/><path d="M12 6.5c1.6-1.3 3.6-1.9 6-1.8.7 0 1.2.6 1.2 1.3v10.4c0 .7-.6 1.3-1.3 1.2-2.2-.1-4 .5-5.4 1.7"/><path d="M12 6.5v14"/></svg><span>بساطة</span></div>
+    `<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#F7F1E3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.2 8.4 4.6 6 4.7c-.7 0-1.2.6-1.2 1.3v10.4c0 .7.6 1.3 1.3 1.2 2.2-.1 4 .5 5.4 1.7"/><path d="M12 6.5c1.6-1.3 3.6-1.9 6-1.8.7 0 1.2.6 1.2 1.3v10.4c0 .7-.6 1.3-1.3 1.2-2.2-.1-4 .5-5.4 1.7"/><path d="M12 6.5v14"/></svg><span class="bname"><span class="bn1">Miss Heba</span><span class="bn2">Ms. Heba Hosny</span></span></div>
     <div class="crumbs">${crumb()}</div>`;
   document.getElementById('topbar').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(b.dataset.l, b.dataset.l==='units'||b.dataset.l==='terms'?null:undefined));
   document.getElementById('topbar').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>go(b.dataset.up,null));
