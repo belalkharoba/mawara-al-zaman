@@ -349,7 +349,7 @@ function render(){
   const v=document.getElementById('view');
   if(S.level==='grades') v.innerHTML = `<div class="big">الصفوف الدراسية</div>
     <div class="cards">${U.stages.map(s=>`<button class="card ${s.ready?'':'dis'}" data-g="${s.id}" ${s.ready?'':'disabled'}>
-      <div class="ck">الصف</div><div class="ct">${esc(s.ta)}</div><div class="cd">${esc(s.te)}</div>
+      <div class="ck">الصف</div><div class="ct">${esc(s.ta)}</div>
       <div class="cn">${s.ready?toAr(s.unitCount)+' وحدات · '+toAr(s.lessonCount)+' درس':'قريبًا'}</div></button>`).join('')}</div>`;
   if(S.level==='grades') v.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
     const st=U.stages.find(x=>x.id===b.dataset.g); if(!st||!st.ready) return; S.stage=st; go('terms');});
@@ -484,7 +484,7 @@ function revisionPool(){
 function openRevision(){
   const pool=revisionPool().slice();
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-  const qs=pool.slice(0,35);
+  const qs=pool.slice(0,35).map((q,i)=>Object.assign({},q,{n:String(i+1)}));
   const l={n:1,kind:'general_test',te:'مراجعة نهائية - الترم الأول',ta:'مجمّعة من اختبارات الكتاب',p1:2,p2:22,qs:qs,secs:[],voc:[],paras:[]};
   unit={n:0,label:'مراجعة نهائية'}; lesson=l;
   pages=[coverPage(l),quizPage(l,qs)];
