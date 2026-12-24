@@ -1,0 +1,274 @@
+/* ===== عالم حازم وحمزة — ثيم ألعاب أطفال مبهج ===== */
+:root{
+  --sky-1:#6ec8ff;
+  --sky-2:#bfe9ff;
+  --sky-3:#fff3b0;
+  --grass:#5fd35a;
+  --grass-d:#2f9e44;
+  --sun:#ffd43b;
+  --c1:#ffb703; --c1d:#c98a00;
+  --c2:#ff6b6b; --c2d:#c92a2a;
+  --c3:#4dabf7; --c3d:#1864ab;
+  --c4:#51cf66; --c4d:#2b8a3e;
+  --c5:#b197fc; --c5d:#6741d9;
+  --c6:#ff922b; --c6d:#d9480f;
+  --ink:#2b2b2b;
+  --card:#ffffff;
+}
+
+/* ---------- خلفية اللعبة ---------- */
+body{
+  background:linear-gradient(180deg,#7fd0ff 0%, #bfe9ff 42%, #fff3b0 78%, #ffe9a8 100%) fixed;
+  color:var(--ink);
+  font-family: system-ui,-apple-system,"Segoe UI","Noto Kufi Arabic",Tahoma,sans-serif;
+}
+.app::before{
+  content:""; position:fixed; inset:auto 0 0 0; height:96px; z-index:0;
+  background:
+    radial-gradient(circle at 12% 0%, #7ee081 0 22px, transparent 23px),
+    radial-gradient(circle at 32% 0%, #6ad46f 0 26px, transparent 27px),
+    radial-gradient(circle at 55% 0%, #7ee081 0 24px, transparent 25px),
+    radial-gradient(circle at 78% 0%, #6ad46f 0 27px, transparent 28px),
+    radial-gradient(circle at 95% 0%, #7ee081 0 22px, transparent 23px),
+    linear-gradient(180deg,#66d96b,#3fae43);
+  pointer-events:none;
+}
+.screen{position:relative; z-index:2}
+
+/* سحاب وفقاعات ونجوم */
+.bg-scene{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none}
+.bg-scene .cloud{
+  position:absolute; background:#fff; border-radius:100px; opacity:.92;
+  box-shadow:0 10px 0 rgba(0,0,0,.05);
+  animation:drift linear infinite;
+}
+.bg-scene .cloud::before,.bg-scene .cloud::after{
+  content:""; position:absolute; background:#fff; border-radius:50%;
+}
+.bg-scene .cloud::before{width:60%; height:150%; left:8%; top:-60%}
+.bg-scene .cloud::after{width:45%; height:130%; right:10%; top:-45%}
+@keyframes drift{from{transform:translateX(0)} to{transform:translateX(-140vw)}}
+.bg-scene .bub{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25) 60%, rgba(255,255,255,.05));
+  border:2px solid rgba(255,255,255,.65);
+  animation:rise linear infinite;
+}
+@keyframes rise{from{transform:translateY(0) scale(1); opacity:0}
+  10%{opacity:.9} 90%{opacity:.7} to{transform:translateY(-115vh) scale(1.25); opacity:0}}
+.bg-scene .tw{
+  position:absolute; color:#fff; animation:twinkle 2.4s ease-in-out infinite;
+  text-shadow:0 0 10px rgba(255,255,255,.9);
+}
+@keyframes twinkle{0%,100%{opacity:.25; transform:scale(.8)} 50%{opacity:1; transform:scale(1.15)}}
+
+/* ---------- الرئيسية ---------- */
+.home-top .sound-btn{
+  width:60px; height:60px; border-radius:20px; font-size:28px;
+  background:#fff; border:4px solid #ffd43b; box-shadow:0 6px 0 #e0a800;
+}
+.star-pill{
+  background:linear-gradient(180deg,#fff3bf,#ffd43b);
+  border:4px solid #f59f00; color:#7a4a00; font-size:26px; font-weight:900;
+  box-shadow:0 6px 0 #d9480f; padding:8px 18px;
+}
+.star-pill.small{font-size:20px; padding:5px 14px; border-width:3px}
+.star-pill.pop{animation:starPop .5s ease}
+
+.mascot{
+  width:112px; height:112px;
+  background:radial-gradient(circle at 32% 26%, #fffbe0 0%, #ffe066 45%, #ffc300 100%);
+  box-shadow:0 10px 0 #e0a800, 0 18px 30px rgba(255,145,0,.35);
+  border:5px solid #fff;
+}
+.mascot-face{font-size:62px}
+.title{
+  display:block; width:fit-content; margin-left:auto; margin-right:auto; font-size:29px; line-height:1.25; color:#fff;
+  background:linear-gradient(180deg,#ff922b,#e8590c);
+  border:5px solid #fff; border-radius:26px; padding:6px 18px; margin:4px auto 3px;
+  box-shadow:0 7px 0 #b34700, 0 12px 20px rgba(0,0,0,.18);
+  text-shadow:0 2px 0 rgba(0,0,0,.22);
+  white-space:nowrap;
+}
+.subtitle{
+  display:block; width:fit-content; margin:0 auto; color:#1864ab; font-size:19px; font-weight:900;
+  background:rgba(255,255,255,.92); border:4px solid #fff; border-radius:999px;
+  padding:4px 18px; box-shadow:0 5px 0 rgba(0,0,0,.14);
+}
+.cover-card{
+  max-width:152px; margin:0 auto;
+  border:6px solid #fff; border-radius:32px; overflow:hidden;
+  box-shadow:0 10px 0 rgba(0,0,0,.18), 0 18px 30px rgba(0,0,0,.16);
+  transform:rotate(-1.5deg);
+  background:#fff;
+}
+.cover-photo{display:block; width:100%; height:auto}
+.home-foot{
+  color:#14532d; font-weight:900; font-size:15px; background:rgba(255,255,255,.9);
+  border:3px solid #fff; border-radius:999px; padding:6px 14px; margin:0 auto 104px;
+  max-width:94%; box-shadow:0 4px 0 rgba(0,0,0,.12);
+}
+
+/* ---------- الأزرار الكبيرة ---------- */
+.home-actions{gap:12px; padding-bottom:88px}
+.big-btn{
+  border-radius:30px; border:5px solid #fff;
+  font-size:25px; font-weight:900; color:#3d2b00;
+  min-height:96px;
+  box-shadow:0 9px 0 rgba(0,0,0,.22), 0 14px 24px rgba(0,0,0,.14);
+  transition:transform .1s ease, box-shadow .1s ease;
+  position:relative; overflow:hidden;
+}
+.big-btn:active{transform:translateY(5px) scale(.99); box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.big-btn-ico{
+  font-size:44px; filter:drop-shadow(0 3px 2px rgba(0,0,0,.18));
+  background:rgba(255,255,255,.55); border-radius:18px; padding:6px 8px;
+}
+.big-btn-note{font-size:15px; font-weight:900; opacity:.85}
+.big-btn.primary{background:linear-gradient(180deg,#ffd43b,#ffa000); color:#4a2c00; box-shadow:0 9px 0 #c46f00, 0 16px 26px rgba(255,145,0,.35)}
+.big-btn.teal{background:linear-gradient(180deg,#8ce99a,#51cf66); color:#0b3d12; box-shadow:0 9px 0 #2b8a3e, 0 16px 26px rgba(43,138,62,.3)}
+.big-btn.religion{background:linear-gradient(180deg,#d0bfff,#b197fc); color:#2b1a63; box-shadow:0 9px 0 #6741d9, 0 16px 26px rgba(103,65,217,.3)}
+.big-btn.amber{background:linear-gradient(180deg,#ffc9c9,#ff8787); color:#5c0a0a; box-shadow:0 9px 0 #c92a2a, 0 16px 26px rgba(201,42,42,.3)}
+.big-btn.ghost{background:linear-gradient(180deg,#fff,#e9ecef); color:#343a40; border-color:#fff; box-shadow:0 7px 0 #adb5bd}
+.apk-link{
+  display:block; text-align:center; margin:14px auto 0; max-width:420px;
+  background:linear-gradient(180deg,#74c0fc,#4dabf7); color:#fff; font-weight:900;
+  border:4px solid #fff; border-radius:24px; padding:14px 10px; text-decoration:none;
+  box-shadow:0 8px 0 #1864ab;
+}
+
+/* ---------- شريط علوي ---------- */
+.bar-title{
+  font-size:24px; color:#1864ab; font-weight:900;
+  background:rgba(255,255,255,.95); border:4px solid #fff; border-radius:999px;
+  padding:5px 16px; box-shadow:0 5px 0 rgba(0,0,0,.14); text-align:center;
+}
+.back-btn{
+  width:60px; height:60px; border-radius:20px; font-size:28px; color:#1c7ed6;
+  background:#fff; border:4px solid #4dabf7; box-shadow:0 6px 0 #1864ab;
+}
+.quiz-cat{
+  color:#1864ab; font-size:17px; font-weight:900; background:rgba(255,255,255,.95);
+  border:3px solid #fff; border-radius:999px; padding:2px 12px; display:inline-block;
+  box-shadow:0 4px 0 rgba(0,0,0,.12);
+}
+.quiz-progress{
+  color:#5c3d00; font-size:14px; font-weight:900; background:#ffe066;
+  border:3px solid #fff; border-radius:999px; padding:1px 10px; display:inline-block;
+  margin-top:3px; box-shadow:0 4px 0 rgba(0,0,0,.12);
+}
+
+/* ---------- كروت الأقسام ---------- */
+.section-grid{gap:16px}
+.section-card{
+  border-radius:30px; border:5px solid #fff; min-height:170px;
+  box-shadow:0 10px 0 rgba(0,0,0,.2), 0 16px 26px rgba(0,0,0,.14);
+  position:relative; overflow:hidden;
+}
+/* الموجة اتشالت من جوه الكارت — كانت بتقطع سطر «٣٠ سؤال» */
+.section-card{padding-bottom:16px}
+.section-card .sec-ico{font-size:64px; filter:drop-shadow(0 4px 3px rgba(0,0,0,.2))}
+.section-card .sec-name{font-size:22px; font-weight:900; color:#2b2b2b; line-height:1.25}
+.section-card .sec-note{font-size:14px; font-weight:900; color:#495057}
+.section-card:nth-child(6n+1){background:linear-gradient(180deg,#fff3bf,#ffd43b); box-shadow:0 10px 0 #c99a00, 0 16px 26px rgba(0,0,0,.14)}
+.section-card:nth-child(6n+2){background:linear-gradient(180deg,#d0ebff,#74c0fc); box-shadow:0 10px 0 #1864ab, 0 16px 26px rgba(0,0,0,.14)}
+.section-card:nth-child(6n+3){background:linear-gradient(180deg,#d3f9d8,#69db7c); box-shadow:0 10px 0 #2b8a3e, 0 16px 26px rgba(0,0,0,.14)}
+.section-card:nth-child(6n+4){background:linear-gradient(180deg,#ffd8a8,#ffa94d); box-shadow:0 10px 0 #d9480f, 0 16px 26px rgba(0,0,0,.14)}
+.section-card:nth-child(6n+5){background:linear-gradient(180deg,#ffc9c9,#ff8787); box-shadow:0 10px 0 #c92a2a, 0 16px 26px rgba(0,0,0,.14)}
+.section-card:nth-child(6n+6){background:linear-gradient(180deg,#e5dbff,#b197fc); box-shadow:0 10px 0 #6741d9, 0 16px 26px rgba(0,0,0,.14)}
+.sec-progress{background:#fff; color:#1864ab; border:3px solid #4dabf7; font-weight:900}
+.sec-done{background:#40c057; color:#fff; border-color:#fff}
+
+/* ---------- شاشة السؤال ---------- */
+.progress-track{height:16px; background:rgba(255,255,255,.55); border:3px solid #fff}
+.progress-fill{background:linear-gradient(90deg,#ffe066,#ff922b)}
+.question{
+  font-size:31px; font-weight:900; color:#1b3a57;
+  background:#fff; border:5px solid #ffd43b; border-radius:28px;
+  padding:18px 16px; margin:6px 0 4px; min-height:auto;
+  box-shadow:0 8px 0 rgba(0,0,0,.12);
+}
+.opt{
+  border-radius:26px; border:5px solid #fff; min-height:100px;
+  font-size:26px; font-weight:900; color:#2b2b2b;
+  background:linear-gradient(180deg,#ffffff,#f1f3f5);
+  box-shadow:0 8px 0 rgba(0,0,0,.2);
+  transition:transform .1s ease, box-shadow .1s ease, background .2s ease;
+}
+.opt:active{transform:translateY(4px); box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.opt.text-only{font-size:22px; min-height:80px; border-radius:26px}
+.opt-art{background:#fff3bf; border-radius:18px}
+.options .opt:nth-child(4n+1){background:linear-gradient(180deg,#fff9db,#ffe066); border-color:#fff; box-shadow:0 8px 0 #e0a800}
+.options .opt:nth-child(4n+2){background:linear-gradient(180deg,#e7f5ff,#a5d8ff); border-color:#fff; box-shadow:0 8px 0 #1971c2}
+.options .opt:nth-child(4n+3){background:linear-gradient(180deg,#ebfbee,#b2f2bb); border-color:#fff; box-shadow:0 8px 0 #2f9e44}
+.options .opt:nth-child(4n+4){background:linear-gradient(180deg,#f3f0ff,#d0bfff); border-color:#fff; box-shadow:0 8px 0 #6741d9}
+.options .opt:nth-child(4n+1):active,.options .opt:nth-child(4n+2):active,
+.options .opt:nth-child(4n+3):active,.options .opt:nth-child(4n+4):active{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.opt.correct{background:linear-gradient(180deg,#b2f2bb,#51cf66); border-color:#2f9e44; box-shadow:0 8px 0 #2b8a3e; animation:popBig .45s ease}
+.opt.wrong{background:linear-gradient(180deg,#ffe3e3,#ffa8a8); border-color:#fa5252; box-shadow:0 8px 0 #c92a2a; animation:shake .4s ease}
+.opt.dim{opacity:.45}
+@keyframes popBig{0%{transform:scale(1)} 40%{transform:scale(1.08)} 100%{transform:scale(1)}}
+.nudge{
+  font-size:22px; font-weight:900; color:#1864ab; background:#fff; border-radius:20px;
+  padding:6px 14px; border:4px solid #74c0fc; min-height:auto; margin:6px auto 0; max-width:92%;
+  box-shadow:0 5px 0 rgba(0,0,0,.14);
+}
+.nudge.show{opacity:1; animation:popBig .3s ease}
+.nudge.bad{color:#c92a2a; border-color:#ff8787}
+
+/* ---------- شاشة النهاية ---------- */
+.done-card{
+  border-radius:34px; border:6px solid #fff;
+  box-shadow:0 12px 0 rgba(0,0,0,.18), 0 20px 34px rgba(0,0,0,.16);
+  background:linear-gradient(180deg,#fffdf5,#fff3bf);
+}
+.done-title{color:#e8590c; font-size:34px; font-weight:900}
+.done-stars{color:#7a4a00; font-size:24px; font-weight:900}
+.done-line{color:#495057; font-size:19px; font-weight:900}
+.done-burst{font-size:88px; animation:bob 1.6s ease-in-out infinite}
+
+/* ---------- لعبة الذاكرة ---------- */
+.level-card{border-radius:28px; border:5px solid #fff; box-shadow:0 9px 0 rgba(0,0,0,.2)}
+.level-card:nth-child(4n+1){background:linear-gradient(180deg,#fff3bf,#ffd43b)}
+.level-card:nth-child(4n+2){background:linear-gradient(180deg,#d0ebff,#74c0fc)}
+.level-card:nth-child(4n+3){background:linear-gradient(180deg,#d3f9d8,#69db7c)}
+.level-card:nth-child(4n+4){background:linear-gradient(180deg,#e5dbff,#b197fc)}
+.level-card .lvl-grid .dot{background:#fff; opacity:.95}
+.card-back{background:linear-gradient(180deg,#ffd43b,#ff922b); border:4px solid #fff}
+.card-front{border:4px solid #ffd43b; background:#fff}
+.card-slot.matched .card-front{background:#d3f9d8; border-color:#40c057}
+.levels-hint{
+  color:#1864ab; font-weight:900; background:rgba(255,255,255,.92);
+  border:3px solid #fff; border-radius:999px; padding:4px 14px; display:inline-block;
+  margin:10px auto 2px; box-shadow:0 4px 0 rgba(0,0,0,.12);
+}
+
+/* ---------- مؤثرات اللمس ---------- */
+.tap-pop{animation:tapPop .28s ease}
+@keyframes tapPop{0%{transform:scale(1)} 45%{transform:scale(1.07)} 100%{transform:scale(1)}}
+.fx-layer{position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden}
+.confetti{
+  position:fixed; width:12px; height:12px; border-radius:3px; pointer-events:none;
+  animation:confettiFly .95s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes confettiFly{
+  0%{transform:translate(0,0) rotate(0) scale(1); opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.6); opacity:0}
+}
+.spark{
+  position:fixed; font-size:22px; pointer-events:none;
+  animation:sparkFly .9s ease-out forwards;
+}
+@keyframes sparkFly{
+  0%{transform:translate(0,0) scale(.6); opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1.4); opacity:0}
+}
+
+@media (max-height:700px){
+  .title{font-size:38px}
+  .question{font-size:25px; padding:12px}
+  .opt{min-height:74px; font-size:23px}
+  .opt.text-only{font-size:19px}
+  .big-btn{min-height:88px; font-size:23px}
+  .big-btn-ico{font-size:36px}
+}
