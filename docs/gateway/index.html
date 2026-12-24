@@ -37,6 +37,7 @@ textarea{flex:1;resize:none;min-height:52px;max-height:130px;padding:12px;border
 input[type=password],input[type=text]{width:100%;height:52px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b0f14;color:var(--tx);font:16px/1 monospace}
 .btns{display:flex;gap:8px;margin-top:8px}
 .btns button{flex:1;height:48px;border:0;border-radius:12px;background:#21262d;color:var(--tx);font-size:17px;font-weight:600}
+.btns button:disabled{opacity:.5}
 .btns .test{background:#1f6feb;color:#fff}
 .note{font-size:14px;color:var(--mut);margin-top:8px}
 .note.warn{color:var(--warn)}
@@ -116,11 +117,11 @@ async function ask(text){
   errBox('محدش رد. '+notes.join(' · '));setStatus('كل المزودين تعبوا','');done();
 }
 function done(){busy=0;TMO=30000;$('#send').disabled=0;$('#send').textContent='إرسال'}
-async function test(p,r,b){
+async function test(p,r,b,btn){
   const note=r.querySelector('.res');
   if(!K[p.id]){b.textContent='مفيش مفتاح';b.className='badge no';return}
-  if(b.disabled)return;
-  b.textContent='بيختبر…';b.className='badge';b.disabled=1;note.textContent='';note.className='note';TMO=15000;
+  if(btn.disabled)return;
+  btn.disabled=1;btn.textContent='بيختبر…';b.textContent='…';b.className='badge';note.textContent='';note.className='note';TMO=15000;
   try{
     const ms=await p.models(K[p.id]);if(!ms.length)throw{msg:'مفيش موديل متاح للمفتاح ده'};
     modelList[p.id]=ms;
@@ -133,7 +134,7 @@ async function test(p,r,b){
     note.textContent=(e.status?'HTTP '+e.status+' · ':'')+(e.msg||'مش عارف السبب')+(e.net?' — جرّب تاني':'')+(e.status===429?' (الحد خلص)':'');
     note.className='note warn';
   }
-  b.disabled=0;TMO=30000;
+  btn.disabled=0;btn.textContent='جرّب';TMO=30000;
 }
 function rows(){
   const box=$('#rows');box.innerHTML='';
@@ -145,7 +146,7 @@ function rows(){
     inp.oninput=()=>{K[p.id]=inp.value.trim();save();b.textContent='—';b.className='badge'};
     r.appendChild(inp);
     const btns=document.createElement('div');btns.className='btns';
-    const t=document.createElement('button');t.className='test';t.textContent='جرّب';t.onclick=()=>test(p,r,b);
+    const t=document.createElement('button');t.className='test';t.textContent='جرّب';t.onclick=()=>test(p,r,b,t);
     const a=document.createElement('a');a.href=LINKS[p.id];a.target='_blank';a.rel='noopener';a.textContent='هات مفتاح';
     a.style.cssText='flex:1;height:48px;border-radius:12px;background:#21262d;color:#f0f3f7;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;font-weight:600';
     btns.appendChild(t);btns.appendChild(a);r.appendChild(btns);
