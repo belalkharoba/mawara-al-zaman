@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
 <meta name="author" content="Ms. Heba Hosny">
 <meta name="copyright" content="© 2026 Ms. Heba Hosny. All rights reserved.">
 <meta name="rights" content="This app and its content may not be copied, redistributed, or reused.">
@@ -557,8 +560,9 @@ function quizPage(l,qs){
 }
 function pickQuiz(l){
   const c=(l.qs||[]).filter(q=>q.o&&q.o.length&&q.ai>=0);
+  const cap=(l.kind==='unit_test'||l.kind==='general_test')?10:6;
   const seen=new Set(), out=[];
-  c.forEach(q=>{ if(out.length<6&&!seen.has(q.x)){ seen.add(q.x); out.push(q); } });
+  c.forEach(q=>{ if(out.length<cap&&!seen.has(q.x)){ seen.add(q.x); out.push(q); } });
   return out;
 }
 function revisionPool(){
@@ -573,7 +577,7 @@ function revisionPool(){
 function openRevision(){
   const pool=revisionPool().slice();
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-  const qs=pool.slice(0,35).map((q,i)=>Object.assign({},q,{n:String(i+1)}));
+  const qs=pool.slice(0,15).map((q,i)=>Object.assign({},q,{n:String(i+1)}));
   const l={n:1,kind:'general_test',te:'Final Review - Term 1',ta:'Mixed from the book tests',p1:2,p2:22,qs:qs,secs:[],voc:[],paras:[]};
   unit={n:0,label:'Final Review'}; lesson=l;
   prevRev=curRev; curRev=null;
