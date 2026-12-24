@@ -375,21 +375,13 @@ function vocabBlock(words){
   let h='';
   G.forEach(([g,label])=>{
     const ws=words.filter(w=>w.g===g); if(!ws.length) return;
-    if(g==='key'){
-      h+=`<div class="grp"><div class="gh">${label}</div><div class="wgrid">`+
-        ws.map(w=>`<div class="wcard" data-en="${esc(w.en)}"><div class="wi">
-          <div class="wf"><span class="en">${esc(w.en)}</span><button class="spk" aria-label="اسمع">🔊</button></div>
-          <div class="wb"><span class="ar">${esc(w.ar)}</span></div></div></div>`).join('')+`</div></div>`;
-    } else if(g==='irregular_verb'){
-      h+=`<div class="grp"><div class="gh">${label}</div>`+ws.map(w=>{
-        const p=w.en.split('/').map(s=>s.trim());
-        return `<div class="xrow vrow" data-en="${esc(p[0])}"><span class="xe">${esc(p[0])}</span><span class="arr">→</span><span class="xe past">${esc(p[1]||'')}</span><span class="xa">${esc(w.ar)}</span><button class="spk" aria-label="اسمع">🔊</button></div>`;
-      }).join('')+`</div>`;
-    } else {
-      h+=`<div class="grp"><div class="gh">${label}</div>`+ws.map(w=>
-        `<div class="xrow" data-en="${esc(w.en)}"><span class="xe">${esc(w.en)}</span><span class="xa">${esc(w.ar)}</span><button class="spk" aria-label="اسمع">🔊</button></div>`
-      ).join('')+`</div>`;
-    }
+    h+=`<div class="grp"><div class="gh">${label}</div><div class="wgrid">`+
+      ws.map(w=>{
+        const front=(g==='irregular_verb')?w.en.replace(/\s*\/\s*/g,' / '):w.en;
+        return `<div class="wcard" data-en="${esc(w.en.split('/')[0].trim())}"><div class="wi">
+          <div class="wf"><span class="en">${esc(front)}</span><button class="spk" aria-label="اسمع">🔊</button></div>
+          <div class="wb"><span class="ar">${esc(w.ar)}</span></div></div></div>`;
+      }).join('')+`</div></div>`;
   });
   return h;
 }
@@ -449,7 +441,7 @@ function parPage(l){
 function quizPage(l,qs){
   return `<section class="page"><div class="ptag">اختبر نفسك</div>
     <h2 class="ph">اختبر نفسك</h2><p class="psub">${toAr(qs.length)} أسئلة من ${esc(l.ta)}</p>
-    <div class="score" id="score">٠ / ${toAr(qs.length)}</div>
+    <div class="score" id="score">الدرجة ٠ من ${toAr(qs.length)}</div>
     <div class="qlist">${qs.map(q=>qBlock(q)).join('')}</div></section>`;
 }
 function pickQuiz(l){
@@ -508,7 +500,7 @@ function bindPage(){
   });
 }
 let score=0, scoreMax=0;
-function addScore(v){ score+=v; const el=document.getElementById('score'); if(el) el.textContent=toAr(score)+' / '+toAr(scoreMax); }
+function addScore(v){ score+=v; const el=document.getElementById('score'); if(el) el.textContent='الدرجة '+toAr(score)+' من '+toAr(scoreMax); }
 function closeBook(){ document.getElementById('book').classList.remove('on'); document.getElementById('home').classList.remove('hide'); }
 function renderBook(){
   [...sheet.children].forEach(p=>{ p.classList.remove('turn','enter'); p.style.display='none'; p.style.zIndex=1; });
@@ -518,7 +510,7 @@ function renderBook(){
   prevB.disabled=idx===0; nextB.disabled=idx===pages.length-1;
   cur.scrollTop=0;
   const sc=cur.querySelector('#score');
-  if(sc){ score=0; scoreMax=cur.querySelectorAll('.q').length; sc.textContent='٠ / '+toAr(scoreMax); }
+  if(sc){ score=0; scoreMax=cur.querySelectorAll('.q').length; sc.textContent='الدرجة ٠ من '+toAr(scoreMax); }
 }
 function hideHint(){ document.getElementById('hintline').classList.add('off'); }
 function turn(n){
