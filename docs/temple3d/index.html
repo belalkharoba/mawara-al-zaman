@@ -941,17 +941,17 @@ function pinToBone(bone, geo, mat) {
 }
 
 const runNemesGeo = mergeGeos([
-  tbox(0.070, 0.270, 0.320, -0.125, 1.720, -0.030),  /* hood: left slab, hugging the skull */
-  tbox(0.070, 0.270, 0.320, 0.125, 1.720, -0.030),   /* hood: right slab */
-  tbox(0.320, 0.090, 0.320, 0, 1.820, -0.030),       /* hood: top */
-  tbox(0.320, 0.320, 0.070, 0, 1.700, -0.155),       /* hood: back, down the neck */
-  tbox(0.320, 0.055, 0.060, 0, 1.765, 0.115),        /* hood: brim over the brow */
-  tbox(0.090, 0.330, 0.140, -0.160, 1.450, 0.090),   /* lappet on the chest, left */
-  tbox(0.090, 0.330, 0.140, 0.160, 1.450, 0.090)     /* lappet on the chest, right */
+  tbox(0.230, 0.065, 0.215, 0, 1.802, -0.008),       /* hood: top of the skull */
+  tbox(0.040, 0.195, 0.205, -0.098, 1.690, -0.008),  /* hood: left side */
+  tbox(0.040, 0.195, 0.205, 0.098, 1.690, -0.008),   /* hood: right side */
+  tbox(0.230, 0.215, 0.055, 0, 1.690, -0.100),       /* hood: back of the skull */
+  tbox(0.230, 0.048, 0.050, 0, 1.752, 0.098),        /* hood: brim over the brow */
+  tbox(0.100, 0.320, 0.130, -0.128, 1.460, 0.055),   /* lappet on the chest, left */
+  tbox(0.100, 0.320, 0.130, 0.128, 1.460, 0.055)     /* lappet on the chest, right */
 ]);
 const headGoldGeo = mergeGeos([
-  tbox(0.215, 0.030, 0.050, 0, 1.730, 0.115),    /* gold band across the brow */
-  tbox(0.045, 0.085, 0.040, 0, 1.795, 0.155)     /* uraeus */
+  tbox(0.180, 0.026, 0.040, 0, 1.726, 0.098),    /* gold band across the brow */
+  tbox(0.042, 0.080, 0.038, 0, 1.790, 0.108)     /* uraeus */
 ]);
 const irisGeo = mergeGeos([
   tbox(0.019, 0.019, 0.012, -0.026, 1.699, 0.078),
@@ -966,10 +966,11 @@ const beltGeo = mergeGeos([
   tfru(0.430, 0.350, 0.430, 0.350, 0.080, 0, 1.065, 0.005)
 ]);
 const collarGeo = mergeGeos([
-  tcyl(0.100, 0.280, 0.120, 16, 0, 1.400, 0.010)
+  tcyl(0.115, 0.190, 0.062, 16, 0, 1.462, 0.010),  /* top band */
+  tcyl(0.240, 0.268, 0.058, 16, 0, 1.348, 0.010)   /* bottom band */
 ]);
 const collarStripeGeo = mergeGeos([
-  tcyl(0.285, 0.305, 0.050, 16, 0, 1.315, 0.010)
+  tcyl(0.190, 0.240, 0.058, 16, 0, 1.402, 0.010)
 ]);
 
 new GLTFLoader().load('./character.glb', (gltf) => {
