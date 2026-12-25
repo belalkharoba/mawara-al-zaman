@@ -928,6 +928,7 @@ function playAct(a, fade) {
 
 /* dress is modelled in the model's own space (metres, +z forward) and pinned
    to a bone: it keeps its rest placement, then rides the bone for free */
+const dressDebug = [];
 function pinToBone(bone, geo, mat) {
   const m = new THREE.Mesh(geo, mat);
   m.castShadow = true;
@@ -935,6 +936,7 @@ function pinToBone(bone, geo, mat) {
   m.matrixAutoUpdate = false;
   m.matrix.copy(bone.matrixWorld).invert();
   bone.add(m);
+  dressDebug.push(m);
   return m;
 }
 
@@ -997,6 +999,7 @@ new GLTFLoader().load('./character.glb', (gltf) => {
     pinToBone(bones.spine_03, collarGeo, matGold);
     pinToBone(bones.spine_03, collarStripeGeo, matNemes);
   }
+  window.__dbg = { dress: dressDebug, head: bones.Head, model: model, bones: bones };
   charRoot.add(model);
   charRoot.rotation.y = Math.PI;          /* runs away from the camera */
   charRoot.scale.setScalar(1.06);
