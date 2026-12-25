@@ -941,21 +941,21 @@ function pinToBone(bone, geo, mat) {
 }
 
 const runNemesGeo = mergeGeos([
-  tbox(0.230, 0.065, 0.215, 0, 1.802, -0.008),       /* hood: top of the skull */
-  tbox(0.040, 0.195, 0.205, -0.098, 1.690, -0.008),  /* hood: left side */
-  tbox(0.040, 0.195, 0.205, 0.098, 1.690, -0.008),   /* hood: right side */
-  tbox(0.230, 0.215, 0.055, 0, 1.690, -0.100),       /* hood: back of the skull */
-  tbox(0.230, 0.048, 0.050, 0, 1.752, 0.098),        /* hood: brim over the brow */
-  tbox(0.100, 0.320, 0.130, -0.128, 1.460, 0.055),   /* lappet on the chest, left */
-  tbox(0.100, 0.320, 0.130, 0.128, 1.460, 0.055)     /* lappet on the chest, right */
+  tbox(0.235, 0.055, 0.225, 0, 1.760, 0.165),        /* hood: top of the skull */
+  tbox(0.042, 0.175, 0.215, -0.100, 1.660, 0.165),   /* hood: left side */
+  tbox(0.042, 0.175, 0.215, 0.100, 1.660, 0.165),    /* hood: right side */
+  tbox(0.235, 0.200, 0.055, 0, 1.660, 0.070),        /* hood: back of the skull */
+  tbox(0.235, 0.050, 0.055, 0, 1.700, 0.245),        /* hood: brim over the brow */
+  tbox(0.100, 0.310, 0.130, -0.128, 1.480, 0.190),   /* lappet on the chest, left */
+  tbox(0.100, 0.310, 0.130, 0.128, 1.480, 0.190)     /* lappet on the chest, right */
 ]);
 const headGoldGeo = mergeGeos([
-  tbox(0.180, 0.026, 0.040, 0, 1.726, 0.098),    /* gold band across the brow */
-  tbox(0.042, 0.080, 0.038, 0, 1.790, 0.108)     /* uraeus */
+  tbox(0.190, 0.028, 0.045, 0, 1.678, 0.240),    /* gold band across the brow */
+  tbox(0.042, 0.080, 0.038, 0, 1.735, 0.252)     /* uraeus */
 ]);
 const irisGeo = mergeGeos([
-  tbox(0.019, 0.019, 0.012, -0.026, 1.699, 0.078),
-  tbox(0.019, 0.019, 0.012, 0.026, 1.699, 0.078)
+  tbox(0.021, 0.021, 0.014, -0.010, 1.646, 0.210),
+  tbox(0.021, 0.021, 0.014, 0.038, 1.646, 0.210)
 ]);
 const kiltGeo = mergeGeos([
   tfru(0.400, 0.320, 0.430, 0.360, 0.230, 0, 0.915, 0.005), /* wrap over the hips */
