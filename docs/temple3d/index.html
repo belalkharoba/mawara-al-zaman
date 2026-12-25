@@ -117,12 +117,12 @@ let DPR = Math.min(window.devicePixelRatio || 1, 1.75);
 renderer.setPixelRatio(DPR);
 renderer.setClearColor(0x140c05, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.22;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x2a1a0b, 12, 105);
+scene.fog = new THREE.Fog(0x33200e, 11, 98);
 
 const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 220);
 camera.position.set(0, 3.0, 5.6);
@@ -366,8 +366,8 @@ const shadowTex = new THREE.CanvasTexture(shadowCanvas);
 shadowTex.colorSpace = THREE.SRGBColorSpace;
 
 /* ---------------- lights ---------------- */
-scene.add(new THREE.HemisphereLight(0xb08a58, 0x1c1006, 1.0));
-const sun = new THREE.DirectionalLight(0xffd6a0, 1.5);
+scene.add(new THREE.HemisphereLight(0xb08a58, 0x241406, 1.35));
+const sun = new THREE.DirectionalLight(0xffd6a0, 2.3);
 sun.position.set(7, 17, 11);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
@@ -587,7 +587,7 @@ function hieroBandGeo() {
     for (const y of heights) {
       const p = new THREE.PlaneGeometry(TILE * 0.98, 1.25);
       p.rotateY(sign > 0 ? -Math.PI / 2 : Math.PI / 2);
-      p.translate(sign * 4.72, y, 0);
+      p.translate(sign * 4.66, y, 0);
       parts.push(p);
     }
   }
@@ -950,6 +950,7 @@ let intro = 0;
 let runPhase = 0;
 let lastDistShown = -1;
 let camOverride = null;
+let qualityLocked = false;
 
 const clock = new THREE.Clock();
 
@@ -1275,7 +1276,7 @@ function loop(now) {
     fpsAvg = fpsFrames / fpsAcc;
     fpsAcc = 0; fpsFrames = 0;
     qualityTimer++;
-    if (qualityTimer > 1 && fpsAvg < 42 && quality > 0) {
+    if (!qualityLocked && qualityTimer > 1 && fpsAvg < 42 && quality > 0) {
       setQuality(quality - 1);
       qualityTimer = 0;
     }
@@ -1298,6 +1299,7 @@ window.__game = {
   speed: () => speed,
   info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: DPR, quality }),
   cam: (a, b, c, d, e, f) => { camOverride = (a === null) ? null : [a, b, c, d, e, f]; },
+  hq: (q) => { qualityLocked = true; setQuality(q); },
   start: startGame
 };
 </script>
