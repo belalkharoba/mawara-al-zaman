@@ -931,6 +931,7 @@ scene.add(halo);
    ================================================================ */
 const matSkin  = new THREE.MeshLambertMaterial({ color: 0xd9a06a });
 const matLinen = new THREE.MeshLambertMaterial({ color: 0xf3e9d4, side: THREE.DoubleSide });
+const matLinen2 = new THREE.MeshLambertMaterial({ color: 0xdfd1b0, side: THREE.DoubleSide });
 const matGold  = new THREE.MeshLambertMaterial({ color: 0xe0ac3e, emissive: 0x2a1a05, side: THREE.DoubleSide });
 const matNemes = new THREE.MeshLambertMaterial({ map: tex(nemesCanvas, 2, 1), side: THREE.DoubleSide });
 const matBrow  = new THREE.MeshLambertMaterial({ color: 0x2a1a0e });
@@ -981,9 +982,11 @@ const irisGeo = mergeGeos([
   tbox(0.021, 0.021, 0.014, 0.038, 1.646, 0.210)
 ]);
 const kiltGeo = mergeGeos([
-  tube(0.300, 0.232, 0.392, 0.268, 0.420, 0, 0.815, 0.004, 18), /* cloth round the hips, tapers above the knee */
-  tfru(0.178, 0.020, 0.128, 0.020, 0.400, 0, 0.820, 0.138),     /* the front fold */
-  tfru(0.040, 0.022, 0.030, 0.022, 0.400, 0, 0.820, 0.150)      /* fold edge */
+  tube(0.292, 0.226, 0.392, 0.268, 0.505, 0, 0.772, 0.004, 18), /* cloth round the hips, hem above the knee */
+]);
+const foldGeo = mergeGeos([
+  tfru(0.180, 0.020, 0.126, 0.020, 0.500, 0, 0.760, 0.136),   /* the front fold */
+  tfru(0.042, 0.024, 0.030, 0.024, 0.500, 0, 0.760, 0.149)    /* its raised edge */
 ]);
 const beltGeo = mergeGeos([
   tube(0.406, 0.282, 0.396, 0.274, 0.086, 0, 1.040, 0.004, 18)
@@ -1017,6 +1020,7 @@ new GLTFLoader().load('./character.glb', (gltf) => {
   }
   if (bones.pelvis) {
     pinToBone(bones.pelvis, kiltGeo, matLinen);
+    pinToBone(bones.pelvis, foldGeo, matLinen2);
     pinToBone(bones.pelvis, beltGeo, matGold);
   }
   if (bones.spine_03) {
