@@ -530,6 +530,29 @@ function tcyl(rt, rb, h, seg, x, y, z, rx) {
   g.translate(x, y, z);
   return g;
 }
+/* tapered elliptical tube (open ends): cloth wrapped round a body.
+   w/d are the full widths at the bottom and the top */
+function tube(wB, dB, wT, dT, h, x, y, z, seg) {
+  const pos = [], uvs = [], idx = [];
+  const y0 = y - h / 2, y1 = y + h / 2;
+  for (let i = 0; i <= seg; i++) {
+    const a = (i / seg) * Math.PI * 2;
+    const sn = Math.sin(a), cs = Math.cos(a);
+    pos.push(cs * wT / 2, y1, z + sn * dT / 2);
+    pos.push(cs * wB / 2, y0, z + sn * dB / 2);
+    uvs.push(i / seg, 1, i / seg, 0);
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+    idx.push(a, b, d, a, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
 
 /* ================================================================
    instanced scrolling world
@@ -946,8 +969,8 @@ const runNemesGeo = mergeGeos([
   tbox(0.042, 0.175, 0.215, 0.100, 1.660, 0.165),    /* hood: right side */
   tbox(0.235, 0.200, 0.055, 0, 1.660, 0.070),        /* hood: back of the skull */
   tbox(0.235, 0.050, 0.055, 0, 1.700, 0.245),        /* hood: brim over the brow */
-  tbox(0.100, 0.310, 0.130, -0.128, 1.480, 0.190),   /* lappet on the chest, left */
-  tbox(0.100, 0.310, 0.130, 0.128, 1.480, 0.190)     /* lappet on the chest, right */
+  tbox(0.092, 0.305, 0.112, -0.116, 1.492, 0.150),   /* lappet beside the cheek, left */
+  tbox(0.092, 0.305, 0.112, 0.116, 1.492, 0.150)     /* lappet beside the cheek, right */
 ]);
 const headGoldGeo = mergeGeos([
   tbox(0.190, 0.028, 0.045, 0, 1.678, 0.240),    /* gold band across the brow */
@@ -958,12 +981,12 @@ const irisGeo = mergeGeos([
   tbox(0.021, 0.021, 0.014, 0.038, 1.646, 0.210)
 ]);
 const kiltGeo = mergeGeos([
-  tfru(0.400, 0.320, 0.430, 0.360, 0.230, 0, 0.915, 0.005), /* wrap over the hips */
-  tfru(0.280, 0.230, 0.400, 0.320, 0.200, 0, 0.720, 0.005), /* narrows at the thigh */
-  tfru(0.060, 0.030, 0.220, 0.030, 0.320, 0, 0.855, 0.195)  /* the front fold */
+  tube(0.300, 0.232, 0.392, 0.268, 0.420, 0, 0.815, 0.004, 18), /* cloth round the hips, tapers above the knee */
+  tfru(0.178, 0.020, 0.128, 0.020, 0.400, 0, 0.820, 0.138),     /* the front fold */
+  tfru(0.040, 0.022, 0.030, 0.022, 0.400, 0, 0.820, 0.150)      /* fold edge */
 ]);
 const beltGeo = mergeGeos([
-  tfru(0.430, 0.350, 0.430, 0.350, 0.080, 0, 1.065, 0.005)
+  tube(0.406, 0.282, 0.396, 0.274, 0.086, 0, 1.040, 0.004, 18)
 ]);
 const collarGeo = mergeGeos([
   tcyl(0.115, 0.190, 0.062, 16, 0, 1.462, 0.010),  /* top band */
