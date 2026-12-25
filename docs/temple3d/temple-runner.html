@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0703">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ما وراء الزمن — المعبد 3D</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    height:100%;width:100%;overflow:hidden;background:#0d0703;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;
+    color:#f4e7d1;overscroll-behavior:none;touch-action:none;
+    -webkit-user-select:none;user-select:none;
+  }
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 100%);}
+  #ui{position:fixed;inset:0;pointer-events:none}
+
+  /* HUD */
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:flex-start;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));
+    transition:opacity .25s;opacity:1}
+  #hud.hide{opacity:0}
+  .pill{background:rgba(14,8,3,.55);border:1px solid rgba(240,190,110,.28);border-radius:999px;
+    padding:8px 16px;font-size:17px;font-weight:700;color:#f7dda6;letter-spacing:.5px;
+    backdrop-filter:blur(3px);white-space:nowrap}
+  .pill.small{font-size:13px;font-weight:600;color:#d8b981;padding:7px 13px}
+
+  /* screens */
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;text-align:center;pointer-events:auto;
+    padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+    background:radial-gradient(circle at 50% 44%,rgba(26,13,4,.30),rgba(6,3,1,.88) 72%);
+    transition:opacity .3s}
+  .screen.hide{opacity:0;pointer-events:none}
+  h1{font-size:clamp(30px,10.5vw,52px);line-height:1.15;color:#f8dda3;
+    text-shadow:0 0 28px rgba(255,150,60,.55),0 3px 0 rgba(58,36,16,.9)}
+  .sub{font-size:clamp(15px,4.6vw,20px);color:#e6b978;letter-spacing:3px;opacity:.95}
+  .badge{font-size:12px;letter-spacing:2px;color:#0d0703;background:#e0a94e;
+    border-radius:999px;padding:4px 12px;font-weight:800}
+  button{font-family:inherit;font-size:22px;font-weight:800;color:#2a1704;
+    background:linear-gradient(#f5cf86,#dda13c);border:0;border-radius:999px;
+    width:min(76vw,320px);height:64px;box-shadow:0 8px 22px rgba(224,169,78,.35),inset 0 -3px 0 rgba(120,70,10,.35);
+    cursor:pointer;transition:transform .08s}
+  button:active{transform:scale(.97)}
+  .hint{font-size:14.5px;line-height:1.85;color:#c9ab7f;margin-top:6px}
+  .hint b{color:#f0c97f}
+  h2{font-size:clamp(30px,9vw,44px);color:#ffb066;text-shadow:0 0 26px rgba(255,110,40,.5)}
+  .score{font-size:clamp(34px,12vw,58px);font-weight:800;color:#f8dda3;letter-spacing:1px}
+  .score span{font-size:.6em;opacity:.8}
+  .bestline{font-size:15px;color:#c9ab7f}
+  #flash{position:fixed;inset:0;background:#ff5a1e;opacity:0;pointer-events:none;transition:opacity .18s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+<div id="flash"></div>
+<div id="ui">
+  <div id="hud" class="hide">
+    <div class="pill" id="dist">0 م</div>
+    <div class="pill small" id="best">أحسن: 0</div>
+  </div>
+
+  <div id="start" class="screen">
+    <div class="badge">ديمو 3D</div>
+    <h1>ما وراء الزمن</h1>
+    <div class="sub">المعبد</div>
+    <button id="btnStart">ابدأ</button>
+    <div class="hint">
+      <b>اسحب يمين أو شمال</b> تغيّر المسار<br>
+      <b>دوس</b> أو <b>اسحب لفوق</b> تنط
+    </div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h2>خبطت!</h2>
+    <div class="score"><span id="finalDist">0</span> <span>م</span></div>
+    <div class="bestline">أحسن مسافة: <span id="finalBest">0</span> م</div>
+    <button id="btnAgain">تاني</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './three-0.160.min.js';
+
+const $ = (id) => document.getElementById(id);
+const canvas = $('c');
+const elDist = $('dist'), elBest = $('best');
+const elStart = $('start'), elOver = $('over'), elHud = $('hud');
+const elFinalDist = $('finalDist'), elFinalBest = $('finalBest');
+const elFlash = $('flash');
+
+/* ---------------- tuning ---------------- */
+const LANES = [-2.25, 0, 2.25];
+const TILE = 6.4;
+const TILES = 14;
+const START_SPEED = 11;
+const MAX_SPEED = 27;
+const ACCEL = 0.62;
+const GRAVITY = 30;
+const JUMP_V = 10.2;
+const RECYCLE_Z = 14;
+
+/* ---------------- renderer ---------------- */
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, powerPreference: 'high-performance', stencil: false
+});
+let DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+renderer.setPixelRatio(DPR);
+renderer.setClearColor(0x0d0703, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x120a04, 8, 112);
+
+const camera = new THREE.PerspectiveCamera(66, 1, 0.1, 260);
+camera.position.set(0, 3.2, 6.4);
+
+/* ---------------- lights (few, cheap) ---------------- */
+scene.add(new THREE.HemisphereLight(0x9c7644, 0x0b0603, 0.95));
+const dirLight = new THREE.DirectionalLight(0xffd9a8, 0.55);
+dirLight.position.set(5, 14, 8);
+scene.add(dirLight);
+const torchLightL = new THREE.PointLight(0xff9a44, 2.6, 19, 2);
+const torchLightR = new THREE.PointLight(0xff9a44, 2.6, 19, 2);
+scene.add(torchLightL, torchLightR);
+
+/* ---------------- materials ---------------- */
+const matFloor = new THREE.MeshLambertMaterial({ color: 0x6b5030 });
+const matPath  = new THREE.MeshLambertMaterial({ color: 0x8f6f45 });
+const matWall  = new THREE.MeshLambertMaterial({ color: 0x4c3620 });
+const matCol   = new THREE.MeshLambertMaterial({ color: 0x8b6a40 });
+const matCap   = new THREE.MeshLambertMaterial({ color: 0xa07c4c });
+const matCeil  = new THREE.MeshLambertMaterial({ color: 0x26190a });
+const matFlame = new THREE.MeshBasicMaterial({ color: 0xffb457, fog: false });
+const matStone = new THREE.MeshLambertMaterial({ color: 0x9a7a4e });
+const matStoneDark = new THREE.MeshLambertMaterial({ color: 0x6b5330 });
+const matFireBase = new THREE.MeshLambertMaterial({ color: 0x3a2413 });
+const matFireFlame = new THREE.MeshBasicMaterial({ color: 0xff8f2e, fog: false });
+
+/* ---------------- instanced scroller world ---------------- */
+const dummy = new THREE.Object3D();
+const scrollers = [];
+
+function mkInst(geo, mat, count) {
+  const m = new THREE.InstancedMesh(geo, mat, count);
+  m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  m.frustumCulled = false;
+  scene.add(m);
+  return m;
+}
+
+function addScroller(mesh, count, step, place) {
+  const zs = new Float32Array(count);
+  for (let i = 0; i < count; i++) zs[i] = RECYCLE_Z - i * step;
+  const s = { mesh, zs, count, span: count * step, place };
+  scrollers.push(s);
+  for (let i = 0; i < count; i++) s.place(i, zs[i]);
+  mesh.instanceMatrix.needsUpdate = true;
+  return s;
+}
+
+/* floor */
+const floorMesh = mkInst(new THREE.BoxGeometry(9.9, 0.7, TILE * 0.99), matFloor, TILES);
+addScroller(floorMesh, TILES, TILE, (i, z) => {
+  dummy.position.set(0, -0.35, z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.updateMatrix();
+  floorMesh.setMatrixAt(i, dummy.matrix);
+});
+
+/* lit centre path */
+const pathMesh = mkInst(new THREE.BoxGeometry(3.6, 0.07, TILE * 0.97), matPath, TILES);
+addScroller(pathMesh, TILES, TILE, (i, z) => {
+  dummy.position.set(0, 0.02, z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.updateMatrix();
+  pathMesh.setMatrixAt(i, dummy.matrix);
+});
+
+/* side walls */
+function buildWall(sign) {
+  const m = mkInst(new THREE.BoxGeometry(0.9, 8.4, TILE * 0.99), matWall, TILES);
+  addScroller(m, TILES, TILE, (i, z) => {
+    dummy.position.set(sign * 5.25, 4.0, z);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.set(1, 1, 1);
+    dummy.updateMatrix();
+    m.setMatrixAt(i, dummy.matrix);
+  });
+  return m;
+}
+buildWall(-1); buildWall(1);
+
+/* columns: shaft + capital + base (3 instanced draws for both rows) */
+const COL_COUNT = TILES * 2;
+const colGeo = new THREE.CylinderGeometry(0.58, 0.7, 5.8, 8, 1);
+const shaftMesh = mkInst(colGeo, matCol, COL_COUNT);
+const capMesh = mkInst(new THREE.BoxGeometry(1.75, 0.62, 1.75), matCap, COL_COUNT);
+const baseMesh = mkInst(new THREE.BoxGeometry(1.75, 0.5, 1.75), matCap, COL_COUNT);
+
+const colZ = new Float32Array(COL_COUNT);
+const colSide = new Int8Array(COL_COUNT);
+function placeColumn(i, z) {
+  const side = (i % 2 === 0) ? -1 : 1;
+  colSide[i] = side;
+  colZ[i] = z;
+  const x = side * 3.8;
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+
+  dummy.position.set(x, 2.9, z); dummy.updateMatrix(); shaftMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 6.05, z); dummy.updateMatrix(); capMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 0.25, z); dummy.updateMatrix(); baseMesh.setMatrixAt(i, dummy.matrix);
+}
+(function initColumns() {
+  const zs = new Float32Array(COL_COUNT);
+  for (let i = 0; i < COL_COUNT; i++) zs[i] = RECYCLE_Z - Math.floor(i / 2) * TILE;
+  const s = {
+    zs, count: COL_COUNT, span: Math.floor(COL_COUNT / 2) * TILE,
+    place: (i, z) => placeColumn(i, z),
+    mesh: { instanceMatrix: { needsUpdate: false } },
+    custom: true
+  };
+  scrollers.push(s);
+  for (let i = 0; i < COL_COUNT; i++) placeColumn(i, zs[i]);
+  shaftMesh.instanceMatrix.needsUpdate = true;
+  capMesh.instanceMatrix.needsUpdate = true;
+  baseMesh.instanceMatrix.needsUpdate = true;
+})();
+
+/* torches on the inner face of every column */
+const TORCH_COUNT = COL_COUNT;
+const bracketMesh = mkInst(new THREE.BoxGeometry(0.2, 0.95, 0.2), matStoneDark, TORCH_COUNT);
+const flameMesh = mkInst(new THREE.ConeGeometry(0.27, 0.8, 6), matFlame, TORCH_COUNT);
+const torchZ = new Float32Array(TORCH_COUNT);
+const torchSide = new Int8Array(TORCH_COUNT);
+function placeTorch(i, z) {
+  const side = colSide[i] || 1;
+  torchSide[i] = side;
+  torchZ[i] = z;
+  const x = side * 3.05;
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.position.set(x, 2.55, z); dummy.updateMatrix(); bracketMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 3.15, z); dummy.updateMatrix(); flameMesh.setMatrixAt(i, dummy.matrix);
+}
+(function initTorches() {
+  const zs = new Float32Array(TORCH_COUNT);
+  for (let i = 0; i < TORCH_COUNT; i++) zs[i] = RECYCLE_Z - Math.floor(i / 2) * TILE;
+  scrollers.push({
+    zs, count: TORCH_COUNT, span: Math.floor(TORCH_COUNT / 2) * TILE,
+    place: (i, z) => placeTorch(i, z), custom: true
+  });
+  for (let i = 0; i < TORCH_COUNT; i++) placeTorch(i, zs[i]);
+  bracketMesh.instanceMatrix.needsUpdate = true;
+  flameMesh.instanceMatrix.needsUpdate = true;
+})();
+
+/* ceiling slabs + beams */
+const ceilMesh = mkInst(new THREE.BoxGeometry(11.8, 0.5, TILE * 0.99), matCeil, TILES);
+addScroller(ceilMesh, TILES, TILE, (i, z) => {
+  dummy.position.set(0, 7.6, z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.updateMatrix();
+  ceilMesh.setMatrixAt(i, dummy.matrix);
+});
+const beamMesh = mkInst(new THREE.BoxGeometry(11.6, 0.75, 0.95), matStoneDark, TILES);
+addScroller(beamMesh, TILES, TILE, (i, z) => {
+  dummy.position.set(0, 7.05, z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.set(1, 1, 1);
+  dummy.updateMatrix();
+  beamMesh.setMatrixAt(i, dummy.matrix);
+});
+
+/* ---------------- the giant statue at the end of the corridor ---------------- */
+const statue = new THREE.Group();
+const matStatue = new THREE.MeshLambertMaterial({ color: 0x8a6a3c, emissive: 0x1b1005 });
+const sGeoCache = new Map();
+function sbox(w, h, d, x, y, z, mat) {
+  const key = w + '_' + h + '_' + d;
+  let g = sGeoCache.get(key);
+  if (!g) { g = new THREE.BoxGeometry(w, h, d); sGeoCache.set(key, g); }
+  const m = new THREE.Mesh(g, mat || matStatue);
+  m.position.set(x, y, z);
+  statue.add(m);
+  return m;
+}
+sbox(10.5, 1.5, 7.5, 0, 0.75, 0);          /* plinth */
+sbox(7.4, 4.6, 5.2, 0, 3.8, 0);            /* throne / legs */
+sbox(5.7, 6.4, 3.9, 0, 9.2, 0);            /* torso */
+sbox(1.6, 5.4, 1.6, -3.55, 8.7, 0.5);      /* left arm */
+sbox(1.6, 5.4, 1.6, 3.55, 8.7, 0.5);       /* right arm */
+sbox(2.7, 3.0, 2.5, 0, 13.8, 0.1);         /* head */
+sbox(3.8, 2.5, 3.3, 0, 14.2, -1.0);        /* nemes headdress */
+sbox(0.95, 2.3, 0.95, -4.25, 13.6, 0.7);   /* crook */
+sbox(0.95, 2.3, 0.95, 4.25, 13.6, 0.7);    /* flail */
+sbox(1.7, 17.5, 1.7, -6.9, 8.7, -1.4);     /* side pillar */
+sbox(1.7, 17.5, 1.7, 6.9, 8.7, -1.4);      /* side pillar */
+statue.position.set(0, 0, -84);
+scene.add(statue);
+
+/* warm backlight behind the statue (unfogged so it glows through the hall) */
+const glowMat = new THREE.MeshBasicMaterial({
+  color: 0xffb066, transparent: true, opacity: 0.55,
+  blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+});
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(34, 26), glowMat);
+glow.position.set(0, 11, -90);
+scene.add(glow);
+
+/* ---------------- the runner ---------------- */
+const player = new THREE.Group();
+const matSkin = new THREE.MeshLambertMaterial({ color: 0xc98b52 });
+const matLinen = new THREE.MeshLambertMaterial({ color: 0xefe4cc });
+const matGold = new THREE.MeshLambertMaterial({ color: 0xd8a53a, emissive: 0x3a2408 });
+const matBlue = new THREE.MeshLambertMaterial({ color: 0x2b3f74 });
+
+function pbox(w, h, d, x, y, z, mat) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  player.add(m);
+  return m;
+}
+pbox(0.52, 0.32, 0.36, 0, 0.66, 0, matLinen);        /* kilt */
+pbox(0.64, 0.64, 0.38, 0, 1.06, 0, matLinen);        /* torso */
+pbox(0.7, 0.14, 0.44, 0, 1.34, 0, matGold);          /* collar */
+pbox(0.35, 0.37, 0.33, 0, 1.62, 0, matSkin);         /* head */
+pbox(0.45, 0.26, 0.44, 0, 1.77, -0.02, matBlue);     /* headdress */
+pbox(0.1, 0.34, 0.3, -0.25, 1.6, 0.02, matBlue);     /* headdress flap */
+pbox(0.1, 0.34, 0.3, 0.25, 1.6, 0.02, matBlue);
+
+function limb(w, h, d, x, y, z, mat) {
+  const pivot = new THREE.Group();
+  pivot.position.set(x, y, z);
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  mesh.position.y = -h / 2;
+  pivot.add(mesh);
+  player.add(pivot);
+  return pivot;
+}
+const armL = limb(0.16, 0.54, 0.16, -0.4, 1.3, 0, matSkin);
+const armR = limb(0.16, 0.54, 0.16, 0.4, 1.3, 0, matSkin);
+const legL = limb(0.2, 0.62, 0.2, -0.17, 0.62, 0, matSkin);
+const legR = limb(0.2, 0.62, 0.2, 0.17, 0.62, 0, matSkin);
+scene.add(player);
+
+/* ---------------- obstacles ---------------- */
+const geoBlock = new THREE.BoxGeometry(1.75, 1.2, 1.25);
+const geoPillarBody = new THREE.BoxGeometry(1.35, 2.5, 1.35);
+const geoPillarTop = new THREE.BoxGeometry(1.55, 0.5, 1.55);
+const geoFireBase = new THREE.BoxGeometry(1.95, 0.22, 1.55);
+const geoFireFlame = new THREE.ConeGeometry(0.52, 1.3, 6);
+
+function mkBlock() {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(geoBlock, matStone);
+  m.position.y = 0.6;
+  g.add(m);
+  return g;
+}
+function mkPillar() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(geoPillarBody, matStone);
+  body.position.y = 1.25;
+  g.add(body);
+  const top = new THREE.Mesh(geoPillarTop, matStoneDark);
+  top.position.set(0.08, 2.62, 0.05);
+  top.rotation.z = 0.07;
+  g.add(top);
+  return g;
+}
+function mkFire() {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(geoFireBase, matFireBase);
+  base.position.y = 0.11;
+  g.add(base);
+  const flame = new THREE.Mesh(geoFireFlame, matFireFlame);
+  flame.position.y = 0.85;
+  g.add(flame);
+  g.userData.flame = flame;
+  return g;
+}
+
+const POOL = 10;
+const pools = { block: [], pillar: [], fire: [] };
+for (let i = 0; i < POOL; i++) {
+  for (const k of ['block', 'pillar', 'fire']) {
+    const obj = k === 'block' ? mkBlock() : k === 'pillar' ? mkPillar() : mkFire();
+    obj.visible = false;
+    scene.add(obj);
+    pools[k].push({ type: k, obj, active: false, lane: 1, z: 0, clearY: 0 });
+  }
+}
+const CLEAR_Y = { block: 1.0, pillar: 99, fire: 0.45 };
+
+function spawnObstacle(type, lane, z) {
+  const item = pools[type].find((p) => !p.active);
+  if (!item) return;
+  item.active = true;
+  item.lane = lane;
+  item.z = z;
+  item.clearY = CLEAR_Y[type];
+  item.obj.visible = true;
+  item.obj.position.set(LANES[lane], 0, z);
+  item.obj.scale.setScalar(1);
+}
+function clearObstacles() {
+  for (const k in pools) for (const p of pools[k]) { p.active = false; p.obj.visible = false; }
+}
+
+function randLane() { return (Math.random() * 3) | 0; }
+function pickType() {
+  const r = Math.random();
+  if (r < 0.52) return 'block';
+  if (r < 0.82) return 'fire';
+  return 'pillar';
+}
+function spawnGroup() {
+  const z = -68;
+  const r = Math.random();
+  const free = randLane();
+  if (r < 0.42) {
+    spawnObstacle(pickType(), free, z);
+  } else if (r < 0.8) {
+    for (let l = 0; l < 3; l++) if (l !== free) spawnObstacle(pickType(), l, z + (Math.random() * 1.6 - 0.8));
+  } else {
+    /* three-wide low row: must jump */
+    for (let l = 0; l < 3; l++) spawnObstacle(Math.random() < 0.75 ? 'block' : 'fire', l, z);
+  }
+}
+
+/* ---------------- state ---------------- */
+const BEST_KEY = 'mawara3d_best_v1';
+let best = 0;
+try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) { best = 0; }
+
+let state = 'start';          /* start | playing | over */
+let speed = 6;
+let distance = 0;
+let lane = 1;
+let playerX = 0;
+let py = 0;
+let vy = 0;
+let jumping = false;
+let nextSpawnAt = 0;
+let shake = 0;
+let intro = 0;
+let runPhase = 0;
+let lastDistShown = -1;
+
+const clock = new THREE.Clock();
+
+/* ---------------- audio (tiny, no assets) ---------------- */
+let actx = null;
+function initAudio() {
+  if (actx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) actx = new AC();
+  } catch (e) { actx = null; }
+}
+function blip(freq, dur, type, vol, slideTo) {
+  if (!actx) return;
+  try {
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, actx.currentTime);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, actx.currentTime + dur);
+    g.gain.setValueAtTime(vol || 0.07, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0008, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur + 0.02);
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------------- input (pointer + keyboard) ---------------- */
+let ptrActive = false, startX = 0, startY = 0, startT = 0, swiped = false;
+
+function moveLane(dir) {
+  if (state !== 'playing') return;
+  const next = Math.min(2, Math.max(0, lane + dir));
+  if (next !== lane) { lane = next; blip(520, 0.06, 'triangle', 0.04); }
+}
+function jump() {
+  if (state !== 'playing' || jumping) return;
+  jumping = true;
+  vy = JUMP_V;
+  blip(320, 0.16, 'square', 0.05, 620);
+}
+
+window.addEventListener('pointerdown', (e) => {
+  if (state !== 'playing') return;
+  ptrActive = true; startX = e.clientX; startY = e.clientY;
+  startT = performance.now(); swiped = false;
+}, { passive: true });
+
+window.addEventListener('pointermove', (e) => {
+  if (!ptrActive || state !== 'playing') return;
+  const dx = e.clientX - startX, dy = e.clientY - startY;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    moveLane(dx > 0 ? 1 : -1);
+    startX = e.clientX; startY = e.clientY;
+    swiped = true;
+  }
+}, { passive: true });
+
+function endPointer(x, y) {
+  if (!ptrActive) return;
+  ptrActive = false;
+  if (state !== 'playing') return;
+  const dx = x - startX, dy = y - startY;
+  const dt = performance.now() - startT;
+  if (!swiped && dy < -45 && Math.abs(dy) > Math.abs(dx)) { jump(); return; }
+  if (!swiped && dt < 340 && Math.abs(dx) < 34 && Math.abs(dy) < 34) { jump(); }
+}
+window.addEventListener('pointerup', (e) => endPointer(e.clientX, e.clientY), { passive: true });
+window.addEventListener('pointercancel', (e) => endPointer(e.clientX, e.clientY), { passive: true });
+
+window.addEventListener('keydown', (e) => {
+  if (state === 'start' || state === 'over') {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startGame(); }
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveLane(-1);
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveLane(1);
+  else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') { e.preventDefault(); jump(); }
+});
+
+/* ---------------- game flow ---------------- */
+function startGame() {
+  initAudio();
+  if (actx && actx.state === 'suspended') actx.resume();
+  clearObstacles();
+  state = 'playing';
+  speed = START_SPEED;
+  distance = 0;
+  lane = 1; playerX = 0; py = 0; vy = 0; jumping = false;
+  nextSpawnAt = 30;
+  intro = 1;
+  shake = 0;
+  lastDistShown = -1;
+  elStart.classList.add('hide');
+  elOver.classList.add('hide');
+  elHud.classList.remove('hide');
+  updateHud(true);
+}
+
+function hit() {
+  if (state !== 'playing') return;
+  state = 'over';
+  shake = 0.4;
+  blip(150, 0.32, 'sawtooth', 0.1, 60);
+  elFlash.style.opacity = '0.55';
+  setTimeout(() => { elFlash.style.opacity = '0'; }, 130);
+  const m = Math.floor(distance);
+  if (m > best) {
+    best = m;
+    try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { /* ignore */ }
+  }
+  elFinalDist.textContent = String(m);
+  elFinalBest.textContent = String(best);
+  elHud.classList.add('hide');
+  elOver.classList.remove('hide');
+}
+
+$('btnStart').addEventListener('click', startGame);
+$('btnAgain').addEventListener('click', startGame);
+
+function updateHud(force) {
+  const m = Math.floor(distance);
+  if (force || m !== lastDistShown) {
+    lastDistShown = m;
+    elDist.textContent = m + ' م';
+    elBest.textContent = 'أحسن: ' + best;
+  }
+}
+
+/* ---------------- per-frame update ---------------- */
+function scrollWorld(dz) {
+  for (let s = 0; s < scrollers.length; s++) {
+    const sc = scrollers[s];
+    const zs = sc.zs;
+    for (let i = 0; i < sc.count; i++) {
+      let z = zs[i] + dz;
+      if (z > RECYCLE_Z) z -= sc.span;
+      zs[i] = z;
+      sc.place(i, z);
+    }
+    if (!sc.custom) sc.mesh.instanceMatrix.needsUpdate = true;
+  }
+  shaftMesh.instanceMatrix.needsUpdate = true;
+  capMesh.instanceMatrix.needsUpdate = true;
+  baseMesh.instanceMatrix.needsUpdate = true;
+  bracketMesh.instanceMatrix.needsUpdate = true;
+  flameMesh.instanceMatrix.needsUpdate = true;
+}
+
+function updateTorchLights(t) {
+  let bestL = 1e9, bestR = 1e9, zL = 0, zR = 0;
+  for (let i = 0; i < TORCH_COUNT; i++) {
+    const z = torchZ[i];
+    if (z < -2) continue;
+    const d = Math.abs(z);
+    if (torchSide[i] < 0) { if (d < bestL) { bestL = d; zL = z; } }
+    else { if (d < bestR) { bestR = d; zR = z; } }
+  }
+  torchLightL.position.set(-3.05, 3.15, zL);
+  torchLightR.position.set(3.05, 3.15, zR);
+  const flick = 1 + Math.sin(t * 13.7) * 0.09 + Math.sin(t * 31.3) * 0.05;
+  torchLightL.intensity = 2.6 * flick;
+  torchLightR.intensity = 2.6 * (2 - flick) * 0.5 + 1.2;
+}
+
+let fpsAcc = 0, fpsFrames = 0, fpsAvg = 60, qualityChecked = 0;
+
+function update(dt) {
+  const t = clock.elapsedTime;
+
+  if (state === 'playing') {
+    speed = Math.min(MAX_SPEED, speed + ACCEL * dt);
+    distance += speed * dt;
+
+    if (jumping) {
+      vy -= GRAVITY * dt;
+      py += vy * dt;
+      if (py <= 0) { py = 0; vy = 0; jumping = false; }
+    }
+
+    if (distance > nextSpawnAt) {
+      spawnGroup();
+      nextSpawnAt = distance + 15 + speed * 0.55 + Math.random() * 7;
+    }
+    updateHud(false);
+  } else if (state === 'start') {
+    speed += (6 - speed) * Math.min(1, dt * 3);
+  } else {
+    speed *= Math.max(0, 1 - dt * 2.4);
+    if (speed < 0.4) speed = 0.4;
+  }
+
+  const dz = speed * dt;
+  if (dz > 0) scrollWorld(dz);
+
+  /* player x follows the lane */
+  const targetX = LANES[lane];
+  playerX += (targetX - playerX) * Math.min(1, dt * 15);
+
+  /* run cycle */
+  const runRate = 9 + speed * 0.55;
+  if (state === 'playing') runPhase += dt * runRate;
+  const swing = Math.sin(runPhase);
+
+  if (jumping) {
+    legL.rotation.x = -0.9; legR.rotation.x = 0.55;
+    armL.rotation.x = -1.5; armR.rotation.x = -1.5;
+  } else if (state === 'playing') {
+    legL.rotation.x = swing * 0.95;
+    legR.rotation.x = -swing * 0.95;
+    armL.rotation.x = -swing * 0.8;
+    armR.rotation.x = swing * 0.8;
+  } else {
+    legL.rotation.x = 0; legR.rotation.x = 0;
+    armL.rotation.x = -0.15; armR.rotation.x = 0.15;
+  }
+
+  const bob = state === 'playing' && !jumping ? Math.abs(Math.sin(runPhase)) * 0.07 : 0;
+  player.position.set(playerX, py + bob, 0);
+  player.rotation.z = -(targetX - playerX) * 0.22;
+  player.rotation.y = (targetX - playerX) * 0.12;
+
+  /* camera */
+  if (intro > 0) intro = Math.max(0, intro - dt / 1.3);
+  const k = intro * intro;
+  const camY = 3.15 + k * 3.4 + (state === 'playing' ? Math.sin(runPhase) * 0.035 : 0);
+  const camZ = 6.4 + k * 7.5;
+  const camX = playerX * 0.42;
+  camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 9);
+  camera.position.y += (camY - camera.position.y) * Math.min(1, dt * 9);
+  camera.position.z += (camZ - camera.position.z) * Math.min(1, dt * 5);
+
+  let shx = 0, shy = 0;
+  if (shake > 0) {
+    shake = Math.max(0, shake - dt);
+    const a = shake * 0.5;
+    shx = (Math.random() - 0.5) * a;
+    shy = (Math.random() - 0.5) * a;
+  }
+  camera.lookAt(playerX * 0.28 + shx, 1.55 + shy, -9);
+  camera.rotation.z = -(playerX) * 0.012;
+
+  /* obstacles */
+  for (const key in pools) {
+    for (const p of pools[key]) {
+      if (!p.active) continue;
+      p.z += dz;
+      p.obj.position.z = p.z;
+      if (p.type === 'fire') {
+        const fl = p.obj.userData.flame;
+        if (fl) fl.scale.set(1, 1 + Math.sin(t * 18 + p.z) * 0.18, 1);
+      }
+      if (p.z > RECYCLE_Z + 2) { p.active = false; p.obj.visible = false; continue; }
+      if (state === 'playing' && Math.abs(p.z) < 1.15 && p.lane === lane) {
+        if (py > p.clearY) continue;
+        hit();
+      }
+    }
+  }
+
+  /* statue: slow breathing glow */
+  glowMat.opacity = 0.5 + Math.sin(t * 1.6) * 0.07;
+  statue.position.y = Math.sin(t * 0.9) * 0.12;
+
+  updateTorchLights(t);
+}
+
+/* ---------------- loop ---------------- */
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  /* keep a usable horizontal field of view in portrait */
+  camera.fov = camera.aspect < 0.75 ? 72 : 66;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+
+let lastT = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  let dt = (now - lastT) / 1000;
+  lastT = now;
+  if (dt > 0.06) dt = 0.06;
+  if (dt < 0) dt = 0;
+
+  /* fps sampling + one-shot quality drop for weak phones */
+  fpsAcc += dt; fpsFrames++;
+  if (fpsAcc >= 1) {
+    fpsAvg = fpsFrames / fpsAcc;
+    fpsAcc = 0; fpsFrames = 0;
+    if (qualityChecked < 2 && fpsAvg < 45 && DPR > 1) {
+      DPR = Math.max(1, DPR - 0.45);
+      renderer.setPixelRatio(DPR);
+      resize();
+      qualityChecked++;
+    }
+  }
+
+  update(dt);
+  renderer.render(scene, camera);
+}
+
+/* boot */
+resize();
+elBest.textContent = 'أحسن: ' + best;
+requestAnimationFrame(loop);
+
+/* small hook for automated checks */
+window.__game = {
+  state: () => state,
+  dist: () => distance,
+  lane: () => lane,
+  y: () => py,
+  fps: () => fpsAvg,
+  speed: () => speed,
+  start: startGame
+};
+</script>
+</body>
+</html>
