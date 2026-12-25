@@ -939,16 +939,17 @@ function pinToBone(bone, geo, mat) {
 }
 
 const runNemesGeo = mergeGeos([
-  tfru(0.300, 0.340, 0.260, 0.300, 0.150, 0, 1.795, -0.020), /* hood over the skull, down to the brow */
-  tbox(0.045, 0.200, 0.270, -0.140, 1.630, -0.035),          /* side of the hood, left */
-  tbox(0.045, 0.200, 0.270, 0.140, 1.630, -0.035),           /* side of the hood, right */
-  tbox(0.300, 0.320, 0.060, 0, 1.640, -0.160),               /* back of the hood down the neck */
-  tbox(0.100, 0.360, 0.140, -0.155, 1.440, 0.130),           /* lappet on the chest, left */
-  tbox(0.100, 0.360, 0.140, 0.155, 1.440, 0.130)             /* lappet on the chest, right */
+  tbox(0.070, 0.270, 0.320, -0.125, 1.720, -0.030),  /* hood: left slab, hugging the skull */
+  tbox(0.070, 0.270, 0.320, 0.125, 1.720, -0.030),   /* hood: right slab */
+  tbox(0.320, 0.090, 0.320, 0, 1.820, -0.030),       /* hood: top */
+  tbox(0.320, 0.320, 0.070, 0, 1.700, -0.155),       /* hood: back, down the neck */
+  tbox(0.320, 0.055, 0.060, 0, 1.765, 0.115),        /* hood: brim over the brow */
+  tbox(0.090, 0.330, 0.140, -0.160, 1.450, 0.090),   /* lappet on the chest, left */
+  tbox(0.090, 0.330, 0.140, 0.160, 1.450, 0.090)     /* lappet on the chest, right */
 ]);
 const headGoldGeo = mergeGeos([
-  tbox(0.320, 0.040, 0.345, 0, 1.742, -0.020),   /* brow band */
-  tbox(0.048, 0.090, 0.045, 0, 1.788, 0.140)     /* uraeus */
+  tbox(0.215, 0.030, 0.050, 0, 1.730, 0.115),    /* gold band across the brow */
+  tbox(0.045, 0.085, 0.040, 0, 1.795, 0.155)     /* uraeus */
 ]);
 const irisGeo = mergeGeos([
   tbox(0.019, 0.019, 0.012, -0.026, 1.699, 0.078),
@@ -956,17 +957,17 @@ const irisGeo = mergeGeos([
 ]);
 const kiltGeo = mergeGeos([
   tfru(0.400, 0.320, 0.430, 0.360, 0.230, 0, 0.915, 0.005), /* wrap over the hips */
-  tfru(0.310, 0.240, 0.400, 0.320, 0.200, 0, 0.720, 0.005), /* tapers down the thigh */
-  tfru(0.050, 0.030, 0.200, 0.030, 0.330, 0, 0.850, 0.190)  /* the front fold */
+  tfru(0.280, 0.230, 0.400, 0.320, 0.200, 0, 0.720, 0.005), /* narrows at the thigh */
+  tfru(0.060, 0.030, 0.220, 0.030, 0.320, 0, 0.855, 0.195)  /* the front fold */
 ]);
 const beltGeo = mergeGeos([
   tfru(0.430, 0.350, 0.430, 0.350, 0.080, 0, 1.065, 0.005)
 ]);
 const collarGeo = mergeGeos([
-  tcyl(0.100, 0.270, 0.170, 16, 0, 1.420, 0.010)
+  tcyl(0.100, 0.280, 0.120, 16, 0, 1.400, 0.010)
 ]);
 const collarStripeGeo = mergeGeos([
-  tcyl(0.275, 0.295, 0.055, 16, 0, 1.330, 0.010)
+  tcyl(0.285, 0.305, 0.050, 16, 0, 1.315, 0.010)
 ]);
 
 new GLTFLoader().load('./character.glb', (gltf) => {
