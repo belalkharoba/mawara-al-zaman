@@ -742,7 +742,7 @@ const headParts = [
   tfru(0.96, 1.04, 1.28, 1.26, 0.85, 0, 7.94, 0.02), /* jaw: narrow chin, wide cheekbones */
   tfru(1.28, 1.26, 1.10, 1.12, 0.74, 0, 8.72, 0),    /* skull, narrowing to the crown */
   tbox(1.14, 0.13, 0.20, 0, 8.36, 0.60),       /* brow ridge */
-  tfru(0.28, 0.24, 0.24, 0.20, 0.44, 0, 8.09, 0.66), /* nose, stands out of the face */
+  tfru(0.30, 0.26, 0.24, 0.20, 0.40, 0, 8.11, 0.66), /* nose, stands out of the face */
   tbox(0.36, 0.12, 0.22, 0, 7.88, 0.68),       /* nostril base */
   tbox(0.44, 0.11, 0.11, 0, 7.79, 0.64),       /* upper lip */
   tbox(0.38, 0.12, 0.13, 0, 7.67, 0.65),       /* lower lip */
@@ -756,10 +756,6 @@ const headParts = [
 ];
 
 const darkParts = [
-  tbox(0.40, 0.12, 0.05, -0.30, 8.18, 0.665),  /* eye L */
-  tbox(0.40, 0.12, 0.05, 0.30, 8.18, 0.665),   /* eye R */
-  tbox(0.18, 0.045, 0.05, -0.54, 8.18, 0.665), /* kohl line L */
-  tbox(0.18, 0.045, 0.05, 0.54, 8.18, 0.665),  /* kohl line R */
   tbox(1.4, 0.4, 1.8, -0.85, 0.2, 2.0),        /* foot L */
   tbox(1.4, 0.4, 1.8, 0.85, 0.2, 2.0),         /* foot R */
   tbox(1.2, 2.2, 1.2, -0.85, 1.2, 1.6),        /* shin L */
@@ -772,22 +768,35 @@ const darkParts = [
   tbox(0.6, 2.6, 4.0, -2.2, 3.2, 0),           /* armrest L */
   tbox(0.6, 2.6, 4.0, 2.2, 3.2, 0)             /* armrest R */
 ];
+/* eyes, kohl, mouth line and beard grooves: flat dark, no texture, so they read at any size */
+const faceParts = [
+  tbox(0.40, 0.12, 0.05, -0.30, 8.18, 0.665),  /* eye L */
+  tbox(0.40, 0.12, 0.05, 0.30, 8.18, 0.665),   /* eye R */
+  tbox(0.18, 0.045, 0.05, -0.54, 8.18, 0.665), /* kohl line L */
+  tbox(0.18, 0.045, 0.05, 0.54, 8.18, 0.665),  /* kohl line R */
+  tbox(0.38, 0.035, 0.05, 0, 7.735, 0.685),    /* line between the lips */
+  tbox(0.30, 0.035, 0.02, 0, 6.85, 0.775),     /* beard groove */
+  tbox(0.30, 0.035, 0.02, 0, 7.10, 0.775),     /* beard groove */
+  tbox(0.30, 0.035, 0.02, 0, 7.35, 0.775)      /* beard groove */
+];
 const matStatueLight = new THREE.MeshLambertMaterial({ map: tex(graniteCanvasLight, 1, 1) });
 const matStatueDark = new THREE.MeshLambertMaterial({ map: tex(graniteCanvasDark, 1, 1) });
 const matStatueHead = new THREE.MeshLambertMaterial({ map: tex(graniteFine, 1, 1) });
+const matStatueFace = new THREE.MeshLambertMaterial({ color: 0x231a10 });
 const statueBody = new THREE.Mesh(mergeGeos(lightParts), matStatueLight);
 const statueBase = new THREE.Mesh(mergeGeos(darkParts), matStatueDark);
 const statueHead = new THREE.Mesh(mergeGeos(headParts), matStatueHead);
+const statueFace = new THREE.Mesh(mergeGeos(faceParts), matStatueFace);
 statueBody.castShadow = true; statueBody.receiveShadow = true;
 statueBase.castShadow = true; statueBase.receiveShadow = true;
 statueHead.castShadow = true; statueHead.receiveShadow = true;
-statue.add(statueBody, statueBase, statueHead);
+statue.add(statueBody, statueBase, statueHead, statueFace);
 
 /* nemes headdress: wide flat lappets on the chest, not thin stripes */
 const nemesGeo = mergeGeos([
   tfru(1.26, 1.26, 1.02, 1.04, 0.40, 0, 9.18, 0),  /* crown cap */
-  tbox(2.50, 1.24, 1.05, 0, 8.54, -0.40),          /* wings beside the face */
-  tbox(1.34, 0.22, 0.30, 0, 8.58, 0.52),           /* band across the forehead */
+  tbox(2.50, 1.24, 1.05, 0, 8.58, -0.40),          /* wings beside the face */
+  tbox(1.32, 0.22, 0.28, 0, 8.73, 0.52),           /* band at the hairline, forehead left open */
   tbox(1.80, 0.58, 1.00, 0, 7.72, -0.36)           /* cloth over the shoulders */
 ]);
 const nemesTex = tex(nemesCanvas, 1, 1);
@@ -797,8 +806,8 @@ statue.add(nemesMesh);
 
 /* the two lappets: wide flat slabs lying on the chest, stripes across them */
 const lappetGeo = mergeGeos([
-  tbox(0.56, 1.75, 0.40, -0.56, 7.02, 0.60),
-  tbox(0.56, 1.75, 0.40, 0.56, 7.02, 0.60)
+  tbox(0.60, 1.50, 0.36, -0.58, 7.10, 0.63),
+  tbox(0.60, 1.50, 0.36, 0.58, 7.10, 0.63)
 ]);
 const lappetMesh = new THREE.Mesh(lappetGeo, new THREE.MeshLambertMaterial({ map: tex(nemesHCanvas, 1, 1) }));
 lappetMesh.castShadow = true;
