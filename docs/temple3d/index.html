@@ -33,7 +33,7 @@
   .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:14px;text-align:center;pointer-events:auto;
     padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-    background:radial-gradient(circle at 50% 44%,rgba(26,13,4,.22),rgba(6,3,1,.82) 72%);
+    background:radial-gradient(circle at 50% 46%,rgba(26,13,4,.12),rgba(6,3,1,.74) 74%);
     transition:opacity .3s}
   .screen.hide{opacity:0;pointer-events:none}
   h1{font-size:clamp(30px,10.5vw,52px);line-height:1.15;color:#f8dda3;
@@ -104,7 +104,7 @@ const ACCEL = 0.6;
 const GRAVITY = 30;
 const JUMP_V = 10.2;
 const RECYCLE_Z = 14;
-const STATUE_Z = -66;
+const STATUE_Z = -58;
 
 /* ---------------- renderer ---------------- */
 const renderer = new THREE.WebGLRenderer({
@@ -252,8 +252,12 @@ function placeColumn(i, z) {
 const TORCH_COUNT = COL_COUNT;
 const bracketMesh = mkInst(new THREE.BoxGeometry(0.2, 0.95, 0.2), matStoneDark, TORCH_COUNT);
 const flameMesh = mkInst(new THREE.ConeGeometry(0.22, 0.72, 6), matFlame, TORCH_COUNT);
-const poolMesh = mkInst(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({
-  map: glowTex, transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending,
+const poolMesh = mkInst(new THREE.PlaneGeometry(3.0, 3.0), new THREE.MeshBasicMaterial({
+  map: glowTex, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending,
+  depthWrite: false, fog: true
+}), TORCH_COUNT);
+const torchGlowMesh = mkInst(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({
+  map: glowTex, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending,
   depthWrite: false, fog: true
 }), TORCH_COUNT);
 const torchZ = new Float32Array(TORCH_COUNT);
@@ -271,6 +275,10 @@ function placeTorch(i, z) {
   dummy.rotation.set(-Math.PI / 2, 0, 0);
   dummy.updateMatrix();
   poolMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 3.75, z + 0.05);
+  dummy.rotation.set(0, 0, 0);
+  dummy.updateMatrix();
+  torchGlowMesh.setMatrixAt(i, dummy.matrix);
 }
 (function initTorches() {
   const zs = new Float32Array(TORCH_COUNT);
@@ -283,6 +291,7 @@ function placeTorch(i, z) {
   bracketMesh.instanceMatrix.needsUpdate = true;
   flameMesh.instanceMatrix.needsUpdate = true;
   poolMesh.instanceMatrix.needsUpdate = true;
+  torchGlowMesh.instanceMatrix.needsUpdate = true;
 })();
 
 /* ceiling */
@@ -305,7 +314,8 @@ addScroller(beamMesh, TILES, TILE, (i, z) => {
 
 /* ---------------- the giant statue at the end of the corridor ---------------- */
 const statue = new THREE.Group();
-const matStatue = new THREE.MeshLambertMaterial({ color: 0xc9a469, emissive: 0x241505 });
+const matStatue = new THREE.MeshLambertMaterial({ color: 0xb0894f, emissive: 0x5c3d14 });
+const matStatueDark = new THREE.MeshLambertMaterial({ color: 0x8a6a3a, emissive: 0x3d280c });
 const sGeoCache = new Map();
 function sbox(w, h, d, x, y, z, mat) {
   const key = w + '_' + h + '_' + d;
@@ -316,26 +326,35 @@ function sbox(w, h, d, x, y, z, mat) {
   statue.add(m);
   return m;
 }
-sbox(10.5, 1.2, 7.5, 0, 0.6, 0);            /* plinth */
-sbox(7.4, 2.9, 5.2, 0, 2.65, 0);            /* throne */
-sbox(5.7, 3.6, 3.9, 0, 5.5, 0);             /* torso */
-sbox(1.6, 3.2, 1.6, -3.55, 5.4, 0.5);       /* left arm */
-sbox(1.6, 3.2, 1.6, 3.55, 5.4, 0.5);        /* right arm */
-sbox(2.7, 2.2, 2.5, 0, 8.0, 0.1);           /* head */
-sbox(3.8, 1.9, 3.3, 0, 8.3, -1.0);          /* nemes headdress */
-sbox(0.9, 1.8, 0.9, -4.25, 7.9, 0.7);       /* crook */
-sbox(0.9, 1.8, 0.9, 4.25, 7.9, 0.7);        /* flail */
-sbox(1.7, 9.8, 1.7, -6.9, 4.9, -1.4);       /* side pillar */
-sbox(1.7, 9.8, 1.7, 6.9, 4.9, -1.4);        /* side pillar */
+sbox(11.0, 1.2, 8.2, 0, 0.6, 0);            /* plinth */
+sbox(8.6, 0.8, 6.6, 0, 1.5, 0);             /* step */
+sbox(7.6, 3.0, 5.4, 0, 3.4, 0, matStatueDark); /* throne */
+sbox(5.2, 1.7, 2.8, 0, 2.5, 2.4, matStatueDark); /* knees */
+sbox(6.0, 0.5, 3.4, 0, 3.7, 2.3);           /* lap */
+sbox(5.4, 3.4, 3.8, 0, 6.2, 0);             /* torso */
+sbox(6.4, 0.9, 4.2, 0, 7.8, 0);             /* shoulders */
+sbox(1.5, 3.0, 1.5, -3.6, 6.2, 0.5);        /* left arm */
+sbox(1.5, 3.0, 1.5, 3.6, 6.2, 0.5);         /* right arm */
+sbox(2.6, 2.2, 2.4, 0, 9.0, 0.2);           /* head */
+sbox(4.3, 1.7, 3.4, 0, 9.3, -0.9);          /* nemes headdress */
+sbox(0.8, 2.8, 1.7, -1.95, 8.5, 0.3);       /* lappet */
+sbox(0.8, 2.8, 1.7, 1.95, 8.5, 0.3);        /* lappet */
+sbox(0.9, 2.0, 0.9, -4.45, 8.6, 0.9);       /* crook */
+sbox(0.9, 2.0, 0.9, 4.45, 8.6, 0.9);        /* flail */
 statue.position.set(0, 0, STATUE_Z);
 scene.add(statue);
 
+/* the corridor ends in a wall behind the statue */
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(11.6, 11, 1.2), new THREE.MeshLambertMaterial({ color: 0x4e3720 }));
+backWall.position.set(0, 5.5, STATUE_Z - 5.5);
+scene.add(backWall);
+
 /* warm halo behind the statue */
-const halo = new THREE.Mesh(new THREE.PlaneGeometry(46, 34), new THREE.MeshBasicMaterial({
-  map: glowTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending,
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(30, 21), new THREE.MeshBasicMaterial({
+  map: glowTex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending,
   depthWrite: false, fog: false
 }));
-halo.position.set(0, 6.5, STATUE_Z - 7);
+halo.position.set(0, 5.6, STATUE_Z - 4.6);
 scene.add(halo);
 
 /* ---------------- the runner ---------------- */
@@ -455,7 +474,7 @@ function pickType() {
   return 'pillar';
 }
 function spawnGroup() {
-  const z = -54;
+  const z = -48;
   const r = Math.random();
   const free = randLane();
   if (r < 0.42) {
@@ -633,6 +652,7 @@ function scrollWorld(dz) {
   bracketMesh.instanceMatrix.needsUpdate = true;
   flameMesh.instanceMatrix.needsUpdate = true;
   poolMesh.instanceMatrix.needsUpdate = true;
+  torchGlowMesh.instanceMatrix.needsUpdate = true;
 }
 
 function updateTorchLights(t) {
