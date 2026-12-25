@@ -17,25 +17,23 @@
   }
   #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
   #vignette{position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 100%);}
+    background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%);}
   #ui{position:fixed;inset:0;pointer-events:none}
 
-  /* HUD */
   #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
     align-items:flex-start;gap:10px;
     padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));
     transition:opacity .25s;opacity:1}
   #hud.hide{opacity:0}
-  .pill{background:rgba(14,8,3,.55);border:1px solid rgba(240,190,110,.28);border-radius:999px;
+  .pill{background:rgba(14,8,3,.55);border:1px solid rgba(240,190,110,.30);border-radius:999px;
     padding:8px 16px;font-size:17px;font-weight:700;color:#f7dda6;letter-spacing:.5px;
     backdrop-filter:blur(3px);white-space:nowrap}
   .pill.small{font-size:13px;font-weight:600;color:#d8b981;padding:7px 13px}
 
-  /* screens */
   .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:14px;text-align:center;pointer-events:auto;
     padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-    background:radial-gradient(circle at 50% 44%,rgba(26,13,4,.30),rgba(6,3,1,.88) 72%);
+    background:radial-gradient(circle at 50% 44%,rgba(26,13,4,.22),rgba(6,3,1,.82) 72%);
     transition:opacity .3s}
   .screen.hide{opacity:0;pointer-events:none}
   h1{font-size:clamp(30px,10.5vw,52px);line-height:1.15;color:#f8dda3;
@@ -99,13 +97,14 @@ const elFlash = $('flash');
 /* ---------------- tuning ---------------- */
 const LANES = [-2.25, 0, 2.25];
 const TILE = 6.4;
-const TILES = 14;
+const TILES = 20;
 const START_SPEED = 11;
-const MAX_SPEED = 27;
-const ACCEL = 0.62;
+const MAX_SPEED = 26;
+const ACCEL = 0.6;
 const GRAVITY = 30;
 const JUMP_V = 10.2;
 const RECYCLE_Z = 14;
+const STATUE_Z = -66;
 
 /* ---------------- renderer ---------------- */
 const renderer = new THREE.WebGLRenderer({
@@ -113,33 +112,52 @@ const renderer = new THREE.WebGLRenderer({
 });
 let DPR = Math.min(window.devicePixelRatio || 1, 1.75);
 renderer.setPixelRatio(DPR);
-renderer.setClearColor(0x0d0703, 1);
+renderer.setClearColor(0x120b05, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x120a04, 8, 112);
+scene.fog = new THREE.Fog(0x1c1208, 14, 132);
 
-const camera = new THREE.PerspectiveCamera(66, 1, 0.1, 260);
-camera.position.set(0, 3.2, 6.4);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 300);
+camera.position.set(0, 3.0, 5.6);
 
-/* ---------------- lights (few, cheap) ---------------- */
-scene.add(new THREE.HemisphereLight(0x9c7644, 0x0b0603, 0.95));
-const dirLight = new THREE.DirectionalLight(0xffd9a8, 0.55);
-dirLight.position.set(5, 14, 8);
+/* ---------------- soft light textures ---------------- */
+function radialTexture(inner, mid, outer) {
+  const s = 128;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = s;
+  const g = cv.getContext('2d');
+  const grd = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  grd.addColorStop(0, inner);
+  grd.addColorStop(0.4, mid);
+  grd.addColorStop(1, outer);
+  g.fillStyle = grd;
+  g.fillRect(0, 0, s, s);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const glowTex = radialTexture('rgba(255,205,140,1)', 'rgba(255,140,50,0.45)', 'rgba(255,110,20,0)');
+const shadowTex = radialTexture('rgba(0,0,0,0.75)', 'rgba(0,0,0,0.35)', 'rgba(0,0,0,0)');
+
+/* ---------------- lights ---------------- */
+scene.add(new THREE.HemisphereLight(0xc09158, 0x1a0f05, 1.25));
+const dirLight = new THREE.DirectionalLight(0xffd9a8, 0.85);
+dirLight.position.set(6, 16, 10);
 scene.add(dirLight);
-const torchLightL = new THREE.PointLight(0xff9a44, 2.6, 19, 2);
-const torchLightR = new THREE.PointLight(0xff9a44, 2.6, 19, 2);
+const torchLightL = new THREE.PointLight(0xff9a44, 3.4, 24, 2);
+const torchLightR = new THREE.PointLight(0xff9a44, 3.4, 24, 2);
 scene.add(torchLightL, torchLightR);
 
 /* ---------------- materials ---------------- */
-const matFloor = new THREE.MeshLambertMaterial({ color: 0x6b5030 });
-const matPath  = new THREE.MeshLambertMaterial({ color: 0x8f6f45 });
-const matWall  = new THREE.MeshLambertMaterial({ color: 0x4c3620 });
-const matCol   = new THREE.MeshLambertMaterial({ color: 0x8b6a40 });
-const matCap   = new THREE.MeshLambertMaterial({ color: 0xa07c4c });
-const matCeil  = new THREE.MeshLambertMaterial({ color: 0x26190a });
+const matFloor = new THREE.MeshLambertMaterial({ color: 0x8a6a45 });
+const matPath  = new THREE.MeshLambertMaterial({ color: 0xb08a58 });
+const matWall  = new THREE.MeshLambertMaterial({ color: 0x6b4c2c });
+const matCol   = new THREE.MeshLambertMaterial({ color: 0xb08a58 });
+const matCap   = new THREE.MeshLambertMaterial({ color: 0xc39c64 });
+const matCeil  = new THREE.MeshLambertMaterial({ color: 0x33220f });
 const matFlame = new THREE.MeshBasicMaterial({ color: 0xffb457, fog: false });
-const matStone = new THREE.MeshLambertMaterial({ color: 0x9a7a4e });
-const matStoneDark = new THREE.MeshLambertMaterial({ color: 0x6b5330 });
+const matStone = new THREE.MeshLambertMaterial({ color: 0xb59a6a });
+const matStoneDark = new THREE.MeshLambertMaterial({ color: 0x7d6038 });
 const matFireBase = new THREE.MeshLambertMaterial({ color: 0x3a2413 });
 const matFireFlame = new THREE.MeshBasicMaterial({ color: 0xff8f2e, fog: false });
 
@@ -154,7 +172,6 @@ function mkInst(geo, mat, count) {
   scene.add(m);
   return m;
 }
-
 function addScroller(mesh, count, step, place) {
   const zs = new Float32Array(count);
   for (let i = 0; i < count; i++) zs[i] = RECYCLE_Z - i * step;
@@ -176,7 +193,7 @@ addScroller(floorMesh, TILES, TILE, (i, z) => {
 });
 
 /* lit centre path */
-const pathMesh = mkInst(new THREE.BoxGeometry(3.6, 0.07, TILE * 0.97), matPath, TILES);
+const pathMesh = mkInst(new THREE.BoxGeometry(3.7, 0.07, TILE * 0.97), matPath, TILES);
 addScroller(pathMesh, TILES, TILE, (i, z) => {
   dummy.position.set(0, 0.02, z);
   dummy.rotation.set(0, 0, 0);
@@ -187,9 +204,9 @@ addScroller(pathMesh, TILES, TILE, (i, z) => {
 
 /* side walls */
 function buildWall(sign) {
-  const m = mkInst(new THREE.BoxGeometry(0.9, 8.4, TILE * 0.99), matWall, TILES);
+  const m = mkInst(new THREE.BoxGeometry(0.9, 11, TILE * 0.99), matWall, TILES);
   addScroller(m, TILES, TILE, (i, z) => {
-    dummy.position.set(sign * 5.25, 4.0, z);
+    dummy.position.set(sign * 5.25, 5.5, z);
     dummy.rotation.set(0, 0, 0);
     dummy.scale.set(1, 1, 1);
     dummy.updateMatrix();
@@ -199,12 +216,11 @@ function buildWall(sign) {
 }
 buildWall(-1); buildWall(1);
 
-/* columns: shaft + capital + base (3 instanced draws for both rows) */
+/* columns */
 const COL_COUNT = TILES * 2;
-const colGeo = new THREE.CylinderGeometry(0.58, 0.7, 5.8, 8, 1);
-const shaftMesh = mkInst(colGeo, matCol, COL_COUNT);
-const capMesh = mkInst(new THREE.BoxGeometry(1.75, 0.62, 1.75), matCap, COL_COUNT);
-const baseMesh = mkInst(new THREE.BoxGeometry(1.75, 0.5, 1.75), matCap, COL_COUNT);
+const shaftMesh = mkInst(new THREE.CylinderGeometry(0.58, 0.72, 8, 8, 1), matCol, COL_COUNT);
+const capMesh = mkInst(new THREE.BoxGeometry(1.8, 0.7, 1.8), matCap, COL_COUNT);
+const baseMesh = mkInst(new THREE.BoxGeometry(1.8, 0.55, 1.8), matCap, COL_COUNT);
 
 const colZ = new Float32Array(COL_COUNT);
 const colSide = new Int8Array(COL_COUNT);
@@ -215,21 +231,17 @@ function placeColumn(i, z) {
   const x = side * 3.8;
   dummy.rotation.set(0, 0, 0);
   dummy.scale.set(1, 1, 1);
-
-  dummy.position.set(x, 2.9, z); dummy.updateMatrix(); shaftMesh.setMatrixAt(i, dummy.matrix);
-  dummy.position.set(x, 6.05, z); dummy.updateMatrix(); capMesh.setMatrixAt(i, dummy.matrix);
-  dummy.position.set(x, 0.25, z); dummy.updateMatrix(); baseMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 4.0, z); dummy.updateMatrix(); shaftMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 8.35, z); dummy.updateMatrix(); capMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 0.27, z); dummy.updateMatrix(); baseMesh.setMatrixAt(i, dummy.matrix);
 }
 (function initColumns() {
   const zs = new Float32Array(COL_COUNT);
   for (let i = 0; i < COL_COUNT; i++) zs[i] = RECYCLE_Z - Math.floor(i / 2) * TILE;
-  const s = {
+  scrollers.push({
     zs, count: COL_COUNT, span: Math.floor(COL_COUNT / 2) * TILE,
-    place: (i, z) => placeColumn(i, z),
-    mesh: { instanceMatrix: { needsUpdate: false } },
-    custom: true
-  };
-  scrollers.push(s);
+    place: (i, z) => placeColumn(i, z), custom: true
+  });
   for (let i = 0; i < COL_COUNT; i++) placeColumn(i, zs[i]);
   shaftMesh.instanceMatrix.needsUpdate = true;
   capMesh.instanceMatrix.needsUpdate = true;
@@ -239,7 +251,11 @@ function placeColumn(i, z) {
 /* torches on the inner face of every column */
 const TORCH_COUNT = COL_COUNT;
 const bracketMesh = mkInst(new THREE.BoxGeometry(0.2, 0.95, 0.2), matStoneDark, TORCH_COUNT);
-const flameMesh = mkInst(new THREE.ConeGeometry(0.27, 0.8, 6), matFlame, TORCH_COUNT);
+const flameMesh = mkInst(new THREE.ConeGeometry(0.22, 0.72, 6), matFlame, TORCH_COUNT);
+const poolMesh = mkInst(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({
+  map: glowTex, transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending,
+  depthWrite: false, fog: true
+}), TORCH_COUNT);
 const torchZ = new Float32Array(TORCH_COUNT);
 const torchSide = new Int8Array(TORCH_COUNT);
 function placeTorch(i, z) {
@@ -249,8 +265,12 @@ function placeTorch(i, z) {
   const x = side * 3.05;
   dummy.rotation.set(0, 0, 0);
   dummy.scale.set(1, 1, 1);
-  dummy.position.set(x, 2.55, z); dummy.updateMatrix(); bracketMesh.setMatrixAt(i, dummy.matrix);
-  dummy.position.set(x, 3.15, z); dummy.updateMatrix(); flameMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 3.1, z); dummy.updateMatrix(); bracketMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(x, 3.75, z); dummy.updateMatrix(); flameMesh.setMatrixAt(i, dummy.matrix);
+  dummy.position.set(side * 2.4, 0.06, z);
+  dummy.rotation.set(-Math.PI / 2, 0, 0);
+  dummy.updateMatrix();
+  poolMesh.setMatrixAt(i, dummy.matrix);
 }
 (function initTorches() {
   const zs = new Float32Array(TORCH_COUNT);
@@ -262,20 +282,21 @@ function placeTorch(i, z) {
   for (let i = 0; i < TORCH_COUNT; i++) placeTorch(i, zs[i]);
   bracketMesh.instanceMatrix.needsUpdate = true;
   flameMesh.instanceMatrix.needsUpdate = true;
+  poolMesh.instanceMatrix.needsUpdate = true;
 })();
 
-/* ceiling slabs + beams */
+/* ceiling */
 const ceilMesh = mkInst(new THREE.BoxGeometry(11.8, 0.5, TILE * 0.99), matCeil, TILES);
 addScroller(ceilMesh, TILES, TILE, (i, z) => {
-  dummy.position.set(0, 7.6, z);
+  dummy.position.set(0, 10.25, z);
   dummy.rotation.set(0, 0, 0);
   dummy.scale.set(1, 1, 1);
   dummy.updateMatrix();
   ceilMesh.setMatrixAt(i, dummy.matrix);
 });
-const beamMesh = mkInst(new THREE.BoxGeometry(11.6, 0.75, 0.95), matStoneDark, TILES);
+const beamMesh = mkInst(new THREE.BoxGeometry(11.6, 0.8, 0.95), matStoneDark, TILES);
 addScroller(beamMesh, TILES, TILE, (i, z) => {
-  dummy.position.set(0, 7.05, z);
+  dummy.position.set(0, 9.6, z);
   dummy.rotation.set(0, 0, 0);
   dummy.scale.set(1, 1, 1);
   dummy.updateMatrix();
@@ -284,7 +305,7 @@ addScroller(beamMesh, TILES, TILE, (i, z) => {
 
 /* ---------------- the giant statue at the end of the corridor ---------------- */
 const statue = new THREE.Group();
-const matStatue = new THREE.MeshLambertMaterial({ color: 0x8a6a3c, emissive: 0x1b1005 });
+const matStatue = new THREE.MeshLambertMaterial({ color: 0xc9a469, emissive: 0x241505 });
 const sGeoCache = new Map();
 function sbox(w, h, d, x, y, z, mat) {
   const key = w + '_' + h + '_' + d;
@@ -295,35 +316,34 @@ function sbox(w, h, d, x, y, z, mat) {
   statue.add(m);
   return m;
 }
-sbox(10.5, 1.5, 7.5, 0, 0.75, 0);          /* plinth */
-sbox(7.4, 4.6, 5.2, 0, 3.8, 0);            /* throne / legs */
-sbox(5.7, 6.4, 3.9, 0, 9.2, 0);            /* torso */
-sbox(1.6, 5.4, 1.6, -3.55, 8.7, 0.5);      /* left arm */
-sbox(1.6, 5.4, 1.6, 3.55, 8.7, 0.5);       /* right arm */
-sbox(2.7, 3.0, 2.5, 0, 13.8, 0.1);         /* head */
-sbox(3.8, 2.5, 3.3, 0, 14.2, -1.0);        /* nemes headdress */
-sbox(0.95, 2.3, 0.95, -4.25, 13.6, 0.7);   /* crook */
-sbox(0.95, 2.3, 0.95, 4.25, 13.6, 0.7);    /* flail */
-sbox(1.7, 17.5, 1.7, -6.9, 8.7, -1.4);     /* side pillar */
-sbox(1.7, 17.5, 1.7, 6.9, 8.7, -1.4);      /* side pillar */
-statue.position.set(0, 0, -84);
+sbox(10.5, 1.2, 7.5, 0, 0.6, 0);            /* plinth */
+sbox(7.4, 2.9, 5.2, 0, 2.65, 0);            /* throne */
+sbox(5.7, 3.6, 3.9, 0, 5.5, 0);             /* torso */
+sbox(1.6, 3.2, 1.6, -3.55, 5.4, 0.5);       /* left arm */
+sbox(1.6, 3.2, 1.6, 3.55, 5.4, 0.5);        /* right arm */
+sbox(2.7, 2.2, 2.5, 0, 8.0, 0.1);           /* head */
+sbox(3.8, 1.9, 3.3, 0, 8.3, -1.0);          /* nemes headdress */
+sbox(0.9, 1.8, 0.9, -4.25, 7.9, 0.7);       /* crook */
+sbox(0.9, 1.8, 0.9, 4.25, 7.9, 0.7);        /* flail */
+sbox(1.7, 9.8, 1.7, -6.9, 4.9, -1.4);       /* side pillar */
+sbox(1.7, 9.8, 1.7, 6.9, 4.9, -1.4);        /* side pillar */
+statue.position.set(0, 0, STATUE_Z);
 scene.add(statue);
 
-/* warm backlight behind the statue (unfogged so it glows through the hall) */
-const glowMat = new THREE.MeshBasicMaterial({
-  color: 0xffb066, transparent: true, opacity: 0.55,
-  blending: THREE.AdditiveBlending, depthWrite: false, fog: false
-});
-const glow = new THREE.Mesh(new THREE.PlaneGeometry(34, 26), glowMat);
-glow.position.set(0, 11, -90);
-scene.add(glow);
+/* warm halo behind the statue */
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(46, 34), new THREE.MeshBasicMaterial({
+  map: glowTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending,
+  depthWrite: false, fog: false
+}));
+halo.position.set(0, 6.5, STATUE_Z - 7);
+scene.add(halo);
 
 /* ---------------- the runner ---------------- */
 const player = new THREE.Group();
-const matSkin = new THREE.MeshLambertMaterial({ color: 0xc98b52 });
-const matLinen = new THREE.MeshLambertMaterial({ color: 0xefe4cc });
-const matGold = new THREE.MeshLambertMaterial({ color: 0xd8a53a, emissive: 0x3a2408 });
-const matBlue = new THREE.MeshLambertMaterial({ color: 0x2b3f74 });
+const matSkin = new THREE.MeshLambertMaterial({ color: 0xd79a5f });
+const matLinen = new THREE.MeshLambertMaterial({ color: 0xf5ecd8 });
+const matGold = new THREE.MeshLambertMaterial({ color: 0xe0ac3e, emissive: 0x3a2408 });
+const matBlue = new THREE.MeshLambertMaterial({ color: 0x2f4a8c });
 
 function pbox(w, h, d, x, y, z, mat) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -331,13 +351,14 @@ function pbox(w, h, d, x, y, z, mat) {
   player.add(m);
   return m;
 }
-pbox(0.52, 0.32, 0.36, 0, 0.66, 0, matLinen);        /* kilt */
-pbox(0.64, 0.64, 0.38, 0, 1.06, 0, matLinen);        /* torso */
-pbox(0.7, 0.14, 0.44, 0, 1.34, 0, matGold);          /* collar */
-pbox(0.35, 0.37, 0.33, 0, 1.62, 0, matSkin);         /* head */
-pbox(0.45, 0.26, 0.44, 0, 1.77, -0.02, matBlue);     /* headdress */
-pbox(0.1, 0.34, 0.3, -0.25, 1.6, 0.02, matBlue);     /* headdress flap */
-pbox(0.1, 0.34, 0.3, 0.25, 1.6, 0.02, matBlue);
+pbox(0.56, 0.34, 0.4, 0, 0.68, 0, matLinen);         /* kilt */
+pbox(0.68, 0.68, 0.4, 0, 1.1, 0, matLinen);          /* torso */
+pbox(0.74, 0.16, 0.46, 0, 1.4, 0, matGold);          /* collar */
+pbox(0.38, 0.4, 0.36, 0, 1.7, 0, matSkin);           /* head */
+pbox(0.48, 0.28, 0.48, 0, 1.86, -0.02, matBlue);     /* headdress */
+pbox(0.11, 0.36, 0.32, -0.27, 1.68, 0.02, matBlue);  /* headdress flap */
+pbox(0.11, 0.36, 0.32, 0.27, 1.68, 0.02, matBlue);
+pbox(0.58, 0.1, 0.42, 0, 0.86, 0, matGold);          /* belt */
 
 function limb(w, h, d, x, y, z, mat) {
   const pivot = new THREE.Group();
@@ -348,11 +369,20 @@ function limb(w, h, d, x, y, z, mat) {
   player.add(pivot);
   return pivot;
 }
-const armL = limb(0.16, 0.54, 0.16, -0.4, 1.3, 0, matSkin);
-const armR = limb(0.16, 0.54, 0.16, 0.4, 1.3, 0, matSkin);
-const legL = limb(0.2, 0.62, 0.2, -0.17, 0.62, 0, matSkin);
-const legR = limb(0.2, 0.62, 0.2, 0.17, 0.62, 0, matSkin);
+const armL = limb(0.17, 0.58, 0.17, -0.42, 1.34, 0, matSkin);
+const armR = limb(0.17, 0.58, 0.17, 0.42, 1.34, 0, matSkin);
+const legL = limb(0.21, 0.66, 0.21, -0.17, 0.64, 0, matSkin);
+const legR = limb(0.21, 0.66, 0.21, 0.17, 0.64, 0, matSkin);
+player.scale.setScalar(1.12);
 scene.add(player);
+
+/* soft shadow under the runner */
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({
+  map: shadowTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false
+}));
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = 0.05;
+scene.add(shadow);
 
 /* ---------------- obstacles ---------------- */
 const geoBlock = new THREE.BoxGeometry(1.75, 1.2, 1.25);
@@ -417,7 +447,6 @@ function spawnObstacle(type, lane, z) {
 function clearObstacles() {
   for (const k in pools) for (const p of pools[k]) { p.active = false; p.obj.visible = false; }
 }
-
 function randLane() { return (Math.random() * 3) | 0; }
 function pickType() {
   const r = Math.random();
@@ -426,7 +455,7 @@ function pickType() {
   return 'pillar';
 }
 function spawnGroup() {
-  const z = -68;
+  const z = -54;
   const r = Math.random();
   const free = randLane();
   if (r < 0.42) {
@@ -434,7 +463,6 @@ function spawnGroup() {
   } else if (r < 0.8) {
     for (let l = 0; l < 3; l++) if (l !== free) spawnObstacle(pickType(), l, z + (Math.random() * 1.6 - 0.8));
   } else {
-    /* three-wide low row: must jump */
     for (let l = 0; l < 3; l++) spawnObstacle(Math.random() < 0.75 ? 'block' : 'fire', l, z);
   }
 }
@@ -444,7 +472,7 @@ const BEST_KEY = 'mawara3d_best_v1';
 let best = 0;
 try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) { best = 0; }
 
-let state = 'start';          /* start | playing | over */
+let state = 'start';
 let speed = 6;
 let distance = 0;
 let lane = 1;
@@ -460,7 +488,7 @@ let lastDistShown = -1;
 
 const clock = new THREE.Clock();
 
-/* ---------------- audio (tiny, no assets) ---------------- */
+/* ---------------- audio ---------------- */
 let actx = null;
 function initAudio() {
   if (actx) return;
@@ -484,7 +512,7 @@ function blip(freq, dur, type, vol, slideTo) {
   } catch (e) { /* ignore */ }
 }
 
-/* ---------------- input (pointer + keyboard) ---------------- */
+/* ---------------- input ---------------- */
 let ptrActive = false, startX = 0, startY = 0, startT = 0, swiped = false;
 
 function moveLane(dir) {
@@ -508,7 +536,7 @@ window.addEventListener('pointerdown', (e) => {
 window.addEventListener('pointermove', (e) => {
   if (!ptrActive || state !== 'playing') return;
   const dx = e.clientX - startX, dy = e.clientY - startY;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+  if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy)) {
     moveLane(dx > 0 ? 1 : -1);
     startX = e.clientX; startY = e.clientY;
     swiped = true;
@@ -546,7 +574,7 @@ function startGame() {
   speed = START_SPEED;
   distance = 0;
   lane = 1; playerX = 0; py = 0; vy = 0; jumping = false;
-  nextSpawnAt = 30;
+  nextSpawnAt = 26;
   intro = 1;
   shake = 0;
   lastDistShown = -1;
@@ -604,22 +632,23 @@ function scrollWorld(dz) {
   baseMesh.instanceMatrix.needsUpdate = true;
   bracketMesh.instanceMatrix.needsUpdate = true;
   flameMesh.instanceMatrix.needsUpdate = true;
+  poolMesh.instanceMatrix.needsUpdate = true;
 }
 
 function updateTorchLights(t) {
   let bestL = 1e9, bestR = 1e9, zL = 0, zR = 0;
   for (let i = 0; i < TORCH_COUNT; i++) {
     const z = torchZ[i];
-    if (z < -2) continue;
+    if (z < -3) continue;
     const d = Math.abs(z);
     if (torchSide[i] < 0) { if (d < bestL) { bestL = d; zL = z; } }
     else { if (d < bestR) { bestR = d; zR = z; } }
   }
-  torchLightL.position.set(-3.05, 3.15, zL);
-  torchLightR.position.set(3.05, 3.15, zR);
+  torchLightL.position.set(-3.05, 3.75, zL);
+  torchLightR.position.set(3.05, 3.75, zR);
   const flick = 1 + Math.sin(t * 13.7) * 0.09 + Math.sin(t * 31.3) * 0.05;
-  torchLightL.intensity = 2.6 * flick;
-  torchLightR.intensity = 2.6 * (2 - flick) * 0.5 + 1.2;
+  torchLightL.intensity = 3.4 * flick;
+  torchLightR.intensity = 3.4 * (2 - flick) * 0.55 + 1.4;
 }
 
 let fpsAcc = 0, fpsFrames = 0, fpsAvg = 60, qualityChecked = 0;
@@ -636,7 +665,6 @@ function update(dt) {
       py += vy * dt;
       if (py <= 0) { py = 0; vy = 0; jumping = false; }
     }
-
     if (distance > nextSpawnAt) {
       spawnGroup();
       nextSpawnAt = distance + 15 + speed * 0.55 + Math.random() * 7;
@@ -652,11 +680,9 @@ function update(dt) {
   const dz = speed * dt;
   if (dz > 0) scrollWorld(dz);
 
-  /* player x follows the lane */
   const targetX = LANES[lane];
   playerX += (targetX - playerX) * Math.min(1, dt * 15);
 
-  /* run cycle */
   const runRate = 9 + speed * 0.55;
   if (state === 'playing') runPhase += dt * runRate;
   const swing = Math.sin(runPhase);
@@ -679,11 +705,15 @@ function update(dt) {
   player.rotation.z = -(targetX - playerX) * 0.22;
   player.rotation.y = (targetX - playerX) * 0.12;
 
-  /* camera */
+  shadow.position.set(playerX, 0.05, 0);
+  const sh = Math.max(0.35, 1 - py * 0.28);
+  shadow.scale.setScalar(sh);
+  shadow.material.opacity = 0.55 * sh;
+
   if (intro > 0) intro = Math.max(0, intro - dt / 1.3);
   const k = intro * intro;
-  const camY = 3.15 + k * 3.4 + (state === 'playing' ? Math.sin(runPhase) * 0.035 : 0);
-  const camZ = 6.4 + k * 7.5;
+  const camY = 3.0 + k * 3.4 + (state === 'playing' ? Math.sin(runPhase) * 0.035 : 0);
+  const camZ = 5.6 + k * 7.5;
   const camX = playerX * 0.42;
   camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 9);
   camera.position.y += (camY - camera.position.y) * Math.min(1, dt * 9);
@@ -696,10 +726,9 @@ function update(dt) {
     shx = (Math.random() - 0.5) * a;
     shy = (Math.random() - 0.5) * a;
   }
-  camera.lookAt(playerX * 0.28 + shx, 1.55 + shy, -9);
+  camera.lookAt(playerX * 0.28 + shx, 1.7 + shy, -12);
   camera.rotation.z = -(playerX) * 0.012;
 
-  /* obstacles */
   for (const key in pools) {
     for (const p of pools[key]) {
       if (!p.active) continue;
@@ -717,9 +746,8 @@ function update(dt) {
     }
   }
 
-  /* statue: slow breathing glow */
-  glowMat.opacity = 0.5 + Math.sin(t * 1.6) * 0.07;
-  statue.position.y = Math.sin(t * 0.9) * 0.12;
+  halo.material.opacity = 0.75 + Math.sin(t * 1.6) * 0.1;
+  statue.position.y = Math.sin(t * 0.9) * 0.1;
 
   updateTorchLights(t);
 }
@@ -729,8 +757,7 @@ function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  /* keep a usable horizontal field of view in portrait */
-  camera.fov = camera.aspect < 0.75 ? 72 : 66;
+  camera.fov = camera.aspect < 0.75 ? 74 : 68;
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -744,7 +771,6 @@ function loop(now) {
   if (dt > 0.06) dt = 0.06;
   if (dt < 0) dt = 0;
 
-  /* fps sampling + one-shot quality drop for weak phones */
   fpsAcc += dt; fpsFrames++;
   if (fpsAcc >= 1) {
     fpsAvg = fpsFrames / fpsAcc;
@@ -761,12 +787,10 @@ function loop(now) {
   renderer.render(scene, camera);
 }
 
-/* boot */
 resize();
 elBest.textContent = 'أحسن: ' + best;
 requestAnimationFrame(loop);
 
-/* small hook for automated checks */
 window.__game = {
   state: () => state,
   dist: () => distance,
@@ -774,6 +798,7 @@ window.__game = {
   y: () => py,
   fps: () => fpsAvg,
   speed: () => speed,
+  info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: DPR }),
   start: startGame
 };
 </script>
