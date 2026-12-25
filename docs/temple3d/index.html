@@ -739,20 +739,20 @@ const lightParts = [
 /* the head is one smooth mesh of its own, so the face reads as carved stone */
 const headParts = [
   tfru(0.78, 0.78, 0.70, 0.72, 0.95, 0, 7.12, 0.02), /* neck, narrower than the head */
-  tfru(0.96, 1.04, 1.28, 1.26, 0.85, 0, 7.94, 0.02), /* jaw: narrow chin, wide cheekbones */
-  tfru(1.28, 1.26, 1.10, 1.12, 0.74, 0, 8.72, 0),    /* skull, narrowing to the crown */
-  tbox(1.14, 0.13, 0.20, 0, 8.36, 0.60),       /* brow ridge */
-  tfru(0.30, 0.26, 0.24, 0.20, 0.40, 0, 8.11, 0.66), /* nose, stands out of the face */
-  tbox(0.36, 0.12, 0.22, 0, 7.88, 0.68),       /* nostril base */
-  tbox(0.44, 0.11, 0.11, 0, 7.79, 0.64),       /* upper lip */
-  tbox(0.38, 0.12, 0.13, 0, 7.67, 0.65),       /* lower lip */
-  tbox(0.42, 0.18, 0.12, 0, 7.55, 0.62),       /* chin */
-  tbox(0.15, 0.40, 0.40, -0.68, 8.12, 0.12),   /* ear L */
-  tbox(0.15, 0.40, 0.40, 0.68, 8.12, 0.12),    /* ear R */
-  tbox(0.11, 0.30, 0.11, 0, 8.60, 0.68),       /* uraeus body */
-  tbox(0.34, 0.20, 0.09, 0, 8.82, 0.68),       /* uraeus hood */
-  tbox(0.15, 0.10, 0.13, 0, 8.94, 0.69),       /* uraeus head */
-  tfru(0.26, 0.22, 0.32, 0.28, 0.85, 0, 7.05, 0.64)  /* false beard, hangs from the chin */
+  tfru(0.86, 1.04, 1.16, 1.26, 0.85, 0, 7.94, 0.02), /* jaw: narrow chin, wide cheekbones */
+  tfru(1.16, 1.26, 1.00, 1.12, 0.74, 0, 8.72, 0),    /* skull, narrowing to the crown */
+  tbox(1.04, 0.13, 0.20, 0, 8.36, 0.60),       /* brow ridge */
+  tfru(0.32, 0.26, 0.24, 0.20, 0.32, 0, 8.14, 0.66), /* nose, stands out of the face */
+  tbox(0.38, 0.12, 0.22, 0, 7.95, 0.68),       /* nostril base */
+  tbox(0.40, 0.11, 0.12, 0, 7.82, 0.64),       /* upper lip */
+  tbox(0.34, 0.12, 0.14, 0, 7.69, 0.65),       /* lower lip */
+  tbox(0.42, 0.20, 0.14, 0, 7.56, 0.62),       /* chin */
+  tbox(0.15, 0.38, 0.38, -0.62, 8.12, 0.12),   /* ear L */
+  tbox(0.15, 0.38, 0.38, 0.62, 8.12, 0.12),    /* ear R */
+  tbox(0.09, 0.22, 0.09, 0, 8.72, 0.70),       /* uraeus body */
+  tbox(0.28, 0.16, 0.08, 0, 8.88, 0.70),       /* uraeus hood */
+  tbox(0.13, 0.09, 0.11, 0, 8.99, 0.71),       /* uraeus head */
+  tfru(0.20, 0.22, 0.26, 0.26, 0.80, 0, 7.04, 0.63)  /* false beard, hangs from the chin */
 ];
 
 const darkParts = [
@@ -770,14 +770,14 @@ const darkParts = [
 ];
 /* eyes, kohl, mouth line and beard grooves: flat dark, no texture, so they read at any size */
 const faceParts = [
-  tbox(0.40, 0.12, 0.05, -0.30, 8.18, 0.665),  /* eye L */
-  tbox(0.40, 0.12, 0.05, 0.30, 8.18, 0.665),   /* eye R */
-  tbox(0.18, 0.045, 0.05, -0.54, 8.18, 0.665), /* kohl line L */
-  tbox(0.18, 0.045, 0.05, 0.54, 8.18, 0.665),  /* kohl line R */
-  tbox(0.38, 0.035, 0.05, 0, 7.735, 0.685),    /* line between the lips */
-  tbox(0.30, 0.035, 0.02, 0, 6.85, 0.775),     /* beard groove */
-  tbox(0.30, 0.035, 0.02, 0, 7.10, 0.775),     /* beard groove */
-  tbox(0.30, 0.035, 0.02, 0, 7.35, 0.775)      /* beard groove */
+  tbox(0.38, 0.12, 0.05, -0.27, 8.18, 0.665),  /* eye L */
+  tbox(0.38, 0.12, 0.05, 0.27, 8.18, 0.665),   /* eye R */
+  tbox(0.16, 0.045, 0.05, -0.48, 8.18, 0.665), /* kohl line L */
+  tbox(0.16, 0.045, 0.05, 0.48, 8.18, 0.665),  /* kohl line R */
+  tbox(0.42, 0.05, 0.05, 0, 7.755, 0.72),      /* mouth line, proud so it casts a shadow */
+  tbox(0.22, 0.03, 0.02, 0, 6.82, 0.77),       /* beard groove */
+  tbox(0.22, 0.03, 0.02, 0, 7.06, 0.77),       /* beard groove */
+  tbox(0.24, 0.03, 0.02, 0, 7.30, 0.77)        /* beard groove */
 ];
 const matStatueLight = new THREE.MeshLambertMaterial({ map: tex(graniteCanvasLight, 1, 1) });
 const matStatueDark = new THREE.MeshLambertMaterial({ map: tex(graniteCanvasDark, 1, 1) });
