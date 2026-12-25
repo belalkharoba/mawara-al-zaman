@@ -375,6 +375,57 @@ const nemesHCanvas = (function () {
   return c;
 })();
 
+/* painted face: sclera, iris, pupil, kohl tail and brow drawn on a transparent canvas */
+function eyePaintCanvas(W, H, eyes, mouth) {
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  for (const e of eyes) {
+    const cx = e[0], cy = e[1], hw = e[2], hh = e[3], dir = e[4];
+    g.save();
+    g.translate(cx, cy);
+    g.scale(dir, 1);
+    g.beginPath();
+    g.moveTo(-hw, 0);
+    g.quadraticCurveTo(0, -hh * 1.35, hw, 0);
+    g.quadraticCurveTo(0, hh * 1.05, -hw, 0);
+    g.closePath();
+    g.fillStyle = '#efe2c6';
+    g.fill();
+    g.beginPath(); g.arc(0, 0, hh * 1.0, 0, 6.2832); g.fillStyle = '#4b2f14'; g.fill();
+    g.beginPath(); g.arc(0, 0, hh * 0.5, 0, 6.2832); g.fillStyle = '#150d05'; g.fill();
+    g.strokeStyle = '#1b1208';
+    g.lineCap = 'round';
+    g.lineWidth = Math.max(1.5, hh * 0.5);
+    g.beginPath();
+    g.moveTo(-hw * 0.98, hh * 0.18);
+    g.quadraticCurveTo(0, -hh * 1.45, hw * 0.98, -hh * 0.02);
+    g.stroke();
+    g.lineWidth = Math.max(1.2, hh * 0.38);
+    g.beginPath();
+    g.moveTo(hw * 0.9, -hh * 0.05);
+    g.lineTo(hw * 1.95, hh * 0.45);
+    g.stroke();
+    g.lineWidth = Math.max(2, hh * 0.85);
+    g.beginPath();
+    g.moveTo(-hw * 1.02, -hh * 1.95);
+    g.quadraticCurveTo(0, -hh * 2.75, hw * 1.08, -hh * 1.7);
+    g.stroke();
+    g.restore();
+  }
+  if (mouth) {
+    g.strokeStyle = '#20150b';
+    g.lineCap = 'round';
+    g.lineWidth = mouth[3];
+    g.beginPath();
+    g.moveTo(mouth[0] - mouth[2], mouth[1]);
+    g.quadraticCurveTo(mouth[0], mouth[1] + mouth[2] * 0.22, mouth[0] + mouth[2], mouth[1]);
+    g.stroke();
+  }
+  return c;
+}
+
 /* soft radial glows */
 function radialCanvas(inner, mid, outer) {
   const s = 128;
@@ -770,10 +821,6 @@ const darkParts = [
 ];
 /* eyes, kohl, mouth line and beard grooves: flat dark, no texture, so they read at any size */
 const faceParts = [
-  tbox(0.38, 0.12, 0.05, -0.27, 8.18, 0.665),  /* eye L */
-  tbox(0.38, 0.12, 0.05, 0.27, 8.18, 0.665),   /* eye R */
-  tbox(0.16, 0.045, 0.05, -0.48, 8.18, 0.665), /* kohl line L */
-  tbox(0.16, 0.045, 0.05, 0.48, 8.18, 0.665),  /* kohl line R */
   tbox(0.36, 0.035, 0.05, 0, 7.775, 0.715),    /* mouth line, proud so it casts a shadow */
   tbox(0.15, 0.03, 0.02, 0, 6.82, 0.75),       /* beard groove */
   tbox(0.17, 0.03, 0.02, 0, 7.06, 0.76),       /* beard groove */
@@ -791,6 +838,22 @@ statueBody.castShadow = true; statueBody.receiveShadow = true;
 statueBase.castShadow = true; statueBase.receiveShadow = true;
 statueHead.castShadow = true; statueHead.receiveShadow = true;
 statue.add(statueBody, statueBase, statueHead, statueFace);
+
+/* the eyes are painted on the face, not modelled: 2 triangles instead of 4 boxes */
+const statueFaceTex = new THREE.CanvasTexture(eyePaintCanvas(512, 384, [
+  [128, 84, 86, 26, -1],
+  [384, 84, 86, 26, 1]
+], null));
+statueFaceTex.colorSpace = THREE.SRGBColorSpace;
+statueFaceTex.anisotropy = MAXANISO;
+const statueDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.85),
+  new THREE.MeshLambertMaterial({
+    map: statueFaceTex, transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+  }));
+statueDecal.rotation.x = 0.129;
+statueDecal.position.set(0, 7.94, 0.607);
+statue.add(statueDecal);
 
 /* nemes headdress: wide flat lappets on the chest, not thin stripes */
 const nemesGeo = mergeGeos([
@@ -866,14 +929,26 @@ part(body, new THREE.BoxGeometry(0.28, 0.09, 0.24), matGold, 0, 0.82, 0.01);
 const head = new THREE.Group();
 head.position.set(0, 1.03, 0);
 body.add(head);
-const matEye = new THREE.MeshLambertMaterial({ color: 0x2a1a0e });
 part(head, tfru(0.29, 0.28, 0.34, 0.32, 0.32, 0, 0, 0), matSkin, 0, 0.02, 0);
 part(head, new THREE.BoxGeometry(0.35, 0.20, 0.33), matSkin, 0, 0.24, 0.005);
 part(head, new THREE.BoxGeometry(0.44, 0.20, 0.44), matNemes, 0, 0.33, -0.02);
 part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, -0.23, 0.10, 0.03);
 part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, 0.23, 0.10, 0.03);
-part(head, new THREE.BoxGeometry(0.10, 0.06, 0.04), matEye, -0.09, 0.11, 0.175);
-part(head, new THREE.BoxGeometry(0.10, 0.06, 0.04), matEye, 0.09, 0.11, 0.175);
+/* painted face on the runner too, at a higher resolution than the head needs */
+const runnerFaceTex = new THREE.CanvasTexture(eyePaintCanvas(256, 154, [
+  [64, 43, 38, 12, -1],
+  [192, 43, 38, 12, 1]
+], [128, 104, 34, 3]));
+runnerFaceTex.colorSpace = THREE.SRGBColorSpace;
+runnerFaceTex.anisotropy = MAXANISO;
+const runnerDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.18),
+  new THREE.MeshLambertMaterial({
+    map: runnerFaceTex, transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+  }));
+runnerDecal.rotation.x = 0.0625;
+runnerDecal.position.set(0, 0.07, 0.153);
+head.add(runnerDecal);
 
 /* arms: upper + forearm + hand */
 function makeArm(sign) {
