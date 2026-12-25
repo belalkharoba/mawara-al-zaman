@@ -73,6 +73,7 @@
     <h1>ما وراء الزمن</h1>
     <div class="sub">المعبد</div>
     <button id="btnStart">ابدأ</button>
+    <div class="credit">المجسم والحركات: KinemIQ + Quaternius — رخصة CC0 1.0</div>
     <div class="hint">
       <b>اسحب يمين أو شمال</b> تغيّر المسار<br>
       <b>دوس</b> أو <b>اسحب لفوق</b> تنط
@@ -87,8 +88,12 @@
   </div>
 </div>
 
+<script type="importmap">
+{"imports":{"three":"./three-0.160.min.js"}}
+</script>
 <script type="module">
 import * as THREE from './three-0.160.min.js';
+import { GLTFLoader } from './GLTFLoader.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('c');
@@ -897,95 +902,110 @@ halo.position.set(0, 5.0, STATUE_Z - 4.6);
 scene.add(halo);
 
 /* ================================================================
-   the runner: articulated body with a run cycle
+   the runner: a real rigged human model, dressed as an Egyptian
+   mesh + clips: KinemIQ free pack (CC0 1.0)
+   motion: Quaternius Universal Animation Library (CC0 1.0)
    ================================================================ */
-const matSkin = new THREE.MeshLambertMaterial({ color: 0xd79a5f });
-const matLinen = new THREE.MeshLambertMaterial({ color: 0xf3e9d4 });
-const matGold = new THREE.MeshLambertMaterial({ color: 0xe0ac3e, emissive: 0x2a1a05 });
-const matNemes = new THREE.MeshLambertMaterial({ map: tex(nemesCanvas, 2, 1) });
+const matSkin  = new THREE.MeshLambertMaterial({ color: 0xd9a06a });
+const matLinen = new THREE.MeshLambertMaterial({ color: 0xf3e9d4, side: THREE.DoubleSide });
+const matGold  = new THREE.MeshLambertMaterial({ color: 0xe0ac3e, emissive: 0x2a1a05, side: THREE.DoubleSide });
+const matNemes = new THREE.MeshLambertMaterial({ map: tex(nemesCanvas, 2, 1), side: THREE.DoubleSide });
+const matBrow  = new THREE.MeshLambertMaterial({ color: 0x2a1a0e });
 
-const player = new THREE.Group();
-const body = new THREE.Group();
-body.position.y = 0.66;
-player.add(body);
+const player = new THREE.Group();            /* origin sits at the feet */
+scene.add(player);
+const charRoot = new THREE.Group();
+player.add(charRoot);
 
-function part(parent, geo, mat, x, y, z) {
+let mixer = null, actRun = null, actIdle = null, actAir = null, actCur = null, charReady = false;
+
+function playAct(a, fade) {
+  if (!a || actCur === a) return;
+  if (actCur) actCur.fadeOut(fade);
+  a.reset().setEffectiveWeight(1).fadeIn(fade).play();
+  actCur = a;
+}
+
+/* dress is modelled in the model's own space (metres, +z forward) and pinned
+   to a bone: it keeps its rest placement, then rides the bone for free */
+function pinToBone(bone, geo, mat) {
   const m = new THREE.Mesh(geo, mat);
-  m.position.set(x, y, z);
   m.castShadow = true;
-  parent.add(m);
+  m.frustumCulled = false;
+  m.matrixAutoUpdate = false;
+  m.matrix.copy(bone.matrixWorld).invert();
+  bone.add(m);
   return m;
 }
 
-/* kilt + torso (chest wider than waist) + belt + neck */
-part(body, new THREE.BoxGeometry(0.54, 0.34, 0.40), matLinen, 0, 0.02, 0);
-part(body, tfru(0.42, 0.30, 0.60, 0.38, 0.62, 0, 0, 0), matLinen, 0, 0.50, 0);
-part(body, new THREE.BoxGeometry(0.70, 0.13, 0.44), matGold, 0, 0.76, 0);
-part(body, new THREE.BoxGeometry(0.56, 0.10, 0.42), matGold, 0, 0.20, 0);
-part(body, new THREE.BoxGeometry(0.22, 0.16, 0.22), matSkin, 0, 0.87, 0);
-part(body, new THREE.BoxGeometry(0.28, 0.09, 0.24), matGold, 0, 0.82, 0.01);
+const runNemesGeo = mergeGeos([
+  tbox(0.30, 0.15, 0.31, 0, 1.800, -0.015),      /* cap over the skull */
+  tbox(0.26, 0.28, 0.07, 0, 1.640, -0.150),      /* back of the head */
+  tbox(0.08, 0.35, 0.20, -0.160, 1.545, 0.010),  /* lappet left */
+  tbox(0.08, 0.35, 0.20, 0.160, 1.545, 0.010)    /* lappet right */
+]);
+const headGoldGeo = mergeGeos([
+  tbox(0.315, 0.055, 0.325, 0, 1.735, -0.015),   /* brow band */
+  tbox(0.045, 0.085, 0.04, 0, 1.782, 0.120)      /* uraeus */
+]);
+const irisGeo = mergeGeos([
+  tbox(0.019, 0.019, 0.012, -0.026, 1.699, 0.078),
+  tbox(0.019, 0.019, 0.012, 0.026, 1.699, 0.078)
+]);
+const kiltGeo = mergeGeos([
+  tcyl(0.215, 0.285, 0.47, 12, 0, 0.825, 0.010), /* shendyt wrap */
+  tbox(0.17, 0.34, 0.025, 0, 0.800, 0.245)       /* front panel */
+]);
+const beltGeo = mergeGeos([
+  tcyl(0.235, 0.235, 0.085, 12, 0, 1.035, 0.010)
+]);
+const collarGeo = mergeGeos([
+  tcyl(0.115, 0.245, 0.115, 14, 0, 1.445, 0.020)
+]);
+const collarStripeGeo = mergeGeos([
+  tcyl(0.255, 0.275, 0.045, 14, 0, 1.392, 0.020)
+]);
 
-/* head with striped nemes */
-const head = new THREE.Group();
-head.position.set(0, 1.03, 0);
-body.add(head);
-part(head, tfru(0.29, 0.28, 0.34, 0.32, 0.32, 0, 0, 0), matSkin, 0, 0.02, 0);
-part(head, new THREE.BoxGeometry(0.35, 0.20, 0.33), matSkin, 0, 0.24, 0.005);
-part(head, new THREE.BoxGeometry(0.44, 0.20, 0.44), matNemes, 0, 0.33, -0.02);
-part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, -0.23, 0.10, 0.03);
-part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, 0.23, 0.10, 0.03);
-/* painted face on the runner too, at a higher resolution than the head needs */
-const runnerFaceTex = new THREE.CanvasTexture(eyePaintCanvas(256, 154, [
-  [64, 43, 38, 12, -1],
-  [192, 43, 38, 12, 1]
-], [128, 104, 34, 3]));
-runnerFaceTex.colorSpace = THREE.SRGBColorSpace;
-runnerFaceTex.anisotropy = MAXANISO;
-const runnerDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.18),
-  new THREE.MeshLambertMaterial({
-    map: runnerFaceTex, transparent: true, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
-  }));
-runnerDecal.rotation.x = 0.0625;
-runnerDecal.position.set(0, 0.07, 0.153);
-head.add(runnerDecal);
+new GLTFLoader().load('./character.glb', (gltf) => {
+  const model = gltf.scene;
+  model.updateMatrixWorld(true);          /* bones are in model space right now */
+  const bones = {};
+  model.traverse((o) => {
+    if (o.isBone) { bones[o.name] = o; return; }
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.frustumCulled = false;
+    const nm = (o.material && o.material.name) || '';
+    if (/brow/i.test(nm)) o.material = matBrow;
+    else if (/eye/i.test(nm)) o.material = new THREE.MeshLambertMaterial({ color: 0xf7edd9 });
+    else o.material = matSkin;
+  });
+  if (bones.Head) {
+    pinToBone(bones.Head, runNemesGeo, matNemes);
+    pinToBone(bones.Head, headGoldGeo, matGold);
+    pinToBone(bones.Head, irisGeo, matBrow);
+  }
+  if (bones.pelvis) {
+    pinToBone(bones.pelvis, kiltGeo, matLinen);
+    pinToBone(bones.pelvis, beltGeo, matGold);
+  }
+  if (bones.spine_03) {
+    pinToBone(bones.spine_03, collarGeo, matGold);
+    pinToBone(bones.spine_03, collarStripeGeo, matNemes);
+  }
+  charRoot.add(model);
+  charRoot.rotation.y = Math.PI;          /* runs away from the camera */
+  charRoot.scale.setScalar(1.06);
 
-/* arms: upper + forearm + hand */
-function makeArm(sign) {
-  const shoulder = new THREE.Group();
-  shoulder.position.set(sign * 0.41, 0.74, 0);
-  shoulder.rotation.z = sign * 0.17;   /* splay the arms out so they read from behind */
-  body.add(shoulder);
-  part(shoulder, new THREE.BoxGeometry(0.19, 0.20, 0.21), matSkin, 0, -0.04, 0);
-  part(shoulder, new THREE.BoxGeometry(0.17, 0.40, 0.17), matSkin, 0, -0.27, 0);
-  part(shoulder, new THREE.BoxGeometry(0.20, 0.11, 0.20), matGold, 0, -0.14, 0);
-  const elbow = new THREE.Group();
-  elbow.position.set(0, -0.47, 0);
-  shoulder.add(elbow);
-  part(elbow, new THREE.BoxGeometry(0.15, 0.36, 0.15), matSkin, 0, -0.18, 0);
-  part(elbow, new THREE.BoxGeometry(0.16, 0.15, 0.16), matSkin, 0, -0.40, 0);
-  return { shoulder, elbow };
-}
-const armL = makeArm(-1);
-const armR = makeArm(1);
-
-/* legs: thigh + shin + foot */
-function makeLeg(sign) {
-  const hip = new THREE.Group();
-  hip.position.set(sign * 0.17, 0.66, 0);
-  player.add(hip);
-  part(hip, new THREE.BoxGeometry(0.21, 0.42, 0.21), matSkin, 0, -0.21, 0);
-  const knee = new THREE.Group();
-  knee.position.set(0, -0.42, 0);
-  hip.add(knee);
-  part(knee, new THREE.BoxGeometry(0.19, 0.4, 0.19), matSkin, 0, -0.2, 0);
-  part(knee, new THREE.BoxGeometry(0.2, 0.12, 0.3), matSkin, 0, -0.42, 0.05);
-  return { hip, knee };
-}
-const legL = makeLeg(-1);
-const legR = makeLeg(1);
-player.scale.setScalar(1.1);
-scene.add(player);
+  mixer = new THREE.AnimationMixer(model);
+  const clip = (n) => gltf.animations.find((c) => c.name === n) || null;
+  const cRun = clip('Run_jog_forwards'), cIdle = clip('Idle_relaxed'), cAir = clip('Jump_in_the_air');
+  actRun = cRun ? mixer.clipAction(cRun) : null;
+  actIdle = cIdle ? mixer.clipAction(cIdle) : null;
+  actAir = cAir ? mixer.clipAction(cAir) : null;
+  if (actIdle) { actIdle.play(); actCur = actIdle; }
+  charReady = true;
+}, undefined, (err) => { console.error('character load failed', err); });
 
 /* soft contact shadow under the runner */
 const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({
@@ -1323,38 +1343,15 @@ function update(dt) {
   const targetX = LANES[lane];
   playerX += (targetX - playerX) * Math.min(1, dt * 15);
 
-  /* run cycle */
+  /* skinned animation: run / jump / idle */
   const runRate = 8 + speed * 0.62;
   if (state === 'playing') runPhase += dt * runRate;
-  const s = Math.sin(runPhase);
-  const cs = Math.cos(runPhase);
-
-  if (jumping) {
-    legL.hip.rotation.x = 0.85; legL.knee.rotation.x = 1.25;
-    legR.hip.rotation.x = -0.45; legR.knee.rotation.x = 0.55;
-    armL.shoulder.rotation.x = -2.1; armR.shoulder.rotation.x = -2.1;
-    armL.elbow.rotation.x = -0.5; armR.elbow.rotation.x = -0.5;
-    body.rotation.x = 0.14;
-    body.position.y = 0.66;
-  } else if (state === 'playing') {
-    legL.hip.rotation.x = s * 0.85;
-    legR.hip.rotation.x = -s * 0.85;
-    legL.knee.rotation.x = Math.max(0, -s) * 1.15 + 0.08;
-    legR.knee.rotation.x = Math.max(0, s) * 1.15 + 0.08;
-    armL.shoulder.rotation.x = -s * 0.95;
-    armR.shoulder.rotation.x = s * 0.95;
-    armL.elbow.rotation.x = -0.65 - Math.max(0, s) * 0.5;
-    armR.elbow.rotation.x = -0.65 - Math.max(0, -s) * 0.5;
-    body.rotation.x = 0.1;
-    body.position.y = 0.66 + Math.abs(cs) * 0.025;
-    head.rotation.x = -0.08;
-  } else {
-    legL.hip.rotation.x = 0.05; legR.hip.rotation.x = -0.05;
-    legL.knee.rotation.x = 0.05; legR.knee.rotation.x = 0.05;
-    armL.shoulder.rotation.x = -0.1; armR.shoulder.rotation.x = 0.1;
-    armL.elbow.rotation.x = -0.25; armR.elbow.rotation.x = -0.25;
-    body.rotation.x = 0;
-    body.position.y = 0.66 + Math.sin(t * 1.6) * 0.008;
+  if (mixer) {
+    if (jumping) playAct(actAir, 0.10);
+    else if (state === 'playing') playAct(actRun, 0.16);
+    else playAct(actIdle, 0.25);
+    if (actRun) actRun.timeScale = Math.min(2.0, Math.max(0.85, speed / 7.5));
+    mixer.update(dt);
   }
 
   player.position.set(playerX, py, 0);
@@ -1461,7 +1458,8 @@ window.__game = {
   info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: DPR, quality }),
   cam: (a, b, c, d, e, f) => { camOverride = (a === null) ? null : [a, b, c, d, e, f]; },
   hq: (q) => { qualityLocked = true; setQuality(q); },
-  start: startGame
+  start: startGame,
+  char: () => ({ ready: charReady, act: actCur ? actCur.getClip().name : null })
 };
 </script>
 </body>
