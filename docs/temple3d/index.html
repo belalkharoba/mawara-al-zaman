@@ -345,6 +345,19 @@ function stripeCanvas(c1, c2, bands) {
   return c;
 }
 const nemesCanvas = stripeCanvas('#2f4a8c', '#d8b25a', 8);
+/* same weave, stripes running the other way, for the lappets on the chest */
+const nemesHCanvas = (function () {
+  const w = 64, h = 64;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = '#2f4a8c';
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = '#d8b25a';
+  const bh = h / 6;
+  for (let i = 0; i < 6; i += 2) g.fillRect(0, i * bh, w, bh);
+  return c;
+})();
 
 /* soft radial glows */
 function radialCanvas(inner, mid, outer) {
@@ -422,6 +435,20 @@ function mergeGeos(geos) {
 function tbox(w, h, d, x, y, z, ry) {
   const g = new THREE.BoxGeometry(w, h, d);
   if (ry) g.rotateY(ry);
+  g.translate(x, y, z);
+  return g;
+}
+/* tapered box: narrow bottom, wide top (or the other way round) */
+function tfru(wB, dB, wT, dT, h, x, y, z) {
+  const g = new THREE.BoxGeometry(1, h, 1);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const top = p.getY(i) > 0;
+    p.setX(i, p.getX(i) * (top ? wT : wB));
+    p.setZ(i, p.getZ(i) * (top ? dT : dB));
+  }
+  p.needsUpdate = true;
+  g.computeVertexNormals();
   g.translate(x, y, z);
   return g;
 }
@@ -679,31 +706,41 @@ const statue = new THREE.Group();
 const lightParts = [
   tbox(7.0, 0.9, 6.0, 0, 0.45, 0),             /* plinth */
   tbox(6.2, 0.7, 5.4, 0, 1.25, 0),             /* step */
-  tbox(2.6, 3.2, 2.2, 0, 5.2, 0),              /* torso */
-  tbox(3.4, 0.6, 2.4, 0, 7.0, 0),              /* shoulders */
+  tfru(2.30, 1.20, 2.72, 1.50, 3.2, 0, 5.2, 0),/* torso: waist narrower than chest */
+  tbox(3.55, 0.60, 1.45, 0, 7.05, 0),          /* shoulders wider than the torso */
   tbox(0.85, 2.4, 0.9, -1.62, 5.7, 0.1),       /* upper arm L */
   tbox(0.85, 2.4, 0.9, 1.62, 5.7, 0.1),        /* upper arm R */
   tbox(0.8, 0.8, 2.0, -1.5, 3.6, 0.9),         /* forearm L */
   tbox(0.8, 0.8, 2.0, 1.5, 3.6, 0.9),          /* forearm R */
   tbox(0.8, 0.5, 1.0, -1.3, 3.4, 2.0),         /* hand L */
   tbox(0.8, 0.5, 1.0, 1.3, 3.4, 2.0),          /* hand R */
-  tbox(0.9, 0.6, 0.9, 0, 7.3, 0),              /* neck */
-  tbox(1.7, 1.8, 1.6, 0, 8.2, 0.05),           /* head */
-  tbox(0.25, 0.45, 0.3, 0, 8.05, 0.85),        /* nose */
-  tbox(1.2, 0.18, 0.25, 0, 8.35, 0.78),        /* brow */
-  tbox(0.34, 0.18, 0.14, -0.38, 8.2, 0.82),    /* eye L */
-  tbox(0.34, 0.18, 0.14, 0.38, 8.2, 0.82),     /* eye R */
-  tbox(0.5, 0.12, 0.12, 0, 7.75, 0.8),         /* mouth */
-  tbox(0.2, 0.45, 0.4, -0.82, 8.05, 0),        /* ear L */
-  tbox(0.2, 0.45, 0.4, 0.82, 8.05, 0),         /* ear R */
-  tbox(0.16, 0.4, 0.18, 0, 8.75, 0.78),        /* uraeus */
-  tbox(0.32, 0.8, 0.3, 0, 7.35, 0.72),         /* false beard */
+  tfru(0.78, 0.78, 0.70, 0.72, 0.95, 0, 7.12, 0.02), /* neck, narrower than the head */
+  tfru(0.94, 1.02, 1.30, 1.30, 0.83, 0, 7.92, 0.02), /* jaw: narrow chin, wide cheekbones */
+  tfru(1.30, 1.30, 1.16, 1.18, 0.78, 0, 8.71, 0),    /* skull, narrower at the crown */
+  tbox(1.18, 0.15, 0.34, 0, 8.34, 0.56),       /* brow ridge, proud of the eyes */
+  tbox(0.30, 0.22, 0.20, -0.48, 8.00, 0.60),   /* cheekbone L */
+  tbox(0.30, 0.22, 0.20, 0.48, 8.00, 0.60),    /* cheekbone R */
+  tfru(0.30, 0.26, 0.26, 0.22, 0.40, 0, 8.08, 0.70), /* nose bridge, stands out */
+  tbox(0.42, 0.14, 0.26, 0, 7.86, 0.72),       /* nostril base */
+  tbox(0.46, 0.12, 0.13, 0, 7.78, 0.64),       /* upper lip */
+  tbox(0.40, 0.13, 0.16, 0, 7.66, 0.65),       /* lower lip */
+  tbox(0.44, 0.20, 0.14, 0, 7.54, 0.60),       /* chin */
+  tbox(0.16, 0.44, 0.44, -0.70, 8.10, 0.15),   /* ear L */
+  tbox(0.16, 0.44, 0.44, 0.70, 8.10, 0.15),    /* ear R */
+  tbox(0.11, 0.34, 0.12, 0, 8.62, 0.70),       /* uraeus body */
+  tbox(0.36, 0.22, 0.10, 0, 8.86, 0.70),       /* uraeus hood */
+  tbox(0.16, 0.11, 0.14, 0, 8.99, 0.71),       /* uraeus head */
+  tfru(0.30, 0.26, 0.36, 0.30, 0.95, 0, 7.00, 0.66), /* false beard, hangs from the chin */
   tbox(0.14, 2.0, 0.14, -1.9, 5.6, 0.55),      /* crook shaft */
   tbox(0.36, 0.16, 0.16, -1.78, 6.7, 0.55),    /* crook hook */
   tbox(0.14, 1.9, 0.14, 1.9, 5.7, 0.55),       /* flail shaft */
   tbox(0.5, 0.16, 0.16, 1.9, 6.75, 0.55)       /* flail top */
 ];
 const darkParts = [
+  tbox(0.42, 0.13, 0.07, -0.31, 8.16, 0.665),  /* eye L, wide almond */
+  tbox(0.42, 0.13, 0.07, 0.31, 8.16, 0.665),   /* eye R, wide almond */
+  tbox(0.20, 0.05, 0.06, -0.56, 8.16, 0.665),  /* kohl line L */
+  tbox(0.20, 0.05, 0.06, 0.56, 8.16, 0.665),   /* kohl line R */
   tbox(1.4, 0.4, 1.8, -0.85, 0.2, 2.0),        /* foot L */
   tbox(1.4, 0.4, 1.8, 0.85, 0.2, 2.0),         /* foot R */
   tbox(1.2, 2.2, 1.2, -0.85, 1.2, 1.6),        /* shin L */
@@ -726,15 +763,24 @@ statue.add(statueBody, statueBase);
 
 /* nemes headdress with woven stripes */
 const nemesGeo = mergeGeos([
-  tbox(2.8, 1.35, 2.1, 0, 8.6, -0.4),
-  tbox(0.6, 2.0, 1.1, -1.05, 7.4, 0.4),
-  tbox(0.6, 2.0, 1.1, 1.05, 7.4, 0.4),
-  tbox(0.6, 0.5, 1.0, 0, 9.35, -0.1)
+  tfru(1.42, 1.42, 1.16, 1.18, 0.44, 0, 9.20, 0),  /* crown cap */
+  tbox(2.62, 1.30, 1.15, 0, 8.52, -0.42),          /* wings beside the face */
+  tbox(1.40, 0.24, 0.34, 0, 8.60, 0.48),           /* band across the forehead */
+  tbox(1.86, 0.62, 1.10, 0, 7.72, -0.35)           /* cloth over the shoulders */
 ]);
-const nemesTex = tex(nemesCanvas, 3, 2);
+const nemesTex = tex(nemesCanvas, 1, 1);
 const nemesMesh = new THREE.Mesh(nemesGeo, new THREE.MeshLambertMaterial({ map: nemesTex }));
 nemesMesh.castShadow = true;
 statue.add(nemesMesh);
+
+/* the two lappets: wide flat slabs on the chest, stripes across them */
+const lappetGeo = mergeGeos([
+  tbox(0.66, 1.85, 0.65, -0.62, 7.00, 0.62),
+  tbox(0.66, 1.85, 0.65, 0.62, 7.00, 0.62)
+]);
+const lappetMesh = new THREE.Mesh(lappetGeo, new THREE.MeshLambertMaterial({ map: tex(nemesHCanvas, 1, 1) }));
+lappetMesh.castShadow = true;
+statue.add(lappetMesh);
 statue.position.set(0, 0, STATUE_Z);
 statue.scale.setScalar(1.05);
 scene.add(statue);
@@ -777,36 +823,41 @@ function part(parent, geo, mat, x, y, z) {
   return m;
 }
 
-/* kilt + torso + collar */
-part(body, new THREE.BoxGeometry(0.56, 0.36, 0.42), matLinen, 0, 0.02, 0);
-part(body, new THREE.BoxGeometry(0.66, 0.66, 0.4), matLinen, 0, 0.44, 0);
-part(body, new THREE.BoxGeometry(0.72, 0.14, 0.46), matGold, 0, 0.72, 0);
-part(body, new THREE.BoxGeometry(0.58, 0.1, 0.44), matGold, 0, 0.2, 0);
-part(body, new THREE.BoxGeometry(0.5, 0.3, 0.42), matSkin, 0, 0.78, 0);
+/* kilt + torso (chest wider than waist) + belt + neck */
+part(body, new THREE.BoxGeometry(0.54, 0.34, 0.40), matLinen, 0, 0.02, 0);
+part(body, tfru(0.42, 0.30, 0.60, 0.38, 0.62, 0, 0, 0), matLinen, 0, 0.50, 0);
+part(body, new THREE.BoxGeometry(0.70, 0.13, 0.44), matGold, 0, 0.76, 0);
+part(body, new THREE.BoxGeometry(0.56, 0.10, 0.42), matGold, 0, 0.20, 0);
+part(body, new THREE.BoxGeometry(0.22, 0.16, 0.22), matSkin, 0, 0.87, 0);
+part(body, new THREE.BoxGeometry(0.28, 0.09, 0.24), matGold, 0, 0.82, 0.01);
 
 /* head with striped nemes */
 const head = new THREE.Group();
-head.position.set(0, 0.95, 0);
+head.position.set(0, 1.03, 0);
 body.add(head);
-part(head, new THREE.BoxGeometry(0.36, 0.38, 0.34), matSkin, 0, 0.06, 0);
-part(head, new THREE.BoxGeometry(0.46, 0.26, 0.46), matNemes, 0, 0.22, -0.02);
-part(head, new THREE.BoxGeometry(0.12, 0.34, 0.32), matNemes, -0.24, 0.06, 0.02);
-part(head, new THREE.BoxGeometry(0.12, 0.34, 0.32), matNemes, 0.24, 0.06, 0.02);
-part(head, new THREE.BoxGeometry(0.1, 0.06, 0.04), new THREE.MeshLambertMaterial({ color: 0x2a1a0e }), -0.09, 0.1, 0.18);
-part(head, new THREE.BoxGeometry(0.1, 0.06, 0.04), new THREE.MeshLambertMaterial({ color: 0x2a1a0e }), 0.09, 0.1, 0.18);
+const matEye = new THREE.MeshLambertMaterial({ color: 0x2a1a0e });
+part(head, tfru(0.29, 0.28, 0.34, 0.32, 0.32, 0, 0, 0), matSkin, 0, 0.02, 0);
+part(head, new THREE.BoxGeometry(0.35, 0.20, 0.33), matSkin, 0, 0.24, 0.005);
+part(head, new THREE.BoxGeometry(0.44, 0.20, 0.44), matNemes, 0, 0.33, -0.02);
+part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, -0.23, 0.10, 0.03);
+part(head, new THREE.BoxGeometry(0.11, 0.32, 0.22), matNemes, 0.23, 0.10, 0.03);
+part(head, new THREE.BoxGeometry(0.10, 0.06, 0.04), matEye, -0.09, 0.11, 0.175);
+part(head, new THREE.BoxGeometry(0.10, 0.06, 0.04), matEye, 0.09, 0.11, 0.175);
 
 /* arms: upper + forearm + hand */
 function makeArm(sign) {
   const shoulder = new THREE.Group();
-  shoulder.position.set(sign * 0.42, 0.66, 0);
+  shoulder.position.set(sign * 0.41, 0.74, 0);
+  shoulder.rotation.z = sign * 0.17;   /* splay the arms out so they read from behind */
   body.add(shoulder);
-  part(shoulder, new THREE.BoxGeometry(0.16, 0.42, 0.16), matSkin, 0, -0.21, 0);
+  part(shoulder, new THREE.BoxGeometry(0.19, 0.20, 0.21), matSkin, 0, -0.04, 0);
+  part(shoulder, new THREE.BoxGeometry(0.17, 0.40, 0.17), matSkin, 0, -0.27, 0);
+  part(shoulder, new THREE.BoxGeometry(0.20, 0.11, 0.20), matGold, 0, -0.14, 0);
   const elbow = new THREE.Group();
-  elbow.position.set(0, -0.42, 0);
+  elbow.position.set(0, -0.47, 0);
   shoulder.add(elbow);
-  part(elbow, new THREE.BoxGeometry(0.14, 0.38, 0.14), matSkin, 0, -0.19, 0);
-  part(elbow, new THREE.BoxGeometry(0.15, 0.14, 0.15), matSkin, 0, -0.42, 0);
-  part(shoulder, new THREE.BoxGeometry(0.2, 0.12, 0.2), matGold, 0, -0.02, 0);
+  part(elbow, new THREE.BoxGeometry(0.15, 0.36, 0.15), matSkin, 0, -0.18, 0);
+  part(elbow, new THREE.BoxGeometry(0.16, 0.15, 0.16), matSkin, 0, -0.40, 0);
   return { shoulder, elbow };
 }
 const armL = makeArm(-1);
@@ -1184,10 +1235,10 @@ function update(dt) {
     legR.hip.rotation.x = -s * 0.85;
     legL.knee.rotation.x = Math.max(0, -s) * 1.15 + 0.08;
     legR.knee.rotation.x = Math.max(0, s) * 1.15 + 0.08;
-    armL.shoulder.rotation.x = -s * 0.75;
-    armR.shoulder.rotation.x = s * 0.75;
-    armL.elbow.rotation.x = -0.55 - Math.max(0, s) * 0.45;
-    armR.elbow.rotation.x = -0.55 - Math.max(0, -s) * 0.45;
+    armL.shoulder.rotation.x = -s * 0.95;
+    armR.shoulder.rotation.x = s * 0.95;
+    armL.elbow.rotation.x = -0.65 - Math.max(0, s) * 0.5;
+    armR.elbow.rotation.x = -0.65 - Math.max(0, -s) * 0.5;
     body.rotation.x = 0.1;
     body.position.y = 0.66 + Math.abs(cs) * 0.025;
     head.rotation.x = -0.08;
