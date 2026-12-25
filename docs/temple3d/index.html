@@ -314,8 +314,8 @@ addScroller(beamMesh, TILES, TILE, (i, z) => {
 
 /* ---------------- the giant statue at the end of the corridor ---------------- */
 const statue = new THREE.Group();
-const matStatue = new THREE.MeshLambertMaterial({ color: 0xb0894f, emissive: 0x5c3d14 });
-const matStatueDark = new THREE.MeshLambertMaterial({ color: 0x8a6a3a, emissive: 0x3d280c });
+const matStatue = new THREE.MeshLambertMaterial({ color: 0xd9b273, emissive: 0x7a5620 });
+const matStatueDark = new THREE.MeshLambertMaterial({ color: 0xa8834a, emissive: 0x4e3410 });
 const sGeoCache = new Map();
 function sbox(w, h, d, x, y, z, mat) {
   const key = w + '_' + h + '_' + d;
@@ -326,21 +326,21 @@ function sbox(w, h, d, x, y, z, mat) {
   statue.add(m);
   return m;
 }
-sbox(11.0, 1.2, 8.2, 0, 0.6, 0);            /* plinth */
-sbox(8.6, 0.8, 6.6, 0, 1.5, 0);             /* step */
-sbox(7.6, 3.0, 5.4, 0, 3.4, 0, matStatueDark); /* throne */
-sbox(5.2, 1.7, 2.8, 0, 2.5, 2.4, matStatueDark); /* knees */
-sbox(6.0, 0.5, 3.4, 0, 3.7, 2.3);           /* lap */
-sbox(5.4, 3.4, 3.8, 0, 6.2, 0);             /* torso */
-sbox(6.4, 0.9, 4.2, 0, 7.8, 0);             /* shoulders */
-sbox(1.5, 3.0, 1.5, -3.6, 6.2, 0.5);        /* left arm */
-sbox(1.5, 3.0, 1.5, 3.6, 6.2, 0.5);         /* right arm */
-sbox(2.6, 2.2, 2.4, 0, 9.0, 0.2);           /* head */
-sbox(4.3, 1.7, 3.4, 0, 9.3, -0.9);          /* nemes headdress */
-sbox(0.8, 2.8, 1.7, -1.95, 8.5, 0.3);       /* lappet */
-sbox(0.8, 2.8, 1.7, 1.95, 8.5, 0.3);        /* lappet */
-sbox(0.9, 2.0, 0.9, -4.45, 8.6, 0.9);       /* crook */
-sbox(0.9, 2.0, 0.9, 4.45, 8.6, 0.9);        /* flail */
+sbox(7.0, 0.9, 6.0, 0, 0.45, 0);             /* plinth */
+sbox(6.2, 0.7, 5.2, 0, 1.25, 0);             /* step */
+sbox(5.2, 2.6, 4.4, 0, 2.9, 0, matStatueDark); /* throne */
+sbox(4.4, 1.6, 2.2, 0, 2.3, 2.0, matStatueDark); /* knees */
+sbox(4.8, 0.5, 2.8, 0, 3.4, 1.9);            /* lap */
+sbox(4.2, 3.0, 3.2, 0, 5.7, 0);              /* torso */
+sbox(5.0, 0.8, 3.6, 0, 7.2, 0);              /* shoulders */
+sbox(1.3, 2.6, 1.3, -3.0, 5.8, 0.4);         /* left arm */
+sbox(1.3, 2.6, 1.3, 3.0, 5.8, 0.4);          /* right arm */
+sbox(2.2, 1.9, 2.1, 0, 8.4, 0.2);            /* head */
+sbox(3.8, 1.5, 2.9, 0, 8.7, -0.7);           /* nemes headdress */
+sbox(0.7, 2.4, 1.4, -1.6, 7.9, 0.2);         /* lappet */
+sbox(0.7, 2.4, 1.4, 1.6, 7.9, 0.2);          /* lappet */
+sbox(0.8, 1.8, 0.8, -3.75, 8.0, 0.8);        /* crook */
+sbox(0.8, 1.8, 0.8, 3.75, 8.0, 0.8);         /* flail */
 statue.position.set(0, 0, STATUE_Z);
 statue.scale.setScalar(0.92);
 scene.add(statue);
