@@ -793,7 +793,7 @@
     }
     sel.innerHTML = list.map(function (e) {
       return '<option value="' + e.id + '"' + (e.id === gradeExamId ? ' selected' : '') + '>' +
-        esc(e.subject) + ' — ' + fmtDateShort(parseYmd(e.date)) + ' — من ' + ar(e.total) + '</option>';
+        esc(e.subject) + ' — ' + fmtDateShort(parseYmd(e.date)) + '</option>';
     }).join('');
 
     var ex = state.exams.find(function (e) { return e.id === gradeExamId; });
