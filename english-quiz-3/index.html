@@ -919,6 +919,22 @@ body {
   line-height: 1.15;
 }
 
+.quiz-badge {
+  display: inline-block;
+  margin: 0 0 10px 6px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: #fff3d6;
+  color: #8a5a00;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.quiz-sources__badge {
+  color: #8a5a00;
+  font-weight: 700;
+  font-size: 13px;
+}
+
 </style>
 </head>
 <body>
@@ -942,19 +958,21 @@ const QUIZ = {
 const SECTIONS = {
   1: "كلمة ومعناها",
   2: "المضاد",
-  3: "حرف الجر",
+  3: "الاسم والفعل والحرف",
   4: "نوع الفعل",
-  5: "أدوات النفي",
-  6: "أدوات التعريف"
+  5: "أدوات الاستفهام",
+  6: "أدوات النفي",
+  7: "أدوات التعريف"
 };
 
 const SECTIONS_EN = {
   1: "Word & Meaning",
   2: "Opposites",
-  3: "Prepositions",
+  3: "Noun / Verb / Preposition",
   4: "Verb Forms",
-  5: "Negation",
-  6: "a / an / the"
+  5: "Question Words",
+  6: "Negation",
+  7: "a / an / the"
 };
 
 const FORMATS = {
@@ -1051,45 +1069,48 @@ const QUESTIONS = [
  },
  {
   "cat": 3,
-  "type": "fill",
-  "key": "on + Monday",
-  "text": "I visit my grandparents ______ Monday.",
+  "type": "mcq",
+  "key": "resources (noun)",
+  "text": "Which word is a noun (اسم)?",
   "options": [
-   "off",
-   "at",
-   "in",
-   "on"
-  ],
-  "answer": 3,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My community · Egypt Villages (Lessons 2 & 3) · ص 73"
- },
- {
-  "cat": 3,
-  "type": "fill",
-  "key": "in + winter",
-  "text": "It is cold and rainy ______ winter.",
-  "options": [
-   "at",
-   "in",
-   "on",
-   "behind"
+   "protect",
+   "resources",
+   "healthy",
+   "at"
   ],
   "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My community · Egypt Villages (Lessons 2 & 3) · ص 74"
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — Our World, Our Resources · كلمات الوحدة (ص ٩٧): resources = الموارد"
  },
  {
   "cat": 3,
-  "type": "fill",
-  "key": "at + 8 p.m.",
-  "text": "I usually eat dinner ______ 8 p.m.",
+  "type": "mcq",
+  "key": "protect (verb)",
+  "text": "Which word is a verb (فعل)?",
   "options": [
-   "in",
-   "on",
-   "at",
-   "by"
+   "healthy",
+   "peaceful",
+   "protect",
+   "resources"
   ],
   "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My community · Writing, Think & Create (Lessons 4 & 5) · ص 78"
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · كلمات Life Along The Nile (ص ٣): protect = يحمي"
+ },
+ {
+  "cat": 3,
+  "type": "mcq",
+  "key": "at (preposition)",
+  "text": "Which word is a preposition (حرف جر)?",
+  "options": [
+   "at",
+   "peaceful",
+   "resources",
+   "protect"
+  ],
+  "answer": 0,
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — My community · درس Preposition of time (ص ٧٣): at / on / in"
  },
  {
   "cat": 4,
@@ -1134,7 +1155,52 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — When Nature Changes · Test on Unit 3 · ص 64"
  },
  {
+  "type": "mcq",
+  "key": "Where",
+  "text": "«______ did Ali go yesterday?»   «He went to the zoo.»",
+  "options": [
+   "Where",
+   "What",
+   "Who",
+   "When"
+  ],
+  "answer": 0,
+  "source": "تطبيق بساطة · تالتة إعدادي — When Nature Changes · درس Past Simple (ص ٥١): «We ask with question words: Where did Ali go yesterday?»",
   "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "type": "mcq",
+  "key": "How often",
+  "text": "«______ do you walk to school?»   «I never walk to school.»",
+  "options": [
+   "How many",
+   "How often",
+   "Where",
+   "Why"
+  ],
+  "answer": 1,
+  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · درس المضارع البسيط وظروف التكرار (ص ٨): «How often do you walk to school?»",
+  "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "type": "mcq",
+  "key": "why",
+  "text": "Mazen: «Mom, ______ is it important to play sports?»   Mom: «Because it makes your body strong.»",
+  "options": [
+   "where",
+   "who",
+   "why",
+   "when"
+  ],
+  "answer": 2,
+  "source": "تطبيق بساطة · تالتة إعدادي — My healthy body · حوار Sports for Better Health (ص ٢٥): «why is it important to play sports?»",
+  "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "cat": 6,
   "type": "fill",
   "key": "don't",
   "text": "My sister and I ______ play tennis after school.",
@@ -1148,7 +1214,7 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
  },
  {
-  "cat": 5,
+  "cat": 6,
   "type": "fill",
   "key": "isn't",
   "text": "There ______ any juice left in the fridge.",
@@ -1162,7 +1228,7 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Writing, Think & Create (Lessons 4 & 5) · ص 39"
  },
  {
-  "cat": 5,
+  "cat": 6,
   "type": "fill",
   "key": "never",
   "text": "Tom ______ thought about the tree's needs.",
@@ -1176,7 +1242,7 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · The Giving Tree · ص 14"
  },
  {
-  "cat": 6,
+  "cat": 7,
   "type": "fill",
   "key": "a",
   "text": "He bought ______ bottle of water.",
@@ -1190,7 +1256,7 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · My Habits: Now and Then · ص 30"
  },
  {
-  "cat": 6,
+  "cat": 7,
   "type": "fill",
   "key": "an",
   "text": "I saw ______ elephant at the zoo.",
@@ -1204,7 +1270,7 @@ const QUESTIONS = [
   "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Test on Unit 2 · ص 42"
  },
  {
-  "cat": 6,
+  "cat": 7,
   "type": "fill",
   "key": "a (مفتاح البنك غلط)",
   "text": "I bought ______ book about animals.",
@@ -1302,7 +1368,7 @@ function quizScreen() {
         <span class="quiz-progress__bar" style="width: ${((state.index + 1) / TOTAL * 100).toFixed(2)}%"></span>
       </div>
       <div class="quiz-card" id="quiz-card" tabindex="-1">
-        <span class="quiz-format">${esc(FORMATS[q.type] || "اختيار من متعدد")}</span>
+        <span class="quiz-format">${esc(FORMATS[q.type] || "اختيار من متعدد")}</span>${q.badge ? `<span class="quiz-badge">${esc(q.badge)}</span>` : ""}
         ${q.passage ? `<div class="quiz-passage">
           <p class="quiz-passage__label">اقرأ ثم أجب</p>
           <p class="quiz-passage__text" dir="ltr" lang="en">${esc(q.passage)}</p>
@@ -1372,7 +1438,7 @@ function resultScreen() {
             <span class="quiz-sources__num">${ar(i + 1)}</span>
             <span class="quiz-sources__body">
               <span class="quiz-sources__key" dir="ltr" lang="en">${esc(item.key)}</span>
-              <span class="quiz-sources__text">${esc(item.source)}</span>
+              <span class="quiz-sources__text">${esc(item.source)}${item.badge ? ` <span class="quiz-sources__badge">(${esc(item.badge)})</span>` : ""}</span>
             </span>
           </li>`).join("")}
         </ul>
