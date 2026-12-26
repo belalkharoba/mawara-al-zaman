@@ -46,9 +46,17 @@
   function fmtDate(d) { return WD_LONG[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + MONTHS[d.getMonth()]; }
   function fmtDateShort(d) { return WD_SHORT[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + MONTHS[d.getMonth()]; }
   function daysBetween(a, b) {
-    var A = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-    var B = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    /* فرق أيام صحيح بين تاريخين بالميلادي — من غير تأثير التوقيت الصيفي */
+    var A = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var B = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
     return Math.round((B - A) / 86400000);
+  }
+  function whenLabel(diff) {
+    if (diff === 0) return 'النهاردة';
+    if (diff === 1) return 'بكرة';
+    if (diff === 2) return 'بعد بكرة';
+    if (diff > 2) return 'بعد ' + ar(diff) + ' أيام';
+    return 'فات';
   }
   function rng(seed) {
     var a = seed >>> 0;
@@ -358,8 +366,7 @@
     }
     el('examList').innerHTML = list.map(function (e) {
       var d = parseYmd(e.date);
-      var diff = daysBetween(today, d);
-      var when = diff === 0 ? 'النهاردة' : (diff === 1 ? 'بكرة' : (diff === 2 ? 'بعد بكرة' : 'بعد ' + ar(diff) + ' أيام'));
+      var when = whenLabel(daysBetween(today, d));
       return '<div class="exam">' +
         '<div class="exam-date"><span class="e-day">' + ar(d.getDate()) + '</span><span class="e-mon">' + MONTHS[d.getMonth()] + '</span></div>' +
         '<div class="exam-body">' +
@@ -858,7 +865,7 @@
     box.innerHTML = list.map(function (e) {
       var d = parseYmd(e.date);
       var diff = daysBetween(today, d);
-      var when = e.done ? 'خلص' : (diff === 0 ? 'النهاردة' : (diff === 1 ? 'بكرة' : 'بعد ' + ar(diff) + ' أيام'));
+      var when = e.done ? 'خلص' : whenLabel(diff);
       var avg = classAvg(e.id);
       return '<div class="exam' + (e.done ? ' is-done' : '') + '">' +
         '<div class="exam-date"><span class="e-day">' + ar(d.getDate()) + '</span><span class="e-mon">' + MONTHS[d.getMonth()] + '</span></div>' +
