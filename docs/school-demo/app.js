@@ -6,6 +6,7 @@
   var LS_VIEW = 'school_demo_view';
   var LS_STUDENT = 'school_demo_student';
   var CLASS_LABEL = 'الصف الأول الثانوي — فصل أ';
+  var SUBJECTS = ['اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات الاجتماعية', 'التربية الدينية'];
   var LATE_AFTER = 8 * 60 + 15; /* 8:15 ص */
   var AR_D = '٠١٢٣٤٥٦٧٨٩';
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -127,10 +128,41 @@
       { subject: 'الدراسات الاجتماعية', off: 12, time: '09:30', hall: 'قاعة ٢' }
     ];
     var exams = examSeeds.map(function (e, i) {
-      return { id: 'e' + (i + 1), subject: e.subject, date: ymd(addDays(today, e.off)), time: e.time, hall: e.hall, cls: CLASS_LABEL };
+      return { id: 'e' + (i + 1), subject: e.subject, date: ymd(addDays(today, e.off)), time: e.time, hall: e.hall, cls: CLASS_LABEL, total: 50, done: false };
     });
 
-    return { v: 1, seedDate: todayKey, students: students, attendance: attendance, exams: exams };
+    /* امتحانات فاتت (٣ جولات × ٦ مواد) + درجاتها، عشان الدرجات يكون فيها تاريخ */
+    var grades = {};
+    var rounds = [
+      { round: 0, off: -58, total: 30 },
+      { round: 1, off: -30, total: 30 },
+      { round: 2, off: -9, total: 40 }
+    ];
+    rounds.forEach(function (r) {
+      SUBJECTS.forEach(function (sub, si) {
+        var id = 'p' + r.round + '-' + si;
+        exams.push({
+          id: id,
+          subject: sub,
+          date: ymd(addDays(today, r.off + si)),
+          time: '09:00',
+          hall: 'قاعة ' + ((si % 3) + 1),
+          cls: CLASS_LABEL,
+          total: r.total,
+          done: true,
+          round: r.round
+        });
+        var row = {};
+        students.forEach(function (st, i) {
+          var base = 0.58 + (i % 5) * 0.06 + r.round * 0.03;
+          var v = Math.round(r.total * Math.min(0.98, base + rnd() * 0.22));
+          row[st.id] = Math.max(Math.round(r.total * 0.35), v);
+        });
+        grades[id] = row;
+      });
+    });
+
+    return { v: 1, seedDate: todayKey, students: students, attendance: attendance, exams: exams, grades: grades };
   }
 
   function save() {
@@ -259,7 +291,8 @@
     renderNotifications(st);
     renderHistory(st);
     renderExams();
-    el('studentClass').textContent = CLASS_LABEL;
+    var clsChip = el('studentClass');
+    if (clsChip) clsChip.textContent = CLASS_LABEL;
   }
 
   function tile(num, label, tone) {
@@ -448,20 +481,35 @@
     });
   }
 
-  function setView(v) {
-    var isParent = v !== 'school';
-    el('view-parent').hidden = !isParent;
-    el('view-school').hidden = isParent;
+  var currentRole = 'parent';
+  var currentTab = 'attendance';
+
+  function setView(role, tab) {
+    currentRole = role === 'school' ? 'school' : 'parent';
+    currentTab = (tab === 'exams' || tab === 'grades') ? tab : 'attendance';
+
     document.querySelectorAll('.tab').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-view') === (isParent ? 'parent' : 'school'));
+      b.classList.toggle('is-active', b.getAttribute('data-role') === currentRole);
     });
-    try { localStorage.setItem(LS_VIEW, isParent ? 'parent' : 'school'); } catch (e) {}
-    if (history.replaceState) history.replaceState(null, '', isParent ? '#parent' : '#school');
-    var cur = el(isParent ? 'view-parent' : 'view-school');
-    var other = el(isParent ? 'view-school' : 'view-parent');
-    [cur, other].forEach(function (x) { if (x) x.classList.remove('is-anim'); });
-    void cur.offsetWidth;
-    cur.classList.add('is-anim');
+    document.querySelectorAll('.subtab').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-tab') === currentTab);
+    });
+
+    var shown = null;
+    document.querySelectorAll('.panel').forEach(function (p) {
+      var on = p.getAttribute('data-role') === currentRole && p.getAttribute('data-tab') === currentTab;
+      p.hidden = !on;
+      p.classList.remove('is-anim');
+      if (on) shown = p;
+    });
+    if (shown) { void shown.offsetWidth; shown.classList.add('is-anim'); }
+
+    try { localStorage.setItem(LS_VIEW, currentRole + '/' + currentTab); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + currentRole + '/' + currentTab);
+
+    if (currentRole === 'parent') { renderParent(); renderGradesParent(); }
+    else { renderSchool(); renderSchoolExams(); renderGradesSchool(); }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -496,46 +544,331 @@
     selfTest();
   }
 
+  function syncStudentSelects() {
+    ['studentSelect', 'studentSelectGrades'].forEach(function (id) {
+      var sel = el(id);
+      if (!sel) return;
+      sel.innerHTML = state.students.map(function (s) {
+        return '<option value="' + s.id + '"' + (s.id === selectedId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+      }).join('');
+      sel.value = selectedId;
+    });
+  }
+
   function bind() {
     document.querySelectorAll('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+      b.addEventListener('click', function () { setView(b.getAttribute('data-role'), currentTab); });
+    });
+    document.querySelectorAll('.subtab').forEach(function (b) {
+      b.addEventListener('click', function () { setView(currentRole, b.getAttribute('data-tab')); });
     });
 
-    el('studentSelect').addEventListener('change', function (e) {
-      selectedId = e.target.value;
-      try { localStorage.setItem(LS_STUDENT, selectedId); } catch (err) {}
-      renderParent();
+    ['studentSelect', 'studentSelectGrades'].forEach(function (id) {
+      var sel = el(id);
+      if (!sel) return;
+      sel.addEventListener('change', function (e) {
+        selectedId = e.target.value;
+        try { localStorage.setItem(LS_STUDENT, selectedId); } catch (err) {}
+        syncStudentSelects();
+        renderParent();
+        renderGradesParent();
+      });
     });
 
-    el('roster').addEventListener('click', function (e) {
+    var roster = el('roster');
+    if (roster) roster.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-act]');
       if (!b) return;
       applyAction(b.getAttribute('data-act'), b.getAttribute('data-id'));
     });
 
-    el('examForm').addEventListener('submit', function (e) {
+    var form = el('examForm');
+    if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var subject = el('examSubject').value.trim();
+      var subject = el('examSubject').value;
       var date = el('examDate').value;
       var time = el('examTime').value;
       var hall = el('examHall').value.trim();
+      var total = parseInt(el('examTotal').value, 10) || 50;
       if (!subject || !date || !time || !hall) { toast('كمّل بيانات الامتحان'); return; }
-      state.exams.push({ id: 'e' + Date.now(), subject: subject, date: date, time: time, hall: hall, cls: CLASS_LABEL });
+      state.exams.push({ id: 'e' + Date.now(), subject: subject, date: date, time: time, hall: hall, cls: CLASS_LABEL, total: total, done: false });
       save();
       renderExams();
-      el('examForm').reset();
-      el('examDate').value = ymd(addDays(new Date(), 3));
+      renderSchoolExams();
+      renderGradesSchool();
+      renderGradesParent();
+      el('examHall').value = 'قاعة ١';
       toast('تمت إضافة امتحان ' + subject);
       selfTest();
     });
 
-    el('resetBtn').addEventListener('click', function () {
+    var gsel = el('gradeExamSelect');
+    if (gsel) gsel.addEventListener('change', function (e) {
+      gradeExamId = e.target.value;
+      renderGradesSchool();
+    });
+
+    var gsave = el('saveGradesBtn');
+    if (gsave) gsave.addEventListener('click', saveGrades);
+
+    var gtable = el('gradeTable');
+    if (gtable) gtable.addEventListener('input', function (e) {
+      var inp = e.target;
+      if (!inp.matches('input[data-student]')) return;
+      var ex = state.exams.find(function (x) { return x.id === gradeExamId; });
+      if (!ex) return;
+      var out = inp.parentNode.parentNode.querySelector('.grade-out');
+      var raw = inp.value.trim();
+      var v = Number(raw);
+      if (!out) return;
+      if (raw === '' || isNaN(v)) { out.innerHTML = '<span class="score-tag">—</span>'; return; }
+      var pct = Math.round((Math.min(v, ex.total) / ex.total) * 100);
+      out.innerHTML = '<span class="score-tag" data-tone="' + gradeTone(pct) + '">' + gradeLabel(pct) + ' · ' + ar(pct) + '٪</span>';
+    });
+
+    var rb = el('resetBtn');
+    if (rb) rb.addEventListener('click', function () {
       if (!window.confirm('هيتم إرجاع البيانات التجريبية من الأول. تكمل؟')) return;
       state = seedState();
+      gradeExamId = null;
       save();
+      syncStudentSelects();
       renderAll();
       toast('تم إرجاع البيانات التجريبية');
     });
+  }
+
+  /* ---------- الدرجات ---------- */
+  function gradeLabel(pct) {
+    if (pct >= 90) return 'ممتاز';
+    if (pct >= 80) return 'جيد جدًا';
+    if (pct >= 70) return 'جيد';
+    if (pct >= 50) return 'مقبول';
+    return 'ضعيف';
+  }
+  function gradeTone(pct) {
+    if (pct >= 80) return 'present';
+    if (pct >= 60) return 'late';
+    return 'absent';
+  }
+  function scoreOf(examId, studentId) {
+    var row = state.grades && state.grades[examId];
+    if (!row) return null;
+    var v = row[studentId];
+    return typeof v === 'number' ? v : null;
+  }
+  function classAvg(examId) {
+    var row = (state.grades && state.grades[examId]) || {};
+    var vals = state.students.map(function (s) { return row[s.id]; }).filter(function (v) { return typeof v === 'number'; });
+    if (!vals.length) return null;
+    return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+  }
+  function doneExams(subject) {
+    return state.exams.filter(function (e) { return e.done && (!subject || e.subject === subject); })
+      .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  }
+  function lastDoneExam(subject) {
+    var list = doneExams(subject);
+    return list.length ? list[list.length - 1] : null;
+  }
+  function nextExam(subject) {
+    var list = state.exams.filter(function (e) { return !e.done && e.subject === subject && e.date >= todayKey; })
+      .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+    return list.length ? list[0] : null;
+  }
+
+  function renderGradesParent() {
+    var list = el('gradesList');
+    if (!list) return;
+    var st = state.students.find(function (s) { return s.id === selectedId; }) || state.students[0];
+
+    list.innerHTML = SUBJECTS.map(function (sub) {
+      var ex = lastDoneExam(sub);
+      var up = nextExam(sub);
+      var sc = ex ? scoreOf(ex.id, st.id) : null;
+      var pct = (ex && sc !== null) ? Math.round((sc / ex.total) * 100) : null;
+      var head = '<div class="subj-head"><strong>' + esc(sub) + '</strong>' +
+        (up ? '<span class="pill pill-warm">امتحان جاي ' + fmtDateShort(parseYmd(up.date)) + '</span>' : '') + '</div>';
+      if (!ex) return '<div class="subject">' + head + '<div class="subj-meta">مفيش امتحان متسجل للمادة دي لسه.</div></div>';
+      return '<div class="subject">' + head +
+        '<div class="subj-score" data-tone="' + (pct === null ? 'none' : gradeTone(pct)) + '">' +
+          '<span class="score-main">' + (sc === null ? '—' : ar(sc)) + '<small>/' + ar(ex.total) + '</small></span>' +
+          '<span class="score-tag">' + (pct === null ? 'مفيش درجة' : gradeLabel(pct) + ' · ' + ar(pct) + '٪') + '</span>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>' +
+        '<div class="subj-meta">آخر امتحان: ' + fmtDateShort(parseYmd(ex.date)) + '</div>' +
+      '</div>';
+    }).join('');
+
+    var totalSc = 0, totalMax = 0, counted = 0;
+    SUBJECTS.forEach(function (sub) {
+      var ex = lastDoneExam(sub);
+      if (!ex) return;
+      var sc = scoreOf(ex.id, st.id);
+      if (sc === null) return;
+      totalSc += sc; totalMax += ex.total; counted++;
+    });
+    var totalPct = totalMax ? Math.round((totalSc / totalMax) * 100) : 0;
+    var sum = el('gradesSummary');
+    if (sum) {
+      sum.innerHTML =
+        '<div class="status-top">' +
+          '<div><div class="status-name">' + esc(st.name) + '</div>' +
+          '<div class="status-sub">' + ar(counted) + ' مواد من ' + ar(SUBJECTS.length) + ' · ' + CLASS_LABEL + '</div></div>' +
+          '<span class="status-badge" data-tone="' + gradeTone(totalPct) + '">' + gradeLabel(totalPct) + '</span>' +
+        '</div>' +
+        '<div class="status-main" data-tone="' + gradeTone(totalPct) + '">' + ar(totalSc) + ' من ' + ar(totalMax) + ' · ' + ar(totalPct) + '٪</div>' +
+        '<div class="bar bar-big"><i style="width:' + totalPct + '%"></i></div>';
+    }
+    var cnt = el('gradesCount');
+    if (cnt) cnt.textContent = ar(SUBJECTS.length) + ' مواد';
+
+    var chart = el('gradeChart');
+    if (chart) {
+      var labels = ['الشهر الأول', 'منتصف الترم', 'الشهر الثاني'];
+      chart.innerHTML = [0, 1, 2].map(function (r) {
+        var exs = doneExams().filter(function (e) { return e.round === r; });
+        var mine = [], all = [];
+        exs.forEach(function (e) {
+          var sc = scoreOf(e.id, st.id);
+          if (sc !== null) mine.push((sc / e.total) * 100);
+          var avg = classAvg(e.id);
+          if (avg !== null) all.push((avg / e.total) * 100);
+        });
+        var m = mine.length ? Math.round(mine.reduce(function (a, b) { return a + b; }, 0) / mine.length) : 0;
+        var c = all.length ? Math.round(all.reduce(function (a, b) { return a + b; }, 0) / all.length) : 0;
+        return '<div class="chart-col">' +
+          '<div class="chart-bars">' +
+            '<span class="chart-bar is-mine" style="height:' + m + '%" title="الطالب ' + m + '٪"></span>' +
+            '<span class="chart-bar is-class" style="height:' + c + '%" title="متوسط الفصل ' + c + '٪"></span>' +
+          '</div>' +
+          '<div class="chart-val">' + ar(m) + '٪</div>' +
+          '<div class="chart-lbl">' + labels[r] + '</div>' +
+        '</div>';
+      }).join('') + '<div class="chart-legend"><span><i class="dot dot-present"></i> الطالب</span><span><i class="dot dot-off"></i> متوسط الفصل</span></div>';
+    }
+
+    var cmp = el('gradeCompare');
+    if (cmp) {
+      var exs = doneExams().filter(function (e) { return e.round === 2; });
+      var mine = [], all = [];
+      exs.forEach(function (e) {
+        var sc = scoreOf(e.id, st.id);
+        if (sc !== null) mine.push((sc / e.total) * 100);
+        var avg = classAvg(e.id);
+        if (avg !== null) all.push((avg / e.total) * 100);
+      });
+      var m = mine.length ? Math.round(mine.reduce(function (a, b) { return a + b; }, 0) / mine.length) : 0;
+      var c = all.length ? Math.round(all.reduce(function (a, b) { return a + b; }, 0) / all.length) : 0;
+      var diff = m - c;
+      cmp.innerHTML =
+        '<div class="cmp">' +
+          '<div class="cmp-row"><span>الطالب</span><div class="bar"><i style="width:' + m + '%"></i></div><b>' + ar(m) + '٪</b></div>' +
+          '<div class="cmp-row is-class"><span>متوسط الفصل</span><div class="bar"><i style="width:' + c + '%"></i></div><b>' + ar(c) + '٪</b></div>' +
+          '<p class="cmp-note">' + (diff >= 0 ? 'الطالب أعلى من متوسط الفصل بـ ' + ar(diff) + ' نقطة.' : 'الطالب أقل من متوسط الفصل بـ ' + ar(Math.abs(diff)) + ' نقطة.') + ' (من غير أسماء طلبة تانية)</p>' +
+        '</div>';
+    }
+  }
+
+  var gradeExamId = null;
+
+  function gradeExamList() {
+    return state.exams.slice().sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); });
+  }
+
+  function renderGradesSchool() {
+    var sel = el('gradeExamSelect');
+    if (!sel) return;
+    var list = gradeExamList();
+    if (!gradeExamId || !state.exams.some(function (e) { return e.id === gradeExamId; })) {
+      var done = list.filter(function (e) { return e.done; });
+      gradeExamId = (done[0] || list[0] || {}).id || null;
+    }
+    sel.innerHTML = list.map(function (e) {
+      return '<option value="' + e.id + '"' + (e.id === gradeExamId ? ' selected' : '') + '>' +
+        esc(e.subject) + ' — ' + fmtDateShort(parseYmd(e.date)) + ' — من ' + ar(e.total) + '</option>';
+    }).join('');
+
+    var ex = state.exams.find(function (e) { return e.id === gradeExamId; });
+    var meta = el('gradeMeta');
+    var table = el('gradeTable');
+    if (!ex) {
+      if (table) table.innerHTML = '<div class="empty">ضيف امتحان الأول.</div>';
+      if (meta) meta.innerHTML = '';
+      return;
+    }
+
+    var avg = classAvg(ex.id);
+    if (meta) {
+      meta.innerHTML =
+        '<span class="chip chip-class">' + esc(ex.subject) + '</span>' +
+        '<span class="chip">' + fmtDateShort(parseYmd(ex.date)) + ' · ' + fmtTime(ex.time) + '</span>' +
+        '<span class="chip">من ' + ar(ex.total) + '</span>' +
+        '<span class="chip">متوسط الفصل: ' + (avg === null ? '—' : ar(Math.round(avg * 10) / 10)) + '</span>';
+    }
+
+    if (table) {
+      table.innerHTML = state.students.map(function (s) {
+        var sc = scoreOf(ex.id, s.id);
+        var pct = sc === null ? null : Math.round((sc / ex.total) * 100);
+        return '<div class="grade-row">' +
+          '<div class="grade-name">' + esc(s.name) + '</div>' +
+          '<div class="grade-input"><input type="number" min="0" max="' + ex.total + '" step="0.5" data-student="' + s.id + '" value="' + (sc === null ? '' : sc) + '" placeholder="—" aria-label="درجة ' + esc(s.name) + '" /></div>' +
+          '<div class="grade-out">' + (pct === null ? '<span class="score-tag">—</span>' : '<span class="score-tag" data-tone="' + gradeTone(pct) + '">' + gradeLabel(pct) + ' · ' + ar(pct) + '٪</span>') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
+  function saveGrades() {
+    var ex = state.exams.find(function (e) { return e.id === gradeExamId; });
+    if (!ex) { toast('اختار امتحان الأول'); return; }
+    var inputs = document.querySelectorAll('#gradeTable input[data-student]');
+    var row = state.grades[ex.id] || {};
+    var bad = 0, filled = 0;
+    inputs.forEach(function (inp) {
+      var raw = inp.value.trim();
+      if (raw === '') { delete row[inp.getAttribute('data-student')]; return; }
+      var v = Number(raw);
+      if (isNaN(v) || v < 0 || v > ex.total) { bad++; return; }
+      row[inp.getAttribute('data-student')] = v;
+      filled++;
+    });
+    if (bad) { toast('فيه ' + ar(bad) + ' درجة غلط (لازم من ٠ لـ ' + ar(ex.total) + ')'); return; }
+    state.grades[ex.id] = row;
+    ex.done = true;
+    save();
+    renderGradesSchool();
+    renderGradesParent();
+    renderExams();
+    renderSchoolExams();
+    var note = el('gradeSaveNote');
+    if (note) { note.setAttribute('data-state', 'ok'); note.textContent = 'اتحفظت ' + ar(filled) + ' درجة لامتحان ' + ex.subject + ' ✓'; }
+    toast('اتحفظت الدرجات');
+    selfTest();
+  }
+
+  function renderSchoolExams() {
+    var box = el('schoolExamList');
+    if (!box) return;
+    var list = gradeExamList();
+    var cnt = el('schoolExamCount');
+    if (cnt) cnt.textContent = ar(list.length) + ' امتحان';
+    if (!list.length) { box.innerHTML = '<div class="empty">مفيش امتحانات متسجلة.</div>'; return; }
+    box.innerHTML = list.map(function (e) {
+      var d = parseYmd(e.date);
+      var diff = daysBetween(today, d);
+      var when = e.done ? 'خلص' : (diff === 0 ? 'النهاردة' : (diff === 1 ? 'بكرة' : 'بعد ' + ar(diff) + ' أيام'));
+      var avg = classAvg(e.id);
+      return '<div class="exam' + (e.done ? ' is-done' : '') + '">' +
+        '<div class="exam-date"><span class="e-day">' + ar(d.getDate()) + '</span><span class="e-mon">' + MONTHS[d.getMonth()] + '</span></div>' +
+        '<div class="exam-body"><h3>' + esc(e.subject) + '</h3>' +
+          '<div class="exam-meta"><span>' + icon('clock') + fmtTime(e.time) + '</span><span>' + icon('door') + esc(e.hall) + '</span><span>من ' + ar(e.total) + '</span>' +
+          (avg === null ? '' : '<span>' + icon('star') + 'متوسط ' + ar(Math.round(avg * 10) / 10) + '</span>') + '</div>' +
+        '</div>' +
+        '<span class="pill' + (e.done ? '' : ' pill-warm') + '">' + when + '</span>' +
+      '</div>';
+    }).join('');
   }
 
   function selfTest() {
@@ -564,6 +897,16 @@
       }
     });
 
+    state.exams.forEach(function (e) {
+      var row = (state.grades && state.grades[e.id]) || {};
+      Object.keys(row).forEach(function (sid) {
+        var v = row[sid];
+        if (typeof v !== 'number' || v < 0 || v > e.total) {
+          problems.push('درجة غير صحيحة في ' + e.subject + ' (' + v + ' من ' + e.total + ')');
+        }
+      });
+    });
+
     if (problems.length) {
       console.error('[اختبار العدّادات] فشل: ' + problems.join(' | '));
       return false;
@@ -575,20 +918,21 @@
   function renderAll() {
     renderParent();
     renderSchool();
+    renderSchoolExams();
+    renderGradesParent();
+    renderGradesSchool();
     selfTest();
   }
 
   function init() {
     window.addEventListener('hashchange', function () {
-      setView(location.hash === '#school' ? 'school' : 'parent');
+      var parts = (location.hash || '').replace('#', '').split('/');
+      setView(parts[0] === 'school' ? 'school' : 'parent', parts[1]);
     });
-    el('studentSelect').innerHTML = state.students.map(function (s) {
-      return '<option value="' + s.id + '"' + (s.id === selectedId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
-    }).join('');
 
-    el('examDate').value = ymd(addDays(new Date(), 3));
-    el('examTime').value = '09:00';
-    el('examHall').value = 'قاعة ١';
+    syncStudentSelects();
+    if (el('examDate')) el('examDate').value = ymd(addDays(new Date(), 3));
+    if (el('examHall')) el('examHall').value = 'قاعة ١';
 
     initTheme();
     bind();
@@ -600,10 +944,22 @@
       });
     }
 
-    var v = 'parent';
-    try { v = localStorage.getItem(LS_VIEW) || (location.hash === '#school' ? 'school' : 'parent'); } catch (e) {}
-    if (location.hash === '#school') v = 'school';
-    setView(v);
+    var role = 'parent', tab = 'attendance';
+    try {
+      var saved = localStorage.getItem(LS_VIEW) || '';
+      if (saved) {
+        var sp = saved.split('/');
+        role = sp[0] === 'school' ? 'school' : 'parent';
+        tab = sp[1] || 'attendance';
+      }
+    } catch (e) {}
+    var h = (location.hash || '').replace('#', '');
+    if (h) {
+      var hp = h.split('/');
+      role = hp[0] === 'school' ? 'school' : 'parent';
+      tab = hp[1] || 'attendance';
+    }
+    setView(role, tab);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
