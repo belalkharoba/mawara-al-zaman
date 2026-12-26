@@ -21,9 +21,11 @@
   <symbol id="i-school" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11v6c0 1.5 2.7 3 6 3s6-1.5 6-3v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.3-3.6 4.2-5.5 7.5-5.5S18.2 16.4 19.5 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8l4 4-4 4M11 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8l4 4-4 4M11 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7" y="12" width="3" height="5" rx="1" fill="currentColor"/><rect x="12" y="8" width="3" height="9" rx="1" fill="currentColor"/><rect x="17" y="14" width="3" height="3" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="appbar">
@@ -31,35 +33,49 @@
     <div class="brand">
       <span class="brand-logo"><svg><use href="#i-school"/></svg></span>
       <div class="brand-text">
-        <h1>حضور وامتحانات</h1>
-        <p>المدرسة · نسخة تجريبية</p>
+        <h1>المدرسة</h1>
+        <p>حضور · امتحانات · درجات — نسخة تجريبية</p>
       </div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
       <svg class="ic-moon"><use href="#i-moon"/></svg>
       <svg class="ic-sun"><use href="#i-sun"/></svg>
     </button>
+
     <nav class="tabs" aria-label="اختيار الواجهة">
-      <button class="tab is-active" data-view="parent" type="button">
+      <button class="tab is-active" data-role="parent" type="button">
         <svg><use href="#i-user"/></svg><span>ولي الأمر</span>
       </button>
-      <button class="tab" data-view="school" type="button">
+      <button class="tab" data-role="school" type="button">
         <svg><use href="#i-school"/></svg><span>المدرسة</span>
       </button>
     </nav>
   </div>
 </header>
 
+<nav class="subtabs" aria-label="أقسام التطبيق">
+  <div class="subtabs-inner">
+    <button class="subtab is-active" data-tab="attendance" type="button">
+      <svg><use href="#i-clock"/></svg><span>الحضور</span>
+    </button>
+    <button class="subtab" data-tab="exams" type="button">
+      <svg><use href="#i-cal"/></svg><span>الامتحانات</span>
+    </button>
+    <button class="subtab" data-tab="grades" type="button">
+      <svg><use href="#i-chart"/></svg><span>الدرجات</span>
+    </button>
+  </div>
+</nav>
+
 <main class="wrap">
 
-  <!-- ============ واجهة ولي الأمر ============ -->
-  <section class="view" id="view-parent">
-
+  <!-- ================== ولي الأمر · الحضور ================== -->
+  <section class="panel" id="panel-parent-attendance" data-role="parent" data-tab="attendance">
     <div class="card picker a-picker">
       <label class="picker-label" for="studentSelect">الطالب</label>
       <div class="picker-row">
         <select id="studentSelect" class="select" aria-label="اختيار الطالب"></select>
-        <span class="chip chip-class" id="studentClass">الصف الأول الثانوي — فصل أ</span>
+        <span class="chip chip-class">الصف الأول الثانوي — فصل أ</span>
       </div>
     </div>
 
@@ -89,8 +105,11 @@
       </div>
       <div class="history-grid" id="historyGrid"></div>
     </div>
+  </section>
 
-    <div class="card a-exams">
+  <!-- ================== ولي الأمر · الامتحانات ================== -->
+  <section class="panel" id="panel-parent-exams" data-role="parent" data-tab="exams" hidden>
+    <div class="card">
       <div class="card-head">
         <h2><svg><use href="#i-cal"/></svg> امتحانات جاية</h2>
         <span class="pill" id="examCount"></span>
@@ -98,11 +117,50 @@
       <div class="exam-list" id="examList"></div>
     </div>
 
+    <div class="card">
+      <div class="card-head"><h2><svg><use href="#i-clock"/></svg> مواعيد اليوم الدراسي</h2></div>
+      <div class="exam-meta">
+        <span>الحضور من ٧:٤٥ ص</span>
+        <span>الانصراف ٢:٠٠ م</span>
+        <span>التأخير بعد ٨:١٥ ص</span>
+      </div>
+      <p class="tiles-note" data-state="ok">الامتحانات اللي بتتضاف من واجهة المدرسة بتظهر هنا فورًا.</p>
+    </div>
   </section>
 
-  <!-- ============ واجهة المدرسة ============ -->
-  <section class="view" id="view-school" hidden>
+  <!-- ================== ولي الأمر · الدرجات ================== -->
+  <section class="panel" id="panel-parent-grades" data-role="parent" data-tab="grades" hidden>
+    <div class="card picker">
+      <label class="picker-label" for="studentSelectGrades">الطالب</label>
+      <div class="picker-row">
+        <select id="studentSelectGrades" class="select" aria-label="اختيار الطالب"></select>
+        <span class="chip chip-class">الصف الأول الثانوي — فصل أ</span>
+      </div>
+    </div>
 
+    <div class="card summary-card" id="gradesSummary"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2><svg><use href="#i-star"/></svg> درجات المواد</h2>
+        <span class="pill" id="gradesCount"></span>
+      </div>
+      <div class="subjects" id="gradesList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2><svg><use href="#i-chart"/></svg> تطور الدرجات على مدار الترم</h2></div>
+      <div class="chart" id="gradeChart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2><svg><use href="#i-user"/></svg> مقارنة بمتوسط الفصل</h2></div>
+      <div id="gradeCompare"></div>
+    </div>
+  </section>
+
+  <!-- ================== المدرسة · الحضور ================== -->
+  <section class="panel" id="panel-school-attendance" data-role="school" data-tab="attendance" hidden>
     <div class="card daybar">
       <div>
         <span class="daybar-label">يوم المتابعة</span>
@@ -132,20 +190,23 @@
       </div>
       <div class="roster" id="roster"></div>
     </div>
+  </section>
 
+  <!-- ================== المدرسة · الامتحانات ================== -->
+  <section class="panel" id="panel-school-exams" data-role="school" data-tab="exams" hidden>
     <div class="card">
       <div class="card-head"><h2><svg><use href="#i-plus"/></svg> إضافة امتحان</h2></div>
       <form id="examForm" class="exam-form" autocomplete="off">
         <div class="field">
           <label for="examSubject">المادة</label>
-          <input id="examSubject" class="input" name="subject" list="subjectList" required placeholder="مثال: الرياضيات" />
-          <datalist id="subjectList">
-            <option value="الرياضيات"></option>
-            <option value="اللغة العربية"></option>
-            <option value="اللغة الإنجليزية"></option>
-            <option value="العلوم"></option>
-            <option value="الدراسات الاجتماعية"></option>
-          </datalist>
+          <select id="examSubject" class="select" name="subject" required>
+            <option value="اللغة العربية">اللغة العربية</option>
+            <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="العلوم">العلوم</option>
+            <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option>
+            <option value="التربية الدينية">التربية الدينية</option>
+          </select>
         </div>
         <div class="field">
           <label for="examDate">التاريخ</label>
@@ -161,12 +222,21 @@
             <option value="10:30">١٠:٣٠ ص</option>
             <option value="11:00">١١:٠٠ ص</option>
             <option value="12:00">١٢:٠٠ م</option>
-            <option value="13:00">١:٠٠ م</option>
           </select>
         </div>
         <div class="field">
           <label for="examHall">الفصل / القاعة</label>
           <input id="examHall" class="input" name="hall" placeholder="مثال: قاعة ١" required />
+        </div>
+        <div class="field">
+          <label for="examTotal">الدرجة من</label>
+          <select id="examTotal" class="select" name="total" required>
+            <option value="20">٢٠</option>
+            <option value="30">٣٠</option>
+            <option value="40">٤٠</option>
+            <option value="50" selected>٥٠</option>
+            <option value="100">١٠٠</option>
+          </select>
         </div>
         <button class="btn btn-primary btn-block" type="submit">
           <svg><use href="#i-plus"/></svg> إضافة الامتحان
@@ -174,15 +244,39 @@
       </form>
     </div>
 
-    <div class="card danger-card">
-      <div>
-        <strong>البيانات تجريبية</strong>
-        <p>كل حاجة محفوظة على المتصفح ده بس. مفيش سيرفر ومفيش قاعدة بيانات.</p>
+    <div class="card">
+      <div class="card-head">
+        <h2><svg><use href="#i-cal"/></svg> جدول الامتحانات</h2>
+        <span class="pill" id="schoolExamCount"></span>
       </div>
-      <button class="btn btn-ghost" id="resetBtn" type="button">إعادة ضبط البيانات</button>
+      <div class="exam-list" id="schoolExamList"></div>
     </div>
-
   </section>
+
+  <!-- ================== المدرسة · الدرجات ================== -->
+  <section class="panel" id="panel-school-grades" data-role="school" data-tab="grades" hidden>
+    <div class="card">
+      <div class="card-head"><h2><svg><use href="#i-star"/></svg> إدخال الدرجات</h2></div>
+      <div class="field">
+        <label for="gradeExamSelect">الامتحان</label>
+        <select id="gradeExamSelect" class="select"></select>
+      </div>
+      <div class="grade-meta" id="gradeMeta"></div>
+      <div class="grade-table" id="gradeTable"></div>
+      <button class="btn btn-primary btn-block" id="saveGradesBtn" type="button">
+        <svg><use href="#i-check"/></svg> حفظ الدرجات
+      </button>
+      <p class="tiles-note" id="gradeSaveNote">الدرجات بتتحفظ على الجهاز، وبتظهر فورًا عند ولي الأمر.</p>
+    </div>
+  </section>
+
+  <div class="card danger-card">
+    <div>
+      <strong>البيانات تجريبية</strong>
+      <p>كل حاجة محفوظة على المتصفح ده بس. مفيش سيرفر ومفيش قاعدة بيانات.</p>
+    </div>
+    <button class="btn btn-ghost" id="resetBtn" type="button">إعادة ضبط البيانات</button>
+  </div>
 
   <p class="footnote">نسخة تجريبية للعرض — البيانات محفوظة على الجهاز فقط.</p>
 </main>
