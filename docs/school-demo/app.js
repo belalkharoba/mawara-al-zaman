@@ -59,14 +59,10 @@
     };
   }
   function daysWord(n) {
-    if (n === 1) return 'يوم';
-    if (n === 2) return 'يومين';
     if (n >= 3 && n <= 10) return 'أيام';
     return 'يوم';
   }
   function studentsWord(n) {
-    if (n === 1) return 'طالب';
-    if (n === 2) return 'طالبين';
     if (n >= 3 && n <= 10) return 'طلاب';
     return 'طالب';
   }
@@ -532,6 +528,9 @@
   }
 
   function init() {
+    window.addEventListener('hashchange', function () {
+      setView(location.hash === '#school' ? 'school' : 'parent');
+    });
     el('studentSelect').innerHTML = state.students.map(function (s) {
       return '<option value="' + s.id + '"' + (s.id === selectedId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
     }).join('');
