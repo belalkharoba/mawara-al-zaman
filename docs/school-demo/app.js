@@ -243,10 +243,18 @@
     var ms = monthStats(st.id);
     var rate = ms.total ? Math.round(((ms.present + ms.late) / ms.total) * 100) : 0;
     el('parentTiles').innerHTML =
-      tile(ms.absent, daysWord(ms.absent) + ' غياب الشهر ده', 'absent') +
-      tile(ms.late, 'مرات تأخير الشهر ده', 'late') +
-      tile(ms.present, daysWord(ms.present) + ' حضور الشهر ده', 'present') +
+      tile(ms.present, 'حضور في الميعاد', 'present') +
+      tile(ms.late, 'تأخير', 'late') +
+      tile(ms.absent, 'غياب', 'absent') +
       tile(ar(rate) + '٪', 'نسبة الحضور', 'none');
+
+    var pNote = el('parentTilesNote');
+    var pSum = ms.present + ms.late + ms.absent;
+    var pOk = pSum === ms.total;
+    pNote.setAttribute('data-state', pOk ? 'ok' : 'warn');
+    pNote.textContent = 'الشهر ده: ' + ar(ms.total) + ' يوم دراسي — ' +
+      ar(ms.present) + ' حاضر في الميعاد + ' + ar(ms.late) + ' متأخر + ' + ar(ms.absent) + ' غايب' +
+      (pOk ? ' ✓' : ' ✗ المجموع مش مطابق');
 
     renderNotifications(st);
     renderHistory(st);
@@ -361,6 +369,12 @@
       : '<span class="empty">مفيش تأخير</span>';
 
     el('rosterCount').textContent = ar(state.students.length) + ' ' + studentsWord(state.students.length);
+
+    var sNote = el('schoolTilesNote');
+    var sSum = c.present + c.late + c.absent + c.none;
+    var sOk = sSum === state.students.length;
+    sNote.setAttribute('data-state', sOk ? 'ok' : 'warn');
+    sNote.textContent = 'إجمالي الطلبة: ' + ar(state.students.length) + ' — مجموع العدّادات: ' + ar(sSum) + (sOk ? ' ✓' : ' ✗ في فرق في الحساب');
 
     el('roster').innerHTML = state.students.map(function (s) {
       var rec = recFor(s.id, activeKey);
@@ -479,6 +493,7 @@
     save();
     renderSchool();
     renderParent();
+    selfTest();
   }
 
   function bind() {
@@ -511,6 +526,7 @@
       el('examForm').reset();
       el('examDate').value = ymd(addDays(new Date(), 3));
       toast('تمت إضافة امتحان ' + subject);
+      selfTest();
     });
 
     el('resetBtn').addEventListener('click', function () {
@@ -522,9 +538,44 @@
     });
   }
 
+  function selfTest() {
+    var problems = [];
+    var n = state.students.length;
+
+    var c = dayCounts(activeKey);
+    var schoolSum = c.present + c.late + c.absent + c.none;
+    if (schoolSum !== n) {
+      problems.push('عدّادات المدرسة: ' + schoolSum + ' من ' + n + ' طالب');
+    }
+    var seen = 0;
+    state.students.forEach(function (s) {
+      var rec = recFor(s.id, activeKey);
+      var bucket = !rec ? 'none' : (rec.status === 'present' || rec.status === 'late' || rec.status === 'absent' ? rec.status : 'other');
+      if (bucket === 'other') problems.push('حالة غير معروفة للطالب ' + s.name);
+      seen++;
+    });
+    if (seen !== n) problems.push('عدد الطلبة في القايمة: ' + seen + ' مش ' + n);
+
+    state.students.forEach(function (s) {
+      var ms = monthStats(s.id);
+      var sum = ms.present + ms.late + ms.absent;
+      if (sum !== ms.total) {
+        problems.push('شهر ' + s.name.split(' ')[0] + ': ' + sum + ' من ' + ms.total + ' يوم');
+      }
+    });
+
+    if (problems.length) {
+      console.error('[اختبار العدّادات] فشل: ' + problems.join(' | '));
+      return false;
+    }
+    console.log('[اختبار العدّادات] تمام: مجموع عدّادات المدرسة = ' + schoolSum + ' = عدد الطلبة (' + n + ')، وعدّادات كل طالب مطابقة لأيام الشهر.');
+    return true;
+  }
+
   function renderAll() {
     renderParent();
     renderSchool();
+    selfTest();
   }
 
   function init() {
