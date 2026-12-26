@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var LS_KEY = 'school_demo_v1';
+  var LS_KEY = 'school_demo_v2'; /* نسخة ٢: بقت فيها امتحانات بدرجات ودرجات طلبة */
   var LS_VIEW = 'school_demo_view';
   var LS_STUDENT = 'school_demo_student';
   var CLASS_LABEL = 'الصف الأول الثانوي — فصل أ';
