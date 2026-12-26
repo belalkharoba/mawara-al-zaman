@@ -1029,6 +1029,29 @@ body {
   .heba__wa { min-width: 100px; }
 }
 
+.credit-line {
+  max-width: 780px;
+  margin: 8px auto 0;
+  text-align: center;
+  font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(97, 85, 107, 0.85);
+}
+.credit-line b {
+  font-weight: 700;
+  color: #61556b;
+}
+.credit-line a {
+  color: #61556b;
+  text-decoration: none;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+@media (max-width: 365px) {
+  .credit-line { font-size: 12px; padding-inline: 4px; }
+}
+
 </style>
 </head>
 <body>
@@ -1428,6 +1451,7 @@ function shell(paper) {
       </div>
     </section>
     ${QUIZ.closing ? `<footer class="file-closing" dir="ltr">${esc(QUIZ.closing)}</footer>` : ""}
+    <p class="credit-line">أستاذ: <b>بلال أحمد</b> — <a href="tel:+201277515048" dir="ltr">01277515048</a></p>
   </div>`;
 }
 
