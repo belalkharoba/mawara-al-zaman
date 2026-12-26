@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Ms. Heba Hosny">
+<meta name="copyright" content="© 2026 Ms. Heba Hosny. All rights reserved.">
+<title>مسابقة إنجليزي — ميس هبة حسني</title>
+<style>
+
+:root {
+  --ds-page: #f4efec;
+  --ds-hairline: #eae9ea;
+}
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); padding: 16px; box-sizing: border-box; }
+.file-closing {
+  max-width: 780px;
+  margin: 18px auto 0;
+  text-align: start;
+  font-family: "Noto Sans Arabic", "Noto Kufi Arabic", Tahoma, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 350;
+  color: rgba(77, 53, 51, 0.7);
+}
+@media (max-width: 767px) {
+  body { padding: 10px; }
+  .file-closing { padding-inline: 4px; }
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--ds-page);
+}
+.quiz-root {
+  --quiz-navy: #41236c;
+  --quiz-cream: #fff5fa;
+  --quiz-cream-2: #fce3f0;
+  --quiz-orange: #8d3b68;
+  --quiz-ink: #2c2040;
+  --quiz-soft: #61556b;
+  --quiz-line: #eadcf0;
+  --quiz-blue: #f8dce9;
+  --quiz-green: #1f7a5c;
+  --quiz-red: #c8322b;
+  direction: rtl;
+  text-align: start;
+  font-family:
+    "Noto Sans Arabic",
+    "Noto Kufi Arabic",
+    Tahoma,
+    "Segoe UI",
+    sans-serif;
+  color: var(--quiz-ink);
+}
+.quiz-sheet {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.quiz-head {
+  position: relative;
+  background: var(--quiz-navy);
+  color: var(--quiz-cream);
+  padding: 24px 20px 30px;
+  text-align: center;
+}
+.quiz-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 225, 119, 0.85) 2px,
+      transparent 2.5px),
+    radial-gradient(
+      circle,
+      rgba(249, 218, 235, 0.45) 1.6px,
+      transparent 2px);
+  background-size: 54px 48px, 33px 39px;
+  background-position: 6px 10px, 22px 26px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.quiz-head::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 14px;
+  background-image:
+    linear-gradient(
+      45deg,
+      var(--quiz-cream) 50%,
+      transparent 50%),
+    linear-gradient(
+      -45deg,
+      var(--quiz-cream) 50%,
+      transparent 50%);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 0;
+  background-repeat: repeat-x;
+}
+.quiz-head__eyebrow {
+  position: relative;
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #ffe177;
+}
+.quiz-head__title {
+  position: relative;
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.quiz-head__sub {
+  position: relative;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #f1dfed;
+}
+.quiz-paper {
+  background: var(--quiz-cream);
+  padding: 16px 14px 22px;
+}
+.quiz-card {
+  background: #fff;
+  border: 1px solid var(--quiz-line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.quiz-card + .quiz-card {
+  margin-top: 12px;
+}
+.quiz-pill {
+  display: inline-block;
+  background: var(--quiz-blue);
+  color: var(--quiz-navy);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiz-pill--unit {
+  background: var(--quiz-cream-2);
+  color: #6e2a57;
+}
+.quiz-lead {
+  margin: 12px 0;
+  text-align: start;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #483750;
+}
+.quiz-units {
+  list-style: none;
+  margin: 14px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.quiz-units li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--quiz-cream);
+  border: 1px solid var(--quiz-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.quiz-units__num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--quiz-orange);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.quiz-units__name {
+  flex: 1;
+  text-align: start;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.quiz-units__score {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--quiz-navy);
+  white-space: nowrap;
+}
+.quiz-units--stats {
+  margin-top: 4px;
+}
+.quiz-label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #483750;
+}
+.quiz-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 13px 14px;
+  border: 1.5px solid #c9b4d9;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--quiz-ink);
+  font-family: inherit;
+  font-size: 18px;
+}
+.quiz-input::placeholder {
+  color: #786887;
+}
+.quiz-input:focus-visible {
+  outline: 2px solid var(--quiz-orange);
+  outline-offset: 1px;
+}
+.quiz-error {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--quiz-red);
+}
+.quiz-btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quiz-btn--primary {
+  background: var(--quiz-orange);
+  color: #fff;
+}
+.quiz-btn--primary:disabled {
+  background: #eadfed;
+  color: #6f617a;
+  cursor: default;
+}
+.quiz-btn:focus-visible {
+  outline: 2px solid var(--quiz-navy);
+  outline-offset: 2px;
+}
+.quiz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.quiz-count {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--quiz-soft);
+}
+.quiz-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #ecdef0;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.quiz-progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--quiz-orange);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.quiz-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.quiz-q__num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--quiz-orange);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.quiz-q__text {
+  margin: 0;
+  text-align: start;
+  font-size: 18.5px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid #e1d3ea;
+  border-radius: 12px;
+  background: #fcf9ff;
+  color: var(--quiz-ink);
+  font-family: inherit;
+  font-size: 16.5px;
+  line-height: 1.7;
+  text-align: start;
+  cursor: pointer;
+}
+.quiz-option__letter {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--quiz-blue);
+  color: var(--quiz-navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+.quiz-option__text {
+  flex: 1;
+}
+.quiz-option.is-picked {
+  border-color: var(--quiz-orange);
+  background: #f7e5fa;
+}
+.quiz-option.is-picked .quiz-option__letter {
+  background: var(--quiz-orange);
+  color: #fff;
+}
+.quiz-option:focus-visible {
+  outline: 2px solid var(--quiz-navy);
+  outline-offset: 2px;
+}
+.quiz-result .quiz-name {
+  margin: 14px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #483750;
+}
+.quiz-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+.quiz-score__big {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--quiz-navy);
+}
+.quiz-score__of {
+  font-size: 21px;
+  color: var(--quiz-soft);
+}
+.quiz-percent {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--quiz-orange);
+}
+.quiz-scorecard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--quiz-line);
+  border-radius: 14px;
+  background: var(--quiz-cream);
+}
+.quiz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quiz-chip {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.quiz-chip--right {
+  background: #e3f2ec;
+  color: var(--quiz-green);
+}
+.quiz-chip--wrong {
+  background: #fdeaea;
+  color: var(--quiz-red);
+}
+.quiz-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--quiz-green);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.quiz-wa:focus-visible {
+  outline: 2px solid var(--quiz-navy);
+  outline-offset: 2px;
+}
+.quiz-hint {
+  margin: 8px 0 0;
+  text-align: start;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--quiz-soft);
+}
+.quiz-h2 {
+  margin: 22px 0 10px;
+  text-align: start;
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--quiz-navy);
+}
+.quiz-review {
+  background: var(--quiz-cream);
+  border: 1px solid var(--quiz-line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.quiz-review__q {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+.quiz-review__num {
+  flex: 0 0 auto;
+  color: var(--quiz-orange);
+  font-weight: 700;
+}
+.quiz-review__line {
+  margin: 8px 0 0;
+  padding-inline-start: 10px;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.quiz-review__line--wrong {
+  border-inline-start: 3px solid var(--quiz-red);
+  color: #8d2b25;
+}
+.quiz-review__line--right {
+  border-inline-start: 3px solid var(--quiz-green);
+  color: var(--quiz-green);
+}
+.quiz-foot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--quiz-orange);
+}
+@media (min-width: 768px) {
+  .quiz-head {
+    padding: 30px 32px 38px;
+  }
+  .quiz-head__title {
+    font-size: 36px;
+  }
+  .quiz-head__sub {
+    font-size: 16px;
+  }
+  .quiz-paper {
+    padding: 20px 20px 26px;
+  }
+  .quiz-card {
+    padding: 22px;
+  }
+  .quiz-q__text {
+    font-size: 20px;
+  }
+  .quiz-option {
+    font-size: 17.5px;
+  }
+  .quiz-sheet {
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .quiz-scorecard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .quiz-score__big {
+    font-size: 60px;
+  }
+  .quiz-foot {
+    margin-top: 24px;
+  }
+}
+.quiz-head__ornament {
+  display: inline-block;
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 18px;
+  width: 28px;
+  height: 25px;
+  transform: rotate(-12deg);
+}
+.quiz-q__text,
+.quiz-option__text,
+.quiz-review__q {
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.quiz-q__text {
+  line-height: 1.55;
+}
+.quiz-card:focus {
+  outline: none;
+}
+.quiz-name {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 365px) {
+  .quiz-head__ornament {
+    width: 20px;
+    height: 18px;
+    inset-inline-end: 6px;
+    top: 8px;
+  }
+  .quiz-head__title {
+    font-size: 27px;
+  }
+  .quiz-paper {
+    padding-inline: 10px;
+  }
+  .quiz-card {
+    padding: 13px;
+  }
+}
+.quiz-passage {
+  background: #fbf5ff;
+  border: 1px solid var(--quiz-line);
+  border-inline-start: 4px solid var(--quiz-orange);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.quiz-passage__label {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--quiz-orange);
+}
+.quiz-passage__text {
+  margin: 0;
+  text-align: left;
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3a2d45;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .quiz-passage {
+    padding: 16px 18px;
+  }
+  .quiz-passage__text {
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 365px) {
+  .quiz-q__text {
+    font-size: 17px;
+  }
+  .quiz-passage__text {
+    font-size: 14.5px;
+  }
+}
+.quiz-head {
+  padding-top: 45px;
+}
+.quiz-head__ornament {
+  inset-inline: 0;
+  margin-inline: auto;
+  top: 12px;
+}
+.quiz-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.quiz-nav > button {
+  flex: 1 1 140px;
+}
+.quiz-restart {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: #8a4b8a;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.quiz-restart--armed {
+  color: #a3162f;
+  font-weight: 700;
+}
+
+/* ===== إضافات مسابقة الإنجليزي (نفس هوية مسابقة العربي) ===== */
+.quiz-q__text[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.6;
+}
+.quiz-options[dir="ltr"] .quiz-option {
+  text-align: left;
+}
+.quiz-option__text[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+.quiz-format {
+  display: inline-block;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: #f1e6f6;
+  color: #6e2a57;
+  font-size: 13px;
+  font-weight: 700;
+}
+.quiz-src {
+  margin: 8px 0 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid #d9c4e6;
+  text-align: start;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #61556b;
+  overflow-wrap: anywhere;
+}
+.quiz-src__label {
+  font-weight: 700;
+  color: #8d3b68;
+}
+.quiz-sources {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.quiz-sources li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--quiz-cream);
+  border: 1px solid var(--quiz-line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #483750;
+  overflow-wrap: anywhere;
+}
+.quiz-sources__num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--quiz-blue);
+  color: var(--quiz-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.quiz-sources__key {
+  font-weight: 700;
+  color: #41236c;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+@media (min-width: 768px) {
+  .quiz-q__text[dir="ltr"] {
+    font-size: 20px;
+  }
+  .quiz-option__text[dir="ltr"] {
+    font-size: 18px;
+  }
+  .quiz-src {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .quiz-q__text[dir="ltr"] {
+    font-size: 17.5px;
+  }
+  .quiz-option__text[dir="ltr"] {
+    font-size: 16.5px;
+  }
+  .quiz-format {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}
+
+.quiz-units__name {
+  display: block;
+}
+.quiz-units__en {
+  display: block;
+  margin-top: 2px;
+  direction: ltr;
+  text-align: right;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #786887;
+}
+@media (max-width: 365px) {
+  .quiz-units__en {
+    font-size: 12px;
+  }
+}
+
+.quiz-review__en {
+  flex: 1;
+  direction: ltr;
+  text-align: left;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.quiz-review__tag {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.quiz-review__val {
+  display: block;
+  margin-top: 2px;
+  direction: ltr;
+  text-align: left;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.quiz-sources__body {
+  flex: 1;
+  display: block;
+}
+.quiz-sources__key {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #41236c;
+  overflow-wrap: anywhere;
+}
+.quiz-sources__text {
+  display: block;
+  margin-top: 2px;
+}
+
+/* ===== كارت التواصل ===== */
+.heba {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 780px;
+  margin: 16px auto 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--quiz-line, #eadcf0);
+  border-radius: 16px;
+  direction: rtl;
+}
+.heba__photo {
+  flex: 0 0 auto;
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  border: 2px dashed #d9c4e6;
+  background: #fbf5ff;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.heba__initials {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #a98bc0;
+  line-height: 1;
+}
+.heba__ph {
+  font-size: 10.5px;
+  color: #a98bc0;
+  line-height: 1.2;
+}
+.heba__info {
+  flex: 1;
+  min-width: 0;
+}
+.heba__name {
+  margin: 0;
+  direction: ltr;
+  text-align: right;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #41236c;
+}
+.heba__ar {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #8d3b68;
+}
+.heba__role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #61556b;
+}
+.heba__phone {
+  margin: 8px 0 0;
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: #f1e6f6;
+  color: #6e2a57;
+  font-size: 15px;
+  font-weight: 700;
+  direction: ltr;
+}
+@media (max-width: 365px) {
+  .heba { padding: 11px; gap: 10px; }
+  .heba__photo { width: 68px; height: 68px; }
+  .heba__name { font-size: 17px; }
+  .heba__ar { font-size: 15.5px; }
+  .heba__role { font-size: 13px; }
+}
+
+.file-closing[dir="ltr"] {
+  direction: ltr;
+  text-align: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13.5px;
+}
+.heba__photo {
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.heba__ph {
+  font-size: 9.5px;
+  line-height: 1.15;
+}
+
+.quiz-badge {
+  display: inline-block;
+  margin: 0 0 10px 6px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: #fff3d6;
+  color: #8a5a00;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.quiz-sources__badge {
+  color: #8a5a00;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ============================================================
+   مسابقة إنجليزي — تالتة ابتدائي
+   المصدر: كتاب الوزارة «كونكت ٣» — الصف الثالث الابتدائي، الترم الأول
+   ============================================================ */
+
+const QUIZ = {
+  eyebrow: "الصف الثالث الإعدادي · اللغة الإنجليزية · الترم الأول",
+  title: "مسابقة إنجليزي — ميس هبة حسني",
+  sub: "كلمات ومضاد وقواعد وأسئلة من بنك الأسئلة",
+  intro: "اقرأ كل سؤال كويس واختار الإجابة الصح. في الآخر هتشوف درجتك وتراجع الأسئلة اللي غلطت فيها، وتلاقي مصدر كل سؤال.",
+  nameLabel: "اسم الطالب",
+  namePlaceholder: "اكتب اسمك هنا",
+  closing: "© 2026 Ms. Heba Hosny — All rights reserved."
+};
+
+const SECTIONS = {
+  1: "كلمة ومعناها",
+  2: "المضاد",
+  3: "الاسم والفعل والحرف",
+  4: "نوع الفعل",
+  5: "أدوات الاستفهام",
+  6: "أدوات النفي",
+  7: "أدوات التعريف"
+};
+
+const SECTIONS_EN = {
+  1: "Word & Meaning",
+  2: "Opposites",
+  3: "Noun / Verb / Preposition",
+  4: "Verb Forms",
+  5: "Question Words",
+  6: "Negation",
+  7: "a / an / the"
+};
+
+const FORMATS = {
+  mcq: "اختيار من متعدد",
+  fill: "أكمل الفراغ",
+  order: "رتّب / اختار الجملة",
+  exam: "سؤال زي الامتحان"
+};
+
+const QUESTIONS = [
+ {
+  "cat": 1,
+  "type": "fill",
+  "key": "fit",
+  "text": "To be ______ means to be healthy and strong because you exercise.",
+  "options": [
+   "stressed",
+   "fat",
+   "fit",
+   "tired"
+  ],
+  "answer": 2,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Sports for Better Health · ص 26"
+ },
+ {
+  "cat": 1,
+  "type": "mcq",
+  "key": "peaceful",
+  "text": "The word «peaceful» means ______",
+  "options": [
+   "loud",
+   "noisy",
+   "busy",
+   "calm"
+  ],
+  "answer": 3,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My community · Egypt Villages (Lessons 2 & 3) · ص 74"
+ },
+ {
+  "cat": 1,
+  "type": "mcq",
+  "key": "perfect",
+  "text": "The word «perfect» means ______",
+  "options": [
+   "dangerous",
+   "healthy",
+   "excellent",
+   "expensive"
+  ],
+  "answer": 2,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Our World, Our Resources · Metals and Minerals · ص 91"
+ },
+ {
+  "cat": 2,
+  "type": "mcq",
+  "key": "small",
+  "text": "The word «Small» is the opposite of ______",
+  "options": [
+   "deep",
+   "short",
+   "large",
+   "old"
+  ],
+  "answer": 2,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Life Along The Nile · ص 6"
+ },
+ {
+  "cat": 2,
+  "type": "mcq",
+  "key": "bad",
+  "text": "The word «bad» is the opposite of ______",
+  "options": [
+   "soft",
+   "good",
+   "easy",
+   "hard"
+  ],
+  "answer": 1,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Heart and Blood · ص 35"
+ },
+ {
+  "cat": 2,
+  "type": "mcq",
+  "key": "dry",
+  "text": "The word «dry» is the opposite of ______",
+  "options": [
+   "deep",
+   "strong",
+   "wet",
+   "warm"
+  ],
+  "answer": 2,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — General Tests · General Test 5 · ص 120"
+ },
+ {
+  "cat": 3,
+  "type": "mcq",
+  "key": "resources (noun)",
+  "text": "Which word is a noun (اسم)?",
+  "options": [
+   "protect",
+   "resources",
+   "healthy",
+   "at"
+  ],
+  "answer": 1,
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — Our World, Our Resources · كلمات الوحدة (ص ٩٧): resources = الموارد"
+ },
+ {
+  "cat": 3,
+  "type": "mcq",
+  "key": "protect (verb)",
+  "text": "Which word is a verb (فعل)?",
+  "options": [
+   "healthy",
+   "peaceful",
+   "protect",
+   "resources"
+  ],
+  "answer": 2,
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · كلمات Life Along The Nile (ص ٣): protect = يحمي"
+ },
+ {
+  "cat": 3,
+  "type": "mcq",
+  "key": "at (preposition)",
+  "text": "Which word is a preposition (حرف جر)?",
+  "options": [
+   "at",
+   "peaceful",
+   "resources",
+   "protect"
+  ],
+  "answer": 0,
+  "badge": "إضافة",
+  "source": "تطبيق بساطة · تالتة إعدادي — My community · درس Preposition of time (ص ٧٣): at / on / in"
+ },
+ {
+  "cat": 4,
+  "type": "fill",
+  "key": "eat (present)",
+  "text": "I always ______ lunch at home every day.",
+  "options": [
+   "eats",
+   "eating",
+   "ate",
+   "eat"
+  ],
+  "answer": 3,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
+ },
+ {
+  "cat": 4,
+  "type": "fill",
+  "key": "goes (present + s)",
+  "text": "She usually ______ out on Fridays.",
+  "options": [
+   "go",
+   "goes",
+   "going",
+   "is going"
+  ],
+  "answer": 1,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
+ },
+ {
+  "cat": 4,
+  "type": "fill",
+  "key": "went (past)",
+  "text": "They ______ to the beach last weekend.",
+  "options": [
+   "go",
+   "went",
+   "going",
+   "goes"
+  ],
+  "answer": 1,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — When Nature Changes · Test on Unit 3 · ص 64"
+ },
+ {
+  "type": "mcq",
+  "key": "Where",
+  "text": "«______ did Ali go yesterday?»   «He went to the zoo.»",
+  "options": [
+   "Where",
+   "What",
+   "Who",
+   "When"
+  ],
+  "answer": 0,
+  "source": "تطبيق بساطة · تالتة إعدادي — When Nature Changes · درس Past Simple (ص ٥١): «We ask with question words: Where did Ali go yesterday?»",
+  "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "type": "mcq",
+  "key": "How often",
+  "text": "«______ do you walk to school?»   «I never walk to school.»",
+  "options": [
+   "How many",
+   "How often",
+   "Where",
+   "Why"
+  ],
+  "answer": 1,
+  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · درس المضارع البسيط وظروف التكرار (ص ٨): «How often do you walk to school?»",
+  "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "type": "mcq",
+  "key": "why",
+  "text": "Mazen: «Mom, ______ is it important to play sports?»   Mom: «Because it makes your body strong.»",
+  "options": [
+   "where",
+   "who",
+   "why",
+   "when"
+  ],
+  "answer": 2,
+  "source": "تطبيق بساطة · تالتة إعدادي — My healthy body · حوار Sports for Better Health (ص ٢٥): «why is it important to play sports?»",
+  "cat": 5,
+  "badge": "من الدرس"
+ },
+ {
+  "cat": 6,
+  "type": "fill",
+  "key": "don't",
+  "text": "My sister and I ______ play tennis after school.",
+  "options": [
+   "doesn't",
+   "don't",
+   "aren't",
+   "haven't"
+  ],
+  "answer": 1,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
+ },
+ {
+  "cat": 6,
+  "type": "fill",
+  "key": "isn't",
+  "text": "There ______ any juice left in the fridge.",
+  "options": [
+   "are",
+   "is",
+   "isn't",
+   "aren't"
+  ],
+  "answer": 2,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Writing, Think & Create (Lessons 4 & 5) · ص 39"
+ },
+ {
+  "cat": 6,
+  "type": "fill",
+  "key": "never",
+  "text": "Tom ______ thought about the tree's needs.",
+  "options": [
+   "always",
+   "never",
+   "usually",
+   "sometimes"
+  ],
+  "answer": 1,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · The Giving Tree · ص 14"
+ },
+ {
+  "cat": 7,
+  "type": "fill",
+  "key": "a",
+  "text": "He bought ______ bottle of water.",
+  "options": [
+   "a",
+   "an",
+   "some",
+   "any"
+  ],
+  "answer": 0,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · My Habits: Now and Then · ص 30"
+ },
+ {
+  "cat": 7,
+  "type": "fill",
+  "key": "an",
+  "text": "I saw ______ elephant at the zoo.",
+  "options": [
+   "some",
+   "any",
+   "a",
+   "an"
+  ],
+  "answer": 3,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Test on Unit 2 · ص 42"
+ },
+ {
+  "cat": 7,
+  "type": "fill",
+  "key": "a (مفتاح البنك غلط)",
+  "text": "I bought ______ book about animals.",
+  "options": [
+   "a",
+   "an",
+   "some",
+   "any"
+  ],
+  "answer": 0,
+  "source": "بنك أسئلة بساطة · تالتة إعدادي — General Tests · General Test 4 · ص 118"
+ }
+];
+
+/* ============================================================
+   مفيش حاجة تتعدل تحت السطر ده
+   ============================================================ */
+
+const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+const ar = (v) => String(v).replace(/[0-9]/g, (d) => ARABIC_DIGITS[Number(d)]);
+const LETTERS = ["A", "B", "C", "D"];
+const TOTAL = QUESTIONS.length;
+const CATEGORIES = QUESTIONS.map((q) => q.cat).filter((c, i, a) => a.indexOf(c) === i);
+const countOf = (c) => QUESTIONS.filter((q) => q.cat === c).length;
+
+const root = document.getElementById("root");
+const state = { stage: "start", name: "", nameError: false, index: 0, answers: QUESTIONS.map(() => null), restartArmed: false };
+let restartTimer = null;
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function shell(paper) {
+  return `
+  <div class="quiz-root">
+    <div class="quiz-sheet">
+      <div class="quiz-head">
+        <p class="quiz-head__eyebrow">${esc(QUIZ.eyebrow)}</p>
+        <h1 class="quiz-head__title">${esc(QUIZ.title)}</h1>
+        <svg class="quiz-head__ornament" aria-hidden="true" viewBox="0 0 40 36">
+          <path fill="#efb7eb" d="M20 19C17 8 6 0 3 7c-3 7 0 15 8 17-4 3-3 9 1 10 4 1 7-3 8-9 1 6 4 10 8 9 4-1 5-7 1-10 8-2 11-10 8-17-3-7-14 1-17 12Z"/>
+          <path fill="none" stroke="#ffe177" stroke-width="2" stroke-linecap="round" d="M20 20c-1-7-4-11-7-12m7 12c1-7 4-11 7-12m-7 9v11"/>
+        </svg>
+        <p class="quiz-head__sub">${esc(QUIZ.sub)}</p>
+      </div>
+      <div class="quiz-paper">${paper}</div>
+    </div>
+    <section class="heba" aria-label="تواصل مع ميس هبة حسني">
+      <div class="heba__photo" data-heba-photo>
+        <span class="heba__initials">HH</span>
+        <span class="heba__ph">الصورة</span>
+      </div>
+      <div class="heba__info">
+        <p class="heba__name">Ms. Heba Hosny</p>
+        <p class="heba__ar">ميس هبة حسني</p>
+        <p class="heba__role">مدرّسة اللغة الإنجليزية · صاحبة تطبيق «بساطة»</p>
+        <p class="heba__phone" data-heba-phone>الرقم هيضاف</p>
+      </div>
+    </section>
+    ${QUIZ.closing ? `<footer class="file-closing" dir="ltr">${esc(QUIZ.closing)}</footer>` : ""}
+  </div>`;
+}
+
+function unitsList() {
+  return `<ul class="quiz-units">${CATEGORIES.map((c) => `
+        <li>
+          <span class="quiz-units__num">${ar(c)}</span>
+          <span class="quiz-units__name">${esc(SECTIONS[c])}<span class="quiz-units__en">${esc(SECTIONS_EN[c])}</span></span>
+          <span class="quiz-units__score">${ar(countOf(c))} أسئلة</span>
+        </li>`).join("")}
+      </ul>`;
+}
+
+function startScreen() {
+  return `
+      <div class="quiz-card">
+        <span class="quiz-pill">${ar(TOTAL)} سؤال · ${ar(CATEGORIES.length)} أقسام</span>
+        <p class="quiz-lead">${esc(QUIZ.intro)}</p>
+        ${unitsList()}
+        <label class="quiz-label" for="quiz-name">${esc(QUIZ.nameLabel)}</label>
+        <input id="quiz-name" class="quiz-input" value="${esc(state.name)}" placeholder="${esc(QUIZ.namePlaceholder)}" autocomplete="off" maxlength="65"${state.nameError ? ' aria-invalid="true"' : ""}>
+        ${state.nameError ? '<p class="quiz-error" role="alert">اكتب اسمك الأول عشان نبدأ.</p>' : ""}
+        <button type="button" class="quiz-btn quiz-btn--primary" id="start-btn">يلا نبدأ</button>
+      </div>`;
+}
+
+function quizScreen() {
+  const q = QUESTIONS[state.index];
+  const picked = state.answers[state.index];
+  return `
+      <div class="quiz-topbar">
+        <span class="quiz-pill quiz-pill--unit">${esc(SECTIONS[q.cat])}</span>
+        <span class="quiz-count">سؤال ${ar(state.index + 1)} من ${ar(TOTAL)}</span>
+      </div>
+      <div class="quiz-progress" role="progressbar" aria-label="التقدم في المسابقة" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${state.index + 1}">
+        <span class="quiz-progress__bar" style="width: ${((state.index + 1) / TOTAL * 100).toFixed(2)}%"></span>
+      </div>
+      <div class="quiz-card" id="quiz-card" tabindex="-1">
+        <span class="quiz-format">${esc(FORMATS[q.type] || "اختيار من متعدد")}</span>${q.badge ? `<span class="quiz-badge">${esc(q.badge)}</span>` : ""}
+        ${q.passage ? `<div class="quiz-passage">
+          <p class="quiz-passage__label">اقرأ ثم أجب</p>
+          <p class="quiz-passage__text" dir="ltr" lang="en">${esc(q.passage)}</p>
+        </div>` : ""}
+        <div class="quiz-q">
+          <span class="quiz-q__num">${ar(state.index + 1)}</span>
+          <p class="quiz-q__text" dir="ltr" lang="en">${esc(q.text)}</p>
+        </div>
+        <div class="quiz-options" dir="ltr" lang="en">
+          ${q.options.map((o, i) => `
+          <button type="button" class="quiz-option${picked === i ? " is-picked" : ""}" data-choice="${i}" aria-pressed="${picked === i}">
+            <span class="quiz-option__letter">${LETTERS[i]}</span>
+            <span class="quiz-option__text" dir="ltr">${esc(o)}</span>
+          </button>`).join("")}
+        </div>
+        <div class="quiz-nav">
+          <button type="button" class="quiz-btn" id="prev-btn"${state.index === 0 ? " disabled" : ""}>السابق</button>
+          <button type="button" class="quiz-btn quiz-btn--primary" id="next-btn"${picked === null ? " disabled" : ""}>${state.index === TOTAL - 1 ? "اعرض النتيجة" : "التالي"}</button>
+        </div>
+        <button type="button" class="quiz-restart${state.restartArmed ? " quiz-restart--armed" : ""}" id="restart-btn">${state.restartArmed ? "متأكد؟ ابدأ من جديد" : "ابدأ من جديد"}</button>
+      </div>`;
+}
+
+function resultScreen() {
+  const score = state.answers.reduce((sum, choice, i) => sum + (choice === QUESTIONS[i].answer ? 1 : 0), 0);
+  const percent = Math.round(score / TOTAL * 100);
+  const stats = CATEGORIES.map((c) => {
+    const rows = QUESTIONS.map((item, i) => ({ item, i })).filter(({ item }) => item.cat === c);
+    const right = rows.filter(({ item, i }) => state.answers[i] === item.answer).length;
+    return { c, right, total: rows.length };
+  });
+  const wrong = QUESTIONS.map((item, i) => ({ item, i })).filter(({ item, i }) => state.answers[i] !== item.answer);
+  return `
+      <div class="quiz-card quiz-result" id="quiz-card" tabindex="-1">
+        <span class="quiz-pill">النتيجة</span>
+        <p class="quiz-name">تمام يا <bdi>${esc(state.name.trim())}</bdi></p>
+        <div class="quiz-scorecard">
+          <div>
+            <p class="quiz-score"><span class="quiz-score__big">${ar(score)}</span><span class="quiz-score__of">من ${ar(TOTAL)}</span></p>
+            <p class="quiz-percent">${ar(percent)}٪</p>
+          </div>
+          <div class="quiz-chips">
+            <span class="quiz-chip quiz-chip--right">صح ${ar(score)}</span>
+            <span class="quiz-chip quiz-chip--wrong">غلط ${ar(TOTAL - score)}</span>
+          </div>
+        </div>
+        <h2 class="quiz-h2">نتيجتك في كل قسم</h2>
+        <ul class="quiz-units quiz-units--stats">${stats.map((s) => `
+          <li>
+            <span class="quiz-units__num">${ar(s.c)}</span>
+            <span class="quiz-units__name">${esc(SECTIONS[s.c])}</span>
+            <span class="quiz-units__score">${ar(s.right)} من ${ar(s.total)}</span>
+          </li>`).join("")}
+        </ul>
+        <h2 class="quiz-h2">${wrong.length ? "الأسئلة اللي غلطت فيها" : "كل الإجابات صح"}</h2>
+        ${wrong.length === 0 ? '<p class="quiz-lead">ما شاء الله، جاوبت كل الأسئلة صح.</p>' : ""}
+        ${wrong.map(({ item, i }) => `
+        <div class="quiz-review">
+          <p class="quiz-review__q"><span class="quiz-review__num">${ar(i + 1)}</span><span class="quiz-review__en" dir="ltr" lang="en">${esc(item.text)}</span></p>
+          <p class="quiz-review__line quiz-review__line--wrong"><span class="quiz-review__tag">إجابتك</span><span class="quiz-review__val" dir="ltr" lang="en">${esc(item.options[state.answers[i]] ?? "—")}</span></p>
+          <p class="quiz-review__line quiz-review__line--right"><span class="quiz-review__tag">الإجابة الصح</span><span class="quiz-review__val" dir="ltr" lang="en">${esc(item.options[item.answer])}</span></p>
+          <p class="quiz-src"><span class="quiz-src__label">المصدر:</span> ${esc(item.source)}</p>
+        </div>`).join("")}
+        <h2 class="quiz-h2">مصادر كل الأسئلة</h2>
+        <ul class="quiz-sources">${QUESTIONS.map((item, i) => `
+          <li>
+            <span class="quiz-sources__num">${ar(i + 1)}</span>
+            <span class="quiz-sources__body">
+              <span class="quiz-sources__key" dir="ltr" lang="en">${esc(item.key)}</span>
+              <span class="quiz-sources__text">${esc(item.source)}${item.badge ? ` <span class="quiz-sources__badge">(${esc(item.badge)})</span>` : ""}</span>
+            </span>
+          </li>`).join("")}
+        </ul>
+        <button type="button" class="quiz-btn quiz-btn--primary" id="again-btn">إعادة المسابقة</button>
+      </div>`;
+}
+
+function render() {
+  const paper = state.stage === "start" ? startScreen() : state.stage === "quiz" ? quizScreen() : resultScreen();
+  root.innerHTML = shell(paper);
+  bind();
+  if (state.stage !== "start") {
+    const card = document.getElementById("quiz-card");
+    if (card) {
+      card.scrollIntoView({ block: "start" });
+      card.focus({ preventScroll: true });
+    }
+  }
+}
+
+function bind() {
+  if (state.stage === "start") {
+    const input = document.getElementById("quiz-name");
+    input.addEventListener("input", (e) => { state.name = e.target.value; state.nameError = false; });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) startQuiz(); });
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    input.focus({ preventScroll: true });
+  } else if (state.stage === "quiz") {
+    root.querySelectorAll("[data-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.answers[state.index] = Number(btn.dataset.choice);
+        render();
+      });
+    });
+    document.getElementById("prev-btn").addEventListener("click", () => { if (state.index > 0) { state.index -= 1; render(); } });
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (state.answers[state.index] === null) return;
+      if (state.index === TOTAL - 1) { state.stage = "result"; render(); }
+      else { state.index += 1; render(); }
+    });
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      if (state.restartArmed) { state.restartArmed = false; clearTimeout(restartTimer); restart(); return; }
+      state.restartArmed = true;
+      render();
+      restartTimer = setTimeout(() => { state.restartArmed = false; render(); }, 4000);
+    });
+  } else {
+    document.getElementById("again-btn").addEventListener("click", restart);
+  }
+}
+
+function startQuiz() {
+  if (!state.name.trim()) { state.nameError = true; render(); return; }
+  state.answers = QUESTIONS.map(() => null);
+  state.index = 0;
+  state.nameError = false;
+  state.stage = "quiz";
+  render();
+}
+
+function restart() {
+  state.answers = QUESTIONS.map(() => null);
+  state.index = 0;
+  state.name = "";
+  state.restartArmed = false;
+  state.stage = "start";
+  render();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+render();
+
+</script>
+</body>
+</html>
