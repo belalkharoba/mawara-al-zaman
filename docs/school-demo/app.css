@@ -177,6 +177,18 @@ html[data-theme="dark"] .tab.is-active{color:var(--teal)}
 @media (hover:hover){
   .card:hover{box-shadow:var(--shadow-lift)}
 }
+.tiles-note{
+  margin-top:10px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:var(--soft);
+  border:1px dashed var(--line);
+  font-size:.84rem;font-weight:800;color:var(--muted);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.tiles-note[data-state="ok"]{background:var(--present-soft);border-color:var(--present-line);color:var(--present)}
+.tiles-note[data-state="warn"]{background:var(--absent-soft);border-color:var(--absent-line);color:var(--absent)}
+.pill-soft{background:var(--soft);color:var(--muted);font-size:.74rem}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .card-head h2{display:flex;align-items:center;gap:8px;font-size:1.06rem;font-weight:900}
 .card-head h2 svg{width:20px;height:20px;color:var(--teal)}
