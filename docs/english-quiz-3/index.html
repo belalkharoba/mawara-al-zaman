@@ -1065,7 +1065,7 @@ body {
 const QUIZ = {
   eyebrow: "الصف الثالث الإعدادي · اللغة الإنجليزية · الترم الأول",
   title: "مسابقة إنجليزي — ميس هبة حسني",
-  sub: "كلمات ومضاد وقواعد وأسئلة من بنك الأسئلة",
+  sub: "كلمات ومضاد وقواعد — من منهج تالتة إعدادي",
   intro: "اقرأ كل سؤال كويس واختار الإجابة الصح. في الآخر هتشوف درجتك وتراجع الأسئلة اللي غلطت فيها، وتلاقي مصدر كل سؤال.",
   nameLabel: "اسم الطالب",
   namePlaceholder: "اكتب اسمك هنا",
@@ -1075,21 +1075,21 @@ const QUIZ = {
 const SECTIONS = {
   1: "كلمة ومعناها",
   2: "المضاد",
-  3: "الاسم والفعل والحرف",
-  4: "نوع الفعل",
-  5: "أدوات الاستفهام",
-  6: "أدوات النفي",
-  7: "أدوات التعريف"
+  3: "السوابق واللواحق",
+  4: "حروف الجر",
+  5: "الفعل المناسب",
+  6: "الاسم المناسب",
+  7: "الصفة المناسبة"
 };
 
 const SECTIONS_EN = {
   1: "Word & Meaning",
   2: "Opposites",
-  3: "Noun / Verb / Preposition",
-  4: "Verb Forms",
-  5: "Question Words",
-  6: "Negation",
-  7: "a / an / the"
+  3: "Suffixes & Prefixes",
+  4: "Prepositions",
+  5: "Verbs",
+  6: "Nouns",
+  7: "Adjectives"
 };
 
 const FORMATS = {
@@ -1100,306 +1100,300 @@ const FORMATS = {
 };
 
 const QUESTIONS = [
- {
-  "cat": 1,
-  "type": "fill",
-  "key": "fit",
-  "text": "To be ______ means to be healthy and strong because you exercise.",
-  "options": [
-   "stressed",
-   "fat",
-   "fit",
-   "tired"
-  ],
-  "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Sports for Better Health · ص 26"
- },
- {
-  "cat": 1,
-  "type": "mcq",
-  "key": "peaceful",
-  "text": "The word «peaceful» means ______",
-  "options": [
-   "loud",
-   "noisy",
-   "busy",
-   "calm"
-  ],
-  "answer": 3,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My community · Egypt Villages (Lessons 2 & 3) · ص 74"
- },
- {
-  "cat": 1,
-  "type": "mcq",
-  "key": "perfect",
-  "text": "The word «perfect» means ______",
-  "options": [
-   "dangerous",
-   "healthy",
-   "excellent",
-   "expensive"
-  ],
-  "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Our World, Our Resources · Metals and Minerals · ص 91"
- },
- {
-  "cat": 2,
-  "type": "mcq",
-  "key": "small",
-  "text": "The word «Small» is the opposite of ______",
-  "options": [
-   "deep",
-   "short",
-   "large",
-   "old"
-  ],
-  "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Life Along The Nile · ص 6"
- },
- {
-  "cat": 2,
-  "type": "mcq",
-  "key": "bad",
-  "text": "The word «bad» is the opposite of ______",
-  "options": [
-   "soft",
-   "good",
-   "easy",
-   "hard"
-  ],
-  "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Heart and Blood · ص 35"
- },
- {
-  "cat": 2,
-  "type": "mcq",
-  "key": "dry",
-  "text": "The word «dry» is the opposite of ______",
-  "options": [
-   "deep",
-   "strong",
-   "wet",
-   "warm"
-  ],
-  "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — General Tests · General Test 5 · ص 120"
- },
- {
-  "cat": 3,
-  "type": "mcq",
-  "key": "resources (noun)",
-  "text": "Which word is a noun (اسم)?",
-  "options": [
-   "protect",
-   "resources",
-   "healthy",
-   "at"
-  ],
-  "answer": 1,
-  "badge": "إضافة",
-  "source": "تطبيق بساطة · تالتة إعدادي — Our World, Our Resources · كلمات الوحدة (ص ٩٧): resources = الموارد"
- },
- {
-  "cat": 3,
-  "type": "mcq",
-  "key": "protect (verb)",
-  "text": "Which word is a verb (فعل)?",
-  "options": [
-   "healthy",
-   "peaceful",
-   "protect",
-   "resources"
-  ],
-  "answer": 2,
-  "badge": "إضافة",
-  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · كلمات Life Along The Nile (ص ٣): protect = يحمي"
- },
- {
-  "cat": 3,
-  "type": "mcq",
-  "key": "at (preposition)",
-  "text": "Which word is a preposition (حرف جر)?",
-  "options": [
-   "at",
-   "peaceful",
-   "resources",
-   "protect"
-  ],
-  "answer": 0,
-  "badge": "إضافة",
-  "source": "تطبيق بساطة · تالتة إعدادي — My community · درس Preposition of time (ص ٧٣): at / on / in"
- },
- {
-  "cat": 4,
-  "type": "fill",
-  "key": "eat (present)",
-  "text": "I always ______ lunch at home every day.",
-  "options": [
-   "eats",
-   "eating",
-   "ate",
-   "eat"
-  ],
-  "answer": 3,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
- },
- {
-  "cat": 4,
-  "type": "fill",
-  "key": "goes (present + s)",
-  "text": "She usually ______ out on Fridays.",
-  "options": [
-   "go",
-   "goes",
-   "going",
-   "is going"
-  ],
-  "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
- },
- {
-  "cat": 4,
-  "type": "fill",
-  "key": "went (past)",
-  "text": "They ______ to the beach last weekend.",
-  "options": [
-   "go",
-   "went",
-   "going",
-   "goes"
-  ],
-  "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — When Nature Changes · Test on Unit 3 · ص 64"
- },
- {
-  "type": "mcq",
-  "key": "Where",
-  "text": "«______ did Ali go yesterday?»   «He went to the zoo.»",
-  "options": [
-   "Where",
-   "What",
-   "Who",
-   "When"
-  ],
-  "answer": 0,
-  "source": "تطبيق بساطة · تالتة إعدادي — When Nature Changes · درس Past Simple (ص ٥١): «We ask with question words: Where did Ali go yesterday?»",
-  "cat": 5,
-  "badge": "من الدرس"
- },
- {
-  "type": "mcq",
-  "key": "How often",
-  "text": "«______ do you walk to school?»   «I never walk to school.»",
-  "options": [
-   "How many",
-   "How often",
-   "Where",
-   "Why"
-  ],
-  "answer": 1,
-  "source": "تطبيق بساطة · تالتة إعدادي — Food, Nature, and culture · درس المضارع البسيط وظروف التكرار (ص ٨): «How often do you walk to school?»",
-  "cat": 5,
-  "badge": "من الدرس"
- },
- {
-  "type": "mcq",
-  "key": "why",
-  "text": "Mazen: «Mom, ______ is it important to play sports?»   Mom: «Because it makes your body strong.»",
-  "options": [
-   "where",
-   "who",
-   "why",
-   "when"
-  ],
-  "answer": 2,
-  "source": "تطبيق بساطة · تالتة إعدادي — My healthy body · حوار Sports for Better Health (ص ٢٥): «why is it important to play sports?»",
-  "cat": 5,
-  "badge": "من الدرس"
- },
- {
-  "cat": 6,
-  "type": "fill",
-  "key": "don't",
-  "text": "My sister and I ______ play tennis after school.",
-  "options": [
-   "doesn't",
-   "don't",
-   "aren't",
-   "haven't"
-  ],
-  "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · Food in the Hot Desert · ص 9"
- },
- {
-  "cat": 6,
-  "type": "fill",
-  "key": "isn't",
-  "text": "There ______ any juice left in the fridge.",
-  "options": [
-   "are",
-   "is",
-   "isn't",
-   "aren't"
-  ],
-  "answer": 2,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Writing, Think & Create (Lessons 4 & 5) · ص 39"
- },
- {
-  "cat": 6,
-  "type": "fill",
-  "key": "never",
-  "text": "Tom ______ thought about the tree's needs.",
-  "options": [
-   "always",
-   "never",
-   "usually",
-   "sometimes"
-  ],
-  "answer": 1,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — Food, Nature, and culture · The Giving Tree · ص 14"
- },
- {
-  "cat": 7,
-  "type": "fill",
-  "key": "a",
-  "text": "He bought ______ bottle of water.",
-  "options": [
-   "a",
-   "an",
-   "some",
-   "any"
-  ],
-  "answer": 0,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · My Habits: Now and Then · ص 30"
- },
- {
-  "cat": 7,
-  "type": "fill",
-  "key": "an",
-  "text": "I saw ______ elephant at the zoo.",
-  "options": [
-   "some",
-   "any",
-   "a",
-   "an"
-  ],
-  "answer": 3,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — My healthy body · Test on Unit 2 · ص 42"
- },
- {
-  "cat": 7,
-  "type": "fill",
-  "key": "a (مفتاح البنك غلط)",
-  "text": "I bought ______ book about animals.",
-  "options": [
-   "a",
-   "an",
-   "some",
-   "any"
-  ],
-  "answer": 0,
-  "source": "بنك أسئلة بساطة · تالتة إعدادي — General Tests · General Test 4 · ص 118"
- }
+{
+ "cat": 1,
+ "type": "fill",
+ "key": "Self-discovery",
+ "text": "______ means learning more about who you are.",
+ "options": [
+  "Curiosity",
+  "Self-discovery",
+  "Resilience",
+  "Popularity"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الهوية الشخصية · Beyond My Looks · ص 8"
+},
+{
+ "cat": 1,
+ "type": "fill",
+ "key": "Silence",
+ "text": "______ means the absence of sound.",
+ "options": [
+  "Shyness",
+  "Communication",
+  "Silence",
+  "Reconnection"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · ابق متواصلاً · The Silent Dinner · ص 33"
+},
+{
+ "cat": 1,
+ "type": "fill",
+ "key": "Useful",
+ "text": "______ means helpful for doing or achieving something.",
+ "options": [
+  "Useless",
+  "Harmful",
+  "Useful",
+  "Wasteful"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · وقت الشاشة · Talking About Screen Time · ص 74"
+},
+{
+ "cat": 2,
+ "type": "mcq",
+ "key": "normal",
+ "text": "The Earth and the sun are unique. The antonym of \"unique\" is \" ______ \".",
+ "options": [
+  "complicated",
+  "normal",
+  "irregular",
+  "formal"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الهوية الشخصية · Beyond My Looks · ص 8"
+},
+{
+ "cat": 2,
+ "type": "mcq",
+ "key": "cheap",
+ "text": "This TV is very \"expensive\". The opposite of \"expensive\" is \" ______ \" .",
+ "options": [
+  "costly",
+  "valuable",
+  "cheap",
+  "high-priced"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · الذكاء الاصطناعي · Artificial Intelligence · ص 46"
+},
+{
+ "cat": 2,
+ "type": "mcq",
+ "key": "simple",
+ "text": "\"Complex\" is the antonym of \" ______ \" .",
+ "options": [
+  "difficult",
+  "complicated",
+  "hard",
+  "simple"
+ ],
+ "answer": 3,
+ "source": "منهج تالتة إعدادي · فكر كمصمم · Think Like a Designer · ص 83"
+},
+{
+ "cat": 3,
+ "type": "fill",
+ "key": "-ness",
+ "text": "The suffix \" ______ \" form the noun from the adjective \"kind\".",
+ "options": [
+  "-ness",
+  "-less",
+  "-ity",
+  "-ence"
+ ],
+ "answer": 0,
+ "source": "منهج تالتة إعدادي · الهوية الشخصية · Beyond My Looks · ص 8"
+},
+{
+ "cat": 3,
+ "type": "fill",
+ "key": "-ion",
+ "text": "We can turn the verb \"communicate\" into a noun by adding the suffix \" ______ \".",
+ "options": [
+  "-ment",
+  "-ion",
+  "-ness",
+  "-er"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · ابق متواصلاً · Stay Connected · ص 27"
+},
+{
+ "cat": 3,
+ "type": "fill",
+ "key": "-ize",
+ "text": "We get the verb from the noun \"custom\" by adding the suffix \" ______ \" .",
+ "options": [
+  "-sion",
+  "-ize",
+  "-ment",
+  "-ly"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الذكاء الاصطناعي · A Robot Teacher · ص 52"
+},
+{
+ "cat": 4,
+ "type": "fill",
+ "key": "at",
+ "text": "It's Ahmed's first day in a new school and he can't fit ______ easily.",
+ "options": [
+  "on",
+  "at",
+  "in",
+  "for"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الهوية الشخصية · Beyond My Looks · ص 8"
+},
+{
+ "cat": 4,
+ "type": "fill",
+ "key": "into",
+ "text": "When we heat water, it turns ______ steam.",
+ "options": [
+  "on",
+  "into",
+  "up",
+  "in"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الذكاء الاصطناعي · Artificial Intelligence · ص 46"
+},
+{
+ "cat": 4,
+ "type": "fill",
+ "key": "on",
+ "text": "This story is based ______ the idea of kindness and helping others.",
+ "options": [
+  "at",
+  "in",
+  "on",
+  "of"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · قوة القصص · The Fox and the Crow · ص 109"
+},
+{
+ "cat": 5,
+ "type": "fill",
+ "key": "value",
+ "text": "People usually ______ those who do something useful like scientists.",
+ "options": [
+  "hurt",
+  "damage",
+  "value",
+  "pollute"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · الهوية الشخصية · Beyond My Looks · ص 8"
+},
+{
+ "cat": 5,
+ "type": "fill",
+ "key": "scroll",
+ "text": "Teenagers often ______ through social media on their phones.",
+ "options": [
+  "weigh",
+  "scroll",
+  "type",
+  "study"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · وقت الشاشة · Screen Time · ص 65"
+},
+{
+ "cat": 5,
+ "type": "fill",
+ "key": "brainstorm",
+ "text": "Our group will ______ some ideas for the project tomorrow.",
+ "options": [
+  "feel",
+  "relax",
+  "brainstorm",
+  "welcome"
+ ],
+ "answer": 2,
+ "source": "منهج تالتة إعدادي · فكر كمصمم · See Through Their Eyes · ص 89"
+},
+{
+ "cat": 6,
+ "type": "fill",
+ "key": "siblings",
+ "text": "Sara and her ______ play tennis together every weekend.",
+ "options": [
+  "grandpa",
+  "siblings",
+  "grandma",
+  "aunt"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · ابق متواصلاً · Stay Connected · ص 27"
+},
+{
+ "cat": 6,
+ "type": "fill",
+ "key": "ability",
+ "text": "Every student has the ______ to learn new skills if they work hard enough.",
+ "options": [
+  "mistake",
+  "failure",
+  "problem",
+  "ability"
+ ],
+ "answer": 3,
+ "source": "منهج تالتة إعدادي · فكر كمصمم · Think Like a Designer · ص 83"
+},
+{
+ "cat": 6,
+ "type": "fill",
+ "key": "solution",
+ "text": "It is important to find a ______ to every problem.",
+ "options": [
+  "solution",
+  "user",
+  "challenge",
+  "view"
+ ],
+ "answer": 0,
+ "source": "منهج تالتة إعدادي · فكر كمصمم · Learning About Design Thinking · ص 94"
+},
+{
+ "cat": 7,
+ "type": "fill",
+ "key": "supportive",
+ "text": "My best friend is always ______ when I have a problem.",
+ "options": [
+  "lazy",
+  "careless",
+  "silent",
+  "supportive"
+ ],
+ "answer": 3,
+ "source": "منهج تالتة إعدادي · ابق متواصلاً · Stay Connected · ص 27"
+},
+{
+ "cat": 7,
+ "type": "fill",
+ "key": "safe",
+ "text": "Always wear your seatbelt to stay ______ in your car.",
+ "options": [
+  "dangerous",
+  "safe",
+  "bored",
+  "slow"
+ ],
+ "answer": 1,
+ "source": "منهج تالتة إعدادي · الذكاء الاصطناعي · Talking About AI · ص 56"
+},
+{
+ "cat": 7,
+ "type": "fill",
+ "key": "caring",
+ "text": "A truly ______ person always helps others and shows kindness to everyone.",
+ "options": [
+  "caring",
+  "selfish",
+  "rude",
+  "careless"
+ ],
+ "answer": 0,
+ "source": "منهج تالتة إعدادي · فكر كمصمم · Think Like a Designer · ص 83"
+}
 ];
 
 /* ============================================================
