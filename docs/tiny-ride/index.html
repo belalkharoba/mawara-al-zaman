@@ -414,7 +414,16 @@ async function main(){
         c.mulT -= dt;
         if (c.mulT <= 0) c.mul = 1;
       }
-      c.along += lane.dir * lane.speed * c.mul * dt;
+      let v = lane.speed * c.mul;
+      // hold position behind the player instead of driving through him
+      const ahead = lane.axis === 'z'
+        ? (car.position.z - c.z) * lane.dir
+        : (car.position.x - c.x) * lane.dir;
+      const side = lane.axis === 'z'
+        ? Math.abs(car.position.x - c.x)
+        : Math.abs(car.position.z - c.z);
+      if (ahead > -2.5 && ahead < 13 && side < 3.2) v = 0;
+      c.along += lane.dir * v * dt;
       if (c.along > SPAN) c.along -= SPAN * 2;
       else if (c.along < -SPAN) c.along += SPAN * 2;
 
