@@ -58,13 +58,50 @@
     position:fixed; inset:0; display:none; place-items:center; text-align:center;
     background:#9ed3ff; color:#22303a; font-size:20px; font-weight:600; padding:30px;
   }
+  .pad.steer .btn{ width:calc(var(--btn) * 0.7); height:calc(var(--btn) * 0.7); border-radius:22px; opacity:.9; }
+  .pad.steer .btn svg{ width:58%; height:58%; }
+  .btn.small{ width:calc(var(--btn) * 0.62); height:calc(var(--btn) * 0.62); border-radius:50%; opacity:.85; }
+
+  .overlay{
+    position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+    background:linear-gradient(180deg, rgba(12,26,40,.55), rgba(12,26,40,.72));
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    padding:24px;
+  }
+  .overlay.gone{ display:none; }
+  .card{
+    width:min(420px, 92vw); border-radius:28px; padding:26px 22px 22px;
+    background:rgba(255,255,255,.94); text-align:center;
+    box-shadow:0 18px 40px rgba(10,25,45,.28);
+  }
+  .card h1{ margin:0 0 6px; font-size:26px; color:#1d2c38; }
+  .card p{ margin:0 0 18px; font-size:16px; color:#465868; line-height:1.5; }
+  .start{
+    width:100%; padding:18px 10px; border:0; border-radius:20px;
+    background:#1f8a4c; color:#fff; font-size:22px; font-weight:700; font-family:inherit;
+    box-shadow:0 8px 20px rgba(31,138,76,.35);
+  }
+  .start:active{ transform:scale(.98); }
+
   @media (max-width:420px){ :root{ --btn:74px; } }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="chip">بلال خروبة</div>
-<div class="hint" id="hint">السواقة بالأزرار</div>
+<div class="hint" id="hint">ميّل الموبايل يمين وشمال للتوجيه</div>
+
+<button class="btn small" id="bCal" aria-label="معايرة الميل" style="position:fixed; top:calc(12px + env(safe-area-inset-top)); left:12px; z-index:6;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#22303a" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="#22303a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+</button>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <h1>قيادة في المدينة</h1>
+    <p>امسك الموبايل وميّله يمين وشمال للتوجيه،<br>وزرار التسريع تحت إيدك.</p>
+    <button class="start" id="btnStart">ابدأ</button>
+  </div>
+</div>
 
 <div class="pad steer">
   <button class="btn round" id="bLeft" aria-label="شمال">
@@ -314,6 +351,94 @@ async function main(){
     }
   }
 
+
+  /* ---------- moving traffic ---------- */
+  const LANE_OFFSET = 3.0;
+  const SPAN = HALF + 70;
+  const lanes = [];
+  const traffic = [];
+
+  function addLane(axis, line, dir) {
+    // right-hand traffic: each direction keeps to the right of its heading
+    const fixed = axis === 'z'
+      ? line + (dir > 0 ? -LANE_OFFSET : LANE_OFFSET)
+      : line + (dir > 0 ? LANE_OFFSET : -LANE_OFFSET);
+    const lane = { axis, dir, fixed, speed: rnd(10, 18), cars: [] };
+    const count = 6;
+    const step = (SPAN * 2) / count;
+    for (let i = 0; i < count; i++) {
+      const c = {
+        lane,
+        along: -SPAN + i * step + rnd(-step * 0.22, step * 0.22),
+        mul: 1,
+        mulT: 0,
+        color: pick(CAR_COLORS),
+        x: 0,
+        z: 0
+      };
+      lane.cars.push(c);
+      traffic.push(c);
+    }
+    lanes.push(lane);
+  }
+  for (let k = 0; k <= N; k++) {
+    const line = (k - N / 2) * CELL;
+    addLane('z', line, 1);
+    addLane('z', line, -1);
+    addLane('x', line, 1);
+    addLane('x', line, -1);
+  }
+
+  const tBody = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1.26, 0.6, 2.62),
+    new THREE.MeshLambertMaterial({ color: 0xffffff }), traffic.length);
+  const tCabin = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1.1, 0.52, 1.34),
+    new THREE.MeshLambertMaterial({ color: 0x2b3d4a }), traffic.length);
+  const tSkirt = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(1.2, 0.26, 2.42),
+    new THREE.MeshLambertMaterial({ color: 0x2a2f36 }), traffic.length);
+  for (let i = 0; i < traffic.length; i++) tBody.setColorAt(i, col.setHex(traffic[i].color));
+  if (tBody.instanceColor) tBody.instanceColor.needsUpdate = true;
+  tBody.frustumCulled = false;
+  tCabin.frustumCulled = false;
+  tSkirt.frustumCulled = false;
+  scene.add(tBody, tCabin, tSkirt);
+
+  const tDummy = new THREE.Object3D();
+  function updateTraffic(dt) {
+    for (let i = 0; i < traffic.length; i++) {
+      const c = traffic[i];
+      const lane = c.lane;
+      if (c.mulT > 0) {
+        c.mulT -= dt;
+        if (c.mulT <= 0) c.mul = 1;
+      }
+      c.along += lane.dir * lane.speed * c.mul * dt;
+      if (c.along > SPAN) c.along -= SPAN * 2;
+      else if (c.along < -SPAN) c.along += SPAN * 2;
+
+      let ry;
+      if (lane.axis === 'z') { c.x = lane.fixed; c.z = c.along; ry = lane.dir > 0 ? 0 : Math.PI; }
+      else { c.x = c.along; c.z = lane.fixed; ry = lane.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
+
+      tDummy.rotation.set(0, ry, 0);
+      tDummy.scale.set(1, 1, 1);
+      tDummy.position.set(c.x, 0.62, c.z);
+      tDummy.updateMatrix();
+      tBody.setMatrixAt(i, tDummy.matrix);
+      tDummy.position.y = 1.06;
+      tDummy.updateMatrix();
+      tCabin.setMatrixAt(i, tDummy.matrix);
+      tDummy.position.y = 0.28;
+      tDummy.updateMatrix();
+      tSkirt.setMatrixAt(i, tDummy.matrix);
+    }
+    tBody.instanceMatrix.needsUpdate = true;
+    tCabin.instanceMatrix.needsUpdate = true;
+    tSkirt.instanceMatrix.needsUpdate = true;
+  }
+
   /* ---------- build the instanced meshes ---------- */
   const box = new THREE.BoxGeometry(1, 1, 1);
   const white = () => new THREE.MeshLambertMaterial({ color: 0xffffff });
@@ -430,6 +555,81 @@ async function main(){
     el.addEventListener('pointerleave', off);
     el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
+  /* ---------- tilt steering ---------- */
+  const tilt = { neutral: null, value: 0, smooth: 0, ok: false, lastGamma: null, seen: false };
+
+  function screenAngle() {
+    const a = (window.screen && window.screen.orientation && window.screen.orientation.angle);
+    return typeof a === 'number' ? a : (window.orientation || 0);
+  }
+
+  function onOrient(e) {
+    let raw;
+    const ang = screenAngle();
+    if (ang === 90) raw = (e.beta === null || e.beta === undefined) ? null : -e.beta;
+    else if (ang === -90 || ang === 270) raw = e.beta;
+    else raw = e.gamma;
+    if (raw === null || raw === undefined || !isFinite(raw)) return;
+    tilt.seen = true;
+    tilt.lastGamma = raw;
+    if (tilt.neutral === null) tilt.neutral = raw;
+
+    let d = raw - tilt.neutral;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+
+    const DEAD = 3, FULL = 22;
+    let v = 0;
+    if (Math.abs(d) > DEAD) {
+      v = Math.min(1, (Math.abs(d) - DEAD) / (FULL - DEAD));
+      if (d < 0) v = -v;
+    }
+    tilt.value = -v;
+  }
+
+  function enableTilt() {
+    window.addEventListener('deviceorientation', onOrient, true);
+    if ('ondeviceorientationabsolute' in window) {
+      window.addEventListener('deviceorientationabsolute', onOrient, true);
+    }
+    setTimeout(() => {
+      if (tilt.seen) {
+        tilt.ok = true;
+        tilt.neutral = tilt.lastGamma;
+        document.getElementById('bCal').style.display = 'grid';
+      } else {
+        tilt.ok = false;
+        document.getElementById('bCal').style.display = 'none';
+        document.getElementById('hint').textContent = 'السواقة بالأزرار';
+      }
+    }, 900);
+  }
+
+  document.getElementById('bCal').style.display = 'none';
+  document.getElementById('bCal').addEventListener('click', () => {
+    if (tilt.lastGamma !== null) tilt.neutral = tilt.lastGamma;
+  });
+
+  document.getElementById('btnStart').addEventListener('click', async () => {
+    document.getElementById('overlay').classList.add('gone');
+    let granted = true;
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        granted = (await DeviceOrientationEvent.requestPermission()) === 'granted';
+      }
+    } catch (err) {
+      granted = false;
+    }
+    if (granted) enableTilt();
+    else {
+      tilt.ok = false;
+      document.getElementById('hint').textContent = 'السواقة بالأزرار';
+    }
+    document.getElementById('hint').classList.remove('off');
+    setTimeout(() => document.getElementById('hint').classList.add('off'), 5000);
+  });
+
   bindButton('bGas', 'gas');
   bindButton('bBrake', 'brake');
   bindButton('bLeft', 'left');
@@ -468,44 +668,71 @@ async function main(){
     return hit;
   }
 
+  function resolveTraffic(p) {
+    let hit = false;
+    for (let i = 0; i < traffic.length; i++) {
+      const c = traffic[i];
+      const dx = p.x - c.x, dz = p.z - c.z;
+      if (dx > 6 || dx < -6 || dz > 6 || dz < -6) continue;
+      const hx = (c.lane.axis === 'z' ? 0.63 : 1.31) + CAR_R;
+      const hz = (c.lane.axis === 'z' ? 1.31 : 0.63) + CAR_R;
+      const ox = hx - Math.abs(dx);
+      const oz = hz - Math.abs(dz);
+      if (ox > 0 && oz > 0) {
+        hit = true;
+        if (ox < oz) p.x += (dx < 0 ? -1 : 1) * ox;
+        else p.z += (dz < 0 ? -1 : 1) * oz;
+        c.mul = 0.3;
+        c.mulT = 1.2;
+      }
+    }
+    return hit;
+  }
+
   /* ---------- driving ---------- */
   let heading = 0;
   let speed = 0;
   let steerVis = 0;
-  const MAX_F = 31, MAX_R = 9;
+  const MAX_F = 55, MAX_R = 12;
   const lookTarget = new THREE.Vector3(0, 1.3, 4);
   const fwd = new THREE.Vector3();
   const desiredCam = new THREE.Vector3();
   const wantLook = new THREE.Vector3();
 
-  car.position.set(0, 0, -6);
+  car.position.set(-3, 0, -6);
   camera.position.set(0, 4.2, -15);
 
   const clock = new THREE.Clock();
 
   function tick() {
     const dt = Math.min(clock.getDelta(), 0.05);
-    const steer = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    let steer = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    if (tilt.ok) {
+      tilt.smooth += (tilt.value - tilt.smooth) * Math.min(1, dt * 9);
+      if (steer === 0) steer = tilt.smooth;
+    }
 
     let accel = 0;
-    if (input.gas) accel += 18;
-    if (input.brake) accel -= (speed > 0.4 ? 32 : 10);
-    if (!input.gas && !input.brake) accel -= Math.sign(speed) * (2.4 + Math.abs(speed) * 0.32);
+    if (input.gas) accel += 34;
+    if (input.brake) accel -= (speed > 0.4 ? 52 : 14);
+    if (!input.gas && !input.brake) accel -= Math.sign(speed) * (1.8 + Math.abs(speed) * 0.16);
     speed += accel * dt;
-    speed -= speed * Math.abs(speed) * 0.0016;
+    speed -= speed * Math.abs(speed) * 0.0009;
     if (speed > MAX_F) speed = MAX_F;
     if (speed < -MAX_R) speed = -MAX_R;
     if (!input.gas && !input.brake && Math.abs(speed) < 0.12) speed = 0;
 
     const grip = Math.min(1, Math.abs(speed) / 7);
-    const turnRate = 1.75 * (1 - Math.min(Math.abs(speed) / 60, 0.45)) * grip;
+    const turnRate = 2.2 * (1 - Math.min(Math.abs(speed) / 120, 0.5)) * grip;
     heading += steer * turnRate * dt * Math.sign(speed || 1);
 
     fwd.set(Math.sin(heading), 0, Math.cos(heading));
     car.position.x += fwd.x * speed * dt;
     car.position.z += fwd.z * speed * dt;
 
+    updateTraffic(dt);
     if (resolveCollisions(car.position)) speed *= 0.25;
+    if (resolveTraffic(car.position)) speed *= 0.3;
 
     const lim = HALF + 12;
     car.position.x = Math.max(-lim, Math.min(lim, car.position.x));
@@ -522,10 +749,10 @@ async function main(){
     shadow.rotation.z = -heading;
 
     const portrait = window.innerHeight > window.innerWidth * 1.05;
-    const dist = (portrait ? 9.6 : 8.4) + Math.abs(speed) * 0.075;
+    const dist = (portrait ? 9.6 : 8.4) + Math.abs(speed) * 0.10;
     desiredCam.set(
       car.position.x - fwd.x * dist,
-      (portrait ? 4.5 : 3.55) + Math.abs(speed) * 0.012,
+      (portrait ? 4.5 : 3.55) + Math.abs(speed) * 0.02,
       car.position.z - fwd.z * dist
     );
     camera.position.lerp(desiredCam, 1 - Math.exp(-6 * dt));
@@ -533,6 +760,12 @@ async function main(){
     wantLook.set(car.position.x + fwd.x * 4.5, 1.35, car.position.z + fwd.z * 4.5);
     lookTarget.lerp(wantLook, 1 - Math.exp(-9 * dt));
     camera.lookAt(lookTarget);
+
+    const fovTarget = 62 + Math.min(Math.abs(speed) / MAX_F, 1) * 15;
+    if (Math.abs(camera.fov - fovTarget) > 0.05) {
+      camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 4);
+      camera.updateProjectionMatrix();
+    }
 
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
@@ -550,6 +783,8 @@ async function main(){
     get pos() { return car.position.toArray(); },
     get speed() { return speed; },
     get heading() { return heading; },
+    get trafficSample() { return traffic.slice(0, 3).map(c => [Math.round(c.x), Math.round(c.z)]); },
+    get tilt() { return { ok: tilt.ok, neutral: tilt.neutral, value: Math.round(tilt.value * 100) / 100 }; },
     input
   };
 }
