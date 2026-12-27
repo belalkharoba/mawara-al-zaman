@@ -521,10 +521,11 @@ async function main(){
     shadow.position.set(car.position.x, 0.035, car.position.z);
     shadow.rotation.z = -heading;
 
-    const dist = 8.4 + Math.abs(speed) * 0.075;
+    const portrait = window.innerHeight > window.innerWidth * 1.05;
+    const dist = (portrait ? 9.6 : 8.4) + Math.abs(speed) * 0.075;
     desiredCam.set(
       car.position.x - fwd.x * dist,
-      3.55 + Math.abs(speed) * 0.012,
+      (portrait ? 4.5 : 3.55) + Math.abs(speed) * 0.012,
       car.position.z - fwd.z * dist
     );
     camera.position.lerp(desiredCam, 1 - Math.exp(-6 * dt));
