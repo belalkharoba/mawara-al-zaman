@@ -422,8 +422,11 @@ async function main(){
       if (lane.axis === 'z') { c.x = lane.fixed; c.z = c.along; ry = lane.dir > 0 ? 0 : Math.PI; }
       else { c.x = c.along; c.z = lane.fixed; ry = lane.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
 
+      const cdx = c.x - camera.position.x;
+      const cdz = c.z - camera.position.z;
+      const hide = (cdx * cdx + cdz * cdz) < 12 ? 0.001 : 1;
       tDummy.rotation.set(0, ry, 0);
-      tDummy.scale.set(1, 1, 1);
+      tDummy.scale.set(hide, hide, hide);
       tDummy.position.set(c.x, 0.62, c.z);
       tDummy.updateMatrix();
       tBody.setMatrixAt(i, tDummy.matrix);
