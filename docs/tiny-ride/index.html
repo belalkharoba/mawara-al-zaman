@@ -422,7 +422,9 @@ async function main(){
       const side = lane.axis === 'z'
         ? Math.abs(car.position.x - c.x)
         : Math.abs(car.position.z - c.z);
-      if (ahead > 0.5 && ahead < 13 && side < 3.2) v = 0;
+      if (ahead > 0.5 && ahead < 14 && side < 3.2) {
+        v *= Math.max(0, Math.min(1, (ahead - 4) / 9));
+      }
       c.along += lane.dir * v * dt;
       if (c.along > SPAN) c.along -= SPAN * 2;
       else if (c.along < -SPAN) c.along += SPAN * 2;
@@ -433,7 +435,7 @@ async function main(){
 
       const cdx = c.x - camera.position.x;
       const cdz = c.z - camera.position.z;
-      const hide = (cdx * cdx + cdz * cdz) < 12 ? 0.001 : 1;
+      const hide = (cdx * cdx + cdz * cdz) < 40 ? 0.001 : 1;
       tDummy.rotation.set(0, ry, 0);
       tDummy.scale.set(hide, hide, hide);
       tDummy.position.set(c.x, 0.62, c.z);
