@@ -422,7 +422,7 @@ async function main(){
       const side = lane.axis === 'z'
         ? Math.abs(car.position.x - c.x)
         : Math.abs(car.position.z - c.z);
-      if (ahead > -2.5 && ahead < 13 && side < 3.2) v = 0;
+      if (ahead > 0.5 && ahead < 13 && side < 3.2) v = 0;
       c.along += lane.dir * v * dt;
       if (c.along > SPAN) c.along -= SPAN * 2;
       else if (c.along < -SPAN) c.along += SPAN * 2;
