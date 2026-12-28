@@ -839,3 +839,5 @@ html.dark .loginerr{background:#3a1d19;border-color:#5c2a22;color:#ffb4a8}
 .loginwait{margin-top:12px;background:#eef4f2;border:1px solid #cfe3dd;color:#0d6e5f;border-radius:12px;padding:10px 12px;font-size:.98rem;text-align:center}
 .loginwait.hidden{display:none}
 html.dark .loginwait{background:#1b2725;border-color:#2a3a36;color:#7fd8c6}
+.appver{margin-top:14px;text-align:center;font-size:.78rem;color:#9aa8a3;letter-spacing:.5px}
+html.dark .appver{color:#6d7f7a}
