@@ -347,7 +347,7 @@
     });
   }
   function startHome() {
-    pollInbox(); setInterval(pollInbox, 20000);
+    pollInbox(); loadGroupInvites(); setInterval(pollInbox, 20000);
     show(elApp); hide(elChat); hide(elCode); hide(elName); hide(elSetup);
     showTab('chats');
     startFirebase().then(function () {
@@ -534,6 +534,19 @@
   var lastSeen = {};
   try { lastSeen = JSON.parse(localStorage.getItem('chat_seen') || '{}') || {}; } catch (e) { lastSeen = {}; }
   function saveSeen() { try { localStorage.setItem('chat_seen', JSON.stringify(lastSeen)); } catch (e) {} }
+
+  function loadGroupInvites() {
+    if (!db || !myCode) return;
+    db.ref(base + '/users/' + myCode + '/groups').once('value').then(function (sn) {
+      var val = sn.val() || {}, changed = false;
+      Object.keys(val).forEach(function (gid) {
+        if (groups.some(function (g) { return g.gid === gid; })) return;
+        groups.push({ gid: gid, name: (val[gid] && val[gid].name) || 'جروب', members: [] });
+        changed = true;
+      });
+      if (changed) { saveGroups(); renderHome(); toast('اتضفت لجروب جديد'); }
+    }).catch(function () {});
+  }
 
   function pollInbox() {
     if (!db || !myCode) return;
@@ -784,6 +797,11 @@
           return Promise.all(Object.keys(keys).map(function (p) {
             var w = keys[p]; w.by = myCode;
             return db.ref(base + '/groups/' + gid + '/keys/' + p).set(w);
+          }));
+        })
+        .then(function () {
+          return Promise.all(all.map(function (p) {
+            return db.ref(base + '/users/' + p + '/groups/' + gid).set({ name: name, ts: Date.now(), by: myCode }).catch(function () {});
           }));
         })
         .then(function () {
