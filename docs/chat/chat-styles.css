@@ -589,3 +589,55 @@ html{font-size:24px}
 /* ================= v38: الزرار العائم زي واتساب ================= */
 .fab{background:#25D366;box-shadow:0 6px 16px rgba(0,0,0,.22),0 2px 6px rgba(37,211,102,.35);width:86px;height:86px;font-size:2.1rem;bottom:26px;left:18px}
 .fab:active{background:#1EBE5A}
+
+/* ================= v39: مقاسات واتساب بالظبط (خط نسخ) ================= */
+html{font-size:16px}
+body{font-weight:400}
+.topbar{padding:8px 8px}
+.topbar .avatar.chatav{width:40px;height:40px;font-size:1.1rem}
+.title{font-size:1.19rem;font-weight:700}
+.sub{font-size:.8rem;font-weight:400}
+.chatlist{padding:0 0 88px;gap:0;background:#fff}
+.chatrow{padding:9px 12px;gap:13px;border-radius:0;box-shadow:none;border-bottom:1px solid #f0f2f5;background:#fff}
+.chatrow .avatar{width:49px;height:49px;font-size:1.15rem}
+.chatname{font-size:1.06rem;font-weight:600}
+.chatprev{font-size:.88rem;font-weight:400;color:#667781}
+.chattime{font-size:.72rem;font-weight:400;color:#667781}
+.badge{font-size:.7rem;font-weight:700;min-width:20px;height:20px;padding:0 6px}
+.bubble .text{font-size:1rem;line-height:1.42;font-weight:400}
+.bubble .meta{font-size:.7rem;font-weight:400}
+.bubble .sname{font-size:.85rem;font-weight:700;margin-bottom:2px}
+.daysep{font-size:.78rem;font-weight:400}
+.navbar{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tab{padding:4px 0;gap:2px}
+.tab .tabicon{font-size:1.45rem}
+.tab>span:last-child{font-size:.75rem;font-weight:400}
+.composer{padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+#input{font-size:1rem;line-height:1.4;padding:10px 14px;min-height:44px;max-height:120px;border-radius:22px}
+.sendbtn{width:48px;min-width:48px;height:48px;border-radius:24px;font-size:1.2rem}
+.composer .iconbtn.cam{width:44px;height:44px;font-size:1.2rem}
+.fab{width:56px;height:56px;font-size:1.4rem;bottom:18px;left:16px}
+.setrow{font-size:1rem;padding:14px 16px;min-height:52px;font-weight:400}
+.settitle{font-size:.8rem;padding:12px 16px 4px;font-weight:700}
+.setprofile{padding:12px 16px}
+.setprofile .chatname{font-size:1.1rem}
+.setprofile .avatar.big{width:64px;height:64px;font-size:1.6rem}
+.statusring{width:56px;height:56px}
+.statusrow .statusring{width:52px;height:52px}
+.statusrow{padding:8px 12px}
+.statusname{font-size:1rem;font-weight:600}
+.ncrow{padding:8px 8px;gap:13px}
+.ncrow .avatar{width:49px;height:49px;font-size:1.15rem}
+.ncrow .ncname b{font-size:1.06rem;font-weight:600}
+.ncrow .ncname small{font-size:.85rem}
+.ncinput{font-size:1rem;padding:10px 16px;border-radius:20px}
+.nctitle{font-size:1.06rem;font-weight:600}
+.ncsub{font-size:.85rem}
+.ncicon{width:49px;height:49px;font-size:1.3rem}
+.nclabel{font-size:.8rem;padding:12px 16px 4px}
+.giname{font-size:1rem}
+.girow .avatar{width:44px;height:44px;font-size:1.1rem}
+.bigbtn{font-size:1.05rem;padding:12px}
+.emptystate p,.welcomecard p{font-size:.95rem}
+.welcomecard h3{font-size:1.15rem}
+.hint{font-size:.85rem}
