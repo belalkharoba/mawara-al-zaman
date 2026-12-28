@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.0.4 */
+/* KHAROBA CHAT — النواة العالمية v1.0.5 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -56,8 +56,8 @@ body{
 .btn.google{background:#fff;color:#1b1b1b;box-shadow:0 2px 14px rgba(0,0,0,.28)}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
 .btn.slim{padding:13px 15px;font-size:16px;margin-bottom:10px}
-.or{display:flex;align-items:center;gap:14px;color:var(--dim);font-size:14px;margin:2px 0}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.trust{display:flex;align-items:center;justify-content:center;gap:9px;color:#7b8b95;font-size:13.5px;margin-top:2px;flex-wrap:wrap}
+.trust i{color:#3c4b55;font-style:normal}
 
 .phone-row{display:flex;gap:8px}
 select,input[type=text],input[type=tel],input[type=search]{
