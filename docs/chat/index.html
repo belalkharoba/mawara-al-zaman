@@ -49,11 +49,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=53">
+<link rel="manifest" href="chat.webmanifest?v=54">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=53">
-<link rel="stylesheet" href="chat-styles.css?v=53">
+<link rel="stylesheet" href="chat-font.css?v=54">
+<link rel="stylesheet" href="chat-styles.css?v=54">
 </head>
 <body>
 
@@ -385,13 +385,21 @@
     <button type="button" id="imgBtn" class="iconbtn cam" title="صورة">📷</button>
     <input id="imgInput" type="file" accept="image/*" hidden>
     <textarea id="input" rows="1" placeholder="اكتب…"></textarea>
+    <button type="button" id="micBtn" class="iconbtn cam" title="تسجيل صوتي">🎙️</button>
     <button type="submit" id="sendBtn" class="sendbtn" aria-label="إرسال"><span class="sendicon">➤</span></button>
+    <div id="recBar" class="recbar hidden">
+      <button type="button" id="recCancel" class="iconbtn" title="إلغاء">🗑️</button>
+      <span class="recdot"></span>
+      <span id="recTime" class="rectime">0:00</span>
+      <span class="recwave" id="recWave"></span>
+      <button type="button" id="recStop" class="sendbtn" title="إرسال">➤</button>
+    </div>
   </form>
 </main>
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=53"></script>
-<script src="chat-app.js?v=53"></script>
+<script src="config.js?v=54"></script>
+<script src="chat-app.js?v=54"></script>
 </body>
 </html>
