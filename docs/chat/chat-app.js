@@ -665,7 +665,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       .then(function () { return load(sdk + 'firebase-database-compat.js'); })
       .then(function () { return load(sdk + 'firebase-auth-compat.js').catch(function () {}); })
       .then(function () { firebase.initializeApp(FB); db = firebase.database(); base = 'rooms/' + family; })
-      .then(function () { return ensureAuth(); })
+      .then(function () { watchRedirectResult(); return ensureAuth(); })
       .catch(function (e) { console.warn('SDK غير متاح — نسخة REST', e); restMode = true; });
   }
 
@@ -919,6 +919,97 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var authUser = null;
   var apiKeyOk = !!(FB.apiKey && String(FB.apiKey).length > 10);
   function authReady() { return !!(window.firebase && firebase.auth); }
+  var AUTHLOG = 'chat_authlog';
+  function authLog(step, extra) {
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem(AUTHLOG) || '[]') || []; } catch (e) { arr = []; }
+    arr.push({ t: Date.now(), step: step, extra: String(extra || '').slice(0, 120) });
+    if (arr.length > 25) arr = arr.slice(-25);
+    try { localStorage.setItem(AUTHLOG, JSON.stringify(arr)); } catch (e) {}
+    try { console.log('[auth]', step, extra || ''); } catch (e) {}
+    renderAuthLog();
+  }
+  function fmtAuthLog() {
+    var arr = []; try { arr = JSON.parse(localStorage.getItem(AUTHLOG) || '[]') || []; } catch (e) { arr = []; }
+    return arr.slice(-3).reverse().map(function (x) {
+      var d = new Date(x.t);
+      var hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      return hh + ' · ' + x.step + (x.extra ? ' (' + x.extra + ')' : '');
+    }).join('  ⟵  ');
+  }
+  function renderAuthLog() {
+    var el = $('authLogText'); if (el) el.textContent = fmtAuthLog() || '—';
+  }
+  function authErrBox(code, msg) {
+    var box = $('loginErr'); if (!box) return;
+    box.innerHTML = '';
+    var t = document.createElement('div'); t.textContent = msg; box.appendChild(t);
+    if (code) { var c = document.createElement('span'); c.className = 'code'; c.textContent = code; box.appendChild(c); }
+    show(box);
+    authLog('error', code || '');
+  }
+  function clearAuthErr() { var b = $('loginErr'); if (b) { b.textContent = ''; hide(b); } }
+  function authErrText(e) {
+    var c = (e && e.code) || '';
+    if (c === 'auth/unauthorized-domain') return 'الدومين لسه مش متسجل في Firebase — لازم يتضاف في Authorized domains.';
+    if (c === 'auth/popup-blocked') return 'المتصفح منع نافذة جوجل. جرّب تاني، أو استخدم «الدخول بالطريقة القديمة».';
+    if (c === 'auth/popup-closed-by-user') return 'قفلت نافذة جوجل قبل ما تخلص. جرّب تاني.';
+    if (c === 'auth/cancelled-popup-request') return 'فيه محاولة دخول شغالة. استنى ثانية وجرّب.';
+    if (c === 'auth/operation-not-allowed') return 'الدخول بجوجل مش مفعّل في المشروع.';
+    if (c === 'auth/network-request-failed') return 'النت قطع أثناء الدخول. جرّب تاني.';
+    if (c === 'auth/internal-error') return 'خطأ من جوجل نفسه. جرّب تاني بعد شوية.';
+    if (c === 'auth/web-storage-unsupported') return 'المتصفح قافل التخزين — افتح التطبيق في متصفح عادي.';
+    return 'الدخول بجوجل مامشيش. جرّب تاني، أو استخدم «الدخول بالطريقة القديمة».';
+  }
+  function isMobileUA() {
+    var ua = navigator.userAgent || '';
+    var m = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua);
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) m = true; } catch (e) {}
+    return m;
+  }
+  function afterSignIn(u) {
+    if (!u) return;
+    authUser = u;
+    if (!myName && u.displayName) { myName = u.displayName; try { localStorage.setItem('chat_name', myName); } catch (e) {} }
+    markMember(u);
+    applyAuthUI();
+    clearAuthErr();
+    if (myCode) startHome();
+    else { if (elLogin) hide(elLogin); show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); }
+  }
+  function startGoogleAuth() {
+    clearAuthErr();
+    if (!authReady()) { authErrBox('firebase/not-loaded', 'تسجيل الدخول مش جاهز — اتأكد من النت وجرّب تاني.'); return; }
+    var prov = new firebase.auth.GoogleAuthProvider();
+    authLog('press', isMobileUA() ? 'mobile' : 'desktop');
+    if (isMobileUA()) {
+      authLog('redirect-start');
+      firebase.auth().signInWithRedirect(prov).catch(function (e) { authErrBox(e && e.code, authErrText(e)); });
+      return;
+    }
+    firebase.auth().signInWithPopup(prov).then(function (r) {
+      authLog('popup-ok');
+      afterSignIn(r.user);
+    }).catch(function (e) {
+      var c = e && e.code;
+      if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
+        authLog('popup-blocked-to-redirect');
+        firebase.auth().signInWithRedirect(prov).catch(function (e2) { authErrBox(e2 && e2.code, authErrText(e2)); });
+        return;
+      }
+      if (c === 'auth/popup-closed-by-user') { authLog('popup-closed'); return; }
+      authErrBox(c, authErrText(e));
+    });
+  }
+  function watchRedirectResult() {
+    if (!authReady()) return;
+    authLog('redirect-check');
+    firebase.auth().getRedirectResult().then(function (res) {
+      if (res && res.user) { authLog('redirect-ok'); afterSignIn(res.user); }
+      else { authLog('redirect-none'); }
+    }).catch(function (e) { authErrBox(e && e.code, authErrText(e)); });
+  }
+
   function ensureAuth() {
     if (!authReady()) return Promise.resolve(null);
     return new Promise(function (resolve) {
@@ -939,16 +1030,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!u || !db || !myCode) return;
     db.ref(base + '/members/' + u.uid).update({ phone: myCode, ts: Date.now(), name: myName || '' }).catch(function () {});
   }
-  function signInGoogle() {
-    if (!authReady()) { toast('تسجيل الدخول مش متاح دلوقتي'); return; }
-    var prov = new firebase.auth.GoogleAuthProvider();
-    var p = (authUser && authUser.isAnonymous) ? firebase.auth().currentUser.linkWithPopup(prov) : firebase.auth().signInWithPopup(prov);
-    p.then(function (r) { authUser = r.user; markMember(r.user); toast('اتسجلت بجوجل'); applyAuthUI(); })
-     .catch(function (e) {
-       if (e && e.code === 'auth/popup-blocked') { firebase.auth().signInWithRedirect(prov).catch(function () { toast('مش قادر يفتح تسجيل جوجل'); }); return; }
-       toast('تسجيل جوجل مش متاح دلوقتي');
-     });
-  }
+  function signInGoogle() { startGoogleAuth(); }
   function applyAuthUI() {
     var lbl = $('authState'), btn = $('googleSignBtn');
     if (!lbl) return;
@@ -1499,21 +1581,8 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var bkb = $('blockListBtn'); if (bkb) bkb.addEventListener('click', function () { renderBlockSheet(); show($('blockSheet')); });
   var bkc = $('blockClose'); if (bkc) bkc.addEventListener('click', function () { hide($('blockSheet')); });
   var gbtn = $('googleSignBtn'); if (gbtn) gbtn.addEventListener('click', signInGoogle);
-  var lgb = $('loginGoogleBtn'); if (lgb) lgb.addEventListener('click', function () {
-    if (!authReady()) { toast('تسجيل الدخول مش جاهز دلوقتي'); return; }
-    var prov = new firebase.auth.GoogleAuthProvider();
-    firebase.auth().signInWithPopup(prov).then(function (r) {
-      authUser = r.user;
-      if (!myName && r.user.displayName) { myName = r.user.displayName; try { localStorage.setItem('chat_name', myName); } catch (e) {} }
-      if (myCode) { markMember(r.user); startHome(); }
-      else { show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); }
-    }).catch(function (e) {
-      if (e && e.code === 'auth/popup-blocked') { firebase.auth().signInWithRedirect(prov).catch(function () { toast('مش قادر يفتح تسجيل جوجل'); }); return; }
-      if (e && e.code === 'auth/unauthorized-domain') { toast('الدخول بجوجل مش جاهز دلوقتي — دوس «الدخول بالطريقة القديمة» تحت'); return; }
-      if (e && e.code === 'auth/popup-closed-by-user') { return; }
-      toast('تسجيل جوجل مامشيش — جرّب تاني');
-    });
-  });
+  var lgb = $('loginGoogleBtn'); if (lgb) lgb.addEventListener('click', startGoogleAuth);
+  renderAuthLog();
   var lob = $('loginOldBtn'); if (lob) lob.addEventListener('click', function () { if (elLogin) hide(elLogin); show(elName); var i = $('nameInput'); if (i) i.focus(); });
   var psb = $('phoneSaveBtn'); if (psb) psb.addEventListener('click', function () {
     var ph = normCode($('phoneOnly').value || '');
