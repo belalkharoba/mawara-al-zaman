@@ -268,3 +268,62 @@ body{font-size:19px;background:#f6f8f7}
 .viewtext{font-size:1.2rem;line-height:1.7;text-align:center}
 .viewtime{font-size:.85rem;color:var(--muted)}
 .avatar.groupav{background:#e6f0ed;font-size:1.3rem}
+
+/* ================= واتساب-لايك: تخطيط صارم + عناصر جديدة ================= */
+html,body{height:100%;max-width:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.screen{height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;width:100%}
+.messages{padding-bottom:18px}
+.bubble{max-width:84%}
+
+/* شريط الحالات فوق القايمة */
+.striplabel{font-size:1.05rem;font-weight:700;color:#41524e;padding:12px 16px 0}
+.statusstrip{padding:10px 14px 8px}
+
+/* زرار عائم */
+.fab{
+  position:absolute;left:16px;bottom:16px;width:62px;height:62px;border-radius:50%;
+  border:0;background:var(--teal);color:#fff;font-size:1.6rem;box-shadow:0 6px 18px rgba(15,123,108,.35);
+  cursor:pointer;z-index:8;display:flex;align-items:center;justify-content:center;
+}
+.fab:active{background:var(--teal-dark)}
+.panel{position:relative}
+
+/* شاشة الحالات */
+.statuslist{flex:1;overflow-y:auto;padding:10px 12px 90px;display:flex;flex-direction:column;gap:8px}
+.statusrow{
+  display:flex;align-items:center;gap:12px;background:#fff;border:0;border-radius:18px;padding:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);text-align:right;font-family:inherit;cursor:pointer;width:100%;
+}
+.statusrow .statusring{width:60px;height:60px;flex:none}
+.statusrow .statusring .avatar{width:100%;height:100%;font-size:1.4rem;background:#fff}
+.statusrow.mine .statusring{background:rgba(15,123,108,.16)}
+.statusrow.mine.has .statusring{background:conic-gradient(from 180deg,#25d366,#0f7b6c,#25d366)}
+
+/* عدّاد مش مقروء */
+.chattime{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.badge{
+  background:#25d366;color:#fff;font-size:.85rem;font-weight:700;min-width:24px;height:24px;
+  border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 7px;
+}
+
+/* صورة في الهيدر */
+.chatav{width:46px;height:46px;font-size:1.2rem;flex:none;background:#fff;color:var(--teal)}
+.avatar{background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* زرار الإرسال */
+.sendbtn{
+  width:58px;min-width:58px;height:58px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;padding:0;font-size:1.5rem;
+}
+.sendicon{font-size:1.55rem;line-height:1;transform:scaleX(-1);display:block}
+
+/* عارض الحالة ملء الشاشة */
+.viewer{position:fixed;inset:0;background:#0b1412;z-index:70;display:flex;flex-direction:column}
+.vbar{height:4px;background:rgba(255,255,255,.25);margin:calc(10px + env(safe-area-inset-top)) 12px 0;border-radius:3px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.vhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;font-size:1.05rem}
+.vclose{background:rgba(255,255,255,.16);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.viewbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;overflow:auto}
+.viewtext{color:#fff;font-size:1.35rem;line-height:1.8;text-align:center}
+.viewimg{max-width:100%;max-height:70vh;border-radius:16px}
+.viewtime{color:rgba(255,255,255,.7);font-size:.9rem}
