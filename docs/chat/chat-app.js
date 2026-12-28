@@ -1470,6 +1470,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     var mem = (groupMeta && groupMeta.members) || [];
     var admin = (groupMeta && groupMeta.by) || '';
     $('giTitle').textContent = (peerName || 'جروب') + ' · ' + mem.length + ' أعضاء';
+    var sub = $('statusLine'); if (sub && groupId) sub.textContent = 'جروب · ' + mem.length + ' أعضاء';
     mem.forEach(function (p) {
       var row = document.createElement('div'); row.className = 'girow';
       var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, memberNames[p] || '', photos[p]);
