@@ -261,6 +261,29 @@
   }
 
 
+  /* ---------- قائمة الحظر ---------- */
+  function renderBlockSheet() {
+    var box = $('blockList'); if (!box) return;
+    box.innerHTML = '';
+    var keys = Object.keys(blocked);
+    if (!keys.length) {
+      box.innerHTML = '<div class="empty">مفيش حد محظور. تقدر تحظر أي حد من خيارات المحادثة.</div>';
+      return;
+    }
+    keys.forEach(function (code) {
+      var row = document.createElement('div'); row.className = 'blockrow';
+      var av = document.createElement('div'); av.className = 'avatar'; av.textContent = initial((blocked[code] && blocked[code].name) || prettyPhone(code));
+      var main = document.createElement('div'); main.className = 'chatmain';
+      var nm = document.createElement('div'); nm.className = 'chatname'; nm.textContent = (blocked[code] && blocked[code].name) || prettyPhone(code);
+      var pv = document.createElement('div'); pv.className = 'chatprev'; pv.textContent = prettyPhone(code) || code;
+      main.appendChild(nm); main.appendChild(pv);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'unblockbtn'; btn.textContent = 'إلغاء الحظر';
+      btn.addEventListener('click', function () { setBlocked(code, false); toast('اتلغى الحظر'); });
+      row.appendChild(av); row.appendChild(main); row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+
   /* ---------- المجتمعات والمكالمات والبحث ---------- */
   function filterHome(q) {
     q = String(q || '').trim().toLowerCase();
@@ -300,6 +323,7 @@
   function send(text, img) { doSend(text, img, Date.now()); stopTyping(); }
 
   function doSend(text, img, ts) {
+    if (!groupId && isBlocked(peerCode)) { toast('أنت حظرت الشخص ده. الغِ الحظر الأول.'); return; }
     if (groupKey && groupId) {
       return encWith(groupKey, { t: text || '', i: img || '' }).then(function (enc) {
         if (!enc || !db) return;
@@ -448,6 +472,7 @@
       db.ref(base + '/users/' + myCode).update({ name: myName, ts: Date.now() }).catch(function () {});
       ensureKeys().then(publishPub);
       if (inboxRef) inboxRef.off();
+      loadBlockedFromServer();
       inboxRef = db.ref(base + '/users/' + myCode + '/inbox');
       inboxRef.on('value', function (snap) {
         inbox = snap.val() || {};
@@ -488,6 +513,7 @@
       msgRef.on('child_added', function (snap) {
         var m = snap.val() || {}; m.id = snap.key;
         if (typeof m.ts !== 'number') m.ts = Date.now();
+        if (m.from && isBlocked(m.from)) return;
         messages[m.id] = m; saveCache(); notify(m); render();
         if (!lastMsgs[peerCode] || (m.ts || 0) >= (lastMsgs[peerCode].ts || 0)) {
           decryptMsg(m).then(function (pl) {
@@ -688,7 +714,7 @@
     var any = false;
     contacts.forEach(function (c) {
       var items = statusCache[c.code];
-      if (!items || !items.length) return;
+      if (!items || !items.length || isBlocked(c.code)) return;
       any = true;
       box.appendChild(statusRow(c.code, c.name, items));
     });
@@ -722,6 +748,29 @@
   var photos = {};
   try { photos = JSON.parse(localStorage.getItem('chat_photos') || '{}') || {}; } catch (e) { photos = {}; }
   var myPhoto = localStorage.getItem('chat_photo') || '';
+  var blocked = {};
+  try { blocked = JSON.parse(localStorage.getItem('chat_blocked') || '{}') || {}; } catch (e) { blocked = {}; }
+  function saveBlocked() { try { localStorage.setItem('chat_blocked', JSON.stringify(blocked)); } catch (e) {} }
+  function isBlocked(code) { return !!blocked[code]; }
+  function setBlocked(code, on, name) {
+    if (!code) return;
+    if (on) { blocked[code] = { ts: Date.now(), name: name || '' }; } else { delete blocked[code]; }
+    saveBlocked();
+    if (db) {
+      var r = db.ref(base + '/users/' + myCode + '/blocked/' + code);
+      if (on) r.set({ ts: Date.now() }).catch(function () {});
+      else r.remove().catch(function () {});
+    }
+    renderHome(); renderStatusPanel(); renderStatusStrip(); renderBlockSheet();
+  }
+  function loadBlockedFromServer() {
+    if (!db) return;
+    db.ref(base + '/users/' + myCode + '/blocked').on('value', function (sn) {
+      var v = sn.val() || {}, ch = false;
+      Object.keys(v).forEach(function (k) { if (!blocked[k]) { blocked[k] = { ts: (v[k] && v[k].ts) || 0 }; ch = true; } });
+      if (ch) { saveBlocked(); renderHome(); }
+    }, function () {});
+  }
   var groupPhotos = {};
   try { groupPhotos = JSON.parse(localStorage.getItem('chat_gphotos') || '{}') || {}; } catch (e) { groupPhotos = {}; }
   function saveGroupPhotos() { try { localStorage.setItem('chat_gphotos', JSON.stringify(groupPhotos)); } catch (e) {} }
@@ -845,7 +894,7 @@
     var myBtn = $('myStatusBtn');
     if (myBtn) { if (mine.length) myBtn.classList.add('has'); else myBtn.classList.remove('has'); }
     Object.keys(statusCache).forEach(function (p) {
-      if (p === myCode) return;
+      if (p === myCode || isBlocked(p)) return;
       var items = statusCache[p]; if (!items || !items.length) return;
       var ct = findContact(p) || { name: prettyPhone(p) };
       var b = document.createElement('button'); b.type = 'button'; b.className = 'statusitem';
@@ -1060,13 +1109,25 @@
   var m1 = $('mNewChat'); if (m1) m1.addEventListener('click', function () { hide($('mainMenu')); showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
   var m2 = $('mNewGroup'); if (m2) m2.addEventListener('click', function () { hide($('mainMenu')); openGroupSheet(); });
   var m3 = $('mSettings'); if (m3) m3.addEventListener('click', function () { hide($('mainMenu')); showTab('me'); renderHome(); });
+  var bkb = $('blockListBtn'); if (bkb) bkb.addEventListener('click', function () { renderBlockSheet(); show($('blockSheet')); });
+  var bkc = $('blockClose'); if (bkc) bkc.addEventListener('click', function () { hide($('blockSheet')); });
   var hs = $('homeSearch'); if (hs) hs.addEventListener('input', function () { filterHome(this.value); });
   var cb = $('camBtn'); if (cb) cb.addEventListener('click', function () { showTab('search'); });
   var cmb = $('chatMenuBtn'); if (cmb) cmb.addEventListener('click', function () {
-    var gp = $('cmGroupPhoto'), gm = $('cmGroupMembers');
+    var gp = $('cmGroupPhoto'), gm = $('cmGroupMembers'), bl = $('cmBlock');
     if (gp) gp.classList.toggle('hidden', !(groupId));
     if (gm) gm.classList.toggle('hidden', !(groupId));
+    if (bl) {
+      bl.classList.toggle('hidden', !!groupId);
+      var lbl = bl.querySelector('span'); if (lbl) lbl.textContent = isBlocked(peerCode) ? 'إلغاء الحظر' : 'حظر';
+    }
     show($('chatMenu'));
+  });
+  var cmBl = $('cmBlock'); if (cmBl) cmBl.addEventListener('click', function () {
+    hide($('chatMenu'));
+    var was = isBlocked(peerCode);
+    setBlocked(peerCode, !was, peerName);
+    toast(was ? 'اتلغى الحظر' : 'اتحظر. مش هيقدر يبعتلك تاني.');
   });
   var cmc = $('cmClose'); if (cmc) cmc.addEventListener('click', function () { hide($('chatMenu')); });
   var cmMy = $('cmMyPhoto'); if (cmMy) cmMy.addEventListener('click', function () { hide($('chatMenu')); var i = $('myPhotoInput'); if (i) i.click(); });
