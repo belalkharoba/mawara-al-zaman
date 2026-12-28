@@ -2,18 +2,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* إصلاح مقاس الصفحة لو الويب فيو تجاهل الـviewport (زي وضع «موقع الكمبيوتر» أو ويب فيو قديم)
+   بيلاحظ إن عرض التخطيط أكبر بكتير من عرض الشاشة، ويصغّر التخطيط لمقاس الشاشة الحقيقي. */
+(function () {
+  function fix() {
+    try {
+      var sw = Math.min(screen.width || 0, screen.height || 0);
+      var iw = window.innerWidth || 0;
+      if (!sw || !iw) return;
+      if (iw > sw * 1.2) {
+        var z = iw / sw;
+        document.documentElement.style.zoom = z;
+        document.documentElement.setAttribute('data-vpfix', String(z.toFixed(2)));
+      } else if (document.documentElement.style.zoom) {
+        document.documentElement.style.zoom = '';
+        document.documentElement.removeAttribute('data-vpfix');
+      }
+    } catch (e) {}
+  }
+  fix();
+  window.addEventListener('resize', fix);
+  window.addEventListener('orientationchange', function () { setTimeout(fix, 200); });
+  window.__vpfix = fix;
+})();
+</script>
 <title>Kharoba</title>
 <meta name="theme-color" content="#0f7b6c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=48">
+<link rel="manifest" href="chat.webmanifest?v=49">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=48">
-<link rel="stylesheet" href="chat-styles.css?v=48">
+<link rel="stylesheet" href="chat-font.css?v=49">
+<link rel="stylesheet" href="chat-styles.css?v=49">
 </head>
 <body>
 
@@ -349,7 +374,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=48"></script>
-<script src="chat-app.js?v=48"></script>
+<script src="config.js?v=49"></script>
+<script src="chat-app.js?v=49"></script>
 </body>
 </html>
