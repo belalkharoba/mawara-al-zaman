@@ -230,6 +230,12 @@ function sha256hex(str) {
   }).catch(function () { return null; });
 }
 
+function hashPhone(num) {
+  var pepper = (CFG && CFG.phonePepper) || '';
+  var clean = String(num || '').replace(/[^\d+]/g, '');
+  return sha256hex(pepper + '|' + clean);
+}
+
 function saveProfile() {
   var un = normUn(K.$('ob-user').value);
   var name = K.$('ob-name').value.trim();
@@ -255,7 +261,7 @@ function saveProfile() {
     var p = { un: un, nl: name.toLowerCase(), name: name, photo: me.photoURL || '', ts: Date.now() };
     return db.ref('g/users/' + me.uid).set(p).then(function () {
       if (me.phoneNumber) {
-        return sha256hex(me.phoneNumber).then(function (h) {
+        return hashPhone(me.phoneNumber).then(function (h) {
           if (h) return db.ref('g/phoneIdx/' + h).set(me.uid);
         }).catch(function () {});
       }
