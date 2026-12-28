@@ -242,3 +242,29 @@ body{font-size:19px;background:#f6f8f7}
 .avatar.big{width:84px;height:84px;font-size:2.2rem}
 .mename{font-size:1.5rem;font-weight:800}
 .mephone{font-size:1.15rem;color:#6c7b77;direction:ltr}
+
+/* ---------- الحالة ---------- */
+.statusstrip{display:flex;gap:12px;padding:12px 14px 6px;overflow-x:auto;align-items:flex-start}
+.statusitem{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;min-width:76px;cursor:pointer;font-family:inherit}
+.statusring{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(15,123,108,.14);padding:3px}
+.statusring .avatar{width:100%;height:100%;font-size:1.55rem;background:#fff}
+#myStatusBtn.has .statusring,.statusothers .statusring{background:conic-gradient(from 180deg,#25d366,#0f7b6c,#25d366)}
+.statusname{font-size:.95rem;color:var(--ink);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.statusothers{display:flex;gap:12px}
+
+/* ---------- الشيتات ---------- */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.sheetcard{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:88vh;overflow:auto}
+.sheetcard h2{font-size:1.5rem;margin:0}
+.sheetcard .biginput{width:100%;border:2px solid #dfe6e4;border-radius:16px;padding:14px;font-size:1.15rem;font-family:inherit;resize:none}
+.sheetrow{display:flex;gap:10px}
+.sheetrow .btn{flex:1}
+.grouppicker{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow:auto}
+.grouppick{display:flex;align-items:center;gap:12px;background:#f3f6f5;border-radius:14px;padding:14px;font-size:1.1rem}
+.grouppick input{width:22px;height:22px;accent-color:var(--teal)}
+.viewhead{font-size:1.25rem;font-weight:700;color:var(--teal)}
+.viewbody{display:flex;flex-direction:column;gap:10px;align-items:center}
+.viewimg{max-width:100%;border-radius:16px}
+.viewtext{font-size:1.2rem;line-height:1.7;text-align:center}
+.viewtime{font-size:.85rem;color:var(--muted)}
+.avatar.groupav{background:#e6f0ed;font-size:1.3rem}
