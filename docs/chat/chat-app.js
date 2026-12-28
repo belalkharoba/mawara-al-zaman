@@ -307,6 +307,10 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     }
     list.forEach(function (m, idx) {
       var pl = plains[idx] || { t: '', i: '' };
+      if (m.sys) {
+        var sl = document.createElement('div'); sl.className = 'sysline'; sl.textContent = m.sys;
+        elMsgs.appendChild(sl); return;
+      }
       var day = fmtDay(m.ts || Date.now());
       if (day !== lastDay) { lastDay = day; var sep = document.createElement('div'); sep.className = 'daysep'; sep.textContent = day; elMsgs.appendChild(sep); }
       var b = document.createElement('div');
@@ -1427,6 +1431,39 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   var groupMeta = null, memberNames = {};
 
+  function groupSys(text) {
+    if (!db || !groupId) return;
+    db.ref(base + '/groups/' + groupId + '/messages').push({ sys: text, ts: firebase.database.ServerValue.TIMESTAMP, from: myCode }).catch(function () {});
+  }
+  function currentMembers() { return ((groupMeta && groupMeta.members) || []).slice(); }
+  function addMember(raw) {
+    var ph = normCode(raw || '');
+    if (ph.replace(/[^0-9]/g, '').length < 9) { toast('اكتب رقم موبايل صحيح'); return; }
+    if (!db || !groupId) { toast('مفيش نت — جرّب تاني'); return; }
+    if (currentMembers().indexOf(ph) > -1) { toast('العضو ده موجود بالفعل'); return; }
+    var key = groupKey;
+    var wrap = key ? wrapFor(ph, key) : Promise.resolve(null);
+    wrap.then(function (w) {
+      var mem = currentMembers(); mem.push(ph);
+      var name = peerName || 'جروب';
+      return db.ref(base + '/groups/' + groupId + '/meta/members').set(mem)
+        .then(function () { if (w) { w.by = myCode; return db.ref(base + '/groups/' + groupId + '/keys/' + ph).set(w); } })
+        .then(function () { return db.ref(base + '/users/' + ph + '/groups/' + groupId).set({ name: name, ts: Date.now(), by: myCode }).catch(function () {}); })
+        .then(function () { groupSys((myName || 'حد') + ' ضاف ' + (memberNames[ph] || prettyPhone(ph))); })
+        .then(function () { groupMeta.members = mem; var gi = $('giPhone'); if (gi) gi.value = ''; toast('اتضاف للجروب'); openGroupInfo(); renderHome(); });
+    }).catch(function () { toast('مش قادر يضيف العضو دلوقتي'); });
+  }
+  function removeMember(ph) {
+    if (!db || !groupId) return;
+    var mem = currentMembers().filter(function (x) { return x !== ph; });
+    var name = peerName || 'جروب';
+    db.ref(base + '/groups/' + groupId + '/meta/members').set(mem)
+      .then(function () { return db.ref(base + '/groups/' + groupId + '/keys/' + ph).remove(); })
+      .then(function () { return db.ref(base + '/users/' + ph + '/groups/' + groupId).remove().catch(function () {}); })
+      .then(function () { groupSys((myName || 'حد') + ' شال ' + (memberNames[ph] || prettyPhone(ph))); })
+      .then(function () { groupMeta.members = mem; toast('اتشال من الجروب'); openGroupInfo(); renderHome(); })
+      .catch(function () { toast('مش قادر يشيل العضو دلوقتي'); });
+  }
   function openGroupInfo() {
     if (!groupId) return;
     var box = $('giList'); box.innerHTML = '';
@@ -1444,6 +1481,17 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       box.appendChild(row);
     });
     if (!mem.length) { var e = document.createElement('p'); e.className = 'hint'; e.textContent = 'مش قادر يجيب قائمة الأعضاء دلوقتي.'; box.appendChild(e); }
+    var addRow = $('giAddRow'); if (addRow) addRow.style.display = (admin && admin === myCode) ? 'flex' : 'none';
+    if (admin && admin === myCode) {
+      Array.prototype.forEach.call(box.querySelectorAll('.girow'), function (row, i) {
+        var p2 = mem[i];
+        if (!p2 || p2 === admin) return;
+        var del = document.createElement('button'); del.type = 'button'; del.className = 'gidel'; del.textContent = '✕';
+        del.title = 'شيل من الجروب';
+        del.addEventListener('click', function () { removeMember(p2); });
+        row.appendChild(del);
+      });
+    }
     show($('groupInfoSheet'));
   }
 
@@ -1656,6 +1704,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   });
   var cmc = $('cmClose'); if (cmc) cmc.addEventListener('click', function () { hide($('chatMenu')); });
   var cmMy = $('cmMyPhoto'); if (cmMy) cmMy.addEventListener('click', function () { hide($('chatMenu')); var i = $('myPhotoInput'); if (i) i.click(); });
+  var giAb = $('giAddBtn'); if (giAb) giAb.addEventListener('click', function () { addMember($('giPhone').value); });
   var cmGp = $('cmGroupPhoto'); if (cmGp) cmGp.addEventListener('click', function () { hide($('chatMenu')); var i = $('groupPhotoInput'); if (i) i.click(); });
   var cmGm = $('cmGroupMembers'); if (cmGm) cmGm.addEventListener('click', function () { hide($('chatMenu')); var b = $('peerAvatar'); if (b) b.click(); });
   var gpIn = $('groupPhotoInput'); if (gpIn) gpIn.addEventListener('change', function () {
