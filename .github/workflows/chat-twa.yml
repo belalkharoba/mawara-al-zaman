@@ -62,8 +62,8 @@ jobs:
                   applicationId = "com.kharoba.chat"
                   minSdk = 21
                   targetSdk = 34
-                  versionCode = 1
-                  versionName = "1.0"
+                  versionCode = 3
+                  versionName = "1.2"
               }
 
               signingConfigs {
@@ -120,7 +120,7 @@ jobs:
           cat > $P/app/src/main/res/values/strings.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">شات العيلة</string>
+              <string name="app_name">Kharoba</string>
               <string name="launch_url">https://belalkharoba.github.io/mawara-al-zaman/chat/?k=kharoba2026</string>
           </resources>
           EOF
