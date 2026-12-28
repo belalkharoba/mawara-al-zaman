@@ -1546,15 +1546,28 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       });
       render();
     }
-    /* لو أنا عندي المفتاح: أرد على طلبات باقي الأعضاء */
-    db.ref(base + '/groups/' + gid + '/keyreq').on('child_added', function (s) {
-      var ph = s.key;
+    /* لو أنا عندي المفتاح: أرد على طلبات باقي الأعضاء (وبنستنى المفتاح لو لسه مجاش) */
+    var keyReqs = [];
+    function answerKeyReq(ph) {
       if (!ph || ph === myCode || !groupKey) return;
       wrapFor(ph, groupKey).then(function (w) {
         if (!w) return null;
         w.by = myCode;
         return db.ref(base + '/groups/' + gid + '/keys/' + ph).set(w);
-      }).then(function () { return s.ref.remove().catch(function () {}); }).catch(function () {});
+      }).then(function () {
+        return db.ref(base + '/groups/' + gid + '/keyreq/' + ph).remove().catch(function () {});
+      }).catch(function () {});
+    }
+    function flushKeyReqs() {
+      if (!groupKey) return;
+      keyReqs.forEach(function (ph) { answerKeyReq(ph); });
+      keyReqs = [];
+    }
+    db.ref(base + '/groups/' + gid + '/keyreq').on('child_added', function (s) {
+      var ph = s.key;
+      if (!ph || ph === myCode) return;
+      if (groupKey) { answerKeyReq(ph); return; }
+      if (keyReqs.indexOf(ph) < 0) keyReqs.push(ph);
     });
     /* مفتاحي أنا: لو مش موجود بطلبه، ولو مجاش في ٤ ثواني بنكمل من غير تشفير */
     db.ref(base + '/groups/' + gid + '/keys/' + myCode).on('value', function (sn) {
@@ -1564,6 +1577,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
         if (!k) return;
         groupKey = k; groupPlain = false;
         if (groupKeyWait) { clearTimeout(groupKeyWait); groupKeyWait = null; }
+        if (typeof flushKeyReqs === 'function') flushKeyReqs();
         db.ref(base + '/groups/' + gid + '/keyreq/' + myCode).remove().catch(function () {});
         if (!msgRef) startGroupMsgs(); else render();
       }).catch(function () {});
