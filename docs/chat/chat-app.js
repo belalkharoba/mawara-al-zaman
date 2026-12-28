@@ -831,7 +831,30 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     startHome();
   }
 
+  function hasNativeContacts() {
+    return !!(window.KharobaNative && typeof window.KharobaNative.readContacts === 'function');
+  }
+  function canPickContacts() {
+    return hasNativeContacts() || !!(navigator.contacts && navigator.contacts.select);
+  }
+  /* بيكلم الجسر الأصلي (تطبيق الأندرويد) ويرجّع جهات الاتصال */
+  window.KharobaContacts = function (json) {
+    var list = [];
+    try { list = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { list = []; }
+    if (!list || !list.length) { toast('مفيش أرقام في سجل تليفونك'); return; }
+    list.forEach(function (c) {
+      var ph = normCode(c && (c.tel || c.phone) || '');
+      if (ph.replace(/[^0-9]/g, '').length >= 9) addContact(ph, (c && c.name) || prettyPhone(ph));
+    });
+    showTab('search'); renderNc('');
+    toast('اتضاف ' + list.length + ' من سجل تليفونك');
+  };
+  window.KharobaContactsError = function (msg) { toast(msg || 'مش قادر يفتح سجل التليفون'); };
   function pickFromPhonebook() {
+    if (hasNativeContacts()) {
+      try { window.KharobaNative.readContacts(); } catch (e) { toast('مش قادر يفتح سجل التليفون'); }
+      return;
+    }
     if (!(navigator.contacts && navigator.contacts.select)) {
       toast('متصفحك مش بيفتح سجل التليفون — اكتب الرقم تحت');
       var inp = $('addCodeInput'); if (inp) { inp.focus(); }
@@ -1521,7 +1544,11 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   $('nameBtn').addEventListener('click', function () { register($('nameInput').value, $('phoneInput').value); });
   $('nameInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('nameBtn').click(); });
   $('addCodeBtn').addEventListener('click', openByNumber);
-  var sb = $('searchBtn'); if (sb) sb.addEventListener('click', pickFromPhonebook);
+  var sb = $('searchBtn');
+  if (sb) {
+    if (canPickContacts()) sb.addEventListener('click', pickFromPhonebook);
+    else sb.style.display = 'none';   /* المتصفح ممنوع يقرا جهات الاتصال — منسيبش زرار بيفشل */
+  }
   $('addCodeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); openByNumber(); } });
 
   $('myCodeBox').addEventListener('click', function () {
