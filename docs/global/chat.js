@@ -317,6 +317,7 @@ function importLegacy() {
     K.toast('الاستيراد ماحصلش: ' + (e.message || K.codeOf(e)));
   });
 }
+K.compress = compress;
 K.wireChat = wireChat;
 K.wireGroups = wireGroups;
 K.loadGroups = loadGroups;
