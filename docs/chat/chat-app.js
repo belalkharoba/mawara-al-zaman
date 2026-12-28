@@ -237,7 +237,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     elList.innerHTML = '';
     if (!contacts.length && !groups.length) {
       var e = document.createElement('div'); e.className = 'emptystate';
-      e.innerHTML = '<div class="bigicon">💬</div><h2>ابدأ محادثة</h2><p>دوس «بحث» تحت، واختار حد من سجل تليفونك<br>أو اكتب رقمه — والمحادثة هتفتح على طول.</p>';
+      e.innerHTML = '<div class="bigicon">💬</div><h2>ابدأ محادثة</h2><p>دوس الزرار الأخضر تحت، واختار حد من سجل تليفونك<br>أو اكتب رقمه — والمحادثة هتفتح على طول.</p>';
       elList.appendChild(e);
       return;
     }
