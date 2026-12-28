@@ -1,3 +1,4 @@
+window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err';d.textContent='ERR '+m+' @'+l;document.body.appendChild(d);return false;};
 /* شات العيلة — محادثات فردية بأكواد. كل الإعدادات في config.js */
 (function () {
   'use strict';
