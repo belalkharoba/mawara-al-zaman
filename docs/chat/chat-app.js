@@ -551,6 +551,252 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       .catch(function (e) { console.warn('SDK غير متاح — نسخة REST', e); restMode = true; });
   }
 
+  function renderNc() {
+    var box = $('ncList'); if (!box) return;
+    var q = ($('ncSearch').value || '').trim();
+    box.innerHTML = '';
+    var list = contacts.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
+    var qd = q.replace(/[^0-9]/g, '');
+    if (q) {
+      list = list.filter(function (c) {
+        var byName = String(c.name || '').indexOf(q) >= 0;
+        var byNum = qd && String(c.code).indexOf(qd) >= 0;
+        return byName || byNum;
+      });
+      $('ncActions').classList.add('hidden');
+      $('ncLabel').textContent = 'نتايج البحث';
+      if (qd.length >= 6 && !contacts.some(function (c) { return String(c.code).indexOf(qd) >= 0; })) {
+        var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'ncrow';
+        var av0 = document.createElement('div'); av0.className = 'avatar'; av0.textContent = '📱';
+        var nm0 = document.createElement('div'); nm0.className = 'ncname';
+        var b0 = document.createElement('b'); b0.textContent = prettyPhone(qd);
+        var s0 = document.createElement('small'); s0.textContent = 'رقم جديد — ابدأ محادثة';
+        nm0.appendChild(b0); nm0.appendChild(s0); nb.appendChild(av0); nb.appendChild(nm0);
+        nb.addEventListener('click', function () { openChat(qd, ''); });
+        box.appendChild(nb);
+      }
+    } else {
+      $('ncActions').classList.remove('hidden');
+      $('ncLabel').textContent = 'جهات اتصالك';
+    }
+    if (!list.length && !box.children.length) {
+      var e = document.createElement('div'); e.className = 'ncempty';
+      e.textContent = 'لسه مفيش جهات اتصال. اكتب رقم من «جهة اتصال جديدة» أو استورد من سجل تليفونك.';
+      box.appendChild(e);
+    }
+    list.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ncrow';
+      var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, c.name, photos[c.code]);
+      var nm = document.createElement('div'); nm.className = 'ncname';
+      var bb = document.createElement('b'); bb.textContent = c.name || prettyPhone(c.code);
+      var ss = document.createElement('small'); ss.textContent = prettyPhone(c.code);
+      nm.appendChild(bb); nm.appendChild(ss);
+      b.appendChild(av); b.appendChild(nm);
+      b.addEventListener('click', function () { openChat(c.code, c.name); });
+      box.appendChild(b);
+    });
+  }
+
+  function showTab(name) {
+    ['Chats', 'Status', 'Search', 'Me', 'Comm', 'Calls'].forEach(function (t) {
+      var p = $('panel' + t), b = $('tab' + t);
+      if (p) p.classList.toggle('hidden', t.toLowerCase() !== name);
+      if (b) b.classList.toggle('active', t.toLowerCase() === name);
+    });
+    if (name === 'search') renderNc();
+    if (name === 'comm') renderComm();
+    if (name === 'calls') renderCalls();
+    if (name === 'me') { var pme = $('panelMe'); if (pme) pme.scrollTop = 0; }
+    var nb = $('navBadge'); if (nb) { var u = 0; Object.keys(unread).forEach(function (k) { u += unread[k] || 0; }); nb.textContent = u > 99 ? '99+' : String(u); nb.classList.toggle('hidden', !u); }
+  }
+  function startHome() {
+    pollInbox(); loadGroupInvites(); setInterval(pollInbox, 20000);
+    show(elApp); hide(elChat); hide(elCode); hide(elName); hide(elSetup);
+    showTab('chats');
+    startFirebase().then(function () {
+      if (restMode) return;
+      db.ref(base + '/users/' + myCode).update({ name: myName, ts: Date.now() }).catch(function () {});
+      ensureKeys().then(publishPub);
+      if (inboxRef) inboxRef.off();
+      markMember(authUser);
+      loadBlockedFromServer();
+      inboxRef = db.ref(base + '/users/' + myCode + '/inbox');
+      inboxRef.on('value', function (snap) {
+        inbox = snap.val() || {};
+        var changed = false;
+        Object.keys(inbox).forEach(function (c) {
+          if (!c || c === myCode || findContact(c)) return;
+          addContact(c, (inbox[c] && inbox[c].name) || prettyPhone(c));
+          changed = true;
+        });
+        if (changed) saveContacts();
+        renderHome();
+      }, function () {});
+      renderHome();
+    });
+    renderHome();
+  }
+
+  function openChat(c, n) {
+    groupKey = null; groupId = '';
+    unread[c] = 0; lastSeen[c] = Date.now(); saveUnread(); saveSeen();
+    peerCode = c; peerName = n || c; pair = '';
+    messages = {}; typingUsers = {};
+    elPeer.textContent = peerName;
+    setAvatar($('peerAvatar'), peerName, photos[c]);
+    loadPeerPhoto(c);
+    hide(elApp); show(elChat);
+    elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
+    elStatus.textContent = 'متوصل';
+    pairKey(myCode, peerCode).then(function (k) {
+      pair = k;
+      loadCache(); loadPending(); render(); scrollDown();
+      ensureKeys().then(publishPub).then(function () { flushPending(); });
+      if (restMode) return;
+      if (msgRef) msgRef.off();
+      if (typingRef) typingRef.off();
+      threadRef = db.ref(base + '/dm/' + pair);
+      msgRef = threadRef.child('messages').limitToLast(200);
+      msgRef.on('child_added', function (snap) {
+        var m = snap.val() || {}; m.id = snap.key;
+        if (typeof m.ts !== 'number') m.ts = Date.now();
+        if (m.from && isBlocked(m.from)) return;
+        messages[m.id] = m; saveCache(); notify(m); render();
+        if (!lastMsgs[peerCode] || (m.ts || 0) >= (lastMsgs[peerCode].ts || 0)) {
+          decryptMsg(m).then(function (pl) {
+            lastMsgs[peerCode] = { t: (pl && pl.t) || '', i: (pl && pl.i) ? 1 : 0, ts: m.ts || Date.now() };
+            saveLast();
+          });
+        }
+      }, function () {});
+      typingRef = threadRef.child('typing');
+      typingRef.on('value', function (snap) { typingUsers = snap.val() || {}; renderTyping(); }, function () {});
+    });
+  }
+
+  function closeChat() {
+    if (msgRef) { msgRef.off(); msgRef = null; }
+    if (typingRef) { typingRef.off(); typingRef = null; }
+    threadRef = null; pair = ''; peerCode = ''; messages = {}; typingUsers = {};
+    hide(elChat); show(elApp); renderHome();
+  }
+
+  /* ---------- صور ---------- */
+  function compress(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var w = img.width, h = img.height, max = 1100, q = 0.62, data = '';
+        for (var i = 0; i < 7; i++) {
+          var sc = Math.min(1, max / Math.max(w, h));
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          data = c.toDataURL('image/jpeg', q);
+          if (data.length < 190000) break;
+          max = Math.round(max * 0.78); q = Math.max(0.34, q - 0.07);
+        }
+        URL.revokeObjectURL(url); res(data);
+      };
+      img.onerror = rej; img.src = url;
+    });
+  }
+
+  /* ---------- تسجيل ---------- */
+  function register(name, phone) {
+    var n = String(name || '').replace(/\s+/g, ' ').trim();
+    var ph = normCode(phone);
+    if (n.length < 2) { toast('اكتب اسم (حرفين على الأقل)'); return; }
+    if (ph.replace(/[^0-9]/g, '').length < 9) { toast('اكتب رقم موبايل صحيح'); return; }
+    myName = n; localStorage.setItem('chat_name', myName);
+    myCode = ph; localStorage.setItem('chat_myphone', myCode);
+    startHome();
+  }
+
+  function pickFromPhonebook() {
+    if (!(navigator.contacts && navigator.contacts.select)) {
+      toast('متصفحك مش بيفتح سجل التليفون — اكتب الرقم تحت');
+      var inp = $('addCodeInput'); if (inp) { inp.focus(); }
+      return;
+    }
+    navigator.contacts.select(['name', 'tel'], { multiple: false }).then(function (list) {
+      if (!list || !list.length) return;
+      var c = list[0];
+      var name = (c.name && c.name[0]) || '';
+      var tel = (c.tel && c.tel[0]) || '';
+      if (!tel) { toast('الاسم ده مش فيه رقم'); return; }
+      var ph = normCode(tel);
+      if (ph.replace(/[^0-9]/g, '').length < 9) { toast('الرقم ده مش صالح'); return; }
+      if (ph === myCode) { toast('ده رقمك إنت'); return; }
+      addContact(ph, name || prettyPhone(ph));
+      openChat(ph, name || prettyPhone(ph));
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return;
+      toast('مش قادر يفتح سجل التليفون — اكتب الرقم تحت');
+    });
+  }
+
+  function openByNumber() {
+    var c = normCode($('addCodeInput').value);
+    if (c.replace(/[^0-9]/g, '').length < 9) { toast('اكتب رقم موبايل صحيح'); return; }
+    if (c === myCode) { toast('ده رقمك إنت'); return; }
+    $('addCodeInput').value = '';
+    var known = findContact(c);
+    if (known) { openChat(c, known.name); return; }
+    openChat(c, prettyPhone(c));                       // بيفتح على طول بالرقم
+    if (!db) return;
+    db.ref(base + '/users/' + c).once('value').then(function (snap) {
+      var p = snap.val();
+      if (p && p.name) {
+        var ct = findContact(c);
+        if (ct) { ct.name = p.name; saveContacts(); }
+        else addContact(c, p.name);
+        if (peerCode === c) { peerName = p.name; elPeer.textContent = p.name; }
+        renderHome();
+      }
+    }).catch(function () {});
+  }
+
+
+
+
+  /* ---------- الإعدادات ---------- */
+  var sysDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var settings = { dark: null, fs: 'm', wall: '1', showPhone: true, notif: false, preview: true, about: '' };
+  try { var st = JSON.parse(localStorage.getItem('chat_settings') || '{}'); for (var k in st) settings[k] = st[k]; } catch (e) {}
+  function saveSettings() { try { localStorage.setItem('chat_settings', JSON.stringify(settings)); } catch (e) {} }
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) { sysDark = e.matches; applySettings(); }); } catch (e) {} }
+  function isDark() { return settings.dark === null ? sysDark : !!settings.dark; }
+  function applySettings() {
+    document.documentElement.classList.toggle('dark', isDark());
+    document.documentElement.style.fontSize = settings.fs === 's' ? '14px' : (settings.fs === 'l' ? '18px' : '16px');
+    document.body.setAttribute('data-wall', settings.wall || '1');
+    var ab = $('meAbout'); if (ab) ab.textContent = settings.about || 'اكتب حالتك النصية';
+    var av = $('nameVal'); if (av) av.textContent = myName || '›';
+    var pv = $('mePhone'); if (pv) pv.textContent = settings.showPhone ? (prettyPhone(myCode) || '—') : 'الرقم مخفي';
+    var sp = $('setShowPhone'); if (sp) sp.checked = !!settings.showPhone;
+    var sd = $('setDark'); if (sd) sd.checked = isDark();
+    var sn = $('setNotif'); if (sn) sn.checked = !!settings.notif;
+    var spr = $('setNotifPreview'); if (spr) spr.checked = !!settings.preview;
+    Array.prototype.forEach.call(document.querySelectorAll('#fsSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-fs') === settings.fs); });
+    Array.prototype.forEach.call(document.querySelectorAll('#wallSwatches .sw'), function (b) { b.classList.toggle('on', b.getAttribute('data-wall') === String(settings.wall)); });
+    var sz = $('storageSize'); if (sz) sz.textContent = storageSize();
+    var vpi = $('vpInfo'); if (vpi) { var vp = document.documentElement.getAttribute('data-vpfix'); vpi.textContent = (window.innerWidth||0) + '×' + (window.innerHeight||0) + (vp ? ' · مصحّح ' + vp.split('|')[0] : ''); }
+  }
+  function storageSize() {
+    var total = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); total += (k.length + String(localStorage.getItem(k)).length); } } catch (e) {}
+    return (total / 1024).toFixed(0) + ' كيلو';
+  }
+  function askNotif(on) {
+    if (!on) { settings.notif = false; saveSettings(); toast('الإشعارات متقفلة'); return; }
+    if (!('Notification' in window)) { toast('الجهاز ده مش بيدعم الإشعارات'); settings.notif = false; saveSettings(); applySettings(); return; }
+    Notification.requestPermission().then(function (p) {
+      settings.notif = (p === 'granted'); saveSettings(); applySettings();
+      toast(settings.notif ? 'الإشعارات شغالة' : 'محتاج إذن الإشعارات من إعدادات الموبايل');
+    }).catch(function () { settings.notif = false; saveSettings(); applySettings(); });
+  }
+
   /* ---------- تسجيل الدخول ---------- */
   var authUser = null;
   function authReady() { return !!(window.firebase && firebase.auth); }
