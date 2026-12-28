@@ -1308,6 +1308,14 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   function rawOf(k) { return crypto.subtle.exportKey('raw', k).then(b64); }
   function aesOf(raw) { return crypto.subtle.importKey('raw', unb64(raw), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']); }
   function wrapFor(phone, key) { return rawOf(key).then(function (raw) { return encryptFor(phone, { k: raw }); }); }
+  function unwrapRawFrom(phone, w) {
+    return aesFor(phone).then(function (key) {
+      if (!key || !w) return null;
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(w.iv) }, key, unb64(w.c))
+        .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)).k; })
+        .catch(function () { return null; });
+    });
+  }
   function unwrapFrom(phone, w) {
     return aesFor(phone).then(function (key) {
       if (!key || !w) return null;
@@ -1441,7 +1449,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     }).catch(function () { toast('مش قادر يعمل الجروب دلوقتي'); });
   }
 
-  var groupMeta = null, memberNames = {}, groupPlain = false, groupKeyWait = null;
+  var groupMeta = null, memberNames = {}, groupPlain = false, groupKeyWait = null, groupKeyRaw = null;
 
   function groupSys(text) {
     if (!db || !groupId) return;
@@ -1549,8 +1557,8 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     /* لو أنا عندي المفتاح: أرد على طلبات باقي الأعضاء (وبنستنى المفتاح لو لسه مجاش) */
     var keyReqs = [];
     function answerKeyReq(ph) {
-      if (!ph || ph === myCode || !groupKey) return;
-      wrapFor(ph, groupKey).then(function (w) {
+      if (!ph || ph === myCode || !groupKeyRaw) return;
+      encryptFor(ph, { k: groupKeyRaw }).then(function (w) {
         if (!w) return null;
         w.by = myCode;
         return db.ref(base + '/groups/' + gid + '/keys/' + ph).set(w);
@@ -1559,27 +1567,31 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       }).catch(function () {});
     }
     function flushKeyReqs() {
-      if (!groupKey) return;
+      if (!groupKeyRaw) return;
       keyReqs.forEach(function (ph) { answerKeyReq(ph); });
       keyReqs = [];
     }
     db.ref(base + '/groups/' + gid + '/keyreq').on('child_added', function (s) {
       var ph = s.key;
       if (!ph || ph === myCode) return;
-      if (groupKey) { answerKeyReq(ph); return; }
+      if (groupKeyRaw) { answerKeyReq(ph); return; }
       if (keyReqs.indexOf(ph) < 0) keyReqs.push(ph);
     });
     /* مفتاحي أنا: لو مش موجود بطلبه، ولو مجاش في ٤ ثواني بنكمل من غير تشفير */
     db.ref(base + '/groups/' + gid + '/keys/' + myCode).on('value', function (sn) {
       var w = sn.val();
       if (!w) return;
-      unwrapFrom(w.by || myCode, w).then(function (k) {
+      unwrapRawFrom(w.by || myCode, w).then(function (raw) {
+        if (!raw) return null;
+        groupKeyRaw = raw;
+        return unwrapFrom(w.by || myCode, w).then(function (k) {
         if (!k) return;
         groupKey = k; groupPlain = false;
         if (groupKeyWait) { clearTimeout(groupKeyWait); groupKeyWait = null; }
         if (typeof flushKeyReqs === 'function') flushKeyReqs();
         db.ref(base + '/groups/' + gid + '/keyreq/' + myCode).remove().catch(function () {});
         if (!msgRef) startGroupMsgs(); else render();
+        });
       }).catch(function () {});
     });
     db.ref(base + '/groups/' + gid + '/keyreq/' + myCode).set({ ts: Date.now(), name: myName || '' }).catch(function () {});
