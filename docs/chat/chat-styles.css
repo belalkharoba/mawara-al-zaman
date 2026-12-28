@@ -812,3 +812,23 @@ html.dark .voice .vbars i.on{background:#25D366}
 .policy{max-height:52vh;overflow:auto;padding:4px 2px}
 .policy p{font-size:.95rem;line-height:1.75;color:var(--ink);margin:0 0 10px;font-weight:500}
 html.dark .policy p{color:#e9edef}
+
+/* ---------- الرد باقتباس ---------- */
+.replybar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#eef4f2;border-top:1px solid #dfe4e1}
+.replybar.hidden{display:none}
+.replybody{flex:1;min-width:0;border-right:4px solid var(--teal);padding-right:8px}
+.replyname{font-size:.86rem;font-weight:700;color:var(--teal)}
+.replyprev{font-size:.92rem;color:#54655f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble .quote{border-right:4px solid var(--teal);background:rgba(0,0,0,.05);border-radius:8px;padding:5px 8px;margin-bottom:5px}
+.bubble.mine .quote{background:rgba(0,0,0,.07)}
+.bubble .quote .qn{font-size:.82rem;font-weight:700;color:var(--teal)}
+.bubble .quote .qt{font-size:.9rem;color:#5b6b66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgmenu{position:fixed;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center;z-index:90}
+.msgmenu .mmcard{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:520px;padding:8px 0 16px}
+.msgmenu button{display:block;width:100%;text-align:right;background:none;border:0;padding:15px 22px;font-family:inherit;font-size:1.02rem;color:var(--ink);cursor:pointer}
+.msgmenu button:active{background:#eef4f2}
+html.dark .replybar{background:#1b2725;border-top-color:#22302d}
+html.dark .replyprev{color:#9fb0ab}
+html.dark .bubble .quote{background:rgba(255,255,255,.08)}
+html.dark .msgmenu .mmcard{background:#17211f}
+html.dark .msgmenu button:active{background:#22302d}
