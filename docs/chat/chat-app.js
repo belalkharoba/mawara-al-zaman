@@ -1224,7 +1224,7 @@
   });
   var msb = $('myStatusBtn'); if (msb) msb.addEventListener('click', function () { stReset(); show($('statusSheet')); });
   $('statusCancel').addEventListener('click', function () { hide($('statusSheet')); });
-  $('statusImgBtn').addEventListener('click', function () { $('statusImg').click(); });
+  var sib = $('statusImgBtn'); if (sib) sib.addEventListener('click', function () { $('statusImg').click(); });
   $('statusImg').addEventListener('change', function () {
     var f = this.files && this.files[0]; if (!f) return;
     compress(f).then(function (d) { hide($('statusSheet')); postStatus('', d); }).catch(function () { toast('مش قادر يقرا الصورة'); });
