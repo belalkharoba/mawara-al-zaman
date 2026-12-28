@@ -251,6 +251,15 @@
       b.addEventListener('click', function () { openGroup(g.gid, g.name); });
       elList.appendChild(b);
     });
+    if (contacts.length + groups.length < 4) {
+      var wc = document.createElement('div'); wc.className = 'welcomecard';
+      wc.innerHTML = '<div class="wcicon">💬</div><h3>أهلاً' + (myName ? ' يا ' + myName : '') + '</h3>' +
+        '<p>كل اللي عندك هنا. لو عايز تبدأ محادثة جديدة دوس الزرار.</p>' +
+        '<button class="bigbtn" type="button" id="wcBtn">ابدأ محادثة جديدة</button>';
+      elList.appendChild(wc);
+      var wb = wc.querySelector('#wcBtn');
+      if (wb) wb.addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
+    }
   }
 
   /* ---------- الإرسال ---------- */
@@ -500,7 +509,7 @@
   function saveSettings() { try { localStorage.setItem('chat_settings', JSON.stringify(settings)); } catch (e) {} }
   function applySettings() {
     document.documentElement.classList.toggle('dark', !!settings.dark);
-    document.documentElement.style.fontSize = settings.fs === 's' ? '17px' : (settings.fs === 'l' ? '21px' : '19px');
+    document.documentElement.style.fontSize = settings.fs === 's' ? '21px' : (settings.fs === 'l' ? '27px' : '24px');
     document.body.setAttribute('data-wall', settings.wall || '1');
     var ab = $('meAbout'); if (ab) ab.textContent = settings.about || 'اكتب حالتك النصية';
     var av = $('nameVal'); if (av) av.textContent = myName || '›';
