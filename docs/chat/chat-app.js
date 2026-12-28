@@ -244,7 +244,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     var bar = $('replyBar'); if (!bar) return;
     if (!replyTo) { hide(bar); return; }
     var n = $('replyName'), pv = $('replyPrev');
-    if (n) n.textContent = 'بترد على ' + replyTo.n;
+    if (n) n.textContent = (replyTo.n === 'أنت') ? 'بترد على رسالتك' : ('بترد على ' + replyTo.n);
     if (pv) pv.textContent = replyTo.t || '';
     show(bar);
   }
