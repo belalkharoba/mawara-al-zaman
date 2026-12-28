@@ -781,3 +781,7 @@ html.dark #panelMe .topbar .title{color:#e9edef}
 #stPreview{min-height:104px;outline:none;cursor:text;font-size:1.15rem}
 #stPreview:empty:before{content:'اكتب حاجة…';color:rgba(255,255,255,.75)}
 #stPreview:focus{box-shadow:0 0 0 2px rgba(255,255,255,.35) inset}
+
+/* v48: مفيش تكرار في تاب التحديثات + صفوف أنضف */
+#panelStatus .statusstrip{display:none!important}
+.emptystate{padding:26px 18px}
