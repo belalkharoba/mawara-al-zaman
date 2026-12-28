@@ -879,7 +879,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   function postStatus(text, img) { return postStatusPayload({ t: text || '', i: img || '', kind: img ? 'photo' : 'text' }); }
   function postStatusPayload(payload) {
-    if (!db || !myCode) { toast('لسه مش متوصل'); return; }
+    if (!db || !myCode) { toast('مفيش نت — جرّب تاني'); return; }
     var targets = contacts.filter(function (c) { return !isBlocked(c.code); }).map(function (c) { return c.code; });
     if (targets.indexOf(myCode) < 0) targets.push(myCode);
     ensureKeys().then(genAes).then(function (key) {
@@ -965,7 +965,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
 
   function createGroup(name, members) {
-    if (!db || !myCode) { toast('لسه مش متوصل'); return; }
+    if (!db || !myCode) { toast('مفيش نت — جرّب تاني'); return; }
     var all = members.slice();
     if (all.indexOf(myCode) < 0) all.push(myCode);
     var gid = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(10)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
@@ -1056,7 +1056,24 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   /* ---------- تشغيل ---------- */
   function boot() {
     applySettings();
-    if (!configured) { show(elSetup); return; }
+    if (!configured) {
+      // ممكن config.js ماوصلش أول مرة — بنحاول تاني قبل ما نطلع رسالة
+      var tried = false;
+      try { tried = sessionStorage.getItem('cfg_retry') === '1'; } catch (e) {}
+      if (!tried) {
+        try { sessionStorage.setItem('cfg_retry', '1'); } catch (e) {}
+        var sc = document.createElement('script');
+        sc.src = 'config.js?r=' + Date.now();
+        sc.onload = function () {
+          if (self.CHAT_CONFIG && self.CHAT_CONFIG.firebase && self.CHAT_CONFIG.firebase.databaseURL) location.reload();
+          else show(elSetup);
+        };
+        sc.onerror = function () { show(elSetup); };
+        document.head.appendChild(sc);
+        return;
+      }
+      show(elSetup); return;
+    }
     if (!code) { show(elCode); $('codeInput').focus(); return; }
     sha256Hex('kharoba-chat|' + String(code).replace(/\s+/g, '').toLowerCase()).then(function (h) {
       family = h;
@@ -1066,6 +1083,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
 
   /* ---------- أحداث ---------- */
+  var sr = $('setupRetry'); if (sr) sr.addEventListener('click', function () { location.reload(); });
   var tb = $('tryBtn'); if (tb) tb.addEventListener('click', function () { location.search = '?demo=1'; });
   $('codeBtn').addEventListener('click', function () {
     var v = $('codeInput').value.trim();
