@@ -1442,12 +1442,12 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!db || !groupId) { toast('مفيش نت — جرّب تاني'); return; }
     if (currentMembers().indexOf(ph) > -1) { toast('العضو ده موجود بالفعل'); return; }
     var key = groupKey;
-    var wrap = key ? wrapFor(ph, key) : Promise.resolve(null);
+    var wrap = key ? wrapFor(ph, key).catch(function () { return null; }) : Promise.resolve(null);
     wrap.then(function (w) {
       var mem = currentMembers(); mem.push(ph);
       var name = peerName || 'جروب';
       return db.ref(base + '/groups/' + groupId + '/meta/members').set(mem)
-        .then(function () { if (w) { w.by = myCode; return db.ref(base + '/groups/' + groupId + '/keys/' + ph).set(w); } })
+        .then(function () { if (w) { w.by = myCode; return db.ref(base + '/groups/' + groupId + '/keys/' + ph).set(w).catch(function () {}); } })
         .then(function () { return db.ref(base + '/users/' + ph + '/groups/' + groupId).set({ name: name, ts: Date.now(), by: myCode }).catch(function () {}); })
         .then(function () { groupSys((myName || 'حد') + ' ضاف ' + (memberNames[ph] || prettyPhone(ph))); })
         .then(function () { groupMeta.members = mem; var gi = $('giPhone'); if (gi) gi.value = ''; toast('اتضاف للجروب'); openGroupInfo(); renderHome(); });
