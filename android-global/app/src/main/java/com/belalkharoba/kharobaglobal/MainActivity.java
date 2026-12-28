@@ -10,13 +10,11 @@ import android.os.Bundle;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
-import androidx.browser.trusted.TrustedWebActivityIntent;
-import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 
 /**
  * KHAROBA CHAT — النواة العالمية.
- * التطبيق بيفتح الموقع في Trusted Web Activity جوه كروم نفسه،
- * عشان تسجيل الدخول بجوجل يشتغل عادي (مش WebView).
+ * بيفتح الموقع جوه كروم نفسه (Chrome Custom Tabs) مش WebView،
+ * عشان تسجيل الدخول بجوجل يشتغل زي المتصفح بالظبط.
  */
 public class MainActivity extends Activity {
 
@@ -36,25 +34,15 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { }
 
         if (provider == null) {
-            openCustomTab(uri);
+            openTab(uri);
             return;
         }
 
         connection = new CustomTabsServiceConnection() {
             @Override
             public void onCustomTabsServiceConnected(ComponentName name, CustomTabsClient client) {
-                try {
-                    client.warmup(0);
-                    TrustedWebActivityIntentBuilder builder =
-                            new TrustedWebActivityIntentBuilder(uri)
-                                    .setToolbarColor(TOOLBAR)
-                                    .setNavigationBarColor(TOOLBAR);
-                    TrustedWebActivityIntent intent = builder.build(client);
-                    intent.launchUrl(MainActivity.this, uri);
-                    finish();
-                } catch (Exception e) {
-                    openCustomTab(uri);
-                }
+                try { client.warmup(0); } catch (Exception ignored) { }
+                openTab(uri);
             }
 
             @Override
@@ -67,15 +55,16 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             bound = false;
         }
-        if (!bound) openCustomTab(uri);
+        if (!bound) openTab(uri);
     }
 
-    private void openCustomTab(Uri uri) {
+    private void openTab(Uri uri) {
         try {
             CustomTabsIntent.Builder b = new CustomTabsIntent.Builder();
             b.setShowTitle(false);
             b.setUrlBarHidingEnabled(true);
             b.setToolbarColor(TOOLBAR);
+            b.setNavigationBarColor(TOOLBAR);
             CustomTabsIntent intent = b.build();
             intent.launchUrl(this, uri);
         } catch (Exception e) {
