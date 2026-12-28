@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b141a">
+<title>KHAROBA CHAT</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="boot" class="screen center">
+  <div class="brand"><span class="b1">KHAROBA</span><span class="b2">CHAT</span></div>
+  <div class="spin"></div>
+</div>
+
+<!-- الدخول -->
+<section id="scr-auth" class="screen hidden">
+  <div class="auth-wrap">
+    <div class="brand big"><span class="b1">KHAROBA</span><span class="b2">CHAT</span></div>
+    <p class="tag">منصة تواصل مفتوحة للعالم كله.<br>حساب واحد، واسم مستخدم واحد.</p>
+
+    <button id="btn-google" class="btn google">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.6-10.1 6.6-17.5z"/><path fill="#FBBC05" d="M10.3 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.5 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.2 2.4-6.4 0-11.8-3.7-13.7-9.9l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      الدخول بحساب جوجل
+    </button>
+
+    <div class="or"><span>أو</span></div>
+
+    <div id="phone-box">
+      <div class="phone-row">
+        <select id="dial" aria-label="مفتاح الدولة"></select>
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="رقم الموبايل">
+      </div>
+      <button id="btn-sendcode" class="btn primary">أرسل كود التحقق</button>
+    </div>
+
+    <div id="code-box" class="hidden">
+      <p class="hint">بعتنالك كود على <b id="code-num"></b></p>
+      <input id="code" class="code-input" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="الكود">
+      <button id="btn-verify" class="btn primary">تأكيد ودخول</button>
+      <button id="btn-back-phone" class="btn ghost">تغيير الرقم</button>
+    </div>
+
+    <div id="recaptcha-container"></div>
+    <div id="auth-err" class="err hidden"></div>
+
+    <p class="fine">بالمتابعة أنت موافق على شروط الاستخدام.<br>رقمك مش بيظهر لأي حد، ولا بنبيعه ولا بنشاركه.</p>
+    <p class="ver" id="ver-line">v1.0.0</p>
+  </div>
+</section>
+
+<!-- اسم المستخدم -->
+<section id="scr-onboard" class="screen hidden">
+  <div class="auth-wrap">
+    <h2 class="h2">خطوة واحدة وتبقى جوّه</h2>
+    <p class="tag">اختار اسم المستخدم اللي الناس هتلاقيك بيه. مايتكررش، ومش هيتغير بعد كده.</p>
+    <div class="ob-avatar">
+      <img id="ob-photo" alt="">
+    </div>
+    <label class="lbl">اسم المستخدم</label>
+    <div class="un-row">
+      <span class="at">@</span>
+      <input id="ob-user" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" placeholder="username">
+    </div>
+    <div id="un-state" class="un-state"></div>
+    <label class="lbl">الاسم الظاهر</label>
+    <input id="ob-name" type="text" maxlength="40" placeholder="اسمك اللي الناس هتشوفه">
+    <div id="ob-err" class="err hidden"></div>
+    <button id="ob-save" class="btn primary">إنشاء الحساب</button>
+  </div>
+</section>
+
+<!-- الرئيسية -->
+<section id="scr-home" class="screen hidden">
+  <header class="topbar">
+    <div class="brand sm"><span class="b1">KHAROBA</span><span class="b2">CHAT</span></div>
+    <div class="me" id="me-chip">
+      <span id="me-name"></span>
+      <img id="me-photo" alt="">
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="chats">الدردشات</button>
+    <button class="tab" data-tab="friends">الأصدقاء</button>
+    <button class="tab" data-tab="groups">المجموعات</button>
+  </nav>
+
+  <div id="panel-chats" class="panel">
+    <div id="chats-list" class="list"></div>
+    <div id="chats-empty" class="empty">مفيش دردشات لسه.<br>روح لتبويب الأصدقاء وابعت طلب صداقة، أو ابدأ من بحث.</div>
+  </div>
+
+  <div id="panel-friends" class="panel hidden">
+    <div class="search-box">
+      <input id="search" type="search" placeholder="دوّر باسم المستخدم أو الاسم" autocapitalize="none" spellcheck="false">
+    </div>
+    <div id="search-out" class="list"></div>
+    <div id="req-wrap" class="hidden">
+      <div class="sec-title">طلبات الصداقة</div>
+      <div id="req-list" class="list"></div>
+    </div>
+    <div class="sec-title">أصدقائي</div>
+    <div id="friends-list" class="list"></div>
+    <div id="friends-empty" class="empty">لسه مفيش أصدقاء. ابحث فوق وابعت أول طلب.</div>
+  </div>
+
+  <div id="panel-groups" class="panel hidden">
+    <button id="btn-newgroup" class="btn primary slim">إنشاء مجموعة</button>
+    <button id="btn-import" class="btn ghost slim">استيراد أوضة العيلة</button>
+    <div id="groups-list" class="list"></div>
+    <div id="groups-empty" class="empty">مفيش مجموعات لسه.</div>
+  </div>
+</section>
+
+<!-- المحادثة -->
+<section id="scr-chat" class="screen hidden chat-screen">
+  <header class="chat-head">
+    <button id="chat-back" class="icon-btn" aria-label="رجوع">›</button>
+    <div class="chat-title">
+      <div id="chat-name"></div>
+      <div id="chat-sub" class="sub"></div>
+    </div>
+  </header>
+  <div id="msgs" class="msgs"></div>
+  <div class="composer">
+    <button id="btn-img" class="icon-btn" aria-label="صورة">📷</button>
+    <input id="input" type="text" placeholder="اكتب رسالة" autocomplete="off">
+    <button id="btn-send" class="send-btn" aria-label="إرسال">➤</button>
+  </div>
+  <input id="img-input" type="file" accept="image/*" class="hidden">
+</section>
+
+<!-- نافذة إنشاء مجموعة -->
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-body">
+    <h3 class="h3">مجموعة جديدة</h3>
+    <label class="lbl">اسم المجموعة</label>
+    <input id="g-name" type="text" maxlength="40" placeholder="مثال: أصحاب الجامعة">
+    <div class="sec-title">اختار الأعضاء</div>
+    <div id="g-pick" class="list pick"></div>
+    <div id="g-err" class="err hidden"></div>
+    <button id="g-create" class="btn primary">إنشاء</button>
+    <button id="g-cancel" class="btn ghost">إلغاء</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt=""></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
