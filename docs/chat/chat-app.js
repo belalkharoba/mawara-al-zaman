@@ -826,6 +826,26 @@
   }
 
   var groupMeta = null, memberNames = {};
+
+  function openGroupInfo() {
+    if (!groupId) return;
+    var box = $('giList'); box.innerHTML = '';
+    var mem = (groupMeta && groupMeta.members) || [];
+    var admin = (groupMeta && groupMeta.by) || '';
+    $('giTitle').textContent = (peerName || 'جروب') + ' · ' + mem.length + ' أعضاء';
+    mem.forEach(function (p) {
+      var row = document.createElement('div'); row.className = 'girow';
+      var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, memberNames[p] || '', photos[p]);
+      var nm = document.createElement('div'); nm.className = 'giname';
+      nm.textContent = (memberNames[p] || prettyPhone(p)) + (p === myCode ? ' (أنا)' : '');
+      row.appendChild(av); row.appendChild(nm);
+      if (p === admin) { var ad = document.createElement('span'); ad.className = 'giadmin'; ad.textContent = 'أدمن'; row.appendChild(ad); }
+      box.appendChild(row);
+    });
+    if (!mem.length) { var e = document.createElement('p'); e.className = 'hint'; e.textContent = 'مش قادر يجيب قائمة الأعضاء دلوقتي.'; box.appendChild(e); }
+    show($('groupInfoSheet'));
+  }
+
   function openGroup(gid, name) {
     groupId = gid; groupKey = null; peerCode = 'g:' + gid; peerName = name;
     groupMeta = null; memberNames = {};
@@ -1002,6 +1022,9 @@
   });
   $('viewClose').addEventListener('click', function () { clearTimeout(viewTimer); hide($('viewSheet')); });
   $('newGroupBtn').addEventListener('click', openGroupSheet);
+  $('peerAvatar').addEventListener('click', openGroupInfo);
+  $('peerName').addEventListener('click', openGroupInfo);
+  $('giClose').addEventListener('click', function () { hide($('groupInfoSheet')); });
   $('groupCancel').addEventListener('click', function () { hide($('groupSheet')); });
   $('groupCreate').addEventListener('click', function () {
     var name = $('groupName').value.trim();
