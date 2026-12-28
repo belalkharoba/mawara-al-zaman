@@ -28,9 +28,7 @@ jobs:
 
       - name: تجهيز مشروع TWA
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KHAROBA_KEY: ${{ secrets.KHAROBA_KEY }}
         run: |
           set -e
           P=chat-twa
@@ -132,17 +130,21 @@ jobs:
           cp docs/chat/chat-icon-512.png $P/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
       - name: مفتاح التوقيع
+        env:
+          KHAROBA_KEY: ${{ secrets.KHAROBA_KEY }}
         run: |
           set -e
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/chat.jks"
+          echo "$KHAROBA_KEY" > "$RUNNER_TEMP/key.json"
+          python3 -c "import json,os,base64;t=os.environ['RUNNER_TEMP'];d=json.load(open(t+'/key.json'));open(t+'/chat.jks','wb').write(base64.b64decode(d['b64']));open(t+'/pw','w').write(d['pass']);open(t+'/alias','w').write(d.get('alias') or 'kharoba')"
+          PW=$(cat "$RUNNER_TEMP/pw")
+          echo "::add-mask::$PW"
+          echo "KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=$(cat "$RUNNER_TEMP/alias")" >> "$GITHUB_ENV"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/chat.jks" >> "$GITHUB_ENV"
-          keytool -list -v -keystore "$RUNNER_TEMP/chat.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | grep -i 'SHA256:'
+          keytool -list -v -keystore "$RUNNER_TEMP/chat.jks" -storepass "$PW" -alias "$(cat "$RUNNER_TEMP/alias")" | grep -i 'SHA256:'
 
       - name: بناء الـAPK
         working-directory: chat-twa
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: gradle assembleRelease --no-daemon
 
       - name: نشر الـAPK على الصفحة
