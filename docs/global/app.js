@@ -67,25 +67,7 @@ function buildDial() {
 }
 
 
-var RULES_TEXT = [
-'{',
-'  "rules": {',
-'    ".read": false,',
-'    ".write": false,',
-'    "rooms": { "$room": { ".read": "auth != null", ".write": "auth != null" } },',
-'    "g": {',
-'      "users": { ".read": "auth != null", ".indexOn": ["nl"], "$uid": { ".write": "auth != null && auth.uid == $uid" } },',
-'      "usernames": { ".read": "auth != null", "$un": { ".write": "auth != null && (!data.exists() || data.val() == auth.uid)" } },',
-'      "phoneIdx": { ".read": "auth != null", "$h": { ".write": "auth != null && (!data.exists() || data.val() == auth.uid)" } },',
-'      "freq": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$from": { ".write": "auth != null && (auth.uid == $from || auth.uid == $uid)" } } },',
-'      "freqSent": { "$uid": { ".read": "auth != null && auth.uid == $uid", ".write": "auth != null && auth.uid == $uid" } },',
-'      "friendList": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$other": { ".write": "auth != null && (auth.uid == $uid || root.child(\'g/freq/\' + auth.uid + \'/\' + $uid).exists())" } } },',
-'      "userChats": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$cid": { ".write": "auth != null && (auth.uid == $uid || root.child(\'g/chats/\' + $cid + \'/members/\' + auth.uid).exists())" } } },',
-'      "chats": { "$cid": { ".read": "auth != null && data.child(\'members\').child(auth.uid).exists()", ".write": "auth != null && (data.child(\'members\').child(auth.uid).exists() || (!data.exists() && newData.child(\'members\').child(auth.uid).exists()))" } }',
-'    }',
-'  }',
-'}'
-].join('\n');
+var RULES_TEXT = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"rooms\": {\n      \"$room\": {\n        \"users\": {\n          \"$phone\": {\n            \".read\": true,\n            \".write\": true\n          }\n        },\n        \"dm\": {\n          \"$pair\": {\n            \".read\": true,\n            \".write\": true\n          }\n        },\n        \"groups\": {\n          \"$gid\": {\n            \".read\": true,\n            \".write\": true\n          }\n        }\n      }\n    },\n    \"g\": {\n      \"users\": {\n        \".read\": \"auth != null\",\n        \".indexOn\": [\"nl\"],\n        \"$uid\": {\n          \".write\": \"auth != null && auth.uid == $uid\"\n        }\n      },\n      \"usernames\": {\n        \".read\": \"auth != null\",\n        \"$un\": {\n          \".write\": \"auth != null && (!data.exists() || data.val() == auth.uid)\"\n        }\n      },\n      \"phoneIdx\": {\n        \".read\": \"auth != null\",\n        \"$h\": {\n          \".write\": \"auth != null && (!data.exists() || data.val() == auth.uid)\"\n        }\n      },\n      \"freq\": {\n        \"$uid\": {\n          \".read\": \"auth != null && auth.uid == $uid\",\n          \"$from\": {\n            \".write\": \"auth != null && (auth.uid == $from || auth.uid == $uid)\"\n          }\n        }\n      },\n      \"freqSent\": {\n        \"$uid\": {\n          \".read\": \"auth != null && auth.uid == $uid\",\n          \".write\": \"auth != null && auth.uid == $uid\"\n        }\n      },\n      \"friendList\": {\n        \"$uid\": {\n          \".read\": \"auth != null && auth.uid == $uid\",\n          \"$other\": {\n            \".write\": \"auth != null && (auth.uid == $uid || root.child('g/freq/' + auth.uid + '/' + $uid).exists())\"\n          }\n        }\n      },\n      \"userChats\": {\n        \"$uid\": {\n          \".read\": \"auth != null && auth.uid == $uid\",\n          \"$cid\": {\n            \".write\": \"auth != null && (auth.uid == $uid || root.child('g/chats/' + $cid + '/members/' + auth.uid).exists())\"\n          }\n        }\n      },\n      \"chats\": {\n        \"$cid\": {\n          \".read\": \"auth != null && data.child('members').child(auth.uid).exists()\",\n          \".write\": \"auth != null && (data.child('members').child(auth.uid).exists() || (!data.exists() && newData.child('members').child(auth.uid).exists()))\"\n        }\n      }\n    }\n  }\n}";
 
 function showSetup() {
   var pre = K.$('rules-text');
