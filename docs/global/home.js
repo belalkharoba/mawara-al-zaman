@@ -176,7 +176,12 @@ function loadFriends() {
     renderSearch();
   });
   db.ref('g/users/' + me().uid + '/pv').on('value', function (s) {
-    K.state.privacy = (s.val() || {}).msg || 'all';
+    var pv = s.val() || {};
+    K.state.privacy = pv.msg || 'all';
+    K.state.findable = pv.find || 'all';
+  });
+  db.ref('g/users/' + me().uid + '/ph').on('value', function (s) {
+    K.state.hasPhone = !!s.val();
   });
 }
 
@@ -270,12 +275,62 @@ function rejectRequest(uid) {
     .catch(function (e) { K.toast(K.codeOf(e)); });
 }
 
+/* ---------- أرقام ---------- */
+function normPhone(raw, dial) {
+  var d = String(raw || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (dial) d = String(dial) + d.replace(/^0+/, '');
+  else if (/^0/.test(d)) d = '20' + d.replace(/^0+/, '');
+  return '+' + d;
+}
+
+function phoneHash(num) {
+  var pepper = (self.KHAROBA_CONFIG && self.KHAROBA_CONFIG.phonePepper) || '';
+  var clean = String(num || '').replace(/[^\d+]/g, '');
+  if (!self.crypto || !crypto.subtle) return Promise.resolve(null);
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(pepper + '|' + clean))
+    .then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) {
+        return ('0' + x.toString(16)).slice(-2);
+      }).join('');
+    }).catch(function () { return null; });
+}
+
+function isPhoneQuery(q) {
+  var d = String(q || '').replace(/[\s\-()]/g, '');
+  return /^\+?\d{7,15}$/.test(d);
+}
+
 /* ---------- البحث ---------- */
 function doSearch(q) {
   var out = $('search-out');
   q = String(q || '').trim().replace(/^@/, '');
   if (q.length < 2) { K.state.results = []; out.innerHTML = ''; return; }
   var low = q.toLowerCase(), found = [];
+
+  if (isPhoneQuery(q)) {
+    var dial = $('set-dial') ? $('set-dial').value : '20';
+    var num = normPhone(q, dial);
+    phoneHash(num).then(function (h) {
+      if (!h) throw new Error('مش قادر يحسب');
+      return db.ref('g/phoneIdx/' + h).once('value');
+    }).then(function (snap) {
+      var uid = snap && snap.val();
+      if (!uid) {
+        $('search-out').innerHTML = '<div class="empty">مفيش حساب بالرقم ده.</div>';
+        return;
+      }
+      if (uid === me().uid) { $('search-out').innerHTML = '<div class="empty">ده رقمك انت.</div>'; return; }
+      return getProfile(uid).then(function (p) {
+        K.state.results = [{ uid: uid, p: p }];
+        renderSearch();
+      });
+    }).catch(function (e) {
+      $('search-out').innerHTML = '<div class="empty">' + esc(K.codeOf(e)) + '</div>';
+    });
+    return;
+  }
+
   db.ref('g/usernames/' + low).once('value').then(function (s) {
     var uid = s.val();
     if (uid && uid !== me().uid) found.push(uid);
@@ -350,6 +405,13 @@ function openSettings() {
   var p = K.state.profile || {};
   $('set-me').textContent = p.name + '  ·  @' + (p.un || '');
   $('set-privacy').value = K.state.privacy || 'all';
+  if (!$('set-dial').options.length) {
+    var d = $('dial');
+    if (d) $('set-dial').innerHTML = d.innerHTML;
+  }
+  $('set-find').value = K.state.findable || 'all';
+  $('set-phone-state').textContent = K.state.hasPhone ? 'رقمك متسجل ✓' : 'مفيش رقم متسجل';
+  $('set-phone-state').className = 'un-state' + (K.state.hasPhone ? ' ok' : '');
   $('settings-sheet').classList.remove('hidden');
 }
 
@@ -364,6 +426,51 @@ function wireSettings() {
       K.toast('اتحفظ');
     }).catch(function (e) { K.toast('مش قادر يحفظ: ' + K.codeOf(e)); });
   };
+  $('set-find').onchange = function () {
+    var v = $('set-find').value;
+    K.db.ref('g/users/' + me().uid + '/pv').update({ find: v }).then(function () {
+      return K.db.ref('g/users/' + me().uid + '/ph').once('value');
+    }).then(function (s) {
+      var ph = s.val();
+      if (!ph || !ph.h) return null;
+      var ref = K.db.ref('g/phoneIdx/' + ph.h);
+      return v === 'none' ? ref.remove() : ref.transaction(function (cur) {
+        return (cur === null || cur === me().uid) ? me().uid : undefined;
+      });
+    }).then(function () {
+      K.toast(v === 'none' ? 'محدش هيلاقيك برقمك دلوقتي' : 'أي حد يقدر يلاقيك برقمك');
+    }).catch(function (e) { K.toast(K.codeOf(e)); });
+  };
+
+  $('set-phone-save').onclick = function () {
+    var raw = $('set-phone').value.trim();
+    var st = $('set-phone-state');
+    if (!raw) { st.textContent = 'اكتب الرقم الأول'; st.className = 'un-state bad'; return; }
+    var num = normPhone(raw, $('set-dial').value);
+    if (num.length < 9) { st.textContent = 'الرقم مش مكتمل'; st.className = 'un-state bad'; return; }
+    st.textContent = 'بيتحفظ...'; st.className = 'un-state';
+    phoneHash(num).then(function (h) {
+      if (!h) throw new Error('مش قادر يحسب');
+      return K.db.ref('g/phoneIdx/' + h).transaction(function (cur) {
+        if (cur === null) return me().uid;
+        if (cur === me().uid) return me().uid;
+        return;
+      }).then(function (res) {
+        if (!res.committed) throw new Error('الرقم ده متسجل لحساب تاني');
+        return K.db.ref('g/users/' + me().uid + '/ph').set({ h: h, ts: Date.now() });
+      });
+    }).then(function () {
+      K.state.hasPhone = true;
+      $('set-phone').value = '';
+      st.textContent = 'اتحفظ ✓ الرقم مش متخزن، بس بصمته';
+      st.className = 'un-state ok';
+      K.toast('رقمك اتسجل');
+    }).catch(function (e) {
+      st.textContent = (e && e.message) || K.codeOf(e);
+      st.className = 'un-state bad';
+    });
+  };
+
   $('set-logout').onclick = function () {
     if (confirm('تسجيل الخروج من الحساب؟')) K.signOut();
   };
