@@ -1,0 +1,155 @@
+name: بناء APK شات العيلة (TWA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/chat-twa.yml'
+      - 'chat-twa/**'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: تجهيز مشروع TWA
+        run: |
+          set -e
+          P=chat-twa
+          mkdir -p $P/app/src/main/java/com/kharoba/chat
+          mkdir -p $P/app/src/main/res/values
+          mkdir -p $P/app/src/main/res/mipmap-xxxhdpi
+
+          cat > $P/gradle.properties <<'EOF'
+          android.useAndroidX=true
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
+          cat > $P/settings.gradle.kts <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "chat"
+          include(":app")
+          EOF
+
+          cat > $P/build.gradle.kts <<'EOF'
+          plugins { id("com.android.application") version "8.5.2" apply false }
+          EOF
+
+          cat > $P/app/build.gradle.kts <<'EOF'
+          plugins { id("com.android.application") }
+
+          android {
+              namespace = "com.kharoba.chat"
+              compileSdk = 34
+
+              defaultConfig {
+                  applicationId = "com.kharoba.chat"
+                  minSdk = 21
+                  targetSdk = 34
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+
+              signingConfigs {
+                  create("rel") {
+                      storeFile = file(System.getenv("KEYSTORE_PATH") ?: "missing.jks")
+                      storePassword = "chat12345"
+                      keyAlias = "chat"
+                      keyPassword = "chat12345"
+                  }
+              }
+
+              buildTypes {
+                  release {
+                      isMinifyEnabled = false
+                      signingConfig = signingConfigs.getByName("rel")
+                  }
+              }
+          }
+
+          dependencies {
+              implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.5.0")
+          }
+          EOF
+
+          cat > $P/app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application
+                  android:label="@string/app_name"
+                  android:icon="@mipmap/ic_launcher"
+                  android:allowBackup="true"
+                  android:supportsRtl="true"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                  <activity
+                      android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+                      android:exported="true">
+                      <meta-data
+                          android:name="android.support.customtabs.trusted.DEFAULT_URL"
+                          android:value="@string/launch_url" />
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                      <intent-filter android:autoVerify="true">
+                          <action android:name="android.intent.action.VIEW" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.BROWSABLE" />
+                          <data android:scheme="https" android:host="belalkharoba.github.io" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > $P/app/src/main/res/values/strings.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">شات العيلة</string>
+              <string name="launch_url">https://belalkharoba.github.io/mawara-al-zaman/chat/?k=kharoba2026</string>
+          </resources>
+          EOF
+
+          cp docs/chat/chat-icon-512.png $P/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: مفتاح التوقيع
+        run: |
+          set -e
+          base64 -d chat-twa/keystore.b64 > "$RUNNER_TEMP/chat.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/chat.jks" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$RUNNER_TEMP/chat.jks" -storepass chat12345 -alias chat | grep -i 'SHA256:'
+
+      - name: بناء الـAPK
+        working-directory: chat-twa
+        run: gradle assembleRelease --no-daemon
+
+      - name: نشر الـAPK على الصفحة
+        run: |
+          set -e
+          ls -la chat-twa/app/build/outputs/apk/release/
+          cp chat-twa/app/build/outputs/apk/release/app-release.apk docs/chat/chat.apk
+          git config user.name "chat-bot"
+          git config user.email "chat-bot@users.noreply.github.com"
+          git add docs/chat/chat.apk
+          git commit -m "Build chat APK" || echo "لا يوجد تغيير"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-apk
+          path: chat-twa/app/build/outputs/apk/release/app-release.apk
