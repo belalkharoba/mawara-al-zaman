@@ -716,3 +716,19 @@ html.dark .menuitem{color:#e9edef}
 html.dark .commintro h3{color:#e9edef}
 html.dark .commlist{background:#0b141a}
 html.dark .commrow{border-bottom-color:#222d34}
+
+/* ================= v42: نص الإعدادات والقوايم أوضح وأتقل ================= */
+.setrow{font-size:1.06rem;font-weight:600;min-height:56px;padding:16px;color:var(--wa-ink)}
+.setrow>span:first-child{font-weight:600}
+.setrow .chev,.setrow>span:last-child{font-size:.98rem;font-weight:500;color:var(--wa-2)}
+.settitle{font-size:.92rem;font-weight:700;letter-spacing:0;color:var(--wa-active);padding:16px 16px 6px}
+.setprofile .chatname{font-size:1.15rem;font-weight:600}
+.setprofile .chatprev{font-size:.95rem;font-weight:500;color:var(--wa-2)}
+.sheetcard h2{font-size:1.15rem;font-weight:600}
+.sheetcard .hint{font-size:.95rem;font-weight:500;line-height:1.6}
+.bigbtn{font-size:1.02rem;font-weight:600}
+.setrow input.switch{transform:scale(1.05)}
+html.dark .setrow{color:#e9edef;border-top-color:#222d34}
+html.dark .settitle{color:#00a884}
+.menuitem{font-size:1.04rem;font-weight:600}
+#chatMenuBtn{margin-inline-start:auto}
