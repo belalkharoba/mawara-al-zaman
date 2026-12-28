@@ -1433,7 +1433,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       toast('تسجيل جوجل مامشيش — جرّب تاني');
     });
   });
-  var lob = $('loginOldBtn'); if (lob) lob.addEventListener('click', function () { show(elName); var i = $('nameInput'); if (i) i.focus(); });
+  var lob = $('loginOldBtn'); if (lob) lob.addEventListener('click', function () { if (elLogin) hide(elLogin); show(elName); var i = $('nameInput'); if (i) i.focus(); });
   var psb = $('phoneSaveBtn'); if (psb) psb.addEventListener('click', function () {
     var ph = normCode($('phoneOnly').value || '');
     if (ph.replace(/[^0-9]/g, '').length < 9) { toast('اكتب رقم موبايل صحيح'); return; }
