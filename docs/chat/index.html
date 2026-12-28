@@ -49,11 +49,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=54">
+<link rel="manifest" href="chat.webmanifest?v=56">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=54">
-<link rel="stylesheet" href="chat-styles.css?v=54">
+<link rel="stylesheet" href="chat-font.css?v=56">
+<link rel="stylesheet" href="chat-styles.css?v=56">
 </head>
 <body>
 
@@ -228,6 +228,10 @@
 
       <div class="setgroup">
         <div class="settitle">البيانات والتخزين</div>
+        <button class="setrow" id="backupBtn" type="button"><span>نسخة احتياطية الآن</span><span class="chev" id="backupWhen">›</span></button>
+        <button class="setrow" id="restoreBtn" type="button"><span>استعادة من ملف</span><span class="chev">›</span></button>
+        <input id="restoreInput" type="file" accept="application/json,.json" hidden>
+
         <div class="setrow"><span>حجم البيانات</span><span class="chev" id="storageSize">—</span></div>
         <button class="setrow" id="clearCacheBtn" type="button"><span>مسح الكاش</span><span class="chev">›</span></button>
       </div>
@@ -399,7 +403,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=54"></script>
-<script src="chat-app.js?v=54"></script>
+<script src="config.js?v=56"></script>
+<script src="chat-app.js?v=56"></script>
 </body>
 </html>
