@@ -373,6 +373,46 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
 
 
+
+  /* ---------- الخصوصية والشروط والإبلاغ وحذف الحساب ---------- */
+  function wirePolicy() {
+    var pb = $('privacyBtn'); if (pb) pb.addEventListener('click', function () { show($('privacySheet')); });
+    var pc = $('privacyClose'); if (pc) pc.addEventListener('click', function () { hide($('privacySheet')); });
+    var tb2 = $('termsBtn'); if (tb2) tb2.addEventListener('click', function () { show($('termsSheet')); });
+    var tc = $('termsClose'); if (tc) tc.addEventListener('click', function () { hide($('termsSheet')); });
+    var rb = $('reportBtn'); if (rb) rb.addEventListener('click', function () { sendReport('مشكلة عامة', ''); });
+    var db2 = $('deleteAccBtn'); if (db2) db2.addEventListener('click', deleteAccount);
+  }
+  function sendReport(what, extra) {
+    var why = prompt('اكتب سبب الإبلاغ في سطر:', what || '');
+    if (why === null) return;
+    if (!db) { toast('محتاج نت عشان يتبعت'); return; }
+    db.ref(base + '/reports').push({ from: myCode, about: what || '', why: String(why).slice(0, 300), extra: extra || '', ts: Date.now() })
+      .then(function () { toast('الإبلاغ اتبعت — شكرًا'); })
+      .catch(function () { toast('مش قادر يبعت الإبلاغ دلوقتي'); });
+  }
+  function deleteAccount() {
+    var ok = confirm('حذف حسابك نهائيًا؟\n\nهيتشال: اسمك، صورتك، حالتك، وعضويتك في الجروبات.\nالرسايل اللي اتبعتت بالفعل هتفضل عند اللي استلمها.\n\nمش هينفع ترجع تاني.');
+    if (!ok) return;
+    var again = confirm('تأكيد أخير: احذف الحساب خلاص؟');
+    if (!again) return;
+    var jobs = [];
+    if (db) {
+      jobs.push(db.ref(base + '/users/' + myCode).remove());
+      jobs.push(db.ref(base + '/status/' + myCode).remove());
+      groups.forEach(function (g) {
+        jobs.push(db.ref(base + '/groups/' + g.gid + '/members/' + myCode).remove());
+      });
+    }
+    Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
+      try {
+        localStorage.clear();
+      } catch (e) {}
+      toast('الحساب اتحذف');
+      setTimeout(function () { location.reload(); }, 1200);
+    });
+  }
+
   /* ---------- النسخة الاحتياطية ---------- */
   function backupStamp() {
     var t = localStorage.getItem('chat_backup_ts');
@@ -1366,6 +1406,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var bkb = $('blockListBtn'); if (bkb) bkb.addEventListener('click', function () { renderBlockSheet(); show($('blockSheet')); });
   var bkc = $('blockClose'); if (bkc) bkc.addEventListener('click', function () { hide($('blockSheet')); });
   var gbtn = $('googleSignBtn'); if (gbtn) gbtn.addEventListener('click', signInGoogle);
+  wirePolicy();
   var bkb2 = $('backupBtn'); if (bkb2) bkb2.addEventListener('click', exportBackup);
   var rsb = $('restoreBtn'); if (rsb) rsb.addEventListener('click', function () { var i = $('restoreInput'); if (i) i.click(); });
   var rin = $('restoreInput'); if (rin) rin.addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) importBackup(f); });
