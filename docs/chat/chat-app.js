@@ -122,6 +122,10 @@
   }
   function decryptMsg(m) {
     if (m._plain !== undefined) return Promise.resolve(m._plain);
+    if (groupKey) {
+      if (!m.c) { m._plain = { t: '', i: '' }; return Promise.resolve(m._plain); }
+      return decWith(groupKey, m).then(function (p) { m._plain = p || null; return p; });
+    }
     if (!m.c) { m._plain = { t: m.text || '', i: m.img || '' }; return Promise.resolve(m._plain); }
     var other = (m.from === myCode) ? m.to : m.from;
     return aesFor(other).then(function (key) {
@@ -218,7 +222,7 @@
     if (elMeAvatar) elMeAvatar.textContent = initial(myName);
     if (elChatsSub) elChatsSub.textContent = contacts.length ? contacts.length + ' محادثة' : 'لسه مفيش محادثات';
     elList.innerHTML = '';
-    if (!contacts.length) {
+    if (!contacts.length && !groups.length) {
       var e = document.createElement('div'); e.className = 'emptystate';
       e.innerHTML = '<div class="bigicon">💬</div><h2>ابدأ محادثة</h2><p>دوس «بحث» تحت، واختار حد من سجل تليفونك<br>أو اكتب رقمه — والمحادثة هتفتح على طول.</p>';
       elList.appendChild(e);
@@ -229,12 +233,32 @@
       if (ta !== tb) return tb - ta;
       return String(a.name).localeCompare(String(b.name), 'ar');
     }).forEach(function (c) { elList.appendChild(chatRow(c.code, c.name)); });
+    groups.forEach(function (g) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chatrow';
+      var av = document.createElement('div'); av.className = 'avatar groupav'; av.textContent = '👥';
+      var main = document.createElement('div'); main.className = 'chatmain';
+      var nm = document.createElement('div'); nm.className = 'chatname'; nm.textContent = g.name;
+      var pv = document.createElement('div'); pv.className = 'chatprev';
+      pv.textContent = 'جروب · ' + ((g.members && g.members.length) || 1) + ' أعضاء';
+      main.appendChild(nm); main.appendChild(pv);
+      b.appendChild(av); b.appendChild(main);
+      b.addEventListener('click', function () { openGroup(g.gid, g.name); });
+      elList.appendChild(b);
+    });
   }
 
   /* ---------- الإرسال ---------- */
   function send(text, img) { doSend(text, img, Date.now()); stopTyping(); }
 
   function doSend(text, img, ts) {
+    if (groupKey && groupId) {
+      return encWith(groupKey, { t: text || '', i: img || '' }).then(function (enc) {
+        if (!enc || !db) return;
+        db.ref(base + '/groups/' + groupId + '/messages')
+          .push({ from: myCode, ts: firebase.database.ServerValue.TIMESTAMP, c: enc.c, iv: enc.iv, v: 1 })
+          .catch(function () { toast('مش قادر يبعت الرسالة'); });
+      });
+    }
     ensureKeys().then(function () { return encryptFor(peerCode, { t: text || '', i: img || '' }); }).then(function (enc) {
       if (!enc) { queueOut(text, img); return; }
       var out = { from: myCode, to: peerCode, ts: firebase.database.ServerValue.TIMESTAMP, c: enc.c, iv: enc.iv, v: 1 };
@@ -341,6 +365,7 @@
   }
 
   function openChat(c, n) {
+    groupKey = null; groupId = '';
     peerCode = c; peerName = n || c; pair = '';
     messages = {}; typingUsers = {};
     elPeer.textContent = peerName;
@@ -455,6 +480,166 @@
     }).catch(function () {});
   }
 
+  /* ---------- الحالة والجروبات ---------- */
+  var statusCache = {}, groupKey = null, groupId = '', groups = [];
+  try { groups = JSON.parse(localStorage.getItem('chat_groups') || '[]') || []; } catch (e) { groups = []; }
+  function saveGroups() { try { localStorage.setItem('chat_groups', JSON.stringify(groups)); } catch (e) {} }
+
+  function genAes() { return crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']); }
+  function rawOf(k) { return crypto.subtle.exportKey('raw', k).then(b64); }
+  function aesOf(raw) { return crypto.subtle.importKey('raw', unb64(raw), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']); }
+  function wrapFor(phone, key) { return rawOf(key).then(function (raw) { return encryptFor(phone, { k: raw }); }); }
+  function unwrapFrom(phone, w) {
+    return aesFor(phone).then(function (key) {
+      if (!key || !w) return null;
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(w.iv) }, key, unb64(w.c))
+        .then(function (pt) { return aesOf(JSON.parse(new TextDecoder().decode(pt)).k); })
+        .catch(function () { return null; });
+    });
+  }
+  function encWith(key, payload) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify(payload)))
+      .then(function (ct) { return { c: b64(ct), iv: b64(iv) }; });
+  }
+  function decWith(key, obj) {
+    if (!key || !obj || !obj.c) return Promise.resolve(null);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(obj.iv) }, key, unb64(obj.c))
+      .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); }).catch(function () { return null; });
+  }
+
+  function postStatus(text, img) {
+    if (!db || !myCode) { toast('لسه مش متوصل'); return; }
+    var targets = contacts.map(function (c) { return c.code; });
+    if (targets.indexOf(myCode) < 0) targets.push(myCode);
+    ensureKeys().then(genAes).then(function (key) {
+      return encWith(key, { t: text || '', i: img || '' }).then(function (body) {
+        var keys = {};
+        return Promise.all(targets.map(function (p) { return wrapFor(p, key).then(function (w) { if (w) keys[p] = w; }); }))
+          .then(function () {
+            return db.ref(base + '/status/' + myCode + '/' + Date.now().toString(36))
+              .set({ ts: Date.now(), exp: Date.now() + 86400000, body: body, keys: keys });
+          });
+      });
+    }).then(function () { toast('الحالة اتنشرت'); loadStatuses(); })
+      .catch(function () { toast('مش قادر ينشر الحالة دلوقتي'); });
+  }
+
+  function loadStatuses() {
+    if (!db || !myCode) return;
+    var now = Date.now();
+    var all = contacts.map(function (c) { return { code: c.code, name: c.name }; });
+    if (!all.some(function (x) { return x.code === myCode; })) all.push({ code: myCode, name: 'حالتي' });
+    all.forEach(function (c) {
+      db.ref(base + '/status/' + c.code).once('value').then(function (sn) {
+        var val = sn.val() || {}, jobs = [], out = [];
+        Object.keys(val).forEach(function (id) {
+          var it = val[id];
+          if (!it || (it.exp && it.exp < now) || !it.keys || !it.keys[myCode]) return;
+          jobs.push(unwrapFrom(c.code, it.keys[myCode]).then(function (k) {
+            return decWith(k, it.body).then(function (p) { if (p) out.push({ id: id, ts: it.ts, t: p.t, i: p.i, name: c.name }); });
+          }));
+        });
+        Promise.all(jobs).then(function () {
+          out.sort(function (a, b) { return b.ts - a.ts; });
+          statusCache[c.code] = out; renderStatusStrip();
+        });
+      }).catch(function () {});
+    });
+  }
+
+  function renderStatusStrip() {
+    var box = $('statusOthers'); if (!box) return;
+    box.innerHTML = '';
+    var mine = statusCache[myCode] || [];
+    var myBtn = $('myStatusBtn');
+    if (myBtn) { if (mine.length) myBtn.classList.add('has'); else myBtn.classList.remove('has'); }
+    Object.keys(statusCache).forEach(function (p) {
+      if (p === myCode) return;
+      var items = statusCache[p]; if (!items || !items.length) return;
+      var ct = findContact(p) || { name: prettyPhone(p) };
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'statusitem';
+      var ring = document.createElement('span'); ring.className = 'statusring';
+      var av = document.createElement('span'); av.className = 'avatar'; av.textContent = initial(ct.name);
+      ring.appendChild(av);
+      var nm = document.createElement('span'); nm.className = 'statusname'; nm.textContent = ct.name || prettyPhone(p);
+      b.appendChild(ring); b.appendChild(nm);
+      b.addEventListener('click', function () { viewStatus(items, 0); });
+      box.appendChild(b);
+    });
+  }
+
+  function viewStatus(items, idx) {
+    var it = items[idx]; if (!it) return;
+    $('viewHead').textContent = it.name || '';
+    var body = $('viewBody'); body.innerHTML = '';
+    if (it.i) { var im = document.createElement('img'); im.src = it.i; im.className = 'viewimg'; body.appendChild(im); }
+    if (it.t) { var p = document.createElement('div'); p.className = 'viewtext'; p.textContent = it.t; body.appendChild(p); }
+    var tm = document.createElement('div'); tm.className = 'viewtime'; tm.textContent = fmtTime(it.ts || Date.now());
+    body.appendChild(tm);
+    show($('viewSheet'));
+  }
+
+  function openGroupSheet() {
+    var box = $('groupPicker'); box.innerHTML = '';
+    if (!contacts.length) { var p = document.createElement('p'); p.className = 'hint'; p.textContent = 'لازم يكون عندك محادثات الأول.'; box.appendChild(p); }
+    contacts.forEach(function (c) {
+      var l = document.createElement('label'); l.className = 'grouppick';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = c.code;
+      var sp = document.createElement('span'); sp.textContent = c.name || prettyPhone(c.code);
+      l.appendChild(cb); l.appendChild(sp); box.appendChild(l);
+    });
+    $('groupName').value = '';
+    show($('groupSheet'));
+  }
+
+  function createGroup(name, members) {
+    if (!db || !myCode) { toast('لسه مش متوصل'); return; }
+    var all = members.slice();
+    if (all.indexOf(myCode) < 0) all.push(myCode);
+    var gid = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(10)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    ensureKeys().then(genAes).then(function (key) {
+      var keys = {};
+      return Promise.all(all.map(function (p) { return wrapFor(p, key).then(function (w) { if (w) keys[p] = w; }); }))
+        .then(function () { return db.ref(base + '/groups/' + gid + '/meta').set({ name: name, by: myCode, ts: Date.now(), members: all }); })
+        .then(function () {
+          return Promise.all(Object.keys(keys).map(function (p) {
+            var w = keys[p]; w.by = myCode;
+            return db.ref(base + '/groups/' + gid + '/keys/' + p).set(w);
+          }));
+        })
+        .then(function () {
+          groups.push({ gid: gid, name: name, members: all }); saveGroups(); renderHome();
+          toast('الجروب اتعمل'); openGroup(gid, name);
+        });
+    }).catch(function () { toast('مش قادر يعمل الجروب دلوقتي'); });
+  }
+
+  function openGroup(gid, name) {
+    groupId = gid; groupKey = null; peerCode = 'g:' + gid; peerName = name;
+    messages = {}; pending = [];
+    elPeer.textContent = name; hide(elApp); show(elChat);
+    elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
+    elStatus.textContent = 'جروب';
+    render();
+    if (!db) return;
+    db.ref(base + '/groups/' + gid + '/keys/' + myCode).once('value').then(function (sn) {
+      var w = sn.val();
+      if (!w) { toast('مش عضو في الجروب ده'); return; }
+      return unwrapFrom(w.by || myCode, w).then(function (k) {
+        groupKey = k;
+        if (!k) { toast('مش قادر يفتح الجروب'); return; }
+        if (msgRef) msgRef.off();
+        msgRef = db.ref(base + '/groups/' + gid + '/messages').limitToLast(200);
+        msgRef.on('child_added', function (s) {
+          var m = s.val() || {}; m.id = s.key; if (typeof m.ts !== 'number') m.ts = Date.now();
+          messages[m.id] = m; render();
+        });
+        render();
+      });
+    }).catch(function () { toast('مش قادر يفتح الجروب'); });
+  }
+
   /* ---------- تشغيل ---------- */
   function boot() {
     if (!configured) { show(elSetup); return; }
@@ -527,6 +712,33 @@
   $('tabChats').addEventListener('click', function () { showTab('chats'); renderHome(); });
   $('tabSearch').addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
   $('tabMe').addEventListener('click', function () { showTab('me'); renderHome(); });
+
+
+  /* ---------- الحالة والجروبات: أحداث ---------- */
+  $('myStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
+  $('statusCancel').addEventListener('click', function () { hide($('statusSheet')); });
+  $('statusImgBtn').addEventListener('click', function () { $('statusImg').click(); });
+  $('statusImg').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    compress(f).then(function (d) { hide($('statusSheet')); postStatus('', d); }).catch(function () { toast('مش قادر يقرا الصورة'); });
+    this.value = '';
+  });
+  $('statusPost').addEventListener('click', function () {
+    var t = $('statusText').value.trim();
+    if (!t) { toast('اكتب حاجة الأول'); return; }
+    hide($('statusSheet')); postStatus(t, '');
+  });
+  $('viewClose').addEventListener('click', function () { hide($('viewSheet')); });
+  $('newGroupBtn').addEventListener('click', openGroupSheet);
+  $('groupCancel').addEventListener('click', function () { hide($('groupSheet')); });
+  $('groupCreate').addEventListener('click', function () {
+    var name = $('groupName').value.trim();
+    if (name.length < 2) { toast('اكتب اسم للجروب'); return; }
+    var sel = [];
+    Array.prototype.forEach.call($('groupPicker').querySelectorAll('input[type=checkbox]'), function (cb) { if (cb.checked) sel.push(cb.value); });
+    if (!sel.length) { toast('اختار حد على الأقل'); return; }
+    hide($('groupSheet')); createGroup(name, sel);
+  });
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('chat-sw.js').catch(function () {});
   boot();
