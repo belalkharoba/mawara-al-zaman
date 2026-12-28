@@ -785,3 +785,6 @@ html.dark #panelMe .topbar .title{color:#e9edef}
 /* v48: مفيش تكرار في تاب التحديثات + صفوف أنضف */
 #panelStatus .statusstrip{display:none!important}
 .emptystate{padding:26px 18px}
+
+/* v53: قيمة سطر مقاس الشاشة متتقطعش */
+.setrow>span:last-child{white-space:normal;text-align:left;max-width:60%}
