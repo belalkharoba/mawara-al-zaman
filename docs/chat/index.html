@@ -2,17 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Kharoba</title>
 <meta name="theme-color" content="#0f7b6c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=17">
+<link rel="manifest" href="chat.webmanifest?v=19">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-styles.css?v=17">
+<link rel="stylesheet" href="chat-styles.css?v=19">
 </head>
 <body>
 
@@ -55,6 +55,7 @@
       </div>
       <button id="bellBtn2" class="iconbtn" title="الإشعارات">🔔</button>
     </header>
+    <div class="striplabel">الحالات</div>
     <div id="statusStrip" class="statusstrip">
       <button id="myStatusBtn" class="statusitem" type="button">
         <span class="statusring mine"><span class="avatar">+</span></span>
@@ -62,13 +63,15 @@
       </button>
       <div id="statusOthers" class="statusothers"></div>
     </div>
+    <button id="fabNew" class="fab" type="button" aria-label="محادثة جديدة">✏️</button>
     <div id="chatList" class="chatlist"></div>
   </div>
 
   <div id="panelSearch" class="panel hidden">
     <header class="topbar">
+      <button id="searchBack" class="iconbtn" type="button" title="رجوع">→</button>
       <div class="toptext">
-        <div class="title">بحث</div>
+        <div class="title">محادثة جديدة</div>
         <div class="sub">ابحث في سجل تليفونك أو اكتب رقم</div>
       </div>
     </header>
@@ -89,6 +92,17 @@
     </div>
   </div>
 
+  <div id="panelStatus" class="panel hidden">
+    <header class="topbar">
+      <div class="toptext">
+        <div class="title">الحالات</div>
+        <div class="sub" id="statusSub">بتختفي لوحدها بعد ٢٤ ساعة</div>
+      </div>
+      <button id="newStatusBtn" class="iconbtn" type="button" title="حالة جديدة">＋</button>
+    </header>
+    <div id="statusList" class="statuslist"></div>
+  </div>
+
   <div id="panelMe" class="panel hidden">
     <header class="topbar">
       <div class="toptext">
@@ -106,6 +120,11 @@
         <span class="bigbtnicon">📋</span>
         <span>انسخ رقمي وابعته لأي حد</span>
       </button>
+      <button id="myPhotoBtn" class="bigbtn ghost" type="button">
+        <span class="bigbtnicon">🖼️</span>
+        <span>حطّ صورتي</span>
+      </button>
+      <input id="myPhotoInput" type="file" accept="image/*" hidden>
       <button id="editNameBtn" class="bigbtn ghost" type="button">
         <span class="bigbtnicon">✏️</span>
         <span>غيّر اسمي</span>
@@ -119,7 +138,7 @@
 
   <nav id="navBar" class="navbar">
     <button id="tabChats" class="tab active" type="button"><span class="tabicon">💬</span><span>المحادثات</span></button>
-    <button id="tabSearch" class="tab" type="button"><span class="tabicon">🔍</span><span>بحث</span></button>
+    <button id="tabStatus" class="tab" type="button"><span class="tabicon">⭕</span><span>الحالات</span></button>
     <button id="tabMe" class="tab" type="button"><span class="tabicon">👤</span><span>حسابي</span></button>
   </nav>
 </section>
@@ -139,12 +158,13 @@
   </div>
 </section>
 
-<section id="viewSheet" class="sheet hidden">
-  <div class="sheetcard">
-    <div class="viewhead" id="viewHead">—</div>
-    <div id="viewBody" class="viewbody"></div>
-    <button id="viewClose" class="btn ghost wide" type="button">قفل</button>
+<section id="viewSheet" class="viewer hidden">
+  <div class="vbar"><i id="vprog"></i></div>
+  <div class="vhead">
+    <span id="viewHead">—</span>
+    <button id="viewClose" class="vclose" type="button" aria-label="قفل">✕</button>
   </div>
+  <div id="viewBody" class="viewbody"></div>
 </section>
 
 <section id="groupSheet" class="sheet hidden">
@@ -162,6 +182,7 @@
 <main id="chat" class="screen hidden">
   <header class="topbar">
     <button id="backBtn" class="iconbtn" title="رجوع">→</button>
+    <div id="peerAvatar" class="avatar chatav">؟</div>
     <div class="toptext">
       <div class="title" id="peerName">—</div>
       <div class="sub" id="statusLine">—</div>
@@ -177,13 +198,13 @@
     <button type="button" id="imgBtn" class="iconbtn cam" title="صورة">📷</button>
     <input id="imgInput" type="file" accept="image/*" hidden>
     <textarea id="input" rows="1" placeholder="اكتب رسالة…"></textarea>
-    <button type="submit" id="sendBtn" class="sendbtn">إرسال</button>
+    <button type="submit" id="sendBtn" class="sendbtn" aria-label="إرسال"><span class="sendicon">➤</span></button>
   </form>
 </main>
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=17"></script>
-<script src="chat-app.js?v=17"></script>
+<script src="config.js?v=19"></script>
+<script src="chat-app.js?v=19"></script>
 </body>
 </html>
