@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* إصلاح مقاس الصفحة لو الويب فيو تجاهل الـviewport (زي وضع «موقع الكمبيوتر» أو ويب فيو قديم)
-   بيلاحظ إن عرض التخطيط أكبر بكتير من عرض الشاشة، ويصغّر التخطيط لمقاس الشاشة الحقيقي. */
+/* إصلاح مقاس الصفحة لو الويب فيو تجاهل الـviewport (وضع «موقع الكمبيوتر» أو ويب فيو قديم).
+   بيشتغل بس على شاشة موبايل/تابلت، ولما عرض التخطيط يبقى أكبر بكتير من عرض الشاشة. */
 (function () {
   function fix() {
     try {
       var sw = Math.min(screen.width || 0, screen.height || 0);
       var iw = window.innerWidth || 0;
-      if (!sw || !iw) return;
+      var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!sw || !iw || sw > 820 || !coarse) return;
       if (iw > sw * 1.2) {
-        var z = iw / sw;
+        var z = Math.min(iw / sw, 4);
         document.documentElement.style.zoom = z;
-        document.documentElement.setAttribute('data-vpfix', String(z.toFixed(2)));
+        document.documentElement.setAttribute('data-vpfix', z.toFixed(2));
       } else if (document.documentElement.style.zoom) {
         document.documentElement.style.zoom = '';
         document.documentElement.removeAttribute('data-vpfix');
@@ -34,11 +35,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=49">
+<link rel="manifest" href="chat.webmanifest?v=50">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=49">
-<link rel="stylesheet" href="chat-styles.css?v=49">
+<link rel="stylesheet" href="chat-font.css?v=50">
+<link rel="stylesheet" href="chat-styles.css?v=50">
 </head>
 <body>
 
@@ -374,7 +375,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=49"></script>
-<script src="chat-app.js?v=49"></script>
+<script src="config.js?v=50"></script>
+<script src="chat-app.js?v=50"></script>
 </body>
 </html>
