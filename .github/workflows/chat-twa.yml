@@ -27,6 +27,10 @@ jobs:
           gradle-version: '8.7'
 
       - name: تجهيز مشروع TWA
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           set -e
           P=chat-twa
@@ -62,16 +66,16 @@ jobs:
                   applicationId = "com.kharoba.chat"
                   minSdk = 21
                   targetSdk = 34
-                  versionCode = 7
-                  versionName = "1.7"
+                  versionCode = 8
+                  versionName = "1.8"
               }
 
               signingConfigs {
                   create("rel") {
                       storeFile = file(System.getenv("KEYSTORE_PATH") ?: "missing.jks")
-                      storePassword = "chat12345"
-                      keyAlias = "chat"
-                      keyPassword = "chat12345"
+                      storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
+                      keyAlias = System.getenv("KEY_ALIAS") ?: "kharoba"
+                      keyPassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
                   }
               }
 
@@ -130,12 +134,15 @@ jobs:
       - name: مفتاح التوقيع
         run: |
           set -e
-          base64 -d chat-twa/keystore.b64 > "$RUNNER_TEMP/chat.jks"
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/chat.jks"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/chat.jks" >> "$GITHUB_ENV"
-          keytool -list -v -keystore "$RUNNER_TEMP/chat.jks" -storepass chat12345 -alias chat | grep -i 'SHA256:'
+          keytool -list -v -keystore "$RUNNER_TEMP/chat.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | grep -i 'SHA256:'
 
       - name: بناء الـAPK
         working-directory: chat-twa
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: gradle assembleRelease --no-daemon
 
       - name: نشر الـAPK على الصفحة
@@ -158,3 +165,5 @@ jobs:
 # rebuild: 2026-12-28T16:47:54Z
 # rebuild: 2026-12-28T17:09:01Z
 # rebuild: 2026-12-28T17:17:43Z
+
+# key rotation: 2026-12-28T21:05Z
