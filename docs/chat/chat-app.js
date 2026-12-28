@@ -308,6 +308,7 @@
 
   /* ---------- إشعارات ---------- */
   function notify(m) {
+    if (!settings.notif) return;
     if (!m || m.from === myCode || !document.hidden) return;
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     var who = findContact(m.from) ? findContact(m.from).name : ((inbox[m.from] && inbox[m.from].name) || peerName || 'رسالة جديدة');
@@ -492,6 +493,40 @@
 
 
 
+
+  /* ---------- الإعدادات ---------- */
+  var settings = { dark: false, fs: 'm', wall: '1', showPhone: true, notif: false, preview: true, about: '' };
+  try { var st = JSON.parse(localStorage.getItem('chat_settings') || '{}'); for (var k in st) settings[k] = st[k]; } catch (e) {}
+  function saveSettings() { try { localStorage.setItem('chat_settings', JSON.stringify(settings)); } catch (e) {} }
+  function applySettings() {
+    document.documentElement.classList.toggle('dark', !!settings.dark);
+    document.documentElement.style.fontSize = settings.fs === 's' ? '15px' : (settings.fs === 'l' ? '19px' : '17px');
+    document.body.setAttribute('data-wall', settings.wall || '1');
+    var ab = $('meAbout'); if (ab) ab.textContent = settings.about || 'اكتب حالتك النصية';
+    var av = $('nameVal'); if (av) av.textContent = myName || '›';
+    var pv = $('mePhone'); if (pv) pv.textContent = settings.showPhone ? (prettyPhone(myCode) || '—') : 'الرقم مخفي';
+    var sp = $('setShowPhone'); if (sp) sp.checked = !!settings.showPhone;
+    var sd = $('setDark'); if (sd) sd.checked = !!settings.dark;
+    var sn = $('setNotif'); if (sn) sn.checked = !!settings.notif;
+    var spr = $('setNotifPreview'); if (spr) spr.checked = !!settings.preview;
+    Array.prototype.forEach.call(document.querySelectorAll('#fsSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-fs') === settings.fs); });
+    Array.prototype.forEach.call(document.querySelectorAll('#wallSwatches .sw'), function (b) { b.classList.toggle('on', b.getAttribute('data-wall') === String(settings.wall)); });
+    var sz = $('storageSize'); if (sz) sz.textContent = storageSize();
+  }
+  function storageSize() {
+    var total = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); total += (k.length + String(localStorage.getItem(k)).length); } } catch (e) {}
+    return (total / 1024).toFixed(0) + ' كيلو';
+  }
+  function askNotif(on) {
+    if (!on) { settings.notif = false; saveSettings(); toast('الإشعارات متقفلة'); return; }
+    if (!('Notification' in window)) { toast('الجهاز ده مش بيدعم الإشعارات'); settings.notif = false; saveSettings(); applySettings(); return; }
+    Notification.requestPermission().then(function (p) {
+      settings.notif = (p === 'granted'); saveSettings(); applySettings();
+      toast(settings.notif ? 'الإشعارات شغالة' : 'محتاج إذن الإشعارات من إعدادات الموبايل');
+    }).catch(function () { settings.notif = false; saveSettings(); applySettings(); });
+  }
+
   /* ---------- شاشة الحالات + العدّاد ---------- */
   var unread = {};
   try { unread = JSON.parse(localStorage.getItem('chat_unread') || '{}') || {}; } catch (e) { unread = {}; }
@@ -619,7 +654,7 @@
     myPhoto = dataUrl;
     try { localStorage.setItem('chat_photo', dataUrl); } catch (e) {}
     photos[myCode] = dataUrl; savePhotos();
-    setAvatar($('meAvatar'), myName, myPhoto);
+    setAvatar($('meAvatar'), myName, myPhoto); applySettings();
     if (db) db.ref(base + '/users/' + myCode + '/photo').set(dataUrl).catch(function () { toast('الصورة محفوظة على جهازك، وهنرفعها لما النت يرجع'); });
   }
 
@@ -785,6 +820,7 @@
 
   /* ---------- تشغيل ---------- */
   function boot() {
+    applySettings();
     if (!configured) { show(elSetup); return; }
     if (!code) { show(elCode); $('codeInput').focus(); return; }
     sha256Hex('kharoba-chat|' + String(code).replace(/\s+/g, '').toLowerCase()).then(function (h) {
@@ -859,6 +895,44 @@
   $('newStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
   $('tabMe').addEventListener('click', function () { showTab('me'); renderHome(); });
 
+
+
+  /* ---------- الإعدادات: أحداث ---------- */
+  $('setShowPhone').addEventListener('change', function () { settings.showPhone = this.checked; saveSettings(); applySettings(); });
+  $('setDark').addEventListener('change', function () { settings.dark = this.checked; saveSettings(); applySettings(); });
+  $('setNotif').addEventListener('change', function () { askNotif(this.checked); });
+  $('setNotifPreview').addEventListener('change', function () { settings.preview = this.checked; saveSettings(); });
+  $('fsSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    settings.fs = b.getAttribute('data-fs'); saveSettings(); applySettings();
+  });
+  $('wallSwatches').addEventListener('click', function (e) {
+    var b = e.target.closest('.sw'); if (!b) return;
+    settings.wall = b.getAttribute('data-wall'); saveSettings(); applySettings();
+  });
+  $('editAboutBtn').addEventListener('click', function () {
+    var v = prompt('حالتك النصية (سطر قصير):', settings.about || '');
+    if (v === null) return;
+    settings.about = String(v).trim().slice(0, 60); saveSettings(); applySettings();
+    if (db && myCode) db.ref(base + '/users/' + myCode + '/about').set(settings.about).catch(function () {});
+    toast('اتحفظت');
+  });
+  $('clearChatsBtn').addEventListener('click', function () {
+    if (!confirm('هتمسح كل الرسايل من الجهاز ده بس. متأكد؟')) return;
+    try {
+      var del = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('chat_msgs_') === 0 || k.indexOf('chat_out_') === 0 || k === 'chat_lastmsgs' || k === 'chat_unread') del.push(k); }
+      del.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    lastMsgs = {}; unread = {}; saveUnread(); renderHome(); applySettings();
+    toast('اتمسحت المحادثات من الجهاز');
+  });
+  $('clearCacheBtn').addEventListener('click', function () {
+    try { localStorage.removeItem('chat_lastmsgs'); localStorage.removeItem('chat_photos'); localStorage.removeItem('chat_seen'); } catch (e) {}
+    lastMsgs = {}; photos = {}; lastSeen = {}; renderHome(); applySettings();
+    toast('الكاش اتمسح، والمحادثات زي ما هي');
+  });
+  $('profileCard').addEventListener('click', function () { $('myPhotoInput').click(); });
 
   /* ---------- الحالة والجروبات: أحداث ---------- */
   $('myPhotoBtn').addEventListener('click', function () { $('myPhotoInput').click(); });
