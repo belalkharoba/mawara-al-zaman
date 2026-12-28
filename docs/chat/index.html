@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=15">
+<link rel="manifest" href="chat.webmanifest?v=16">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-styles.css?v=15">
+<link rel="stylesheet" href="chat-styles.css?v=16">
 </head>
 <body>
 
@@ -55,6 +55,13 @@
       </div>
       <button id="bellBtn2" class="iconbtn" title="الإشعارات">🔔</button>
     </header>
+    <div id="statusStrip" class="statusstrip">
+      <button id="myStatusBtn" class="statusitem" type="button">
+        <span class="statusring mine"><span class="avatar">＋</span></span>
+        <span class="statusname">حالتي</span>
+      </button>
+      <div id="statusOthers" class="statusothers"></div>
+    </div>
     <div id="chatList" class="chatlist"></div>
   </div>
 
@@ -73,6 +80,11 @@
       <div class="orline">أو اكتب الرقم</div>
       <input id="addCodeInput" class="addinput big" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="off">
       <button id="addCodeBtn" class="btn primary wide">كلم</button>
+      <div class="orline">أو اعمل جروب</div>
+      <button id="newGroupBtn" class="bigbtn ghost">
+        <span class="bigbtnicon">👥</span>
+        <span>اعمل جروب جديد</span>
+      </button>
       <p class="hint">لو الرقم مش مسجل عندنا، المحادثة بتفتح برضه والرسالة تستناه لحد ما يسجل.</p>
     </div>
   </div>
@@ -112,6 +124,41 @@
   </nav>
 </section>
 
+
+<section id="statusSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2>حالتك</h2>
+    <p class="hint">بتظهر للي عندهم رقمك، وبتختفي لوحدها بعد ٢٤ ساعة.</p>
+    <textarea id="statusText" class="biginput" rows="3" placeholder="اكتب حاجة…"></textarea>
+    <button id="statusImgBtn" class="btn ghost wide" type="button">📷 صورة</button>
+    <input id="statusImg" type="file" accept="image/*" hidden>
+    <div class="sheetrow">
+      <button id="statusCancel" class="btn ghost" type="button">إلغاء</button>
+      <button id="statusPost" class="btn primary" type="button">انشر</button>
+    </div>
+  </div>
+</section>
+
+<section id="viewSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <div class="viewhead" id="viewHead">—</div>
+    <div id="viewBody" class="viewbody"></div>
+    <button id="viewClose" class="btn ghost wide" type="button">قفل</button>
+  </div>
+</section>
+
+<section id="groupSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2>جروب جديد</h2>
+    <input id="groupName" class="biginput" placeholder="اسم الجروب">
+    <div id="groupPicker" class="groupicker"></div>
+    <div class="sheetrow">
+      <button id="groupCancel" class="btn ghost" type="button">إلغاء</button>
+      <button id="groupCreate" class="btn primary" type="button">اعمل الجروب</button>
+    </div>
+  </div>
+</section>
+
 <main id="chat" class="screen hidden">
   <header class="topbar">
     <button id="backBtn" class="iconbtn" title="رجوع">→</button>
@@ -136,7 +183,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=15"></script>
-<script src="chat-app.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="chat-app.js?v=16"></script>
 </body>
 </html>
