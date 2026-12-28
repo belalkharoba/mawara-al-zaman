@@ -500,7 +500,7 @@
   function saveSettings() { try { localStorage.setItem('chat_settings', JSON.stringify(settings)); } catch (e) {} }
   function applySettings() {
     document.documentElement.classList.toggle('dark', !!settings.dark);
-    document.documentElement.style.fontSize = settings.fs === 's' ? '15px' : (settings.fs === 'l' ? '19px' : '17px');
+    document.documentElement.style.fontSize = settings.fs === 's' ? '17px' : (settings.fs === 'l' ? '21px' : '19px');
     document.body.setAttribute('data-wall', settings.wall || '1');
     var ab = $('meAbout'); if (ab) ab.textContent = settings.about || 'اكتب حالتك النصية';
     var av = $('nameVal'); if (av) av.textContent = myName || '›';
