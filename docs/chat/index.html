@@ -49,11 +49,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=59">
+<link rel="manifest" href="chat.webmanifest?v=60">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=59">
-<link rel="stylesheet" href="chat-styles.css?v=59">
+<link rel="stylesheet" href="chat-font.css?v=60">
+<link rel="stylesheet" href="chat-styles.css?v=60">
 </head>
 <body>
 
@@ -199,6 +199,10 @@
         <label class="setrow"><span>إظهار رقمي</span><input type="checkbox" id="setShowPhone" class="switch" checked></label>
         <button class="setrow" id="clearChatsBtn" type="button"><span>مسح المحادثات</span><span class="chev">›</span></button>
         <button class="setrow" id="blockListBtn" type="button"><span>قائمة الحظر</span><span class="chev">›</span></button>
+        <button class="setrow" id="privacyBtn" type="button"><span>سياسة الخصوصية</span><span class="chev">›</span></button>
+        <button class="setrow" id="termsBtn" type="button"><span>شروط الاستخدام</span><span class="chev">›</span></button>
+        <button class="setrow" id="reportBtn" type="button"><span>الإبلاغ عن مشكلة</span><span class="chev">›</span></button>
+        <button class="setrow" id="deleteAccBtn" type="button"><span>حذف حسابي</span><span class="chev">🗑️</span></button>
         <div class="setrow locked"><span>مين يشوفني</span><span class="lock">🔒 قريبًا</span></div>
       </div>
 
@@ -276,6 +280,37 @@
 </section>
 
 
+
+
+<section id="privacySheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2>سياسة الخصوصية</h2>
+    <div class="policy">
+      <p><b>اللي بنجمعه:</b> اسمك، رقم تليفونك اللي كتبته، صورتك لو حطيتها، وحالتك النصية. ومحتوى رسايلك وصورك وصوتك.</p>
+      <p><b>فين بيتخزن:</b> على قاعدة بيانات Firebase بتاعة المشروع، والرسايل مشفّرة بمفتاح بينك وبين اللي بتبعتله.</p>
+      <p><b>مين بيشوف:</b> اللي عندهم رقمك في التطبيق يشوفوا اسمك وصورتك وحالتك. محادثاتك الثنائية ماحدش يشوفها غيرك والطرف التاني. جروباتك تظهر لأعضاء الجروب بس.</p>
+      <p><b>مش بنعمله:</b> مفيش إعلانات، ومفيش بيع بيانات، ومفيش مشاركة مع أي طرف تالت.</p>
+      <p><b>الأرشفة:</b> الحالات بتتشال بعد ٢٤ ساعة. النسخة الاحتياطية اليدوية على تليفونك انت بس.</p>
+      <p><b>حقك:</b> تقدر تحذف حسابك، وده بيشيل اسمك وصورتك وحالتك وبيخرجك من الجروبات. الرسايل اللي اتبعتت بالفعل بتفضل عند اللي استلمها.</p>
+      <p><b>ملاحظة أمانة:</b> التطبيق لسه في التطوير، وتسجيل الدخول بيتفعّل حالياً، والتحقق من الرقم بكود SMS لسه مش متاح.</p>
+    </div>
+    <div class="sheetrow"><button id="privacyClose" class="btn ghost wide" type="button">قفل</button></div>
+  </div>
+</section>
+
+<section id="termsSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2>شروط الاستخدام</h2>
+    <div class="policy">
+      <p>التطبيق للاستخدام العائلي والشخصي. ممنوع فيه: التهديد، السب، نشر صور حد بدون إذنه، أو أي محتوى مخالف للقانون.</p>
+      <p>أي حد يخالف ده ممكن يتحظر أو يتحذف حسابه.</p>
+      <p>التطبيق بيقدّم الخدمة «زي ما هي» ولسه تحت التطوير، وممكن يحصل توقف قصير للصيانة.</p>
+      <p>مسؤولية محتوى الرسايل على اللي بعتها، مش على صاحب التطبيق.</p>
+      <p>استخدامك للتطبيق معناه إنك موافق على الكلام ده.</p>
+    </div>
+    <div class="sheetrow"><button id="termsClose" class="btn ghost wide" type="button">قفل</button></div>
+  </div>
+</section>
 
 <section id="blockSheet" class="sheet hidden">
   <div class="sheetcard">
@@ -410,7 +445,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=59"></script>
-<script src="chat-app.js?v=59"></script>
+<script src="config.js?v=60"></script>
+<script src="chat-app.js?v=60"></script>
 </body>
 </html>
