@@ -557,3 +557,4 @@ html{font-size:24px}
 .girow .avatar{width:56px;height:56px;font-size:1.4rem}
 .giname{flex:1;min-width:0;font-size:1.18rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .giadmin{flex:none;background:#e6f2ee;color:var(--teal);font-size:.92rem;font-weight:800;border-radius:12px;padding:6px 12px}
+.gime{flex:none;background:#eef1f0;color:#6c7b77;font-size:.88rem;font-weight:800;border-radius:12px;padding:6px 12px}
