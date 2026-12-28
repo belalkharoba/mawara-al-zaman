@@ -375,3 +375,8 @@ html.dark .chatprev,html.dark .chattime{color:#9fb0ab}
 body[data-wall="2"] .messages{background:#d9e8e4}
 body[data-wall="3"] .messages{background:#f0e2cf}
 .statusring .avatar{color:var(--teal);font-weight:700}
+
+/* منع انكماش عناصر القوايم داخل flex */
+.settings>*,.statuslist>*,.chatlist>*{flex:0 0 auto}
+.setgroup,.setrow,.setprofile,.statusrow,.chatrow,.statusitem,.settitle{flex-shrink:0}
+.setrow{min-height:56px}
