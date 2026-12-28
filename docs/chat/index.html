@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=41">
+<link rel="manifest" href="chat.webmanifest?v=43">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=41">
-<link rel="stylesheet" href="chat-styles.css?v=41">
+<link rel="stylesheet" href="chat-font.css?v=43">
+<link rel="stylesheet" href="chat-styles.css?v=43">
 </head>
 <body>
 
@@ -150,6 +150,7 @@
         <div class="settitle">الخصوصية</div>
         <label class="setrow"><span>إظهار رقمي</span><input type="checkbox" id="setShowPhone" class="switch" checked></label>
         <button class="setrow" id="clearChatsBtn" type="button"><span>مسح المحادثات</span><span class="chev">›</span></button>
+        <button class="setrow" id="blockListBtn" type="button"><span>قائمة الحظر</span><span class="chev">›</span></button>
         <div class="setrow locked"><span>مين يشوفني</span><span class="lock">🔒 قريبًا</span></div>
       </div>
 
@@ -223,6 +224,26 @@
 
 
 
+<section id="blockSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2>قائمة الحظر</h2>
+    <p class="hint">المحظور مش هيقدر يبعتلك، ومش هيشوف حالتك، ومش هيعرف إنك حظرته.</p>
+    <div id="blockList" class="blocklist"></div>
+    <div class="sheetrow"><button id="blockClose" class="btn ghost wide" type="button">قفل</button></div>
+  </div>
+</section>
+
+<section id="chatMenu" class="sheet hidden">
+  <div class="sheetcard menucard">
+    <button class="menuitem" id="cmMyPhoto" type="button"><span>غيّر صورتي</span><span class="mic">📷</span></button>
+    <button class="menuitem" id="cmGroupPhoto" type="button"><span>صورة الجروب</span><span class="mic">🖼️</span></button>
+    <button class="menuitem" id="cmGroupMembers" type="button"><span>أعضاء الجروب</span><span class="mic">👥</span></button>
+    <button class="menuitem hidden" id="cmBlock" type="button"><span>حظر</span><span class="mic">🚫</span></button>
+    <button class="menuitem" id="cmClose" type="button"><span>إلغاء</span><span class="mic">✕</span></button>
+  </div>
+</section>
+<input id="groupPhotoInput" type="file" accept="image/*" hidden>
+
 <section id="mainMenu" class="sheet hidden">
   <div class="sheetcard menucard">
     <button class="menuitem" id="mNewChat" type="button"><span>محادثة جديدة</span><span class="mic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 20.2l1.1-4.2L16.2 4.9l3 3L8.2 19.1 4 20.2z"/></svg></span></button>
@@ -285,6 +306,7 @@
       <div class="title" id="peerName">—</div>
       <div class="sub" id="statusLine">—</div>
     </div>
+    <button id="chatMenuBtn" class="iconbtn wico" type="button" title="خيارات"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
   </header>
   <div id="banner" class="banner hidden"></div>
   <div id="messages" class="messages"></div>
@@ -302,7 +324,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=41"></script>
-<script src="chat-app.js?v=41"></script>
+<script src="config.js?v=43"></script>
+<script src="chat-app.js?v=43"></script>
 </body>
 </html>
