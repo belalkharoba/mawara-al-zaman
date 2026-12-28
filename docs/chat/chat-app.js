@@ -234,6 +234,65 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   function nearBottom() { return elMsgs.scrollHeight - elMsgs.scrollTop - elMsgs.clientHeight < 120; }
   function scrollDown() { elMsgs.scrollTop = elMsgs.scrollHeight; }
 
+  /* ---------- الرد باقتباس ---------- */
+  var replyTo = null;
+  function replyLabel(from) {
+    if (from === myCode) return 'أنت';
+    return memberNames[from] || prettyPhone(from) || 'رسالة';
+  }
+  function setReplyBar() {
+    var bar = $('replyBar'); if (!bar) return;
+    if (!replyTo) { hide(bar); return; }
+    var n = $('replyName'), pv = $('replyPrev');
+    if (n) n.textContent = 'بترد على ' + replyTo.n;
+    if (pv) pv.textContent = replyTo.t || '';
+    show(bar);
+  }
+  function startReply(from, plain) {
+    var prev = '';
+    if (plain && plain.t) prev = plain.t;
+    else if (plain && plain.i) prev = '📷 صورة';
+    else if (plain && plain.a) prev = '🎙️ رسالة صوتية';
+    replyTo = { n: replyLabel(from), t: String(prev).slice(0, 90) };
+    setReplyBar();
+    var i = $('input'); if (i) i.focus();
+  }
+  function openMsgMenu(m, plain) {
+    var old = document.getElementById('msgMenu'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'msgMenu'; ov.className = 'msgmenu';
+    var card = document.createElement('div'); card.className = 'mmcard';
+    var bReply = document.createElement('button'); bReply.type = 'button'; bReply.textContent = '↩ رد على الرسالة';
+    bReply.addEventListener('click', function () { ov.remove(); startReply(m.from, plain); });
+    card.appendChild(bReply);
+    var txt = (plain && plain.t) || '';
+    if (txt) {
+      var bCopy = document.createElement('button'); bCopy.type = 'button'; bCopy.textContent = '📋 نسخ النص';
+      bCopy.addEventListener('click', function () {
+        ov.remove();
+        try { navigator.clipboard.writeText(txt); toast('اتنسخت'); }
+        catch (e) {
+          var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); toast('اتنسخت'); } catch (e2) { toast('مش قادر ينسخ'); }
+          ta.remove();
+        }
+      });
+      card.appendChild(bCopy);
+    }
+    var bClose = document.createElement('button'); bClose.type = 'button'; bClose.textContent = 'إلغاء';
+    bClose.addEventListener('click', function () { ov.remove(); });
+    card.appendChild(bClose);
+    ov.appendChild(card);
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+  }
+  function wireBubble(b, m, plain) {
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); openMsgMenu(m, plain); });
+    var t = null;
+    b.addEventListener('touchstart', function () { clearTimeout(t); t = setTimeout(function () { openMsgMenu(m, plain); }, 520); }, { passive: true });
+    b.addEventListener('touchend', function () { clearTimeout(t); });
+    b.addEventListener('touchmove', function () { clearTimeout(t); }, { passive: true });
+  }
+
   function render() {
     var list = sorted();
     Promise.all(list.map(function (m) { return decryptMsg(m); })).then(function (plains) { paint(list, plains); });
@@ -257,12 +316,19 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
         sn.textContent = memberNames[m.from] || prettyPhone(m.from);
         b.appendChild(sn);
       }
+      if (pl.rp) {
+        var q = document.createElement('div'); q.className = 'quote';
+        var qn = document.createElement('div'); qn.className = 'qn'; qn.textContent = pl.rp.n || '';
+        var qt = document.createElement('div'); qt.className = 'qt'; qt.textContent = pl.rp.t || '';
+        q.appendChild(qn); q.appendChild(qt); b.appendChild(q);
+      }
       if (pl.i) { var im = document.createElement('img'); im.src = pl.i; im.alt = 'صورة'; im.loading = 'lazy'; b.appendChild(im); }
       if (pl.a) b.appendChild(voiceEl(pl.a, pl.dur || 0));
       if (pl.t) { var t = document.createElement('div'); t.className = 'text'; t.textContent = pl.t; b.appendChild(t); }
       if (m.c && !pl.t && !pl.i) { var w = document.createElement('div'); w.className = 'text'; w.textContent = '🔒 رسالة مشفّرة — مش قادر يفتحها على الجهاز ده'; b.appendChild(w); }
       var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = fmtTime(m.ts || Date.now());
       b.appendChild(meta);
+      wireBubble(b, m, pl);
       elMsgs.appendChild(b);
     });
     pending.forEach(function (m) {
@@ -503,8 +569,11 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   function doSend(text, img, ts, extra) {
     if (!groupId && isBlocked(peerCode)) { toast('أنت حظرت الشخص ده. الغِ الحظر الأول.'); return; }
+    var rp = replyTo ? { n: replyTo.n, t: String(replyTo.t || '').slice(0, 90) } : null;
+    replyTo = null; setReplyBar();
     if (groupKey && groupId) {
       var gp = { t: text || '', i: img || '' }; if (extra) { if (extra.a) gp.a = extra.a; if (extra.dur) gp.dur = extra.dur; }
+      if (rp) gp.rp = rp;
       return encWith(groupKey, gp).then(function (enc) {
         if (!enc || !db) return;
         db.ref(base + '/groups/' + groupId + '/messages')
@@ -513,6 +582,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       });
     }
     var pay = { t: text || '', i: img || '' };
+    if (rp) pay.rp = rp;
     if (extra) { if (extra.a) pay.a = extra.a; if (extra.dur) pay.dur = extra.dur; }
     ensureKeys().then(function () { return encryptFor(peerCode, pay); }).then(function (enc) {
       if (!enc) { queueOut(text, img, extra); return; }
@@ -1371,6 +1441,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   $('backBtn').addEventListener('click', closeChat);
 
+  var rcb = $('replyCancel'); if (rcb) rcb.addEventListener('click', function () { replyTo = null; setReplyBar(); });
   $('composer').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = elInput.value.trim();
