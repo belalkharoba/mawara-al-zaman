@@ -380,3 +380,39 @@ body[data-wall="3"] .messages{background:#f0e2cf}
 .settings>*,.statuslist>*,.chatlist>*{flex:0 0 auto}
 .setgroup,.setrow,.setprofile,.statusrow,.chatrow,.statusitem,.settitle{flex-shrink:0}
 .setrow{min-height:56px}
+
+/* ================= تكبير الخط في كل الشاشات ================= */
+html{font-size:19px}
+body{font-size:1rem}
+.title{font-size:1.32rem}
+.sub{font-size:1.02rem}
+.chatname{font-size:1.4rem}
+.chatprev{font-size:1.12rem}
+.chattime{font-size:.98rem}
+.badge{font-size:.95rem;min-width:28px;height:28px;border-radius:14px}
+.bubble .text{font-size:1.26rem}
+.bubble .meta{font-size:.98rem}
+.daysep{font-size:.98rem}
+.empty,.emptystate p{font-size:1.12rem}
+.emptystate h2{font-size:1.5rem}
+.tab{font-size:1.05rem}
+.tab .tabicon{font-size:1.75rem}
+.statusname{font-size:1.05rem}
+.setrow{font-size:1.16rem}
+.settitle{font-size:1.05rem}
+.setprofile .chatname{font-size:1.35rem}
+.setprofile .chatprev{font-size:1.02rem}
+#input{font-size:1.22rem}
+.composer .iconbtn.cam{width:58px;height:58px}
+.bigbtn{font-size:1.32rem}
+.biginput{font-size:1.3rem}
+.card h1{font-size:1.75rem}
+.card p{font-size:1.2rem}
+.hint{font-size:1rem}
+.viewtext{font-size:1.45rem}
+.grouppick{font-size:1.16rem}
+.sheetcard h2{font-size:1.6rem}
+.toast{font-size:1.05rem}
+.chatav{width:48px;height:48px}
+.iconbtn{width:50px;height:50px;font-size:1.4rem}
+.bubble{max-width:88%}
