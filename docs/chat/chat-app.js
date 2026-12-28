@@ -27,7 +27,8 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       elMsgs = $('messages'), elInput = $('input'), elTyping = $('typing'), elTypingText = $('typingText'),
       elBanner = $('banner'), elStatus = $('statusLine'), elToast = $('toast'),
       elPeer = $('peerName'), elMeName = $('meName'), elMePhone = $('mePhone'),
-      elMeAvatar = $('meAvatar'), elChatsSub = $('chatsSub');
+      elMeAvatar = $('meAvatar'), elChatsSub = $('chatsSub'), elLogin = $('loginScreen'), elPhone = $('phoneScreen');
+      elLogin = $('loginScreen'), elPhone = $('phoneScreen');
 
   function show(el) { el.classList.remove('hidden'); }
   function hide(el) { el.classList.add('hidden'); }
@@ -839,6 +840,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   /* ---------- تسجيل الدخول ---------- */
   var authUser = null;
+  var apiKeyOk = !!(FB.apiKey && String(FB.apiKey).length > 10);
   function authReady() { return !!(window.firebase && firebase.auth); }
   function ensureAuth() {
     if (!authReady()) return Promise.resolve(null);
@@ -1318,6 +1320,16 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!code) { show(elCode); $('codeInput').focus(); return; }
     sha256Hex('kharoba-chat|' + String(code).replace(/\s+/g, '').toLowerCase()).then(function (h) {
       family = h;
+      if (apiKeyOk) {
+        // بوابة جوجل: بنجهز الاتصال وبنسأل مين داخل قبل أي شاشة
+        startFirebase().then(function () {
+          if (!authUser) { show(elLogin); return; }
+          if (!myCode) { show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); return; }
+          if (!myName && authUser.displayName) { myName = authUser.displayName; try { localStorage.setItem('chat_name', myName); } catch (e) {} }
+          startHome(); setTimeout(applyAuthUI, 2000);
+        });
+        return;
+      }
       if (!myCode || !myName) { show(elName); $('nameInput').focus(); return; }
       startHome(); setTimeout(applyAuthUI, 2500);
     });
@@ -1406,6 +1418,29 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var bkb = $('blockListBtn'); if (bkb) bkb.addEventListener('click', function () { renderBlockSheet(); show($('blockSheet')); });
   var bkc = $('blockClose'); if (bkc) bkc.addEventListener('click', function () { hide($('blockSheet')); });
   var gbtn = $('googleSignBtn'); if (gbtn) gbtn.addEventListener('click', signInGoogle);
+  var lgb = $('loginGoogleBtn'); if (lgb) lgb.addEventListener('click', function () {
+    if (!authReady()) { toast('تسجيل الدخول مش جاهز دلوقتي'); return; }
+    var prov = new firebase.auth.GoogleAuthProvider();
+    firebase.auth().signInWithPopup(prov).then(function (r) {
+      authUser = r.user;
+      if (!myName && r.user.displayName) { myName = r.user.displayName; try { localStorage.setItem('chat_name', myName); } catch (e) {} }
+      if (myCode) { markMember(r.user); startHome(); }
+      else { show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); }
+    }).catch(function (e) {
+      if (e && e.code === 'auth/popup-blocked') { firebase.auth().signInWithRedirect(prov).catch(function () { toast('مش قادر يفتح تسجيل جوجل'); }); return; }
+      if (e && e.code === 'auth/unauthorized-domain') { toast('الدومين ده مش مصرح في إعدادات جوجل'); return; }
+      toast('تسجيل جوجل مامشيش — جرّب تاني');
+    });
+  });
+  var lob = $('loginOldBtn'); if (lob) lob.addEventListener('click', function () { show(elName); var i = $('nameInput'); if (i) i.focus(); });
+  var psb = $('phoneSaveBtn'); if (psb) psb.addEventListener('click', function () {
+    var ph = normCode($('phoneOnly').value || '');
+    if (ph.replace(/[^0-9]/g, '').length < 9) { toast('اكتب رقم موبايل صحيح'); return; }
+    myCode = ph; try { localStorage.setItem('chat_myphone', myCode); } catch (e) {}
+    if (!myName && authUser && authUser.displayName) { myName = authUser.displayName; try { localStorage.setItem('chat_name', myName); } catch (e) {} }
+    markMember(authUser);
+    startHome();
+  });
   wirePolicy();
   var bkb2 = $('backupBtn'); if (bkb2) bkb2.addEventListener('click', exportBackup);
   var rsb = $('restoreBtn'); if (rsb) rsb.addEventListener('click', function () { var i = $('restoreInput'); if (i) i.click(); });
