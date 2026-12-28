@@ -173,6 +173,11 @@
       if (day !== lastDay) { lastDay = day; var sep = document.createElement('div'); sep.className = 'daysep'; sep.textContent = day; elMsgs.appendChild(sep); }
       var b = document.createElement('div');
       b.className = 'bubble' + (m.from === myCode ? ' mine' : '');
+      if (groupId && m.from !== myCode) {
+        var sn = document.createElement('div'); sn.className = 'sname';
+        sn.textContent = memberNames[m.from] || prettyPhone(m.from);
+        b.appendChild(sn);
+      }
       if (pl.i) { var im = document.createElement('img'); im.src = pl.i; im.alt = 'صورة'; im.loading = 'lazy'; b.appendChild(im); }
       if (pl.t) { var t = document.createElement('div'); t.className = 'text'; t.textContent = pl.t; b.appendChild(t); }
       if (m.c && !pl.t && !pl.i) { var w = document.createElement('div'); w.className = 'text'; w.textContent = '🔒 رسالة مشفّرة — مش قادر يفتحها على الجهاز ده'; b.appendChild(w); }
@@ -820,12 +825,26 @@
     }).catch(function () { toast('مش قادر يعمل الجروب دلوقتي'); });
   }
 
+  var groupMeta = null, memberNames = {};
   function openGroup(gid, name) {
     groupId = gid; groupKey = null; peerCode = 'g:' + gid; peerName = name;
+    groupMeta = null; memberNames = {};
     messages = {}; pending = [];
     elPeer.textContent = name; setAvatar($('peerAvatar'), name, ''); hide(elApp); show(elChat);
     elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
     elStatus.textContent = 'جروب';
+    if (db) {
+      db.ref(base + '/groups/' + gid + '/meta').once('value').then(function (sn) {
+        groupMeta = sn.val() || null;
+        var mem = (groupMeta && groupMeta.members) || [];
+        elStatus.textContent = 'جروب · ' + mem.length + ' أعضاء';
+        mem.forEach(function (p) {
+          db.ref(base + '/users/' + p + '/name').once('value').then(function (n) {
+            var v = n.val(); if (v) { memberNames[p] = v; render(); }
+          }).catch(function () {});
+        });
+      }).catch(function () {});
+    }
     render();
     if (!db) return;
     db.ref(base + '/groups/' + gid + '/keys/' + myCode).once('value').then(function (sn) {
