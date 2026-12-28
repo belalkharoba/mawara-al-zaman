@@ -35,13 +35,13 @@ K.enterHome = function () {
   var p = K.state.profile;
   $('me-name').textContent = p.name;
   $('me-photo').src = avUrl(p);
-  $('me-chip').onclick = function () {
-    if (confirm('تسجيل الخروج من الحساب؟')) K.signOut();
-  };
+  $('me-chip').onclick = openSettings;
   wireTabs();
   var ce = $('chats-empty-btn');
   if (ce) ce.onclick = function () { showView('friends'); };
   if (K.wireStatus) K.wireStatus();
+  wireProfile();
+  wireSettings();
   wireFriends();
   K.wireGroups();
   K.wireChat();
@@ -171,6 +171,13 @@ function loadFriends() {
     K.state.sent = s.val() || {};
     renderSearch();
   });
+  db.ref('g/users/' + me().uid + '/blk').on('value', function (s) {
+    K.state.blocked = s.val() || {};
+    renderSearch();
+  });
+  db.ref('g/users/' + me().uid + '/pv').on('value', function (s) {
+    K.state.privacy = (s.val() || {}).msg || 'all';
+  });
 }
 
 function personRow(uid, p, actions) {
@@ -189,11 +196,8 @@ function relation(uid) {
 }
 
 function actionFor(uid) {
-  var r = relation(uid);
-  if (r === 'friend') return '<button class="mini" data-act="open">محادثة</button>';
-  if (r === 'incoming') return '<button class="mini" data-act="accept">قبول</button>';
-  if (r === 'sent') return '<button class="mini gray" data-act="none">طلب مرسل</button>';
-  return '<button class="mini" data-act="add">إضافة</button>';
+  if (K.state.blocked && K.state.blocked[uid]) return '<button class="mini gray" data-act="profile">محظور</button>';
+  return '<button class="mini" data-act="profile">فتح</button>';
 }
 
 function renderFriends() {
@@ -208,6 +212,11 @@ function renderFriends() {
 }
 
 function renderReqs() {
+  var w = $('req-wrap'); if (w) w.classList.add('hidden');
+  return;
+}
+
+function renderReqsLegacy() {
   var uids = Object.keys(K.state.reqs);
   var wrap = $('req-wrap');
   wrap.classList.toggle('hidden', uids.length === 0);
@@ -228,16 +237,10 @@ function wireRows(root) {
     Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) {
       b.onclick = function (ev) {
         ev.stopPropagation();
-        var act = b.dataset.act;
-        if (act === 'add') sendRequest(uid);
-        else if (act === 'accept') acceptRequest(uid);
-        else if (act === 'reject') rejectRequest(uid);
-        else if (act === 'open') openDM(uid);
+        openProfile(uid);
       };
     });
-    el.onclick = function () {
-      if (relation(uid) === 'friend') openDM(uid);
-    };
+    el.onclick = function () { openProfile(uid); };
   });
 }
 
@@ -305,6 +308,70 @@ function openDM(uid) {
   K.openChat(cid);
 }
 
+/* ---------- بروفايل ---------- */
+var pfUid = null;
+
+function openProfile(uid) {
+  pfUid = uid;
+  getProfile(uid).then(function (p) {
+    $('pf-av').src = avUrl(p);
+    $('pf-name').textContent = p.name || 'مستخدم';
+    $('pf-un').textContent = '@' + (p.un || '');
+    var blocked = (K.state.blocked || {})[uid];
+    $('pf-block').textContent = blocked ? 'إلغاء الحظر' : 'حظر';
+    $('pf-note').textContent = blocked ? 'محظور: مش هتقدر تبعتله رسالة.' : '';
+    $('profile-sheet').classList.remove('hidden');
+  });
+}
+
+function wireProfile() {
+  $('pf-close').onclick = function () { $('profile-sheet').classList.add('hidden'); };
+  $('profile-sheet').onclick = function (e) {
+    if (e.target === this) this.classList.add('hidden');
+  };
+  $('pf-msg').onclick = function () {
+    var uid = pfUid;
+    $('profile-sheet').classList.add('hidden');
+    if (uid) openDM(uid);
+  };
+  $('pf-block').onclick = function () {
+    if (!pfUid) return;
+    var ref = K.db.ref('g/users/' + me().uid + '/blk/' + pfUid);
+    var blocked = (K.state.blocked || {})[pfUid];
+    ref.set(blocked ? null : true).then(function () {
+      $('profile-sheet').classList.add('hidden');
+      K.toast(blocked ? 'اتشال الحظر' : 'اتحظر');
+    }).catch(function (e) { K.toast('مش قادر: ' + K.codeOf(e)); });
+  };
+}
+
+/* ---------- الإعدادات ---------- */
+function openSettings() {
+  var p = K.state.profile || {};
+  $('set-me').textContent = p.name + '  ·  @' + (p.un || '');
+  $('set-privacy').value = K.state.privacy || 'all';
+  $('settings-sheet').classList.remove('hidden');
+}
+
+function wireSettings() {
+  $('set-close').onclick = function () { $('settings-sheet').classList.add('hidden'); };
+  $('settings-sheet').onclick = function (e) {
+    if (e.target === this) this.classList.add('hidden');
+  };
+  $('set-privacy').onchange = function () {
+    var v = $('set-privacy').value;
+    K.db.ref('g/users/' + me().uid + '/pv').update({ msg: v }).then(function () {
+      K.toast('اتحفظ');
+    }).catch(function (e) { K.toast('مش قادر يحفظ: ' + K.codeOf(e)); });
+  };
+  $('set-logout').onclick = function () {
+    if (confirm('تسجيل الخروج من الحساب؟')) K.signOut();
+  };
+}
+
+K.openProfile = openProfile;
+K.wireProfile = wireProfile;
+K.wireSettings = wireSettings;
 K.getProfile = getProfile;
 K.avUrl = avUrl;
 })();
