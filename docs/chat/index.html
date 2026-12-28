@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=46">
+<link rel="manifest" href="chat.webmanifest?v=47">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=46">
-<link rel="stylesheet" href="chat-styles.css?v=46">
+<link rel="stylesheet" href="chat-font.css?v=47">
+<link rel="stylesheet" href="chat-styles.css?v=47">
 </head>
 <body>
 
@@ -258,8 +258,8 @@
     <h2>حالتك</h2>
     <p class="hint">بتظهر للي عندهم رقمك، وبتختفي لوحدها بعد ٢٤ ساعة.</p>
     <div id="stTextWrap">
-      <div id="stPreview" class="stpreview">اكتب حاجة…</div>
-      <textarea id="statusText" class="biginput" rows="2" placeholder="اكتب حاجة…"></textarea>
+      <div id="stPreview" class="stpreview" contenteditable="true" role="textbox"></div>
+      <textarea id="statusText" class="hidden" rows="2"></textarea>
       <div class="stcolors" id="stColors">
         <button class="stc on" type="button" data-bg="#0a5d52" style="background:#0a5d52"></button>
         <button class="stc" type="button" data-bg="#7a3b8f" style="background:#7a3b8f"></button>
@@ -349,7 +349,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=46"></script>
-<script src="chat-app.js?v=46"></script>
+<script src="config.js?v=47"></script>
+<script src="chat-app.js?v=47"></script>
 </body>
 </html>
