@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=43">
+<link rel="manifest" href="chat.webmanifest?v=44">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=43">
-<link rel="stylesheet" href="chat-styles.css?v=43">
+<link rel="stylesheet" href="chat-font.css?v=44">
+<link rel="stylesheet" href="chat-styles.css?v=44">
 </head>
 <body>
 
@@ -257,9 +257,32 @@
   <div class="sheetcard">
     <h2>حالتك</h2>
     <p class="hint">بتظهر للي عندهم رقمك، وبتختفي لوحدها بعد ٢٤ ساعة.</p>
-    <textarea id="statusText" class="biginput" rows="3" placeholder="اكتب حاجة…"></textarea>
-    <button id="statusImgBtn" class="btn ghost wide" type="button">📷 صورة</button>
+    <div id="stTextWrap">
+      <div id="stPreview" class="stpreview">اكتب حاجة…</div>
+      <textarea id="statusText" class="biginput" rows="2" placeholder="اكتب حاجة…"></textarea>
+      <div class="stcolors" id="stColors">
+        <button class="stc on" type="button" data-bg="#0a5d52" style="background:#0a5d52"></button>
+        <button class="stc" type="button" data-bg="#7a3b8f" style="background:#7a3b8f"></button>
+        <button class="stc" type="button" data-bg="#b23a48" style="background:#b23a48"></button>
+        <button class="stc" type="button" data-bg="#1f4e8c" style="background:#1f4e8c"></button>
+        <button class="stc" type="button" data-bg="#2f2f2f" style="background:#2f2f2f"></button>
+      </div>
+      <div class="stfonts" id="stFonts">
+        <button class="stf on" type="button" data-fn="">عادي</button>
+        <button class="stf" type="button" data-fn="b">عريض</button>
+        <button class="stf" type="button" data-fn="s">كبير</button>
+      </div>
+    </div>
+    <div id="stMedia" class="stmedia hidden"></div>
+    <div class="stactions">
+      <button class="stact" id="stPhotoBtn" type="button"><span>📷</span>صورة</button>
+      <button class="stact" id="stVideoBtn" type="button"><span>🎬</span>فيديو</button>
+      <button class="stact" id="stVoiceBtn" type="button"><span>🎙️</span>فويس</button>
+      <button class="stact" id="stAudioBtn" type="button"><span>🎵</span>أغنية</button>
+    </div>
     <input id="statusImg" type="file" accept="image/*" hidden>
+    <input id="stVideoInput" type="file" accept="video/*" hidden>
+    <input id="stAudioInput" type="file" accept="audio/*" hidden>
     <div class="sheetrow">
       <button id="statusCancel" class="btn ghost" type="button">إلغاء</button>
       <button id="statusPost" class="btn primary" type="button">انشر</button>
@@ -268,7 +291,9 @@
 </section>
 
 <section id="viewSheet" class="viewer hidden">
-  <div class="vbar"><i id="vprog"></i></div>
+  <div class="vbars" id="vbars"></div>
+  <div class="vtap left" id="vtapPrev"></div>
+  <div class="vtap right" id="vtapNext"></div>
   <div class="vhead">
     <span id="viewHead">—</span>
     <button id="viewClose" class="vclose" type="button" aria-label="قفل">✕</button>
@@ -324,7 +349,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=43"></script>
-<script src="chat-app.js?v=43"></script>
+<script src="config.js?v=44"></script>
+<script src="chat-app.js?v=44"></script>
 </body>
 </html>
