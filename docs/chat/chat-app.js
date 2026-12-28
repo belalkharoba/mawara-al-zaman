@@ -571,6 +571,13 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!groupId && isBlocked(peerCode)) { toast('أنت حظرت الشخص ده. الغِ الحظر الأول.'); return; }
     var rp = replyTo ? { n: replyTo.n, t: String(replyTo.t || '').slice(0, 90) } : null;
     replyTo = null; setReplyBar();
+    if (groupId && !groupKey) {
+      var gf = { t: text || '', i: img || '', ts: ts || Date.now(), failed: true };
+      if (extra) { if (extra.a) gf.a = extra.a; if (extra.dur) gf.dur = extra.dur; }
+      pending.push(gf); savePending(); render();
+      toast('مش قادر يفتح مفاتيح الجروب — مفيش مفتاح ليك في الجروب ده');
+      return;
+    }
     if (groupKey && groupId) {
       var gp = { t: text || '', i: img || '' }; if (extra) { if (extra.a) gp.a = extra.a; if (extra.dur) gp.dur = extra.dur; }
       if (rp) gp.rp = rp;
