@@ -1,0 +1,85 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        "users": {
+          "$phone": {
+            ".read": true,
+            ".write": true
+          }
+        },
+        "dm": {
+          "$pair": {
+            ".read": true,
+            ".write": true
+          }
+        },
+        "groups": {
+          "$gid": {
+            ".read": true,
+            ".write": true
+          }
+        }
+      }
+    },
+    "g": {
+      "users": {
+        ".read": "auth != null",
+        ".indexOn": ["nl"],
+        "$uid": {
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      },
+      "usernames": {
+        ".read": "auth != null",
+        "$un": {
+          ".write": "auth != null && (!data.exists() || data.val() == auth.uid)"
+        }
+      },
+      "phoneIdx": {
+        ".read": "auth != null",
+        "$h": {
+          ".write": "auth != null && (!data.exists() || data.val() == auth.uid)"
+        }
+      },
+      "freq": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          "$from": {
+            ".write": "auth != null && (auth.uid == $from || auth.uid == $uid)"
+          }
+        }
+      },
+      "freqSent": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      },
+      "friendList": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          "$other": {
+            ".write": "auth != null && (auth.uid == $uid || root.child('g/freq/' + auth.uid + '/' + $uid).exists())"
+          }
+        }
+      },
+      "userChats": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          "$cid": {
+            ".write": "auth != null && (auth.uid == $uid || root.child('g/chats/' + $cid + '/members/' + auth.uid).exists())"
+          }
+        }
+      },
+      "chats": {
+        "$cid": {
+          ".read": "auth != null && data.child('members').child(auth.uid).exists()",
+          ".write": "auth != null && (data.child('members').child(auth.uid).exists() || (!data.exists() && newData.child('members').child(auth.uid).exists()))"
+        }
+      }
+    }
+  }
+}
