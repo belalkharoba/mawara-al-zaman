@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=19">
+<link rel="manifest" href="chat.webmanifest?v=20">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-styles.css?v=19">
+<link rel="stylesheet" href="chat-styles.css?v=20">
 </head>
 <body>
 
@@ -106,40 +106,86 @@
   <div id="panelMe" class="panel hidden">
     <header class="topbar">
       <div class="toptext">
-        <div class="title">حسابي</div>
-        <div class="sub">بياناتك على الجهاز ده</div>
+        <div class="title">الإعدادات</div>
+        <div class="sub">كل حاجة من هنا</div>
       </div>
     </header>
-    <div class="mewrap">
-      <div class="mecard">
+    <div class="settings">
+      <button id="profileCard" class="setprofile" type="button">
         <div class="avatar big" id="meAvatar">؟</div>
-        <div class="mename" id="meName">—</div>
-        <div class="mephone" id="mePhone">—</div>
+        <div class="chatmain">
+          <div class="chatname" id="meName">—</div>
+          <div class="chatprev" id="meAbout">—</div>
+          <div class="chatprev" id="mePhone">—</div>
+        </div>
+        <span class="chev">›</span>
+      </button>
+
+      <div class="setgroup">
+        <div class="settitle">الملف الشخصي</div>
+        <button class="setrow" id="myPhotoBtn" type="button"><span>صورة الملف الشخصي</span><span class="chev">تغيير ›</span></button>
+        <input id="myPhotoInput" type="file" accept="image/*" hidden>
+        <button class="setrow" id="editNameBtn" type="button"><span>الاسم</span><span class="chev" id="nameVal">›</span></button>
+        <button class="setrow" id="editAboutBtn" type="button"><span>الحالة النصية</span><span class="chev" id="aboutVal">›</span></button>
+        <button class="setrow" id="myCodeBox" type="button"><span>انسخ رقمي</span><span class="chev">📋</span></button>
       </div>
-      <button id="myCodeBox" class="bigbtn" type="button">
-        <span class="bigbtnicon">📋</span>
-        <span>انسخ رقمي وابعته لأي حد</span>
-      </button>
-      <button id="myPhotoBtn" class="bigbtn ghost" type="button">
-        <span class="bigbtnicon">🖼️</span>
-        <span>حطّ صورتي</span>
-      </button>
-      <input id="myPhotoInput" type="file" accept="image/*" hidden>
-      <button id="editNameBtn" class="bigbtn ghost" type="button">
-        <span class="bigbtnicon">✏️</span>
-        <span>غيّر اسمي</span>
-      </button>
-      <button id="notifBtn" class="bigbtn ghost" type="button">
-        <span class="bigbtnicon">🔔</span>
-        <span>تشغيل الإشعارات</span>
-      </button>
+
+      <div class="setgroup">
+        <div class="settitle">الخصوصية</div>
+        <label class="setrow"><span>إظهار رقمي</span><input type="checkbox" id="setShowPhone" class="switch" checked></label>
+        <button class="setrow" id="clearChatsBtn" type="button"><span>مسح المحادثات من الجهاز</span><span class="chev">›</span></button>
+        <div class="setrow locked"><span>مين يشوف صورتي وحالتي</span><span class="lock">🔒 قريبًا</span></div>
+      </div>
+
+      <div class="setgroup">
+        <div class="settitle">الإشعارات</div>
+        <label class="setrow"><span>تشغيل الإشعارات</span><input type="checkbox" id="setNotif" class="switch"></label>
+        <label class="setrow"><span>معاينة نص الرسالة</span><input type="checkbox" id="setNotifPreview" class="switch" checked></label>
+        <div class="setrow locked"><span>صوت الإشعار</span><span class="lock">🔒 قريبًا</span></div>
+      </div>
+
+      <div class="setgroup">
+        <div class="settitle">المظهر</div>
+        <label class="setrow"><span>الوضع الغامق</span><input type="checkbox" id="setDark" class="switch"></label>
+        <div class="setrow"><span>حجم الخط</span>
+          <span class="segmented" id="fsSeg">
+            <button type="button" data-fs="s">ص</button>
+            <button type="button" data-fs="m" class="on">م</button>
+            <button type="button" data-fs="l">ك</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="setgroup">
+        <div class="settitle">الدردشة</div>
+        <div class="setrow"><span>خلفية المحادثة</span>
+          <span class="swatches" id="wallSwatches">
+            <button type="button" data-wall="1" class="sw on"></button>
+            <button type="button" data-wall="2" class="sw"></button>
+            <button type="button" data-wall="3" class="sw"></button>
+          </span>
+        </div>
+        <div class="setrow locked"><span>حفظ الصور تلقائي</span><span class="lock">🔒 قريبًا</span></div>
+      </div>
+
+      <div class="setgroup">
+        <div class="settitle">البيانات والتخزين</div>
+        <div class="setrow"><span>حجم البيانات على الجهاز</span><span class="chev" id="storageSize">—</span></div>
+        <button class="setrow" id="clearCacheBtn" type="button"><span>مسح الكاش (من غير المحادثات)</span><span class="chev">›</span></button>
+      </div>
+
+      <div class="setgroup">
+        <div class="settitle">عن التطبيق</div>
+        <div class="setrow"><span>الاسم</span><span class="chev">Kharoba</span></div>
+        <div class="setrow"><span>الإصدار</span><span class="chev">1.4</span></div>
+      </div>
     </div>
   </div>
 
   <nav id="navBar" class="navbar">
     <button id="tabChats" class="tab active" type="button"><span class="tabicon">💬</span><span>المحادثات</span></button>
     <button id="tabStatus" class="tab" type="button"><span class="tabicon">⭕</span><span>الحالات</span></button>
-    <button id="tabMe" class="tab" type="button"><span class="tabicon">👤</span><span>حسابي</span></button>
+    <button id="tabMe" class="tab" type="button"><span class="tabicon">⚙️</span><span>الإعدادات</span></button>
   </nav>
 </section>
 
@@ -204,7 +250,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=19"></script>
-<script src="chat-app.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="chat-app.js?v=20"></script>
 </body>
 </html>
