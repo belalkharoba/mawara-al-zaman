@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kharoba</title>
+<meta name="theme-color" content="#0f7b6c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kharoba">
+<link rel="manifest" href="chat.webmanifest?v=13">
+<link rel="apple-touch-icon" href="chat-icon-192.png">
+<link rel="icon" href="chat-icon-192.png">
+<link rel="stylesheet" href="chat-styles.css?v=13">
+</head>
+<body>
+
+<section id="setup" class="screen center hidden">
+  <div class="card">
+    <div class="bigicon">💬</div>
+    <h1>الأبلكيشن جاهز، وناقص حاجة واحدة</h1>
+    <p>الباك إند (Firebase) لسه مش متوصل.</p>
+  </div>
+</section>
+
+<section id="codeScreen" class="screen center hidden">
+  <div class="card">
+    <div class="bigicon">🔒</div>
+    <h1>كود العيلة</h1>
+    <p>اكتب الكود اللي وصلك مع اللينك. مرة واحدة بس على الجهاز ده.</p>
+    <input id="codeInput" class="biginput" type="text" placeholder="كود العيلة" autocomplete="off" autocapitalize="off">
+    <button id="codeBtn" class="btn primary">دخول</button>
+  </div>
+</section>
+
+<section id="nameScreen" class="screen center hidden">
+  <div class="card">
+    <div class="bigicon">👋</div>
+    <h1>اسمك إيه؟</h1>
+    <p>الاسم اللي هيشوفه اللي عنده رقمك. رقمك هو هويتك — زي الواتساب.</p>
+    <input id="nameInput" class="biginput" type="text" placeholder="اكتب اسمك" autocomplete="name">
+    <input id="phoneInput" class="biginput" type="tel" inputmode="tel" placeholder="رقم الموبايل" autocomplete="tel">
+    <button id="nameBtn" class="btn primary">يلا ندخل</button>
+  </div>
+</section>
+
+<section id="app" class="screen hidden">
+
+  <div id="panelChats" class="panel">
+    <header class="topbar">
+      <div class="toptext">
+        <div class="title">المحادثات</div>
+        <div class="sub" id="chatsSub">—</div>
+      </div>
+      <button id="bellBtn2" class="iconbtn" title="الإشعارات">🔔</button>
+    </header>
+    <div id="chatList" class="chatlist"></div>
+  </div>
+
+  <div id="panelSearch" class="panel hidden">
+    <header class="topbar">
+      <div class="toptext">
+        <div class="title">بحث</div>
+        <div class="sub">ابحث في سجل تليفونك أو اكتب رقم</div>
+      </div>
+    </header>
+    <div class="searchwrap">
+      <button id="searchBtn" class="bigbtn">
+        <span class="bigbtnicon">📇</span>
+        <span>ابحث في جهات تليفونك</span>
+      </button>
+      <div class="orline">أو اكتب الرقم</div>
+      <input id="addCodeInput" class="addinput big" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="off">
+      <button id="addCodeBtn" class="btn primary wide">كلم</button>
+      <p class="hint">لو الرقم مش مسجل عندنا، المحادثة بتفتح برضه والرسالة تستناه لحد ما يسجل.</p>
+    </div>
+  </div>
+
+  <div id="panelMe" class="panel hidden">
+    <header class="topbar">
+      <div class="toptext">
+        <div class="title">حسابي</div>
+        <div class="sub">بياناتك على الجهاز ده</div>
+      </div>
+    </header>
+    <div class="mewrap">
+      <div class="mecard">
+        <div class="avatar big" id="meAvatar">؟</div>
+        <div class="mename" id="meName">—</div>
+        <div class="mephone" id="mePhone">—</div>
+      </div>
+      <button id="myCodeBox" class="bigbtn" type="button">
+        <span class="bigbtnicon">📋</span>
+        <span>انسخ رقمي وابعته لأي حد</span>
+      </button>
+      <button id="editNameBtn" class="bigbtn ghost" type="button">
+        <span class="bigbtnicon">✏️</span>
+        <span>غيّر اسمي</span>
+      </button>
+      <button id="notifBtn" class="bigbtn ghost" type="button">
+        <span class="bigbtnicon">🔔</span>
+        <span>تشغيل الإشعارات</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="navBar" class="navbar">
+    <button id="tabChats" class="tab active" type="button"><span class="tabicon">💬</span><span>المحادثات</span></button>
+    <button id="tabSearch" class="tab" type="button"><span class="tabicon">🔍</span><span>بحث</span></button>
+    <button id="tabMe" class="tab" type="button"><span class="tabicon">👤</span><span>حسابي</span></button>
+  </nav>
+</section>
+
+<main id="chat" class="screen hidden">
+  <header class="topbar">
+    <button id="backBtn" class="iconbtn" title="رجوع">→</button>
+    <div class="toptext">
+      <div class="title" id="peerName">—</div>
+      <div class="sub" id="statusLine">—</div>
+    </div>
+  </header>
+  <div id="banner" class="banner hidden"></div>
+  <div id="messages" class="messages"></div>
+  <div id="typing" class="typing hidden">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span id="typingText">بيكتب…</span>
+  </div>
+  <form id="composer" class="composer" autocomplete="off">
+    <button type="button" id="imgBtn" class="iconbtn cam" title="صورة">📷</button>
+    <input id="imgInput" type="file" accept="image/*" hidden>
+    <textarea id="input" rows="1" placeholder="اكتب رسالة…"></textarea>
+    <button type="submit" id="sendBtn" class="sendbtn">إرسال</button>
+  </form>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="config.js?v=13"></script>
+<script src="chat-app.js?v=13"></script>
+</body>
+</html>
