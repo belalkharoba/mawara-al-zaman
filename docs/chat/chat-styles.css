@@ -732,3 +732,17 @@ html.dark .setrow{color:#e9edef;border-top-color:#222d34}
 html.dark .settitle{color:#00a884}
 .menuitem{font-size:1.04rem;font-weight:600}
 #chatMenuBtn{margin-inline-start:auto}
+
+/* ================= v43: قائمة الحظر ================= */
+.blocklist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px 0}
+.blockrow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--wa-line)}
+.blockrow .avatar{width:44px;height:44px;font-size:1.05rem;flex:none}
+.blockrow .chatname{font-size:1rem;font-weight:600}
+.blockrow .chatprev{font-size:.85rem;color:var(--wa-2);direction:ltr;text-align:right}
+.unblockbtn{flex:none;border:1px solid rgba(134,150,160,.5);background:none;color:#d9534f;font-family:inherit;font-size:.9rem;font-weight:600;border-radius:16px;padding:8px 14px;cursor:pointer}
+#panelMe .topbar{background:var(--wa-bg);background-image:none;border-bottom:1px solid var(--wa-line)}
+#panelMe .topbar .title{color:var(--wa-ink);font-size:1.2rem;font-weight:600}
+#panelMe .topbar .sub{color:var(--wa-2)}
+#panelMe .topbar .iconbtn{background:transparent;color:var(--wa-ink)}
+html.dark #panelMe .topbar{background:#0b141a;border-bottom-color:#222d34}
+html.dark #panelMe .topbar .title{color:#e9edef}
