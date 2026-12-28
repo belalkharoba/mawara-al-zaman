@@ -978,7 +978,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     else { if (elLogin) hide(elLogin); show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); }
   }
   function startGoogleAuth() {
-    clearAuthErr();
+    clearAuthErr(); showWait(true);
     if (!authReady()) { authErrBox('firebase/not-loaded', 'تسجيل الدخول مش جاهز — اتأكد من النت وجرّب تاني.'); return; }
     var prov = new firebase.auth.GoogleAuthProvider();
     authLog('press', isMobileUA() ? 'mobile' : 'desktop');
@@ -988,9 +988,11 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       return;
     }
     firebase.auth().signInWithPopup(prov).then(function (r) {
+      showWait(false);
       authLog('popup-ok');
       afterSignIn(r.user);
     }).catch(function (e) {
+      showWait(false);
       var c = e && e.code;
       if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
         authLog('popup-blocked-to-redirect');
@@ -1001,13 +1003,23 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       authErrBox(c, authErrText(e));
     });
   }
+  function showWait(on) {
+    var w = $('loginWait'); if (!w) return;
+    if (on) show(w); else hide(w);
+  }
   function watchRedirectResult() {
     if (!authReady()) return;
-    authLog('redirect-check');
+    authLog('redirect-return');
+    showWait(true);
     firebase.auth().getRedirectResult().then(function (res) {
-      if (res && res.user) { authLog('redirect-ok'); afterSignIn(res.user); }
-      else { authLog('redirect-none'); }
-    }).catch(function (e) { authErrBox(e && e.code, authErrText(e)); });
+      showWait(false);
+      if (res && res.user) { authLog('redirect-result', 'user'); afterSignIn(res.user); }
+      else { authLog('redirect-result', 'none'); }
+    }).catch(function (e) {
+      showWait(false);
+      authLog('redirect-error', (e && e.code) || '');
+      authErrBox(e && e.code, authErrText(e));
+    });
   }
 
   function ensureAuth() {
