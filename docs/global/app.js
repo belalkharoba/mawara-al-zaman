@@ -126,16 +126,27 @@ function phoneE164() {
   return '+' + dial + raw;
 }
 
+function ensureRecaptcha() {
+  if (recaptcha) return recaptcha;
+  var box = K.$('recaptcha-container');
+  box.innerHTML = '';
+  recaptcha = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
+  return recaptcha;
+}
+
+function resetRecaptcha() {
+  if (recaptcha) { try { recaptcha.clear(); } catch (x) {} }
+  recaptcha = null;
+  try { K.$('recaptcha-container').innerHTML = ''; } catch (x) {}
+}
+
 function sendCode() {
   hideErr();
   var num = phoneE164();
   if (!num || num.length < 8) { showErr({ code: 'auth/missing-phone-number' }); return; }
   var btn = K.$('btn-sendcode');
   btn.disabled = true; btn.textContent = 'بيبعت...';
-  if (!recaptcha) {
-    recaptcha = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
-  }
-  auth.signInWithPhoneNumber(num, recaptcha).then(function (res) {
+  auth.signInWithPhoneNumber(num, ensureRecaptcha()).then(function (res) {
     confirmResult = res;
     K.$('code-num').textContent = num;
     K.$('phone-box').classList.add('hidden');
@@ -145,7 +156,7 @@ function sendCode() {
     btn.disabled = false; btn.textContent = 'أرسل كود التحقق';
   }).catch(function (e) {
     btn.disabled = false; btn.textContent = 'أرسل كود التحقق';
-    if (recaptcha) { try { recaptcha.clear(); } catch (x) {} recaptcha = null; }
+    resetRecaptcha();
     showErr(e);
   });
 }
