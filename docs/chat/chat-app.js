@@ -124,6 +124,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
   function decryptMsg(m) {
     if (m._plain !== undefined) return Promise.resolve(m._plain);
+    if (m.plain) { m._plain = { t: m.t || '', i: m.i || '', a: m.a || '', dur: m.dur || 0, rp: m.rp || null }; return Promise.resolve(m._plain); }
     if (groupKey) {
       if (!m.c) { m._plain = { t: '', i: '' }; return Promise.resolve(m._plain); }
       return decWith(groupKey, m).then(function (p) { m._plain = p || null; return p; });
@@ -575,11 +576,22 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!groupId && isBlocked(peerCode)) { toast('أنت حظرت الشخص ده. الغِ الحظر الأول.'); return; }
     var rp = replyTo ? { n: replyTo.n, t: String(replyTo.t || '').slice(0, 90) } : null;
     replyTo = null; setReplyBar();
-    if (groupId && !groupKey) {
+    if (groupId && !groupKey && !groupPlain) {
       var gf = { t: text || '', i: img || '', ts: ts || Date.now(), failed: true };
       if (extra) { if (extra.a) gf.a = extra.a; if (extra.dur) gf.dur = extra.dur; }
       pending.push(gf); savePending(); render();
-      toast('مش قادر يفتح مفاتيح الجروب — مفيش مفتاح ليك في الجروب ده');
+      toast('استنى ثانية — بندوّر على مفتاح الجروب');
+      return;
+    }
+    if (groupId && !groupKey && groupPlain) {
+      var pl2 = { from: myCode, ts: firebase.database.ServerValue.TIMESTAMP, plain: 1, t: text || '', i: img || '' };
+      if (rp) pl2.rp = rp;
+      if (extra) { if (extra.a) pl2.a = extra.a; if (extra.dur) pl2.dur = extra.dur; }
+      db.ref(base + '/groups/' + groupId + '/messages').push(pl2).catch(function () {
+        var it2 = { t: text || '', i: img || '', ts: ts || Date.now(), failed: true };
+        if (extra) { if (extra.a) it2.a = extra.a; if (extra.dur) it2.dur = extra.dur; }
+        pending.push(it2); savePending(); render(); toast('الرسالة مابعتتش — اضغط عليها للإعادة');
+      });
       return;
     }
     if (groupKey && groupId) {
@@ -760,7 +772,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
 
   function openChat(c, n) {
-    groupKey = null; groupId = '';
+    groupKey = null; groupId = ''; groupPlain = false; if (groupKeyWait) { clearTimeout(groupKeyWait); groupKeyWait = null; }
     unread[c] = 0; lastSeen[c] = Date.now(); saveUnread(); saveSeen();
     peerCode = c; peerName = n || c; pair = '';
     messages = {}; typingUsers = {};
@@ -1429,7 +1441,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     }).catch(function () { toast('مش قادر يعمل الجروب دلوقتي'); });
   }
 
-  var groupMeta = null, memberNames = {};
+  var groupMeta = null, memberNames = {}, groupPlain = false, groupKeyWait = null;
 
   function groupSys(text) {
     if (!db || !groupId) return;
@@ -1519,27 +1531,50 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     }
     render();
     if (!db) return;
-    db.ref(base + '/groups/' + gid + '/keys/' + myCode).once('value').then(function (sn) {
-      var w = sn.val();
-      if (!w) { toast('مش عضو في الجروب ده'); return; }
-      return unwrapFrom(w.by || myCode, w).then(function (k) {
-        groupKey = k;
-        if (!k) { toast('مش قادر يفتح الجروب'); return; }
-        if (msgRef) msgRef.off();
-        msgRef = db.ref(base + '/groups/' + gid + '/messages').limitToLast(200);
-        msgRef.on('child_added', function (s) {
-          var m = s.val() || {}; m.id = s.key; if (typeof m.ts !== 'number') m.ts = Date.now();
-          messages[m.id] = m; render();
-          if (!lastMsgs[gid] || (m.ts || 0) >= (lastMsgs[gid].ts || 0)) {
-            decryptMsg(m).then(function (pl) {
-              lastMsgs[gid] = { t: (pl && pl.t) || '', i: (pl && pl.i) ? 1 : 0, a: (pl && pl.a) ? 1 : 0, ts: m.ts || Date.now() };
-              saveLast(); renderHome();
-            });
-          }
-        });
-        render();
+    function startGroupMsgs() {
+      if (msgRef) msgRef.off();
+      msgRef = db.ref(base + '/groups/' + gid + '/messages').limitToLast(200);
+      msgRef.on('child_added', function (s) {
+        var m = s.val() || {}; m.id = s.key; if (typeof m.ts !== 'number') m.ts = Date.now();
+        messages[m.id] = m; render();
+        if (!lastMsgs[gid] || (m.ts || 0) >= (lastMsgs[gid].ts || 0)) {
+          decryptMsg(m).then(function (pl) {
+            lastMsgs[gid] = { t: (pl && pl.t) || '', i: (pl && pl.i) ? 1 : 0, a: (pl && pl.a) ? 1 : 0, ts: m.ts || Date.now() };
+            saveLast(); renderHome();
+          });
+        }
       });
-    }).catch(function () { toast('مش قادر يفتح الجروب'); });
+      render();
+    }
+    /* لو أنا عندي المفتاح: أرد على طلبات باقي الأعضاء */
+    db.ref(base + '/groups/' + gid + '/keyreq').on('child_added', function (s) {
+      var ph = s.key;
+      if (!ph || ph === myCode || !groupKey) return;
+      wrapFor(ph, groupKey).then(function (w) {
+        if (!w) return null;
+        w.by = myCode;
+        return db.ref(base + '/groups/' + gid + '/keys/' + ph).set(w);
+      }).then(function () { return s.ref.remove().catch(function () {}); }).catch(function () {});
+    });
+    /* مفتاحي أنا: لو مش موجود بطلبه، ولو مجاش في ٤ ثواني بنكمل من غير تشفير */
+    db.ref(base + '/groups/' + gid + '/keys/' + myCode).on('value', function (sn) {
+      var w = sn.val();
+      if (!w) return;
+      unwrapFrom(w.by || myCode, w).then(function (k) {
+        if (!k) return;
+        groupKey = k; groupPlain = false;
+        if (groupKeyWait) { clearTimeout(groupKeyWait); groupKeyWait = null; }
+        db.ref(base + '/groups/' + gid + '/keyreq/' + myCode).remove().catch(function () {});
+        if (!msgRef) startGroupMsgs(); else render();
+      }).catch(function () {});
+    });
+    db.ref(base + '/groups/' + gid + '/keyreq/' + myCode).set({ ts: Date.now(), name: myName || '' }).catch(function () {});
+    groupKeyWait = setTimeout(function () {
+      if (groupKey) return;
+      groupPlain = true;
+      startGroupMsgs();
+      toast('الجروب شغال من غير تشفير لحد ما مفتاحه يوصل');
+    }, 4000);
   }
 
   /* ---------- تشغيل ---------- */
