@@ -49,11 +49,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=66">
+<link rel="manifest" href="chat.webmanifest?v=67">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=66">
-<link rel="stylesheet" href="chat-styles.css?v=66">
+<link rel="stylesheet" href="chat-font.css?v=67">
+<link rel="stylesheet" href="chat-styles.css?v=67">
 </head>
 <body>
 
@@ -448,6 +448,10 @@
     <span class="dots"><i></i><i></i><i></i></span>
     <span id="typingText">بيكتب…</span>
   </div>
+  <div id="replyBar" class="replybar hidden">
+    <div class="replybody"><div id="replyName" class="replyname"></div><div id="replyPrev" class="replyprev"></div></div>
+    <button type="button" id="replyCancel" class="iconbtn" title="إلغاء الرد">✕</button>
+  </div>
   <form id="composer" class="composer" autocomplete="off">
     <button type="button" id="imgBtn" class="iconbtn cam" title="صورة">📷</button>
     <input id="imgInput" type="file" accept="image/*" hidden>
@@ -466,7 +470,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=66"></script>
-<script src="chat-app.js?v=66"></script>
+<script src="config.js?v=67"></script>
+<script src="chat-app.js?v=67"></script>
 </body>
 </html>
