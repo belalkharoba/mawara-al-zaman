@@ -807,3 +807,8 @@ html.dark .voice .vbars i{background:#4a5b57}
 html.dark .voice .vbars i.on{background:#25D366}
 .vdur{font-size:.75rem;color:var(--muted);direction:ltr;flex:none}
 .meta .failed{color:#d9534f;font-weight:700;cursor:pointer}
+
+/* v60: نصوص السياسة والشروط */
+.policy{max-height:52vh;overflow:auto;padding:4px 2px}
+.policy p{font-size:.95rem;line-height:1.75;color:var(--ink);margin:0 0 10px;font-weight:500}
+html.dark .policy p{color:#e9edef}
