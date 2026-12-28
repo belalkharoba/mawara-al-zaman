@@ -17,7 +17,7 @@ K.toast = function (m) {
   clearTimeout(t._h); t._h = setTimeout(function () { t.classList.add('hidden'); }, 3400);
 };
 K.show = function (id) {
-  ['boot', 'scr-auth', 'scr-onboard', 'scr-home', 'scr-chat'].forEach(function (s) {
+  ['boot', 'scr-auth', 'scr-onboard', 'scr-setup', 'scr-home', 'scr-chat'].forEach(function (s) {
     var el = K.$(s); if (el) el.classList.toggle('hidden', s !== id);
   });
 };
@@ -66,6 +66,33 @@ function buildDial() {
   sel.innerHTML = html;
 }
 
+
+var RULES_TEXT = [
+'{',
+'  "rules": {',
+'    ".read": false,',
+'    ".write": false,',
+'    "rooms": { "$room": { ".read": "auth != null", ".write": "auth != null" } },',
+'    "g": {',
+'      "users": { ".read": "auth != null", ".indexOn": ["nl"], "$uid": { ".write": "auth != null && auth.uid == $uid" } },',
+'      "usernames": { ".read": "auth != null", "$un": { ".write": "auth != null && (!data.exists() || data.val() == auth.uid)" } },',
+'      "phoneIdx": { ".read": "auth != null", "$h": { ".write": "auth != null && (!data.exists() || data.val() == auth.uid)" } },',
+'      "freq": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$from": { ".write": "auth != null && (auth.uid == $from || auth.uid == $uid)" } } },',
+'      "freqSent": { "$uid": { ".read": "auth != null && auth.uid == $uid", ".write": "auth != null && auth.uid == $uid" } },',
+'      "friendList": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$other": { ".write": "auth != null && (auth.uid == $uid || root.child(\'g/freq/\' + auth.uid + \'/\' + $uid).exists())" } } },',
+'      "userChats": { "$uid": { ".read": "auth != null && auth.uid == $uid", "$cid": { ".write": "auth != null && (auth.uid == $uid || root.child(\'g/chats/\' + $cid + \'/members/\' + auth.uid).exists())" } } },',
+'      "chats": { "$cid": { ".read": "auth != null && data.child(\'members\').child(auth.uid).exists()", ".write": "auth != null && (data.child(\'members\').child(auth.uid).exists() || (!data.exists() && newData.child(\'members\').child(auth.uid).exists()))" } }',
+'    }',
+'  }',
+'}'
+].join('\n');
+
+function showSetup() {
+  var pre = K.$('rules-text');
+  if (pre) pre.textContent = RULES_TEXT;
+  K.show('scr-setup');
+}
+
 /* ---------- رسائل الأخطاء ---------- */
 var ERR = {
   'auth/invalid-phone-number': 'الرقم مش صحيح. اكتبه من غير صفر في الأول ومن غير مفتاح الدولة (المفتاح متحدد فوق).',
@@ -75,7 +102,7 @@ var ERR = {
   'auth/code-expired': 'الكود انتهت مدته. اضغط «تغيير الرقم» وابعت كود جديد.',
   'auth/captcha-check-failed': 'فحص reCAPTCHA فشل. حدّث الصفحة وجرب تاني.',
   'auth/quota-exceeded': 'حد الرسايل اليومي خلص على المشروع. بكرة يرجع.',
-  'auth/operation-not-allowed': 'تسجيل الدخول بالهاتف مش مفعّل في المشروع دلوقتي.',
+  'auth/operation-not-allowed': 'تسجيل الدخول بالهاتف مش مفعّل في المشروع. صاحب المشروع يفعّله من Authentication ← Sign-in method ← Phone.',
   'auth/unauthorized-domain': 'الدومين ده مش مضاف في Authorized domains.',
   'auth/popup-closed-by-user': 'قفلت نافذة جوجل قبل ما تختار حسابك.',
   'auth/network-request-failed': 'النت وقع. جرب تاني.',
@@ -286,9 +313,7 @@ function loadMyProfile() {
     }
   }).catch(function (e) {
     if (K.codeOf(e) === 'PERMISSION_DENIED') {
-      K.$('auth-err').textContent = 'قاعدة البيانات لسه مقفولة على المسار الجديد. لازم تتفتح قواعد g/ الأول (خطوة عند صاحب المشروع).';
-      K.$('auth-err').classList.remove('hidden');
-      K.show('scr-auth');
+      showSetup();
     } else {
       K.toast('مش قادر يحمّل حسابك: ' + K.codeOf(e));
       K.show('scr-auth');
@@ -314,6 +339,14 @@ function boot() {
     K.$('phone-box').classList.remove('hidden');
     hideErr();
   };
+  K.$('btn-copy-rules').onclick = function () {
+    var txt = K.$('rules-text').textContent;
+    var done = function () { K.toast('اتنسخ. الصقه في Firebase Console ← Rules'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { K.toast('مش قادر ينسخ، حدد النص بصباعك'); });
+    } else { K.toast('حدد النص بصباعك وانسخه'); }
+  };
+  K.$('btn-setup-retry').onclick = function () { K.$('setup-err').classList.add('hidden'); loadMyProfile(); };
   K.$('ob-user').addEventListener('input', checkUsername);
   K.$('ob-save').onclick = saveProfile;
 
