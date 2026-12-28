@@ -722,6 +722,9 @@
   var photos = {};
   try { photos = JSON.parse(localStorage.getItem('chat_photos') || '{}') || {}; } catch (e) { photos = {}; }
   var myPhoto = localStorage.getItem('chat_photo') || '';
+  var groupPhotos = {};
+  try { groupPhotos = JSON.parse(localStorage.getItem('chat_gphotos') || '{}') || {}; } catch (e) { groupPhotos = {}; }
+  function saveGroupPhotos() { try { localStorage.setItem('chat_gphotos', JSON.stringify(groupPhotos)); } catch (e) {} }
   function savePhotos() { try { localStorage.setItem('chat_photos', JSON.stringify(photos)); } catch (e) {} }
   function setAvatar(el, name, photo) {
     if (!el) return;
@@ -931,9 +934,11 @@
 
   function openGroup(gid, name) {
     groupId = gid; groupKey = null; peerCode = 'g:' + gid; peerName = name;
+    if (groupPhotos[gid]) setAvatar($('peerAvatar'), name, groupPhotos[gid]);
+    if (db && !groupPhotos[gid]) { db.ref(base + '/groups/' + gid + '/photo').once('value').then(function (sn) { var v = sn.val(); if (typeof v === 'string' && v) { groupPhotos[gid] = v; saveGroupPhotos(); setAvatar($('peerAvatar'), name, v); } }).catch(function () {}); }
     groupMeta = null; memberNames = {};
     messages = {}; pending = [];
-    elPeer.textContent = name; setAvatar($('peerAvatar'), name, ''); hide(elApp); show(elChat);
+    elPeer.textContent = name; setAvatar($('peerAvatar'), name, groupPhotos[gid] || ''); hide(elApp); show(elChat);
     elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
     elStatus.textContent = 'جروب';
     if (db) {
@@ -1057,6 +1062,28 @@
   var m3 = $('mSettings'); if (m3) m3.addEventListener('click', function () { hide($('mainMenu')); showTab('me'); renderHome(); });
   var hs = $('homeSearch'); if (hs) hs.addEventListener('input', function () { filterHome(this.value); });
   var cb = $('camBtn'); if (cb) cb.addEventListener('click', function () { showTab('search'); });
+  var cmb = $('chatMenuBtn'); if (cmb) cmb.addEventListener('click', function () {
+    var gp = $('cmGroupPhoto'), gm = $('cmGroupMembers');
+    if (gp) gp.classList.toggle('hidden', !(groupId));
+    if (gm) gm.classList.toggle('hidden', !(groupId));
+    show($('chatMenu'));
+  });
+  var cmc = $('cmClose'); if (cmc) cmc.addEventListener('click', function () { hide($('chatMenu')); });
+  var cmMy = $('cmMyPhoto'); if (cmMy) cmMy.addEventListener('click', function () { hide($('chatMenu')); var i = $('myPhotoInput'); if (i) i.click(); });
+  var cmGp = $('cmGroupPhoto'); if (cmGp) cmGp.addEventListener('click', function () { hide($('chatMenu')); var i = $('groupPhotoInput'); if (i) i.click(); });
+  var cmGm = $('cmGroupMembers'); if (cmGm) cmGm.addEventListener('click', function () { hide($('chatMenu')); var b = $('peerAvatar'); if (b) b.click(); });
+  var gpIn = $('groupPhotoInput'); if (gpIn) gpIn.addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f || !groupId) return;
+    var gid = groupId;
+    toast('بيجهّز الصورة…');
+    compress(f).then(function (d) {
+      groupPhotos[gid] = d; saveGroupPhotos();
+      setAvatar($('peerAvatar'), peerName, d);
+      if (db) db.ref(base + '/groups/' + gid + '/photo').set(d).catch(function () { toast('الصورة اتحفظت على جهازك'); });
+      toast('صورة الجروب اتغيرت');
+    }).catch(function () { toast('مش قادر يقرا الصورة دي'); });
+  });
 
 
 
