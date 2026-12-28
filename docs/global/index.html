@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1.0.6">
+<link rel="stylesheet" href="app.css?v=1.0.8">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <div id="auth-err" class="err hidden"></div>
 
     <p class="fine">رقمك مش بيظهر لأي حد.</p>
-    <p class="ver" id="ver-line">v1.0.6</p>
+    <p class="ver" id="ver-line">v1.0.8</p>
   </div>
 </section>
 
@@ -95,24 +95,27 @@
 <section id="scr-home" class="screen hidden">
   <header class="topbar">
     <div class="brand sm"><span class="b1">KHAROBA</span><span class="b2">CHAT</span></div>
-    <div class="me" id="me-chip">
-      <span id="me-name"></span>
-      <img id="me-photo" alt="">
+    <div class="head-actions">
+      <button id="btn-friends" class="icon-btn" aria-label="الأصدقاء">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#e9edef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 4.5 2 4.5 4.8"/></svg>
+      </button>
+      <div class="me" id="me-chip">
+        <span id="me-name"></span>
+        <img id="me-photo" alt="">
+      </div>
     </div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="chats">الدردشات</button>
-    <button class="tab" data-tab="friends">الأصدقاء</button>
-    <button class="tab" data-tab="groups">المجموعات</button>
-  </nav>
 
   <div id="panel-chats" class="panel">
     <div id="chats-list" class="list"></div>
-    <div id="chats-empty" class="empty">مفيش دردشات لسه.<br>روح لتبويب الأصدقاء وابعت طلب صداقة، أو ابدأ من بحث.</div>
+    <div id="chats-empty" class="empty">
+      مفيش دردشات لسه.<br>ابحث عن صاحبك بالاسم أو اسم المستخدم، وابعتله طلب صداقة.
+      <button id="chats-empty-btn" class="btn primary slim">ابحث عن صديق</button>
+    </div>
   </div>
 
-  <div id="panel-friends" class="panel hidden">
+  <div id="panel-friends" class="panel view hidden">
     <div class="search-box">
       <input id="search" type="search" placeholder="دوّر باسم المستخدم أو الاسم" autocapitalize="none" spellcheck="false">
     </div>
@@ -133,6 +136,21 @@
     <div id="groups-empty" class="empty">مفيش مجموعات لسه.</div>
   </div>
 </section>
+
+  <div id="panel-status" class="panel view hidden">
+    <div class="my-status" id="my-status-box"></div>
+    <div class="sec-title">حالات أصحابك</div>
+    <div id="status-list" class="list"></div>
+    <div id="status-empty" class="empty">مفيش حالات دلوقتي.<br>الحالة بتختفي لوحدها بعد ٢٤ ساعة.</div>
+  </div>
+
+  <div id="panel-calls" class="panel view hidden">
+    <div class="soon-big">
+      <svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#00a884" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+      <div class="soon-title">المكالمات قريبًا</div>
+      <p class="soon-text">المكالمات الصوتية والمرئية محتاجة تقنية اتصال مباشر وخوادم توزيع، ودي مرحلة جاية لوحدها. الشات بيفضل شغال عادي.</p>
+    </div>
+  </div>
 
 <!-- المحادثة -->
 <section id="scr-chat" class="screen hidden chat-screen">
@@ -166,15 +184,58 @@
   </div>
 </div>
 
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bnav" data-view="status">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" stroke-dasharray="3.6 3"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>
+    <span>الحالة</span>
+  </button>
+  <button class="bnav active" data-view="chats">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9l-5 4z"/></svg>
+    <span>الدردشات</span>
+  </button>
+  <button class="bnav" data-view="calls">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+    <span>المكالمات</span>
+  </button>
+  <button class="bnav" data-view="groups">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.4c2.6.2 4.5 2 4.5 4.6"/></svg>
+    <span>المجموعات</span>
+  </button>
+</nav>
+
+<div id="status-sheet" class="sheet hidden">
+  <div class="sheet-body">
+    <h3 class="h3">حالة جديدة</h3>
+    <p class="hint" style="text-align:right">بتختفي لوحدها بعد ٢٤ ساعة.</p>
+    <textarea id="st-text" rows="3" maxlength="300" placeholder="اكتب حاجة..."></textarea>
+    <button id="st-img-btn" class="btn ghost slim">إضافة صورة</button>
+    <img id="st-preview" class="st-preview hidden" alt="">
+    <input id="st-img-input" type="file" accept="image/*" class="hidden">
+    <div id="st-err" class="err hidden"></div>
+    <button id="st-post" class="btn primary">نشر الحالة</button>
+    <button id="st-cancel" class="btn ghost">إلغاء</button>
+  </div>
+</div>
+
+<div id="status-view" class="status-view hidden">
+  <div class="sv-head">
+    <img id="sv-av" alt="">
+    <div><div id="sv-name"></div><div id="sv-time" class="sub"></div></div>
+    <button id="sv-close" class="icon-btn">✕</button>
+  </div>
+  <div class="sv-body"><img id="sv-img" class="hidden" alt=""><div id="sv-text"></div></div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt=""></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=1.0.6"></script>
-<script src="app.js?v=1.0.6"></script>
-<script src="home.js?v=1.0.6"></script>
-<script src="chat.js?v=1.0.6"></script>
+<script src="config.js?v=1.0.8"></script>
+<script src="app.js?v=1.0.8"></script>
+<script src="home.js?v=1.0.8"></script>
+<script src="chat.js?v=1.0.8"></script>
+<script src="status.js?v=1.0.8"></script>
 </body>
 </html>
