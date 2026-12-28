@@ -139,8 +139,10 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   function outKey() { return 'chat_out_' + family.slice(0, 12) + '_' + pair; }
   function loadPending() { try { pending = JSON.parse(localStorage.getItem(outKey()) || '[]') || []; } catch (e) { pending = []; } }
   function savePending() { try { localStorage.setItem(outKey(), JSON.stringify(pending)); } catch (e) {} }
-  function queueOut(text, img) {
-    pending.push({ t: text || '', i: img || '', ts: Date.now() });
+  function queueOut(text, img, extra) {
+    var it = { t: text || '', i: img || '', ts: Date.now() };
+    if (extra) { if (extra.a) it.a = extra.a; if (extra.dur) it.dur = extra.dur; }
+    pending.push(it);
     savePending(); render();
     toast('الرسالة محفوظة وهتتبعت أول ما الطرف التاني يفتح التطبيق');
   }
@@ -148,7 +150,82 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (!pending.length || !peerCode) return;
     var copy = pending.slice();
     pending = []; savePending(); render();
-    copy.forEach(function (m) { doSend(m.t, m.i, m.ts); });
+    copy.forEach(function (m) { doSend(m.t, m.i, m.ts, (m.a ? { a: m.a, dur: m.dur } : null)); });
+  }
+
+
+  /* ---------- الرسايل الصوتية ---------- */
+  var curAudio = null, curVoiceEl = null;
+  function voiceEl(src, dur) {
+    var wrap = document.createElement('div'); wrap.className = 'voice';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'vplay'; btn.textContent = '▶';
+    var bars = document.createElement('div'); bars.className = 'vbars';
+    var n = 26, seed = (String(src).length + (dur || 1)) % 97;
+    for (var i = 0; i < n; i++) {
+      var bar = document.createElement('i');
+      seed = (seed * 9301 + 49297) % 233280;
+      bar.style.height = (5 + Math.round((seed / 233280) * 20)) + 'px';
+      bars.appendChild(bar);
+    }
+    var d = document.createElement('span'); d.className = 'vdur'; d.textContent = fmtDur(dur);
+    wrap.appendChild(btn); wrap.appendChild(bars); wrap.appendChild(d);
+    var audio = new Audio(src);
+    function setProg() {
+      var p = audio.duration ? (audio.currentTime / audio.duration) : 0;
+      Array.prototype.forEach.call(bars.children, function (el, idx) { el.classList.toggle('on', idx / n <= p); });
+      d.textContent = fmtDur(audio.duration && isFinite(audio.duration) ? audio.duration : dur);
+    }
+    audio.addEventListener('timeupdate', setProg);
+    audio.addEventListener('ended', function () { btn.textContent = '▶'; setProg(); });
+    btn.addEventListener('click', function () {
+      if (curAudio && curAudio !== audio) { curAudio.pause(); if (curVoiceEl) curVoiceEl.textContent = '▶'; }
+      if (audio.paused) { audio.play().catch(function () { toast('مش قادر يشغل التسجيل ده'); }); btn.textContent = '⏸'; curAudio = audio; curVoiceEl = btn; }
+      else { audio.pause(); btn.textContent = '▶'; }
+    });
+    return wrap;
+  }
+  function fmtDur(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  var rec = null, recChunks = [], recTimer = null, recSecs = 0, recStream = null;
+  function recStart() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast('الجهاز ده مش بيسجل صوت من المتصفح'); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      recStream = stream; recChunks = []; recSecs = 0;
+      var mime = (window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) ? 'audio/webm;codecs=opus' : '';
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+      rec.onstop = function () { recFinish(); };
+      rec.start();
+      show($('recBar'));
+      var t0 = Date.now();
+      recTimer = setInterval(function () {
+        recSecs = Math.round((Date.now() - t0) / 1000);
+        $('recTime').textContent = fmtDur(recSecs);
+        if (recSecs >= 120) recStop(true);
+      }, 250);
+    }).catch(function () { toast('محتاج إذن المايك من إعدادات الموبايل'); });
+  }
+  function recStop(sendIt) {
+    if (!rec) return;
+    rec.__send = sendIt !== false;
+    try { rec.stop(); } catch (e) { recFinish(); }
+  }
+  function recFinish() {
+    clearInterval(recTimer);
+    hide($('recBar'));
+    if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+    var sendIt = rec ? rec.__send : false;
+    var chunks = recChunks.slice();
+    rec = null; recChunks = [];
+    if (!sendIt || !chunks.length) { toast('اتلغى التسجيل'); return; }
+    var blob = new Blob(chunks, { type: chunks[0].type || 'audio/webm' });
+    if (blob.size > 6 * 1024 * 1024) { toast('التسجيل كبير — خليه أقصر'); return; }
+    var fr = new FileReader();
+    fr.onload = function () { sendVoice(fr.result, recSecs || 0); scrollDown(); };
+    fr.readAsDataURL(blob);
   }
 
   /* ---------- عرض ---------- */
@@ -180,6 +257,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
         b.appendChild(sn);
       }
       if (pl.i) { var im = document.createElement('img'); im.src = pl.i; im.alt = 'صورة'; im.loading = 'lazy'; b.appendChild(im); }
+      if (pl.a) b.appendChild(voiceEl(pl.a, pl.dur || 0));
       if (pl.t) { var t = document.createElement('div'); t.className = 'text'; t.textContent = pl.t; b.appendChild(t); }
       if (m.c && !pl.t && !pl.i) { var w = document.createElement('div'); w.className = 'text'; w.textContent = '🔒 رسالة مشفّرة — مش قادر يفتحها على الجهاز ده'; b.appendChild(w); }
       var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = fmtTime(m.ts || Date.now());
@@ -189,8 +267,14 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     pending.forEach(function (m) {
       var b2 = document.createElement('div'); b2.className = 'bubble mine';
       if (m.i) { var im2 = document.createElement('img'); im2.src = m.i; b2.appendChild(im2); }
+      if (m.a) b2.appendChild(voiceEl(m.a, m.dur || 0));
       if (m.t) { var t2 = document.createElement('div'); t2.className = 'text'; t2.textContent = m.t; b2.appendChild(t2); }
-      var mt = document.createElement('div'); mt.className = 'meta'; mt.textContent = '⏳ في الانتظار';
+      var mt = document.createElement('div'); mt.className = 'meta';
+      if (m.failed) {
+        var sp = document.createElement('span'); sp.className = 'failed'; sp.textContent = 'فشلت — اضغط للإعادة';
+        sp.addEventListener('click', function () { pending = pending.filter(function (x) { return x !== m; }); savePending(); render(); doSend(m.t, m.i, m.ts, (m.a ? { a: m.a, dur: m.dur } : null)); });
+        mt.appendChild(sp);
+      } else { mt.textContent = '⏳ بيتبعت…'; }
       b2.appendChild(mt); elMsgs.appendChild(b2);
     });
     if (atBottom) scrollDown();
@@ -322,23 +406,34 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
 
   /* ---------- الإرسال ---------- */
   function send(text, img) { doSend(text, img, Date.now()); stopTyping(); }
+  function sendVoice(dataUrl, dur) {
+    stopTyping();
+    if (groupId && groupId) { /* في الجروبات بنستخدم نفس مسار الإرسال */ }
+    doSend('', '', Date.now(), { a: dataUrl, dur: dur || 0 });
+  }
 
-  function doSend(text, img, ts) {
+  function doSend(text, img, ts, extra) {
     if (!groupId && isBlocked(peerCode)) { toast('أنت حظرت الشخص ده. الغِ الحظر الأول.'); return; }
     if (groupKey && groupId) {
-      return encWith(groupKey, { t: text || '', i: img || '' }).then(function (enc) {
+      var gp = { t: text || '', i: img || '' }; if (extra) { if (extra.a) gp.a = extra.a; if (extra.dur) gp.dur = extra.dur; }
+      return encWith(groupKey, gp).then(function (enc) {
         if (!enc || !db) return;
         db.ref(base + '/groups/' + groupId + '/messages')
           .push({ from: myCode, ts: firebase.database.ServerValue.TIMESTAMP, c: enc.c, iv: enc.iv, v: 1 })
           .catch(function () { toast('مش قادر يبعت الرسالة'); });
       });
     }
-    ensureKeys().then(function () { return encryptFor(peerCode, { t: text || '', i: img || '' }); }).then(function (enc) {
-      if (!enc) { queueOut(text, img); return; }
+    var pay = { t: text || '', i: img || '' };
+    if (extra) { if (extra.a) pay.a = extra.a; if (extra.dur) pay.dur = extra.dur; }
+    ensureKeys().then(function () { return encryptFor(peerCode, pay); }).then(function (enc) {
+      if (!enc) { queueOut(text, img, extra); return; }
       var out = { from: myCode, to: peerCode, ts: firebase.database.ServerValue.TIMESTAMP, c: enc.c, iv: enc.iv, v: 1 };
-      if (!threadRef) { queueOut(text, img); return; }
+      if (!threadRef) { queueOut(text, img, extra); return; }
       threadRef.child('messages').push(out).catch(function (err) {
-        elBanner.textContent = 'مش قادر يبعت الرسالة. اتأكد من النت.'; elBanner.className = 'banner err'; show(elBanner);
+        var it = { t: text || '', i: img || '', ts: ts || Date.now(), failed: true };
+        if (extra) { if (extra.a) it.a = extra.a; if (extra.dur) it.dur = extra.dur; }
+        pending.push(it); savePending(); render();
+        toast('الرسالة مابعتتش — اضغط عليها للإعادة');
         console.error(err);
       });
       if (db) db.ref(base + '/users/' + peerCode + '/inbox/' + myCode).set({ ts: Date.now(), name: myName }).catch(function () {});
@@ -1131,6 +1226,9 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (e.key === 'Enter' && !e.shiftKey && window.innerWidth > 700) { e.preventDefault(); $('composer').requestSubmit(); }
   });
   $('imgBtn').addEventListener('click', function () { $('imgInput').click(); });
+  var mb2 = $('micBtn'); if (mb2) mb2.addEventListener('click', recStart);
+  var rs = $('recStop'); if (rs) rs.addEventListener('click', function () { recStop(true); });
+  var rc = $('recCancel'); if (rc) rc.addEventListener('click', function () { recStop(false); });
   $('imgInput').addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
