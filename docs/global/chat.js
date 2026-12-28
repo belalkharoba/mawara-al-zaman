@@ -86,19 +86,45 @@ function ensureChat(cid, members) {
 }
 
 /* ---------- الإرسال ---------- */
+function canSendTo(other) {
+  return db.ref('g/users/' + other).once('value').then(function (s) {
+    var p = s.val() || {};
+    if (p.blk && p.blk[me().uid]) return { ok: false, why: 'مش قادر تبعت رسالة للشخص ده.' };
+    var pv = (p.pv && p.pv.msg) || 'all';
+    if (pv === 'contacts' && !(p.ct && p.ct[me().uid])) {
+      return { ok: false, why: 'الشخص ده بيقبل رسايل من اللي كلمهم بس.' };
+    }
+    return { ok: true };
+  }).catch(function () { return { ok: true }; });
+}
+
 function sendMsg(text, img) {
   var st = K.state;
   if (!st.chat) return;
   var cid = st.chat.cid, members = st.chat.members;
   if (!members.length) members = [me().uid];
-  var payload = { from: me().uid, fn: st.profile.name, ts: Date.now() };
-  if (text) payload.t = text;
-  if (img) payload.img = img;
-  ensureChat(cid, members).then(function () {
-    return db.ref('g/chats/' + cid + '/msgs').push(payload);
-  }).then(function () {
-    return db.ref('g/chats/' + cid + '/meta').update({
-      last: { t: text || '📷 صورة', ts: Date.now(), from: me().uid }
+  var other = members.length === 2 ? members.filter(function (u) { return u !== me().uid; })[0] : null;
+
+  if (other && (K.state.blocked || {})[other]) {
+    K.toast('محظور: الغِ الحظر الأول من الإعدادات.');
+    return;
+  }
+
+  var gate = other ? canSendTo(other) : Promise.resolve({ ok: true });
+
+  gate.then(function (res) {
+    if (!res.ok) { K.toast(res.why); return; }
+    var payload = { from: me().uid, fn: st.profile.name, ts: Date.now() };
+    if (text) payload.t = text;
+    if (img) payload.img = img;
+    return ensureChat(cid, members).then(function () {
+      return db.ref('g/chats/' + cid + '/msgs').push(payload);
+    }).then(function () {
+      return db.ref('g/chats/' + cid + '/meta').update({
+        last: { t: text || '📷 صورة', ts: Date.now(), from: me().uid }
+      });
+    }).then(function () {
+      if (other) db.ref('g/users/' + me().uid + '/ct/' + other).set(true).catch(function () {});
     });
   }).catch(function (e) {
     K.toast('الرسالة مابعتتش: ' + K.codeOf(e));
