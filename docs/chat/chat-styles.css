@@ -550,3 +550,10 @@ html{font-size:24px}
 /* ================= v32: اسم المرسل في الجروب ================= */
 .bubble .sname{font-size:.92rem;font-weight:800;color:var(--teal);margin:0 0 6px;line-height:1.3}
 .bubble.mine .sname{display:none}
+
+/* ================= v33: قائمة أعضاء الجروب ================= */
+.gilist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.girow{display:flex;align-items:center;gap:14px;background:#f7faf9;border-radius:18px;padding:12px 14px}
+.girow .avatar{width:56px;height:56px;font-size:1.4rem}
+.giname{flex:1;min-width:0;font-size:1.18rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.giadmin{flex:none;background:#e6f2ee;color:var(--teal);font-size:.92rem;font-weight:800;border-radius:12px;padding:6px 12px}
