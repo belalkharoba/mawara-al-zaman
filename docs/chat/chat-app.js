@@ -212,9 +212,9 @@
     var pv = document.createElement('div'); pv.className = 'chatprev'; pv.textContent = previewOf(c);
     main.appendChild(nm); main.appendChild(pv);
     var tm = document.createElement('div'); tm.className = 'chattime'; tm.textContent = timeOf(c);
-    var n = unread[c] || 0;
-    if (n > 0) {
-      var bd = document.createElement('div'); bd.className = 'badge'; bd.textContent = n > 9 ? '9+' : String(n);
+    var cnt = unread[c] || 0;
+    if (cnt > 0) {
+      var bd = document.createElement('div'); bd.className = 'badge'; bd.textContent = cnt > 9 ? '9+' : String(cnt);
       tm.appendChild(bd);
     }
     b.appendChild(av); b.appendChild(main); b.appendChild(tm);
