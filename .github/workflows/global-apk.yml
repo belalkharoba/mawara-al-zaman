@@ -45,11 +45,17 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_PATH" ]; then
-            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" -alias "${KEY_ALIAS:-androiddebugkey}" 2>/dev/null | grep -i "SHA256:" || keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -i "SHA256:"
-          else
-            echo "لا يوجد مفتاح"
-          fi
+          {
+            echo "### بصمة مفتاح التوقيع"
+            echo '```'
+            if [ -n "$KEYSTORE_PATH" ]; then
+              keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -i "SHA256:"
+            else
+              echo "لا يوجد مفتاح — البيلد بيتوقّع بمفتاح الديبج"
+              keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android 2>/dev/null | grep -i "SHA256:"
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: بناء الـAPK
         working-directory: android-global
