@@ -1237,6 +1237,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   function stReset() {
     stDraft = { kind: 'text', i: '', v: '', a: '', bg: '#0a5d52', fn: '' };
     var t = $('statusText'); if (t) t.value = '';
+    var pv0 = $('stPreview'); if (pv0) pv0.innerText = '';
     var m = $('stMedia'); if (m) { m.innerHTML = ''; m.classList.add('hidden'); }
     var tw = $('stTextWrap'); if (tw) tw.classList.remove('hidden');
     stPreview();
@@ -1246,8 +1247,6 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   }
   function stPreview() {
     var pv = $('stPreview'); if (!pv) return;
-    var t = ($('statusText').value || '').trim();
-    pv.textContent = t || 'اكتب حاجة…';
     pv.style.background = stDraft.bg;
     pv.className = 'stpreview fn-' + (stDraft.fn || '');
   }
@@ -1256,6 +1255,10 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     m.innerHTML = html; m.classList.remove('hidden');
     var tw = $('stTextWrap'); if (tw) tw.classList.add('hidden');
   }
+  var stPrevEl = $('stPreview');
+  if (stPrevEl) stPrevEl.addEventListener('input', function () {
+    var t = $('statusText'); if (t) t.value = this.innerText || '';
+  });
   $('statusText').addEventListener('input', stPreview);
   $('stColors').addEventListener('click', function (e) {
     var b = e.target.closest('.stc'); if (!b) return;
