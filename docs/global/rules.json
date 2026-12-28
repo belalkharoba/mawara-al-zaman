@@ -16,6 +16,12 @@
             ".write": true
           }
         },
+        "status": {
+          "$phone": {
+            ".read": true,
+            ".write": true
+          }
+        },
         "groups": {
           "$gid": {
             ".read": true,
@@ -27,7 +33,9 @@
     "g": {
       "users": {
         ".read": "auth != null",
-        ".indexOn": ["nl"],
+        ".indexOn": [
+          "nl"
+        ],
         "$uid": {
           ".write": "auth != null && auth.uid == $uid"
         }
