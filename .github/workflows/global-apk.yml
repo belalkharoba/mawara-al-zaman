@@ -57,7 +57,17 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          set +e
+          gradle assembleRelease --no-daemon --stacktrace --console=plain > /tmp/build.log 2>&1
+          code=$?
+          {
+            echo "### نتيجة البيلد: $code"
+            echo '```'
+            grep -E "^e: |error:|Unresolved|Could not resolve|FAILURE:|Caused by|Execution failed" /tmp/build.log | head -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
 
       - name: نشر الـAPK في الريبو
         run: |
