@@ -526,3 +526,9 @@ html{font-size:24px}
 .sendbtn{min-width:86px;height:64px;border-radius:32px;font-size:1.15rem}
 .composer .iconbtn.cam{width:66px;height:66px;font-size:1.85rem}
 .fab{width:84px;height:84px;font-size:2.1rem;bottom:22px;left:16px}
+
+/* ================= v28: صندوق الكتابة أوسع ================= */
+.composer{gap:8px;padding:12px 10px calc(14px + env(safe-area-inset-bottom))}
+.sendbtn{min-width:68px;width:68px;height:64px;border-radius:32px;padding:0;font-size:1.65rem;flex:none}
+.composer .iconbtn.cam{width:58px;height:58px;font-size:1.6rem;flex:none}
+#input{font-size:1.25rem;padding:14px 16px;min-height:66px;line-height:1.45}
