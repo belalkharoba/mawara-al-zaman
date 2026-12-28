@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.0.6 */
+/* KHAROBA CHAT — النواة العالمية v1.0.7 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -137,3 +137,49 @@ input::placeholder{color:#5f6f78}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
 .rules{background:#0f1a20;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;line-height:1.45;color:#a9c3ce;max-height:240px;overflow:auto;direction:ltr;text-align:left;white-space:pre;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+.empty .btn{margin:16px auto 0;max-width:280px}
+
+/* ===== شريط التنقل السفلي ===== */
+.head-actions{display:flex;align-items:center;gap:2px}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+  background:var(--bg2);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -2px 14px rgba(0,0,0,.25);
+}
+.bnav{
+  flex:1;background:none;border:0;color:var(--dim);font-family:inherit;
+  font-size:clamp(11px,3.1vw,13px);font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 2px 9px;cursor:pointer;min-height:58px;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.bnav.active{color:var(--green)}
+.bnav svg{display:block;flex:none}
+.panel{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* ===== الحالة ===== */
+.my-status{background:var(--bg2);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.my-status .ms-info{flex:1;min-width:0}
+.my-status .ms-t{font-weight:600;font-size:clamp(16px,4.4vw,18px)}
+.my-status .ms-s{color:var(--dim);font-size:clamp(13px,3.6vw,15px);margin-top:2px}
+.st-ring{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:2px solid var(--green);flex:none;overflow:hidden}
+.st-ring img{width:100%;height:100%;object-fit:cover}
+.st-ring.add{border-style:dashed;color:var(--green);font-size:26px;font-weight:300}
+textarea{font-family:inherit;font-size:clamp(16px,4.4vw,18px);color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;width:100%;resize:vertical;outline:none}
+textarea:focus{border-color:var(--green)}
+.st-preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px}
+.status-view{position:fixed;inset:0;background:#0b141a;z-index:70;display:flex;flex-direction:column}
+.sv-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg2)}
+.sv-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--bg3)}
+.sv-head>div{flex:1;min-width:0}
+.sv-head .sub{color:var(--dim);font-size:13px}
+.sv-body{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center}
+.sv-body img{max-width:100%;max-height:100%;border-radius:14px}
+.sv-body div{font-size:clamp(20px,5.6vw,26px);line-height:1.7;white-space:pre-wrap}
+
+/* ===== المكالمات ===== */
+.soon-big{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px;gap:14px}
+.soon-title{font-size:clamp(20px,5.4vw,24px);font-weight:700}
+.soon-text{color:var(--dim);font-size:clamp(15px,4.1vw,17px);line-height:1.9;max-width:340px;margin:0}
