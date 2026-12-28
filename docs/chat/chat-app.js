@@ -1428,7 +1428,8 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       else { show(elPhone); var pi = $('phoneOnly'); if (pi) pi.focus(); }
     }).catch(function (e) {
       if (e && e.code === 'auth/popup-blocked') { firebase.auth().signInWithRedirect(prov).catch(function () { toast('مش قادر يفتح تسجيل جوجل'); }); return; }
-      if (e && e.code === 'auth/unauthorized-domain') { toast('الدومين ده مش مصرح في إعدادات جوجل'); return; }
+      if (e && e.code === 'auth/unauthorized-domain') { toast('الدخول بجوجل مش جاهز دلوقتي — دوس «الدخول بالطريقة القديمة» تحت'); return; }
+      if (e && e.code === 'auth/popup-closed-by-user') { return; }
       toast('تسجيل جوجل مامشيش — جرّب تاني');
     });
   });
