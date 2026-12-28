@@ -196,7 +196,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       recStream = stream; recChunks = []; recSecs = 0;
       var mime = (window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) ? 'audio/webm;codecs=opus' : '';
-      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 24000 }) : new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
       rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
       rec.onstop = function () { recFinish(); };
       rec.start();
@@ -727,14 +727,14 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(file), img = new Image();
       img.onload = function () {
-        var w = img.width, h = img.height, max = 1100, q = 0.62, data = '';
+        var w = img.width, h = img.height, max = 1000, q = 0.6, data = '';
         for (var i = 0; i < 7; i++) {
           var sc = Math.min(1, max / Math.max(w, h));
           var c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
           data = c.toDataURL('image/jpeg', q);
-          if (data.length < 190000) break;
+          if (data.length < 140000) break;
           max = Math.round(max * 0.78); q = Math.max(0.34, q - 0.07);
         }
         URL.revokeObjectURL(url); res(data);
@@ -1605,7 +1605,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       stChunks = [];
       var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
-      stRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      stRec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 24000 }) : new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
       stRec.ondataavailable = function (ev) { if (ev.data && ev.data.size) stChunks.push(ev.data); };
       stRec.onstop = function () {
         stream.getTracks().forEach(function (t) { t.stop(); });
