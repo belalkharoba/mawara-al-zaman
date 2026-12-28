@@ -1,123 +1,97 @@
 package com.belalkharoba.kharobaglobal;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.ViewGroup;
-import android.webkit.CookieManager;
-import android.webkit.ValueCallback;
-import android.webkit.WebChromeClient;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
+
+import androidx.browser.customtabs.CustomTabsClient;
+import androidx.browser.customtabs.CustomTabsIntent;
+import androidx.browser.customtabs.CustomTabsServiceConnection;
+import androidx.browser.trusted.TrustedWebActivityIntent;
+import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 
 /**
  * KHAROBA CHAT — النواة العالمية.
- * تطبيق بيلف الموقع الحي في WebView، بحيث أي تحديث على الويب يظهر من غير APK جديد.
+ * التطبيق بيفتح الموقع في Trusted Web Activity جوه كروم نفسه،
+ * عشان تسجيل الدخول بجوجل يشتغل عادي (مش WebView).
  */
 public class MainActivity extends Activity {
 
     private static final String START_URL = "https://belalkharoba.github.io/mawara-al-zaman/global/";
-    private static final String HOME_HOST = "belalkharoba.github.io";
-    private static final int FILE_REQ = 1001;
+    private static final int TOOLBAR = Color.parseColor("#0b141a");
 
-    private static final String UA =
-            "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) " +
-            "Chrome/124.0.0.0 Mobile Safari/537.36";
-
-    private WebView webView;
-    private ValueCallback<Uri[]> fileCallback;
+    private CustomTabsServiceConnection connection;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        final Uri uri = Uri.parse(START_URL);
 
-        webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#0b141a"));
-        webView.setLayoutParams(new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-        setContentView(webView);
+        String provider = null;
+        try {
+            provider = CustomTabsClient.getPackageName(this, null);
+        } catch (Exception ignored) { }
 
-        WebSettings s = webView.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setDatabaseEnabled(true);
-        s.setUserAgentString(UA);
-        s.setMediaPlaybackRequiresUserGesture(false);
-        s.setAllowFileAccess(false);
-        s.setAllowContentAccess(true);
-        s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(true);
-        s.setSupportZoom(false);
-        s.setBuiltInZoomControls(false);
-
-        CookieManager cm = CookieManager.getInstance();
-        cm.setAcceptCookie(true);
-        cm.setAcceptThirdPartyCookies(webView, true);
-
-        webView.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb,
-                                             FileChooserParams params) {
-                if (fileCallback != null) fileCallback.onReceiveValue(null);
-                fileCallback = cb;
-                try {
-                    startActivityForResult(params.createIntent(), FILE_REQ);
-                    return true;
-                } catch (Exception e) {
-                    fileCallback = null;
-                    return false;
-                }
-            }
-        });
-
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
-                String url = req.getUrl().toString();
-                if (url.contains(HOME_HOST) || url.contains("kharoba-chat.firebaseapp.com")
-                        || url.contains("accounts.google.com") || url.contains("apis.google.com")) {
-                    return false;
-                }
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (Exception ignored) { }
-                return true;
-            }
-        });
-
-        if (saved != null) {
-            webView.restoreState(saved);
-        } else {
-            webView.loadUrl(START_URL);
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int req, int res, Intent data) {
-        if (req == FILE_REQ) {
-            if (fileCallback != null) {
-                fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
-                fileCallback = null;
-            }
+        if (provider == null) {
+            openCustomTab(uri);
             return;
         }
-        super.onActivityResult(req, res, data);
+
+        connection = new CustomTabsServiceConnection() {
+            @Override
+            public void onCustomTabsServiceConnected(ComponentName name, CustomTabsClient client) {
+                try {
+                    client.warmup(0);
+                    TrustedWebActivityIntentBuilder builder =
+                            new TrustedWebActivityIntentBuilder(uri)
+                                    .setToolbarColor(TOOLBAR)
+                                    .setNavigationBarColor(TOOLBAR);
+                    TrustedWebActivityIntent intent = builder.build(client);
+                    intent.launchUrl(MainActivity.this, uri);
+                    finish();
+                } catch (Exception e) {
+                    openCustomTab(uri);
+                }
+            }
+
+            @Override
+            public void onServiceDisconnected(ComponentName name) { }
+        };
+
+        boolean bound;
+        try {
+            bound = CustomTabsClient.bindCustomTabsService(this, provider, connection);
+        } catch (Exception e) {
+            bound = false;
+        }
+        if (!bound) openCustomTab(uri);
+    }
+
+    private void openCustomTab(Uri uri) {
+        try {
+            CustomTabsIntent.Builder b = new CustomTabsIntent.Builder();
+            b.setShowTitle(false);
+            b.setUrlBarHidingEnabled(true);
+            b.setToolbarColor(TOOLBAR);
+            CustomTabsIntent intent = b.build();
+            intent.launchUrl(this, uri);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            } catch (Exception ignored) { }
+        }
+        finish();
     }
 
     @Override
-    public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        if (webView != null) webView.saveState(out);
+    protected void onDestroy() {
+        if (connection != null) {
+            try { unbindService(connection); } catch (Exception ignored) { }
+            connection = null;
+        }
+        super.onDestroy();
     }
 }
