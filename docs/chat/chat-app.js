@@ -876,7 +876,10 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     var lbl = $('authState'), btn = $('googleSignBtn');
     if (!lbl) return;
     if (authUser && !authUser.isAnonymous) {
-      lbl.textContent = authUser.email || 'مسجل بحساب جوجل';
+      var nm = authUser.displayName || 'حساب جوجل';
+      var em = authUser.email || '';
+      var masked = em ? em.replace(/^(.{1,2})[^@]*(@.*)$/, '$1***$2') : '';
+      lbl.textContent = 'مسجل الدخول كـ ' + nm + (masked ? ' — ' + masked : '');
       if (btn) { btn.textContent = 'خروج من الحساب'; btn.onclick = function () { firebase.auth().signOut().then(function () { location.reload(); }); }; }
     } else if (authUser && authUser.isAnonymous) {
       lbl.textContent = 'داخل بحساب مجهول';
