@@ -205,12 +205,18 @@
   function chatRow(c, n) {
     var b = document.createElement('button');
     b.className = 'chatrow'; b.type = 'button';
-    var av = document.createElement('div'); av.className = 'avatar'; av.textContent = initial(n);
+    var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, n, photos[c]);
+    loadPeerPhoto(c);
     var main = document.createElement('div'); main.className = 'chatmain';
     var nm = document.createElement('div'); nm.className = 'chatname'; nm.textContent = n || prettyPhone(c);
     var pv = document.createElement('div'); pv.className = 'chatprev'; pv.textContent = previewOf(c);
     main.appendChild(nm); main.appendChild(pv);
     var tm = document.createElement('div'); tm.className = 'chattime'; tm.textContent = timeOf(c);
+    var n = unread[c] || 0;
+    if (n > 0) {
+      var bd = document.createElement('div'); bd.className = 'badge'; bd.textContent = n > 9 ? '9+' : String(n);
+      tm.appendChild(bd);
+    }
     b.appendChild(av); b.appendChild(main); b.appendChild(tm);
     b.addEventListener('click', function () { openChat(c, n); });
     return b;
@@ -219,7 +225,7 @@
   function renderHome() {
     if (elMeName) elMeName.textContent = myName || '—';
     if (elMePhone) elMePhone.textContent = prettyPhone(myCode) || '—';
-    if (elMeAvatar) elMeAvatar.textContent = initial(myName);
+    setAvatar(elMeAvatar, myName, myPhoto);
     if (elChatsSub) elChatsSub.textContent = contacts.length ? contacts.length + ' محادثة' : 'لسه مفيش محادثات';
     elList.innerHTML = '';
     if (!contacts.length && !groups.length) {
@@ -333,13 +339,14 @@
 
   /* ---------- الشاشات ---------- */
   function showTab(name) {
-    ['Chats', 'Search', 'Me'].forEach(function (t) {
+    ['Chats', 'Status', 'Search', 'Me'].forEach(function (t) {
       var p = $('panel' + t), b = $('tab' + t);
       if (p) p.classList.toggle('hidden', t.toLowerCase() !== name);
       if (b) b.classList.toggle('active', t.toLowerCase() === name);
     });
   }
   function startHome() {
+    pollInbox(); setInterval(pollInbox, 20000);
     show(elApp); hide(elChat); hide(elCode); hide(elName); hide(elSetup);
     showTab('chats');
     startFirebase().then(function () {
@@ -366,9 +373,12 @@
 
   function openChat(c, n) {
     groupKey = null; groupId = '';
+    unread[c] = 0; lastSeen[c] = Date.now(); saveUnread(); saveSeen();
     peerCode = c; peerName = n || c; pair = '';
     messages = {}; typingUsers = {};
     elPeer.textContent = peerName;
+    setAvatar($('peerAvatar'), peerName, photos[c]);
+    loadPeerPhoto(c);
     hide(elApp); show(elChat);
     elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
     elStatus.textContent = 'متوصل';
@@ -480,6 +490,139 @@
     }).catch(function () {});
   }
 
+
+
+  /* ---------- شاشة الحالات + العدّاد ---------- */
+  var unread = {};
+  try { unread = JSON.parse(localStorage.getItem('chat_unread') || '{}') || {}; } catch (e) { unread = {}; }
+  function saveUnread() { try { localStorage.setItem('chat_unread', JSON.stringify(unread)); } catch (e) {} }
+  var lastSeen = {};
+  try { lastSeen = JSON.parse(localStorage.getItem('chat_seen') || '{}') || {}; } catch (e) { lastSeen = {}; }
+  function saveSeen() { try { localStorage.setItem('chat_seen', JSON.stringify(lastSeen)); } catch (e) {} }
+
+  function pollInbox() {
+    if (!db || !myCode) return;
+    db.ref(base + '/users/' + myCode + '/inbox').once('value').then(function (sn) {
+      var val = sn.val() || {}, changed = false;
+      Object.keys(val).forEach(function (from) {
+        var it = val[from] || {};
+        var seen = lastSeen[from] || 0;
+        if (it.ts && it.ts > seen) { unread[from] = (unread[from] || 0) + 1; changed = true; }
+        if (it.name && !findContact(from)) { addContact(from, it.name); changed = true; }
+      });
+      if (changed) { saveUnread(); renderHome(); }
+    }).catch(function () {});
+  }
+
+  function statusRow(phone, name, items) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'statusrow';
+    var ring = document.createElement('span'); ring.className = 'statusring';
+    var av = document.createElement('span'); av.className = 'avatar'; setAvatar(av, name, photos[phone]);
+    ring.appendChild(av);
+    var main = document.createElement('div'); main.className = 'chatmain';
+    var nm = document.createElement('div'); nm.className = 'chatname'; nm.textContent = name;
+    var pv = document.createElement('div'); pv.className = 'chatprev';
+    pv.textContent = items && items.length ? (items[0].t ? items[0].t.slice(0, 40) : '📷 صورة') : 'مفيش حالة';
+    main.appendChild(nm); main.appendChild(pv);
+    var tm = document.createElement('div'); tm.className = 'chattime';
+    tm.textContent = items && items.length ? fmtTime(items[0].ts) : '';
+    b.appendChild(ring); b.appendChild(main); b.appendChild(tm);
+    if (items && items.length) b.addEventListener('click', function () { viewStatus(items, 0, phone, name); });
+    return b;
+  }
+
+  function renderStatusPanel() {
+    var box = $('statusList'); if (!box) return;
+    box.innerHTML = '';
+    var mine = statusCache[myCode] || [];
+    var myRow = statusRow(myCode, 'حالتي', mine);
+    myRow.classList.add('mine');
+    if (!mine.length) {
+      myRow.addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
+    }
+    box.appendChild(myRow);
+    var any = false;
+    contacts.forEach(function (c) {
+      var items = statusCache[c.code];
+      if (!items || !items.length) return;
+      any = true;
+      box.appendChild(statusRow(c.code, c.name, items));
+    });
+    if (!any) {
+      var p = document.createElement('div'); p.className = 'empty';
+      p.textContent = 'مفيش حالات من أصحابك دلوقتي. حالتك تظهر للي عندهم رقمك.';
+      box.appendChild(p);
+    }
+    if (elChatsSub) elChatsSub.textContent = contacts.length ? contacts.length + ' محادثة' : 'لسه مفيش محادثات';
+  }
+
+  var viewTimer = null, viewItems = null, viewIdx = 0;
+  function viewStatus(items, idx, phone, name) {
+    viewItems = items; viewIdx = idx || 0;
+    var it = items[viewIdx]; if (!it) return;
+    $('viewHead').textContent = (it.name || name || '') + ' · ' + fmtTime(it.ts || Date.now());
+    var body = $('viewBody'); body.innerHTML = '';
+    if (it.i) { var im = document.createElement('img'); im.src = it.i; im.className = 'viewimg'; body.appendChild(im); }
+    if (it.t) { var p = document.createElement('div'); p.className = 'viewtext'; p.textContent = it.t; body.appendChild(p); }
+    var prog = $('vprog');
+    if (prog) { prog.style.transition = 'none'; prog.style.width = '0%'; void prog.offsetWidth; prog.style.transition = 'width 5s linear'; prog.style.width = '100%'; }
+    show($('viewSheet'));
+    clearTimeout(viewTimer);
+    viewTimer = setTimeout(function () {
+      if (viewIdx + 1 < items.length) viewStatus(items, viewIdx + 1, phone, name);
+      else hide($('viewSheet'));
+    }, 5000);
+  }
+
+  /* ---------- الصور الشخصية ---------- */
+  var photos = {};
+  try { photos = JSON.parse(localStorage.getItem('chat_photos') || '{}') || {}; } catch (e) { photos = {}; }
+  var myPhoto = localStorage.getItem('chat_photo') || '';
+  function savePhotos() { try { localStorage.setItem('chat_photos', JSON.stringify(photos)); } catch (e) {} }
+  function setAvatar(el, name, photo) {
+    if (!el) return;
+    if (photo) {
+      el.style.backgroundImage = 'url("' + photo + '")';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+      el.textContent = '';
+    } else {
+      el.style.backgroundImage = '';
+      el.textContent = initial(name);
+    }
+  }
+  function shrinkPhoto(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var max = 240, sc = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var out = c.toDataURL('image/jpeg', 0.7);
+        URL.revokeObjectURL(url); res(out);
+      };
+      img.onerror = rej; img.src = url;
+    });
+  }
+  function loadPeerPhoto(phone) {
+    if (!db || !phone || photos[phone]) return;
+    db.ref(base + '/users/' + phone + '/photo').once('value').then(function (sn) {
+      var v = sn.val();
+      if (v) {
+        photos[phone] = v; savePhotos(); renderHome();
+        if (peerCode === phone && !groupId) setAvatar($('peerAvatar'), peerName, v);
+      }
+    }).catch(function () {});
+  }
+  function setMyPhoto(dataUrl) {
+    myPhoto = dataUrl;
+    try { localStorage.setItem('chat_photo', dataUrl); } catch (e) {}
+    photos[myCode] = dataUrl; savePhotos();
+    setAvatar($('meAvatar'), myName, myPhoto);
+    if (db) db.ref(base + '/users/' + myCode + '/photo').set(dataUrl).catch(function () { toast('الصورة محفوظة على جهازك، وهنرفعها لما النت يرجع'); });
+  }
+
   /* ---------- الحالة والجروبات ---------- */
   var statusCache = {}, groupKey = null, groupId = '', groups = [];
   try { groups = JSON.parse(localStorage.getItem('chat_groups') || '[]') || []; } catch (e) { groups = []; }
@@ -542,7 +685,7 @@
         });
         Promise.all(jobs).then(function () {
           out.sort(function (a, b) { return b.ts - a.ts; });
-          statusCache[c.code] = out; renderStatusStrip();
+          statusCache[c.code] = out; renderStatusStrip(); renderStatusPanel();
         });
       }).catch(function () {});
     });
@@ -618,7 +761,7 @@
   function openGroup(gid, name) {
     groupId = gid; groupKey = null; peerCode = 'g:' + gid; peerName = name;
     messages = {}; pending = [];
-    elPeer.textContent = name; hide(elApp); show(elChat);
+    elPeer.textContent = name; setAvatar($('peerAvatar'), name, ''); hide(elApp); show(elChat);
     elMsgs.innerHTML = ''; hide(elBanner); hide(elTyping);
     elStatus.textContent = 'جروب';
     render();
@@ -710,11 +853,20 @@
   var nb2 = $('bellBtn2'); if (nb2) nb2.addEventListener('click', askNotify);
   var nt = $('notifBtn'); if (nt) nt.addEventListener('click', askNotify);
   $('tabChats').addEventListener('click', function () { showTab('chats'); renderHome(); });
-  $('tabSearch').addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
+  $('tabStatus').addEventListener('click', function () { showTab('status'); renderStatusPanel(); loadStatuses(); });
+  $('fabNew').addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
+  $('searchBack').addEventListener('click', function () { showTab('chats'); renderHome(); });
+  $('newStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
   $('tabMe').addEventListener('click', function () { showTab('me'); renderHome(); });
 
 
   /* ---------- الحالة والجروبات: أحداث ---------- */
+  $('myPhotoBtn').addEventListener('click', function () { $('myPhotoInput').click(); });
+  $('myPhotoInput').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    shrinkPhoto(f).then(function (d) { setMyPhoto(d); toast('صورتك اتظبطت'); }).catch(function () { toast('مش قادر يقرا الصورة دي'); });
+    this.value = '';
+  });
   $('myStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
   $('statusCancel').addEventListener('click', function () { hide($('statusSheet')); });
   $('statusImgBtn').addEventListener('click', function () { $('statusImg').click(); });
@@ -728,7 +880,7 @@
     if (!t) { toast('اكتب حاجة الأول'); return; }
     hide($('statusSheet')); postStatus(t, '');
   });
-  $('viewClose').addEventListener('click', function () { hide($('viewSheet')); });
+  $('viewClose').addEventListener('click', function () { clearTimeout(viewTimer); hide($('viewSheet')); });
   $('newGroupBtn').addEventListener('click', openGroupSheet);
   $('groupCancel').addEventListener('click', function () { hide($('groupSheet')); });
   $('groupCreate').addEventListener('click', function () {
