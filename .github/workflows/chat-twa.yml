@@ -62,8 +62,8 @@ jobs:
                   applicationId = "com.kharoba.chat"
                   minSdk = 21
                   targetSdk = 34
-                  versionCode = 5
-                  versionName = "1.5"
+                  versionCode = 6
+                  versionName = "1.6"
               }
 
               signingConfigs {
@@ -157,3 +157,4 @@ jobs:
 # rebuild trigger: 2026-12-28T16:43:21Z
 # rebuild: 2026-12-28T16:47:54Z
 # rebuild: 2026-12-28T17:09:01Z
+# rebuild: 2026-12-28T17:17:43Z
