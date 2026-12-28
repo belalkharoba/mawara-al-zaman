@@ -39,6 +39,9 @@ K.enterHome = function () {
     if (confirm('تسجيل الخروج من الحساب؟')) K.signOut();
   };
   wireTabs();
+  var ce = $('chats-empty-btn');
+  if (ce) ce.onclick = function () { showView('friends'); };
+  if (K.wireStatus) K.wireStatus();
   wireFriends();
   K.wireGroups();
   K.wireChat();
@@ -47,17 +50,25 @@ K.enterHome = function () {
   K.loadGroups();
 };
 
-function wireTabs() {
-  var tabs = document.querySelectorAll('.tab');
-  Array.prototype.forEach.call(tabs, function (t) {
-    t.onclick = function () {
-      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('active'); });
-      t.classList.add('active');
-      ['chats', 'friends', 'groups'].forEach(function (name) {
-        $('panel-' + name).classList.toggle('hidden', name !== t.dataset.tab);
-      });
-    };
+function showView(v) {
+  ['status', 'chats', 'calls', 'groups', 'friends'].forEach(function (n) {
+    var el = $('panel-' + n);
+    if (el) el.classList.toggle('hidden', n !== v);
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.bnav'), function (b) {
+    b.classList.toggle('active', b.dataset.view === v);
+  });
+  if (v === 'status' && K.renderStatuses) K.renderStatuses();
+  if (v === 'friends') setTimeout(function () { var s2 = $('search'); if (s2) s2.focus(); }, 90);
+}
+K.showView = showView;
+
+function wireTabs() {
+  Array.prototype.forEach.call(document.querySelectorAll('.bnav'), function (b) {
+    b.onclick = function () { showView(b.dataset.view); };
+  });
+  var bf = $('btn-friends');
+  if (bf) bf.onclick = function () { showView('friends'); };
 }
 
 /* ---------- قائمة الدردشات ---------- */
