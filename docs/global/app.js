@@ -20,6 +20,8 @@ K.show = function (id) {
   ['boot', 'scr-auth', 'scr-onboard', 'scr-setup', 'scr-home', 'scr-chat'].forEach(function (s) {
     var el = K.$(s); if (el) el.classList.toggle('hidden', s !== id);
   });
+  var nav = K.$('bottom-nav');
+  if (nav) nav.classList.toggle('hidden', id !== 'scr-home');
 };
 K.fmt = function (ts) {
   if (!ts) return '';
