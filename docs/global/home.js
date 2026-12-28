@@ -1,0 +1,299 @@
+/* KHAROBA CHAT — الجزء الثاني: الرئيسية، الدردشات، الأصدقاء والبحث */
+(function () {
+'use strict';
+var K = window.KHAROBA, db = K.db, $ = K.$, esc = K.esc;
+var me = function () { return K.state.me; };
+
+/* ---------- صور رمزية ---------- */
+function initials(name) {
+  var n = String(name || '?').trim();
+  return n ? n.slice(0, 2) : '?';
+}
+function avUrl(p) {
+  if (p && p.photo) return p.photo;
+  var ch = initials(p && p.name);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">' +
+    '<rect width="96" height="96" fill="#23343d"/>' +
+    '<text x="48" y="60" font-size="36" font-family="sans-serif" fill="#8fb3c0" text-anchor="middle">' +
+    esc(ch) + '</text></svg>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* ---------- كاش البروفايلات ---------- */
+function getProfile(uid) {
+  if (K.state.profiles[uid]) return Promise.resolve(K.state.profiles[uid]);
+  return db.ref('g/users/' + uid).once('value').then(function (s) {
+    var p = s.val() || { name: 'مستخدم', un: '' };
+    K.state.profiles[uid] = p;
+    return p;
+  }).catch(function () { return { name: 'مستخدم', un: '' }; });
+}
+
+/* ---------- الرئيسية ---------- */
+K.enterHome = function () {
+  K.show('scr-home');
+  var p = K.state.profile;
+  $('me-name').textContent = p.name;
+  $('me-photo').src = avUrl(p);
+  $('me-chip').onclick = function () {
+    if (confirm('تسجيل الخروج من الحساب؟')) K.signOut();
+  };
+  wireTabs();
+  wireFriends();
+  K.wireGroups();
+  K.wireChat();
+  loadChats();
+  loadFriends();
+  K.loadGroups();
+};
+
+function wireTabs() {
+  var tabs = document.querySelectorAll('.tab');
+  Array.prototype.forEach.call(tabs, function (t) {
+    t.onclick = function () {
+      Array.prototype.forEach.call(tabs, function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      ['chats', 'friends', 'groups'].forEach(function (name) {
+        $('panel-' + name).classList.toggle('hidden', name !== t.dataset.tab);
+      });
+    };
+  });
+}
+
+/* ---------- قائمة الدردشات ---------- */
+var chatListeners = {};
+function loadChats() {
+  db.ref('g/userChats/' + me().uid).on('value', function (s) {
+    var cids = s.val() || {};
+    Object.keys(chatListeners).forEach(function (cid) {
+      if (!cids[cid]) {
+        chatListeners[cid].forEach(function (r) { r.ref.off(r.ev, r.cb); });
+        delete chatListeners[cid];
+        delete K.state.chats[cid];
+      }
+    });
+    Object.keys(cids).forEach(function (cid) { watchChat(cid); });
+    renderChats();
+  }, function (e) { K.toast('مش قادر يجيب الدردشات: ' + K.codeOf(e)); });
+}
+
+function watchChat(cid) {
+  if (chatListeners[cid]) return;
+  chatListeners[cid] = [];
+  var node = K.state.chats[cid] = K.state.chats[cid] || {};
+  var ref = db.ref('g/chats/' + cid);
+  var cb = function (snap) {
+    var v = snap.val() || {};
+    node.members = v.members || {};
+    node.meta = v.meta || {};
+    node.type = v.type || 'dm';
+    renderChats();
+  };
+  ref.on('value', cb);
+  chatListeners[cid].push({ ref: ref, ev: 'value', cb: cb });
+}
+
+function chatTitle(cid, done) {
+  var c = K.state.chats[cid] || {};
+  if (c.type === 'group') return Promise.resolve((c.meta && c.meta.name) || 'مجموعة');
+  var other = Object.keys(c.members || {}).filter(function (u) { return u !== me().uid; })[0];
+  if (!other) return Promise.resolve('محادثة');
+  return getProfile(other).then(function (p) { return p.name || 'مستخدم'; });
+}
+
+function renderChats() {
+  var list = $('chats-list'), cids = Object.keys(K.state.chats);
+  var rows = [];
+  var pending = cids.length;
+  if (!pending) { list.innerHTML = ''; $('chats-empty').classList.remove('hidden'); return; }
+  $('chats-empty').classList.add('hidden');
+  cids.forEach(function (cid) {
+    var c = K.state.chats[cid];
+    chatTitle(cid, function () {}).then(function (title) {
+      var last = (c.meta && c.meta.last) || {};
+      rows.push({
+        cid: cid, title: title, ts: last.ts || 0,
+        sub: (last.from === me().uid ? 'أنت: ' : '') + (last.t || (last.ts ? 'رسالة' : 'لسه مفيش رسائل')),
+        photo: null, type: c.type
+      });
+      if (--pending === 0) paintChats(rows);
+    });
+  });
+}
+
+function paintChats(rows) {
+  rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  $('chats-list').innerHTML = rows.map(function (r) {
+    return '<div class="row" data-cid="' + esc(r.cid) + '">' +
+      '<img class="av" src="' + avUrl({ name: r.title }) + '" alt="">' +
+      '<div class="info"><div class="nm">' + esc(r.title) + '</div>' +
+      '<div class="sub">' + esc(r.sub) + '</div></div>' +
+      '<div class="act"><span class="sub">' + esc(r.ts ? K.fmt(r.ts) : '') + '</span></div></div>';
+  }).join('');
+  Array.prototype.forEach.call($('chats-list').querySelectorAll('.row'), function (el) {
+    el.onclick = function () { K.openChat(el.dataset.cid); };
+  });
+}
+
+/* ---------- الأصدقاء ---------- */
+function wireFriends() {
+  var t = null;
+  $('search').addEventListener('input', function () {
+    clearTimeout(t);
+    var q = $('search').value;
+    t = setTimeout(function () { doSearch(q); }, 380);
+  });
+}
+
+function loadFriends() {
+  db.ref('g/friendList/' + me().uid).on('value', function (s) {
+    K.state.friends = s.val() || {};
+    renderFriends();
+    renderSearch();
+  });
+  db.ref('g/freq/' + me().uid).on('value', function (s) {
+    K.state.reqs = s.val() || {};
+    renderReqs();
+    renderSearch();
+  });
+  db.ref('g/freqSent/' + me().uid).on('value', function (s) {
+    K.state.sent = s.val() || {};
+    renderSearch();
+  });
+}
+
+function personRow(uid, p, actions) {
+  return '<div class="row" data-uid="' + esc(uid) + '">' +
+    '<img class="av" src="' + avUrl(p) + '" alt="">' +
+    '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
+    '<div class="sub">@' + esc(p.un || '') + '</div></div>' +
+    '<div class="act">' + actions + '</div></div>';
+}
+
+function relation(uid) {
+  if (K.state.friends[uid]) return 'friend';
+  if (K.state.reqs[uid]) return 'incoming';
+  if (K.state.sent[uid]) return 'sent';
+  return 'none';
+}
+
+function actionFor(uid) {
+  var r = relation(uid);
+  if (r === 'friend') return '<button class="mini" data-act="open">محادثة</button>';
+  if (r === 'incoming') return '<button class="mini" data-act="accept">قبول</button>';
+  if (r === 'sent') return '<button class="mini gray" data-act="none">طلب مرسل</button>';
+  return '<button class="mini" data-act="add">إضافة</button>';
+}
+
+function renderFriends() {
+  var uids = Object.keys(K.state.friends);
+  var list = $('friends-list');
+  $('friends-empty').classList.toggle('hidden', uids.length > 0);
+  if (!uids.length) { list.innerHTML = ''; return; }
+  Promise.all(uids.map(function (u) { return getProfile(u); })).then(function (ps) {
+    list.innerHTML = uids.map(function (u, i) { return personRow(u, ps[i], actionFor(u)); }).join('');
+    wireRows(list);
+  });
+}
+
+function renderReqs() {
+  var uids = Object.keys(K.state.reqs);
+  var wrap = $('req-wrap');
+  wrap.classList.toggle('hidden', uids.length === 0);
+  if (!uids.length) return;
+  Promise.all(uids.map(function (u) { return getProfile(u); })).then(function (ps) {
+    $('req-list').innerHTML = uids.map(function (u, i) {
+      return personRow(u, ps[i],
+        '<button class="mini" data-act="accept">قبول</button>' +
+        '<button class="mini red" data-act="reject">رفض</button>');
+    }).join('');
+    wireRows($('req-list'));
+  });
+}
+
+function wireRows(root) {
+  Array.prototype.forEach.call(root.querySelectorAll('.row'), function (el) {
+    var uid = el.dataset.uid;
+    Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) {
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        var act = b.dataset.act;
+        if (act === 'add') sendRequest(uid);
+        else if (act === 'accept') acceptRequest(uid);
+        else if (act === 'reject') rejectRequest(uid);
+        else if (act === 'open') openDM(uid);
+      };
+    });
+    el.onclick = function () {
+      if (relation(uid) === 'friend') openDM(uid);
+    };
+  });
+}
+
+function sendRequest(uid) {
+  var p = K.state.profile;
+  var now = Date.now();
+  db.ref('g/freq/' + uid + '/' + me().uid).set({ ts: now, name: p.name, un: p.un })
+    .then(function () { return db.ref('g/freqSent/' + me().uid + '/' + uid).set({ ts: now }); })
+    .then(function () { K.toast('اتبعت طلب الصداقة'); })
+    .catch(function (e) { K.toast('مش قادر يبعت الطلب: ' + K.codeOf(e)); });
+}
+
+function acceptRequest(uid) {
+  var now = Date.now(), up = {};
+  up['g/friendList/' + me().uid + '/' + uid] = { ts: now };
+  up['g/friendList/' + uid + '/' + me().uid] = { ts: now };
+  up['g/freq/' + me().uid + '/' + uid] = null;
+  db.ref().update(up).then(function () {
+    K.toast('بقيتوا أصدقاء');
+    openDM(uid);
+  }).catch(function (e) { K.toast('مش قادر يقبل: ' + K.codeOf(e)); });
+}
+
+function rejectRequest(uid) {
+  db.ref('g/freq/' + me().uid + '/' + uid).remove()
+    .then(function () { K.toast('اترفض الطلب'); })
+    .catch(function (e) { K.toast(K.codeOf(e)); });
+}
+
+/* ---------- البحث ---------- */
+function doSearch(q) {
+  var out = $('search-out');
+  q = String(q || '').trim().replace(/^@/, '');
+  if (q.length < 2) { K.state.results = []; out.innerHTML = ''; return; }
+  var low = q.toLowerCase(), found = [];
+  db.ref('g/usernames/' + low).once('value').then(function (s) {
+    var uid = s.val();
+    if (uid && uid !== me().uid) found.push(uid);
+    return db.ref('g/users').orderByChild('nl').startAt(low).endAt(low + '\uf8ff')
+      .limitToFirst(20).once('value');
+  }).then(function (snap) {
+    snap.forEach(function (c) {
+      if (c.key !== me().uid && found.indexOf(c.key) < 0) found.push(c.key);
+    });
+    return Promise.all(found.slice(0, 20).map(function (u) { return getProfile(u); }));
+  }).then(function (ps) {
+    K.state.results = found.slice(0, 20).map(function (u, i) { return { uid: u, p: ps[i] }; });
+    renderSearch();
+  }).catch(function (e) {
+    out.innerHTML = '<div class="empty">البحث مش شغال دلوقتي: ' + esc(K.codeOf(e)) + '</div>';
+  });
+}
+
+function renderSearch() {
+  var out = $('search-out');
+  var rs = K.state.results || [];
+  if (!rs.length) { out.innerHTML = ''; return; }
+  out.innerHTML = rs.map(function (r) { return personRow(r.uid, r.p, actionFor(r.uid)); }).join('');
+  wireRows(out);
+}
+
+function openDM(uid) {
+  var cid = [me().uid, uid].sort().join('_');
+  K.state.pendingMembers = [me().uid, uid];
+  K.openChat(cid);
+}
+
+K.getProfile = getProfile;
+K.avUrl = avUrl;
+})();
