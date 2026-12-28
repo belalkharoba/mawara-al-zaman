@@ -635,6 +635,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     Array.prototype.forEach.call(document.querySelectorAll('#fsSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-fs') === settings.fs); });
     Array.prototype.forEach.call(document.querySelectorAll('#wallSwatches .sw'), function (b) { b.classList.toggle('on', b.getAttribute('data-wall') === String(settings.wall)); });
     var sz = $('storageSize'); if (sz) sz.textContent = storageSize();
+    var vpi = $('vpInfo'); if (vpi) vpi.textContent = (window.innerWidth||0) + '×' + (window.innerHeight||0) + ' · شاشة ' + (screen.width||0) + '×' + (screen.height||0) + (document.documentElement.getAttribute('data-vpfix') ? ' · تصحيح ' + document.documentElement.getAttribute('data-vpfix').split('|')[0] : '');
   }
   function storageSize() {
     var total = 0;
