@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=34">
+<link rel="manifest" href="chat.webmanifest?v=35">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=34">
-<link rel="stylesheet" href="chat-styles.css?v=34">
+<link rel="stylesheet" href="chat-font.css?v=35">
+<link rel="stylesheet" href="chat-styles.css?v=35">
 </head>
 <body>
 
@@ -73,24 +73,31 @@
       <button id="searchBack" class="iconbtn" type="button" title="رجوع">→</button>
       <div class="toptext">
         <div class="title">محادثة جديدة</div>
-        <div class="sub">ابحث في سجل تليفونك أو اكتب رقم</div>
       </div>
     </header>
-    <div class="searchwrap">
-      <button id="searchBtn" class="bigbtn">
-        <span class="bigbtnicon">📇</span>
-        <span>ابحث في جهات تليفونك</span>
-      </button>
-      <div class="orline">أو اكتب الرقم</div>
-      <input id="addCodeInput" class="addinput big" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="off">
-      <button id="addCodeBtn" class="btn primary wide">كلم</button>
-      <div class="orline">أو اعمل جروب</div>
-      <button id="newGroupBtn" class="bigbtn ghost">
-        <span class="bigbtnicon">👥</span>
-        <span>اعمل جروب جديد</span>
-      </button>
-      <p class="hint">لو الرقم مش مسجل عندنا، المحادثة بتفتح برضه والرسالة تستناه لحد ما يسجل.</p>
+    <div class="ncsearch">
+      <input id="ncSearch" class="ncinput" placeholder="ابحث بالاسم أو الرقم" autocomplete="off">
     </div>
+    <div class="ncactions" id="ncActions">
+      <button id="newGroupBtn" class="ncact" type="button">
+        <span class="ncicon grp">👥</span>
+        <span class="nctext"><span class="nctitle">جروب جديد</span></span>
+      </button>
+      <button id="newContactBtn" class="ncact" type="button">
+        <span class="ncicon per">👤</span>
+        <span class="nctext"><span class="nctitle">جهة اتصال جديدة</span><span class="ncsub">اكتب رقم</span></span>
+      </button>
+      <button id="searchBtn" class="ncact" type="button">
+        <span class="ncicon book">📇</span>
+        <span class="nctext"><span class="nctitle">من سجل تليفونك</span><span class="ncsub">اختار حد من جهات اتصالك</span></span>
+      </button>
+    </div>
+    <div id="ncNumberRow" class="ncnum hidden">
+      <input id="addCodeInput" class="ncinput" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="off">
+      <button id="addCodeBtn" class="ncgo" type="button">كلم</button>
+    </div>
+    <div class="nclabel" id="ncLabel">جهات اتصالك</div>
+    <div id="ncList" class="nclist"></div>
   </div>
 
   <div id="panelStatus" class="panel hidden">
@@ -261,7 +268,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=34"></script>
-<script src="chat-app.js?v=34"></script>
+<script src="config.js?v=35"></script>
+<script src="chat-app.js?v=35"></script>
 </body>
 </html>
