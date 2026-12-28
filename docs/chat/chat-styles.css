@@ -374,3 +374,4 @@ html.dark .chatprev,html.dark .chattime{color:#9fb0ab}
 /* خلفيات المحادثة */
 body[data-wall="2"] .messages{background:#d9e8e4}
 body[data-wall="3"] .messages{background:#f0e2cf}
+.statusring .avatar{color:var(--teal);font-weight:700}
