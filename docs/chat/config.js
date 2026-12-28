@@ -15,11 +15,11 @@ self.CHAT_CONFIG = {
 
   /* إعدادات Firebase — الزق القيم اللي هتظهرلك في Firebase Console */
   firebase: {
-    apiKey: "",   /* Realtime Database مش محتاج المفتاح ده */
+    apiKey: "AIzaSyCDAguOGhctTLkMMiChSzTydF-tXQlT8og",
     authDomain: "kharoba-chat.firebaseapp.com",
     databaseURL: "https://kharoba-chat-default-rtdb.europe-west1.firebasedatabase.app",
     projectId: "kharoba-chat",
-    storageBucket: "",
+    storageBucket: "kharoba-chat.firebasestorage.app",
     messagingSenderId: "193106900557",
     appId: "1:193106900557:web:9e67657a3fdc745c530e04",
     vapidKey: ""        /* مفتاح الإشعارات — بنجيبه في خطوة زيادة بعدين */
