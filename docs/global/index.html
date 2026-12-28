@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1.0.8">
+<link rel="stylesheet" href="app.css?v=1.0.9">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <div id="auth-err" class="err hidden"></div>
 
     <p class="fine">رقمك مش بيظهر لأي حد.</p>
-    <p class="ver" id="ver-line">v1.0.8</p>
+    <p class="ver" id="ver-line">v1.0.9</p>
   </div>
 </section>
 
@@ -226,16 +226,45 @@
   <div class="sv-body"><img id="sv-img" class="hidden" alt=""><div id="sv-text"></div></div>
 </div>
 
+<div id="profile-sheet" class="sheet hidden">
+  <div class="sheet-body">
+    <div class="prof-head">
+      <img id="pf-av" class="pf-av" alt="">
+      <div class="pf-info"><div id="pf-name" class="pf-name"></div><div id="pf-un" class="pf-un"></div></div>
+    </div>
+    <div id="pf-note" class="hint"></div>
+    <button id="pf-msg" class="btn primary">رسالة</button>
+    <button id="pf-block" class="btn ghost">حظر</button>
+    <button id="pf-close" class="btn ghost">إغلاق</button>
+  </div>
+</div>
+
+<div id="settings-sheet" class="sheet hidden">
+  <div class="sheet-body">
+    <h3 class="h3">الإعدادات</h3>
+    <div class="set-row">
+      <span>مين يقدر يبعتلي رسالة</span>
+      <select id="set-privacy">
+        <option value="all">الكل</option>
+        <option value="contacts">اللي كلمتهم بس</option>
+      </select>
+    </div>
+    <div id="set-me" class="hint" style="text-align:right"></div>
+    <button id="set-logout" class="btn ghost">تسجيل الخروج</button>
+    <button id="set-close" class="btn primary">تمام</button>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt=""></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=1.0.8"></script>
-<script src="app.js?v=1.0.8"></script>
-<script src="home.js?v=1.0.8"></script>
-<script src="chat.js?v=1.0.8"></script>
-<script src="status.js?v=1.0.8"></script>
+<script src="config.js?v=1.0.9"></script>
+<script src="app.js?v=1.0.9"></script>
+<script src="home.js?v=1.0.9"></script>
+<script src="chat.js?v=1.0.9"></script>
+<script src="status.js?v=1.0.9"></script>
 </body>
 </html>
