@@ -210,6 +210,7 @@
   function chatRow(c, n) {
     var b = document.createElement('button');
     b.className = 'chatrow'; b.type = 'button';
+    b.setAttribute('data-name', (n || '') + ' ' + prettyPhone(c) + ' ' + c);
     var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, n, photos[c]);
     loadPeerPhoto(c);
     var main = document.createElement('div'); main.className = 'chatmain';
@@ -252,19 +253,47 @@
       var pv = document.createElement('div'); pv.className = 'chatprev';
       pv.textContent = 'جروب · ' + ((g.members && g.members.length) || 1) + ' أعضاء';
       main.appendChild(nm); main.appendChild(pv);
+      b.setAttribute('data-name', g.name);
       b.appendChild(av); b.appendChild(main);
       b.addEventListener('click', function () { openGroup(g.gid, g.name); });
       elList.appendChild(b);
     });
-    if (contacts.length + groups.length < 4) {
-      var wc = document.createElement('div'); wc.className = 'welcomecard';
-      wc.innerHTML = '<div class="wcicon">💬</div><h3>أهلاً' + (myName ? ' يا ' + myName : '') + '</h3>' +
-        '<p>كل اللي عندك هنا. لو عايز تبدأ محادثة جديدة دوس الزرار.</p>' +
-        '<button class="bigbtn" type="button" id="wcBtn">ابدأ محادثة جديدة</button>';
-      elList.appendChild(wc);
-      var wb = wc.querySelector('#wcBtn');
-      if (wb) wb.addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
-    }
+  }
+
+
+  /* ---------- المجتمعات والمكالمات والبحث ---------- */
+  function filterHome(q) {
+    q = String(q || '').trim().toLowerCase();
+    Array.prototype.forEach.call(elList.querySelectorAll('.chatrow'), function (row) {
+      var t = (row.getAttribute('data-name') || row.textContent || '').toLowerCase();
+      row.style.display = (!q || t.indexOf(q) >= 0) ? '' : 'none';
+    });
+  }
+  function renderComm() {
+    var box = $('commList'); if (!box) return;
+    box.innerHTML = '';
+    var intro = document.createElement('div'); intro.className = 'commintro';
+    intro.innerHTML = '<h3>المجتمعات</h3><p>المجتمع بيجمع أكتر من جروب تحت اسم واحد — زي العيلة الكبيرة: جروب الكبار، جروب الولاد، وجروب المناسبات.</p>';
+    box.appendChild(intro);
+    groups.forEach(function (g) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'commrow';
+      var av = document.createElement('div'); av.className = 'avatar groupav'; av.textContent = '👥';
+      var m = document.createElement('div'); m.className = 'chatmain';
+      var n = document.createElement('div'); n.className = 'chatname'; n.textContent = g.name;
+      var p = document.createElement('div'); p.className = 'chatprev'; p.textContent = ((g.members && g.members.length) || 1) + ' أعضاء';
+      m.appendChild(n); m.appendChild(p);
+      b.appendChild(av); b.appendChild(m);
+      b.addEventListener('click', function () { openGroup(g.gid, g.name); });
+      box.appendChild(b);
+    });
+    var add2 = document.createElement('button'); add2.type = 'button'; add2.className = 'commadd';
+    add2.textContent = '＋ اعمل جروب جديد';
+    add2.addEventListener('click', openGroupSheet);
+    box.appendChild(add2);
+  }
+  function renderCalls() {
+    var box = $('callsList'); if (!box) return;
+    box.innerHTML = '<div class="commintro"><h3>المكالمات</h3><p>المكالمات الصوتية والفيديو لسه مش متاحة في النسخة دي — محتاجة سيرفر مكالمات (WebRTC) وده الشغل اللي جاي. لما تتشغل، مكالماتك هتظهر هنا بالوقت والنوع.</p></div>';
   }
 
   /* ---------- الإرسال ---------- */
@@ -400,12 +429,15 @@
   }
 
   function showTab(name) {
-    ['Chats', 'Status', 'Search', 'Me'].forEach(function (t) {
+    ['Chats', 'Status', 'Search', 'Me', 'Comm', 'Calls'].forEach(function (t) {
       var p = $('panel' + t), b = $('tab' + t);
       if (p) p.classList.toggle('hidden', t.toLowerCase() !== name);
       if (b) b.classList.toggle('active', t.toLowerCase() === name);
     });
     if (name === 'search') renderNc();
+    if (name === 'comm') renderComm();
+    if (name === 'calls') renderCalls();
+    var nb = $('navBadge'); if (nb) { var u = 0; Object.keys(unread).forEach(function (k) { u += unread[k] || 0; }); nb.textContent = u > 99 ? '99+' : String(u); nb.classList.toggle('hidden', !u); }
   }
   function startHome() {
     pollInbox(); loadGroupInvites(); setInterval(pollInbox, 20000);
@@ -556,18 +588,21 @@
 
 
   /* ---------- الإعدادات ---------- */
-  var settings = { dark: false, fs: 'm', wall: '1', showPhone: true, notif: false, preview: true, about: '' };
+  var sysDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var settings = { dark: null, fs: 'm', wall: '1', showPhone: true, notif: false, preview: true, about: '' };
   try { var st = JSON.parse(localStorage.getItem('chat_settings') || '{}'); for (var k in st) settings[k] = st[k]; } catch (e) {}
   function saveSettings() { try { localStorage.setItem('chat_settings', JSON.stringify(settings)); } catch (e) {} }
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) { sysDark = e.matches; applySettings(); }); } catch (e) {} }
+  function isDark() { return settings.dark === null ? sysDark : !!settings.dark; }
   function applySettings() {
-    document.documentElement.classList.toggle('dark', !!settings.dark);
+    document.documentElement.classList.toggle('dark', isDark());
     document.documentElement.style.fontSize = settings.fs === 's' ? '14px' : (settings.fs === 'l' ? '18px' : '16px');
     document.body.setAttribute('data-wall', settings.wall || '1');
     var ab = $('meAbout'); if (ab) ab.textContent = settings.about || 'اكتب حالتك النصية';
     var av = $('nameVal'); if (av) av.textContent = myName || '›';
     var pv = $('mePhone'); if (pv) pv.textContent = settings.showPhone ? (prettyPhone(myCode) || '—') : 'الرقم مخفي';
     var sp = $('setShowPhone'); if (sp) sp.checked = !!settings.showPhone;
-    var sd = $('setDark'); if (sd) sd.checked = !!settings.dark;
+    var sd = $('setDark'); if (sd) sd.checked = isDark();
     var sn = $('setNotif'); if (sn) sn.checked = !!settings.notif;
     var spr = $('setNotifPreview'); if (spr) spr.checked = !!settings.preview;
     Array.prototype.forEach.call(document.querySelectorAll('#fsSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-fs') === settings.fs); });
@@ -1012,7 +1047,16 @@
     if (!row.classList.contains('hidden')) { var i = $('addCodeInput'); if (i) i.focus(); }
   });
   $('newStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
-  $('tabMe').addEventListener('click', function () { showTab('me'); renderHome(); });
+  $('tabComm').addEventListener('click', function () { showTab('comm'); });
+  $('tabCalls').addEventListener('click', function () { showTab('calls'); });
+  var sb = $('setBack'); if (sb) sb.addEventListener('click', function () { showTab('chats'); renderHome(); });
+  var mb = $('menuBtn'); if (mb) mb.addEventListener('click', function () { show($('mainMenu')); });
+  var mc = $('mClose'); if (mc) mc.addEventListener('click', function () { hide($('mainMenu')); });
+  var m1 = $('mNewChat'); if (m1) m1.addEventListener('click', function () { hide($('mainMenu')); showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
+  var m2 = $('mNewGroup'); if (m2) m2.addEventListener('click', function () { hide($('mainMenu')); openGroupSheet(); });
+  var m3 = $('mSettings'); if (m3) m3.addEventListener('click', function () { hide($('mainMenu')); showTab('me'); renderHome(); });
+  var hs = $('homeSearch'); if (hs) hs.addEventListener('input', function () { filterHome(this.value); });
+  var cb = $('camBtn'); if (cb) cb.addEventListener('click', function () { showTab('search'); });
 
 
 
@@ -1060,7 +1104,7 @@
     shrinkPhoto(f).then(function (d) { setMyPhoto(d); toast('صورتك اتظبطت'); }).catch(function () { toast('مش قادر يقرا الصورة دي'); });
     this.value = '';
   });
-  $('myStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
+  var msb = $('myStatusBtn'); if (msb) msb.addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
   $('statusCancel').addEventListener('click', function () { hide($('statusSheet')); });
   $('statusImgBtn').addEventListener('click', function () { $('statusImg').click(); });
   $('statusImg').addEventListener('change', function () {
