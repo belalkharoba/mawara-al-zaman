@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=32">
+<link rel="manifest" href="chat.webmanifest?v=33">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=32">
-<link rel="stylesheet" href="chat-styles.css?v=32">
+<link rel="stylesheet" href="chat-font.css?v=33">
+<link rel="stylesheet" href="chat-styles.css?v=33">
 </head>
 <body>
 
@@ -226,6 +226,16 @@
   </div>
 </section>
 
+<section id="groupInfoSheet" class="sheet hidden">
+  <div class="sheetcard">
+    <h2 id="giTitle">أعضاء الجروب</h2>
+    <div id="giList" class="gilist"></div>
+    <div class="sheetrow">
+      <button id="giClose" class="btn primary" type="button">قفل</button>
+    </div>
+  </div>
+</section>
+
 <main id="chat" class="screen hidden">
   <header class="topbar">
     <button id="backBtn" class="iconbtn" title="رجوع">→</button>
@@ -251,7 +261,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=32"></script>
-<script src="chat-app.js?v=32"></script>
+<script src="config.js?v=33"></script>
+<script src="chat-app.js?v=33"></script>
 </body>
 </html>
