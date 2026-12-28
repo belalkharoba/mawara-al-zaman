@@ -82,7 +82,9 @@
     var saved = localStorage.getItem('chat_priv');
     if (saved) {
       try {
-        return crypto.subtle.importKey('jwk', JSON.parse(saved), { name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits'])
+        var jwk = JSON.parse(saved);
+        if (jwk && jwk.x && jwk.y) myPubJwk = { kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y };
+        return crypto.subtle.importKey('jwk', jwk, { name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits'])
           .then(function (k) { myPriv = k; });
       } catch (e) {}
     }
