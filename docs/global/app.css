@@ -183,3 +183,12 @@ textarea:focus{border-color:var(--green)}
 .soon-big{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px;gap:14px}
 .soon-title{font-size:clamp(20px,5.4vw,24px);font-weight:700}
 .soon-text{color:var(--dim);font-size:clamp(15px,4.1vw,17px);line-height:1.9;max-width:340px;margin:0}
+
+/* ===== البروفايل والإعدادات ===== */
+.prof-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.pf-av{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--bg3)}
+.pf-name{font-size:clamp(19px,5.2vw,23px);font-weight:700}
+.pf-un{color:var(--dim);font-size:clamp(14px,3.9vw,16px);direction:ltr;text-align:right}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg3);border-radius:14px;padding:12px 14px}
+.set-row span{font-size:clamp(15px,4.1vw,17px)}
+.set-row select{max-width:190px}
