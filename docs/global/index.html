@@ -47,7 +47,7 @@
     <div id="auth-err" class="err hidden"></div>
 
     <p class="fine">بالمتابعة أنت موافق على شروط الاستخدام.<br>رقمك مش بيظهر لأي حد، ولا بنبيعه ولا بنشاركه.</p>
-    <p class="ver" id="ver-line">v1.0.0</p>
+    <p class="ver" id="ver-line">v1.0.1</p>
   </div>
 </section>
 
@@ -69,6 +69,20 @@
     <input id="ob-name" type="text" maxlength="40" placeholder="اسمك اللي الناس هتشوفه">
     <div id="ob-err" class="err hidden"></div>
     <button id="ob-save" class="btn primary">إنشاء الحساب</button>
+  </div>
+</section>
+
+
+<!-- تفعيل قاعدة البيانات (مرة واحدة) -->
+<section id="scr-setup" class="screen hidden">
+  <div class="auth-wrap">
+    <h2 class="h2">خطوة تفعيل أخيرة</h2>
+    <p class="tag">قاعدة البيانات لسه مقفولة على المسارات الجديدة. الصق النص ده في Firebase Console مرة واحدة، وبعدها كل حاجة تشتغل.</p>
+    <pre id="rules-text" class="rules"></pre>
+    <button id="btn-copy-rules" class="btn primary">انسخ النص</button>
+    <p class="fine">الطريق: Firebase Console ← Realtime Database ← Rules ← الصق ← Publish<br>بعد النشر، اقفل الصفحة وافتحها تاني.</p>
+    <button id="btn-setup-retry" class="btn ghost">جرّب تاني</button>
+    <div id="setup-err" class="err hidden"></div>
   </div>
 </section>
 
