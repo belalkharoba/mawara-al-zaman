@@ -240,7 +240,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   function paint(list, plains) {
     var atBottom = nearBottom(), lastDay = '';
     elMsgs.innerHTML = '';
-    if (!list.length) {
+    if (!list.length && !pending.length) {
       var e = document.createElement('div'); e.className = 'empty';
       e.textContent = 'لسه مفيش رسايل بينكم. اكتب أول رسالة.';
       elMsgs.appendChild(e);
@@ -336,10 +336,13 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       var main = document.createElement('div'); main.className = 'chatmain';
       var nm = document.createElement('div'); nm.className = 'chatname'; nm.textContent = g.name;
       var pv = document.createElement('div'); pv.className = 'chatprev';
-      pv.textContent = 'جروب · ' + ((g.members && g.members.length) || 1) + ' أعضاء';
+      var glm = lastMsgs[g.gid];
+      pv.textContent = glm ? (glm.t ? glm.t.slice(0, 60) : (glm.i ? '📷 صورة' : (glm.a ? '🎙️ رسالة صوتية' : 'جروب'))) : ('جروب · ' + ((g.members && g.members.length) || 1) + ' أعضاء');
       main.appendChild(nm); main.appendChild(pv);
+      var gtm = document.createElement('div'); gtm.className = 'chattime';
+      gtm.textContent = glm && glm.ts ? fmtTime(glm.ts) : '';
       b.setAttribute('data-name', g.name);
-      b.appendChild(av); b.appendChild(main);
+      b.appendChild(av); b.appendChild(main); b.appendChild(gtm);
       b.addEventListener('click', function () { openGroup(g.gid, g.name); });
       elList.appendChild(b);
     });
@@ -367,6 +370,51 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       row.appendChild(av); row.appendChild(main); row.appendChild(btn);
       box.appendChild(row);
     });
+  }
+
+
+  /* ---------- النسخة الاحتياطية ---------- */
+  function backupStamp() {
+    var t = localStorage.getItem('chat_backup_ts');
+    var el = $('backupWhen'); if (!el) return;
+    if (!t) { el.textContent = 'لسه مفيش'; return; }
+    var d = new Date(Number(t));
+    el.textContent = fmtTime(Number(t)) + ' · ' + d.toLocaleDateString('ar-EG');
+  }
+  function exportBackup() {
+    try {
+      var data = {
+        app: 'kharoba', v: 1, ts: Date.now(), phone: myCode, name: myName,
+        settings: settings, contacts: contacts, groups: groups,
+        lastMsgs: lastMsgs, photos: photos, unread: unread
+      };
+      var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kharoba-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      localStorage.setItem('chat_backup_ts', String(Date.now()));
+      backupStamp();
+      toast('النسخة اتنزّلت على تليفونك');
+    } catch (e) { toast('مش قادر يعمل النسخة دلوقتي'); }
+  }
+  function importBackup(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var d = JSON.parse(fr.result);
+        if (!d || d.app !== 'kharoba') { toast('الملف ده مش نسخة من التطبيق'); return; }
+        if (Array.isArray(d.contacts)) { contacts = d.contacts; saveContacts(); }
+        if (Array.isArray(d.groups)) { groups = d.groups; saveGroups(); }
+        if (d.lastMsgs) { lastMsgs = d.lastMsgs; saveLast(); }
+        if (d.photos) { photos = d.photos; savePhotos(); }
+        if (d.unread) { unread = d.unread; saveUnread(); }
+        if (d.settings) { for (var k in d.settings) settings[k] = d.settings[k]; saveSettings(); applySettings(); }
+        toast('رجعت النسخة — هيفتح تاني');
+        setTimeout(function () { location.reload(); }, 900);
+      } catch (e) { toast('الملف مش سليم'); }
+    };
+    fr.readAsText(file);
   }
 
   /* ---------- المجتمعات والمكالمات والبحث ---------- */
@@ -557,6 +605,7 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
     if (name === 'search') renderNc();
     if (name === 'comm') renderComm();
     if (name === 'calls') renderCalls();
+    if (name === 'me') { var pme = $('panelMe'); if (pme) pme.scrollTop = 0; }
     var nb = $('navBadge'); if (nb) { var u = 0; Object.keys(unread).forEach(function (k) { u += unread[k] || 0; }); nb.textContent = u > 99 ? '99+' : String(u); nb.classList.toggle('hidden', !u); }
   }
   function startHome() {
@@ -749,7 +798,9 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   /* ---------- شاشة الحالات + العدّاد ---------- */
   var unread = {};
   try { unread = JSON.parse(localStorage.getItem('chat_unread') || '{}') || {}; } catch (e) { unread = {}; }
-  function saveUnread() { try { localStorage.setItem('chat_unread', JSON.stringify(unread)); } catch (e) {} }
+  var unreadTs = {};
+  try { unreadTs = JSON.parse(localStorage.getItem('chat_unreadts') || '{}') || {}; } catch (e) { unreadTs = {}; }
+  function saveUnread() { try { localStorage.setItem('chat_unread', JSON.stringify(unread)); localStorage.setItem('chat_unreadts', JSON.stringify(unreadTs)); } catch (e) {} }
   var lastSeen = {};
   try { lastSeen = JSON.parse(localStorage.getItem('chat_seen') || '{}') || {}; } catch (e) { lastSeen = {}; }
   function saveSeen() { try { localStorage.setItem('chat_seen', JSON.stringify(lastSeen)); } catch (e) {} }
@@ -773,8 +824,8 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
       var val = sn.val() || {}, changed = false;
       Object.keys(val).forEach(function (from) {
         var it = val[from] || {};
-        var seen = lastSeen[from] || 0;
-        if (it.ts && it.ts > seen) { unread[from] = (unread[from] || 0) + 1; changed = true; }
+        var seen = Math.max(lastSeen[from] || 0, unreadTs[from] || 0);
+        if (it.ts && it.ts > seen) { unread[from] = (unread[from] || 0) + 1; unreadTs[from] = it.ts; changed = true; }
         if (it.name && !findContact(from)) { addContact(from, it.name); changed = true; }
       });
       if (changed) { saveUnread(); renderHome(); }
@@ -1142,6 +1193,12 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
         msgRef.on('child_added', function (s) {
           var m = s.val() || {}; m.id = s.key; if (typeof m.ts !== 'number') m.ts = Date.now();
           messages[m.id] = m; render();
+          if (!lastMsgs[gid] || (m.ts || 0) >= (lastMsgs[gid].ts || 0)) {
+            decryptMsg(m).then(function (pl) {
+              lastMsgs[gid] = { t: (pl && pl.t) || '', i: (pl && pl.i) ? 1 : 0, a: (pl && pl.a) ? 1 : 0, ts: m.ts || Date.now() };
+              saveLast(); renderHome();
+            });
+          }
         });
         render();
       });
@@ -1259,8 +1316,12 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var m3 = $('mSettings'); if (m3) m3.addEventListener('click', function () { hide($('mainMenu')); showTab('me'); renderHome(); });
   var bkb = $('blockListBtn'); if (bkb) bkb.addEventListener('click', function () { renderBlockSheet(); show($('blockSheet')); });
   var bkc = $('blockClose'); if (bkc) bkc.addEventListener('click', function () { hide($('blockSheet')); });
+  var bkb2 = $('backupBtn'); if (bkb2) bkb2.addEventListener('click', exportBackup);
+  var rsb = $('restoreBtn'); if (rsb) rsb.addEventListener('click', function () { var i = $('restoreInput'); if (i) i.click(); });
+  var rin = $('restoreInput'); if (rin) rin.addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) importBackup(f); });
+  backupStamp();
   var hs = $('homeSearch'); if (hs) hs.addEventListener('input', function () { filterHome(this.value); });
-  var cb = $('camBtn'); if (cb) cb.addEventListener('click', function () { showTab('search'); });
+  var cb = $('camBtn'); if (cb) cb.addEventListener('click', function () { stReset(); show($('statusSheet')); });
   var cmb = $('chatMenuBtn'); if (cmb) cmb.addEventListener('click', function () {
     var gp = $('cmGroupPhoto'), gm = $('cmGroupMembers'), bl = $('cmBlock');
     if (gp) gp.classList.toggle('hidden', !(groupId));
@@ -1342,12 +1403,6 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   });
   var msb = $('myStatusBtn'); if (msb) msb.addEventListener('click', function () { stReset(); show($('statusSheet')); });
   $('statusCancel').addEventListener('click', function () { hide($('statusSheet')); });
-  var sib = $('statusImgBtn'); if (sib) sib.addEventListener('click', function () { $('statusImg').click(); });
-  $('statusImg').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    compress(f).then(function (d) { hide($('statusSheet')); postStatus('', d); }).catch(function () { toast('مش قادر يقرا الصورة'); });
-    this.value = '';
-  });
   /* ---------- ناشر الحالة: ألوان + خطوط + صورة + فيديو + فويس + أغنية ---------- */
   var stDraft = { kind: 'text', i: '', v: '', a: '', bg: '#0a5d52', fn: '' };
   var stRec = null, stChunks = [], stRecTimer = null;
@@ -1451,6 +1506,10 @@ window.onerror=function(m,src,l){var d=document.createElement('div');d.id='__err
   var vp = $('vtapPrev'); if (vp) vp.addEventListener('click', function () { viewNext(-1); });
   var vn = $('vtapNext'); if (vn) vn.addEventListener('click', function () { viewNext(1); });
   $('viewClose').addEventListener('click', function () { clearTimeout(viewTimer); hide($('viewSheet')); });
+  ['mainMenu', 'chatMenu', 'blockSheet', 'groupSheet', 'groupInfoSheet', 'statusSheet', 'viewSheet'].forEach(function (sid) {
+    var sh = $(sid); if (!sh) return;
+    sh.addEventListener('click', function (e) { if (e.target === sh) { clearTimeout(viewTimer); hide(sh); } });
+  });
   $('newGroupBtn').addEventListener('click', openGroupSheet);
   $('peerAvatar').addEventListener('click', openGroupInfo);
   $('peerName').addEventListener('click', openGroupInfo);
