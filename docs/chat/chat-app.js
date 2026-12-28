@@ -837,8 +837,9 @@
       var row = document.createElement('div'); row.className = 'girow';
       var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, memberNames[p] || '', photos[p]);
       var nm = document.createElement('div'); nm.className = 'giname';
-      nm.textContent = (memberNames[p] || prettyPhone(p)) + (p === myCode ? ' (أنا)' : '');
+      nm.textContent = memberNames[p] || prettyPhone(p);
       row.appendChild(av); row.appendChild(nm);
+      if (p === myCode) { var me = document.createElement('span'); me.className = 'gime'; me.textContent = 'أنا'; row.appendChild(me); }
       if (p === admin) { var ad = document.createElement('span'); ad.className = 'giadmin'; ad.textContent = 'أدمن'; row.appendChild(ad); }
       box.appendChild(row);
     });
