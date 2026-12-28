@@ -5,21 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 /* إصلاح مقاس الصفحة لو الويب فيو تجاهل الـviewport (وضع «موقع الكمبيوتر» أو ويب فيو قديم).
-   بيشتغل بس على شاشة موبايل/تابلت، ولما عرض التخطيط يبقى أكبر بكتير من عرض الشاشة. */
+   بيشتغل بس على شاشة موبايل/تابلت، ولما عرض التخطيط يبقى أكبر بكتير من عرض الشاشة الحقيقي. */
 (function () {
+  var CSS = 'html.vpfix,html.vpfix body{height:100%;overflow:hidden}'
+    + 'html.vpfix #app,html.vpfix .panel,html.vpfix .screen{height:100%}'
+    + 'html.vpfix .navbar{position:absolute;bottom:0;left:0;right:0;top:auto}'
+    + 'html.vpfix .fab{position:absolute;bottom:84px;left:16px;top:auto}'
+    + 'html.vpfix .composer{position:absolute;bottom:0;left:0;right:0;top:auto}'
+    + 'html.vpfix .sheet,html.vpfix .viewer{position:absolute;inset:0}'
+    + 'html.vpfix .chatlist{overflow-y:auto}';
   function fix() {
     try {
       var sw = Math.min(screen.width || 0, screen.height || 0);
       var iw = window.innerWidth || 0;
       var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      var h = document.documentElement;
       if (!sw || !iw || sw > 820 || !coarse) return;
       if (iw > sw * 1.2) {
         var z = Math.min(iw / sw, 4);
-        document.documentElement.style.zoom = z;
-        document.documentElement.setAttribute('data-vpfix', z.toFixed(2));
-      } else if (document.documentElement.style.zoom) {
-        document.documentElement.style.zoom = '';
-        document.documentElement.removeAttribute('data-vpfix');
+        if (!document.getElementById('vpfixcss')) {
+          var st = document.createElement('style'); st.id = 'vpfixcss'; st.textContent = CSS;
+          document.head.appendChild(st);
+        }
+        h.style.zoom = z;
+        h.classList.add('vpfix');
+        h.setAttribute('data-vpfix', z.toFixed(2) + '|' + iw + '|' + sw);
+      } else if (h.style.zoom) {
+        h.style.zoom = '';
+        h.classList.remove('vpfix');
+        h.removeAttribute('data-vpfix');
       }
     } catch (e) {}
   }
@@ -35,11 +49,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kharoba">
-<link rel="manifest" href="chat.webmanifest?v=50">
+<link rel="manifest" href="chat.webmanifest?v=51">
 <link rel="apple-touch-icon" href="chat-icon-192.png">
 <link rel="icon" href="chat-icon-192.png">
-<link rel="stylesheet" href="chat-font.css?v=50">
-<link rel="stylesheet" href="chat-styles.css?v=50">
+<link rel="stylesheet" href="chat-font.css?v=51">
+<link rel="stylesheet" href="chat-styles.css?v=51">
 </head>
 <body>
 
@@ -220,7 +234,8 @@
       <div class="setgroup">
         <div class="settitle">عن التطبيق</div>
         <div class="setrow"><span>الاسم</span><span class="chev">Kharoba</span></div>
-        <div class="setrow"><span>الإصدار</span><span class="chev">1.7</span></div>
+        <div class="setrow"><span>الإصدار</span><span class="chev">1.8</span></div>
+        <div class="setrow"><span>مقاس الشاشة</span><span class="chev" id="vpInfo">—</span></div>
       </div>
     </div>
   </div>
@@ -375,7 +390,7 @@
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="config.js?v=50"></script>
-<script src="chat-app.js?v=50"></script>
+<script src="config.js?v=51"></script>
+<script src="chat-app.js?v=51"></script>
 </body>
 </html>
