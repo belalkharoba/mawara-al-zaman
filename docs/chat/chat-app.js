@@ -465,7 +465,7 @@
   }
 
   /* ---------- أحداث ---------- */
-  $('tryBtn').addEventListener('click', function () { location.search = '?demo=1'; });
+  var tb = $('tryBtn'); if (tb) tb.addEventListener('click', function () { location.search = '?demo=1'; });
   $('codeBtn').addEventListener('click', function () {
     var v = $('codeInput').value.trim();
     if (v.length < 3) { toast('اكتب الكود اللي وصلك'); return; }
@@ -519,7 +519,7 @@
     compress(f).then(function (d) { send('', d); scrollDown(); }).catch(function () { toast('مش قادر يقرا الصورة دي'); });
     this.value = '';
   });
-  $('bellBtn').addEventListener('click', askNotify);
+  var bb0 = $('bellBtn'); if (bb0) bb0.addEventListener('click', askNotify);
   var nb2 = $('bellBtn2'); if (nb2) nb2.addEventListener('click', askNotify);
   var nt = $('notifBtn'); if (nt) nt.addEventListener('click', askNotify);
   $('tabChats').addEventListener('click', function () { showTab('chats'); renderHome(); });
