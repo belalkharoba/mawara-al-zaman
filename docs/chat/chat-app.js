@@ -353,12 +353,59 @@
   }
 
   /* ---------- الشاشات ---------- */
+  function renderNc() {
+    var box = $('ncList'); if (!box) return;
+    var q = ($('ncSearch').value || '').trim();
+    box.innerHTML = '';
+    var list = contacts.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
+    var qd = q.replace(/[^0-9]/g, '');
+    if (q) {
+      list = list.filter(function (c) {
+        var byName = String(c.name || '').indexOf(q) >= 0;
+        var byNum = qd && String(c.code).indexOf(qd) >= 0;
+        return byName || byNum;
+      });
+      $('ncActions').classList.add('hidden');
+      $('ncLabel').textContent = 'نتايج البحث';
+      if (qd.length >= 6 && !contacts.some(function (c) { return String(c.code).indexOf(qd) >= 0; })) {
+        var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'ncrow';
+        var av0 = document.createElement('div'); av0.className = 'avatar'; av0.textContent = '📱';
+        var nm0 = document.createElement('div'); nm0.className = 'ncname';
+        var b0 = document.createElement('b'); b0.textContent = prettyPhone(qd);
+        var s0 = document.createElement('small'); s0.textContent = 'رقم جديد — ابدأ محادثة';
+        nm0.appendChild(b0); nm0.appendChild(s0); nb.appendChild(av0); nb.appendChild(nm0);
+        nb.addEventListener('click', function () { openChat(qd, ''); });
+        box.appendChild(nb);
+      }
+    } else {
+      $('ncActions').classList.remove('hidden');
+      $('ncLabel').textContent = 'جهات اتصالك';
+    }
+    if (!list.length && !box.children.length) {
+      var e = document.createElement('div'); e.className = 'ncempty';
+      e.textContent = 'لسه مفيش جهات اتصال. اكتب رقم من «جهة اتصال جديدة» أو استورد من سجل تليفونك.';
+      box.appendChild(e);
+    }
+    list.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ncrow';
+      var av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, c.name, photos[c.code]);
+      var nm = document.createElement('div'); nm.className = 'ncname';
+      var bb = document.createElement('b'); bb.textContent = c.name || prettyPhone(c.code);
+      var ss = document.createElement('small'); ss.textContent = prettyPhone(c.code);
+      nm.appendChild(bb); nm.appendChild(ss);
+      b.appendChild(av); b.appendChild(nm);
+      b.addEventListener('click', function () { openChat(c.code, c.name); });
+      box.appendChild(b);
+    });
+  }
+
   function showTab(name) {
     ['Chats', 'Status', 'Search', 'Me'].forEach(function (t) {
       var p = $('panel' + t), b = $('tab' + t);
       if (p) p.classList.toggle('hidden', t.toLowerCase() !== name);
       if (b) b.classList.toggle('active', t.toLowerCase() === name);
     });
+    if (name === 'search') renderNc();
   }
   function startHome() {
     pollInbox(); loadGroupInvites(); setInterval(pollInbox, 20000);
@@ -959,6 +1006,11 @@
   $('tabStatus').addEventListener('click', function () { showTab('status'); renderStatusPanel(); loadStatuses(); });
   $('fabNew').addEventListener('click', function () { showTab('search'); var i = $('addCodeInput'); if (i) i.focus(); });
   $('searchBack').addEventListener('click', function () { showTab('chats'); renderHome(); });
+  $('ncSearch').addEventListener('input', renderNc);
+  $('newContactBtn').addEventListener('click', function () {
+    var row = $('ncNumberRow'); row.classList.toggle('hidden');
+    if (!row.classList.contains('hidden')) { var i = $('addCodeInput'); if (i) i.focus(); }
+  });
   $('newStatusBtn').addEventListener('click', function () { $('statusText').value = ''; show($('statusSheet')); });
   $('tabMe').addEventListener('click', function () { showTab('me'); renderHome(); });
 
