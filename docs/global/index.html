@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1.1.3">
+<link rel="stylesheet" href="app.css?v=1.1.4">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <div id="auth-err" class="err hidden"></div>
 
     <p class="fine">رقمك مش بيظهر لأي حد.</p>
-    <p class="ver" id="ver-line">v1.1.3</p>
+    <p class="ver" id="ver-line">v1.1.4</p>
   </div>
 </section>
 
@@ -164,6 +164,7 @@
       <div id="chat-name"></div>
       <div id="chat-sub" class="sub"></div>
     </div>
+    <button id="chat-more" class="icon-btn" aria-label="خيارات">⋮</button>
   </header>
   <div id="msgs" class="msgs"></div>
   <div class="composer">
@@ -255,8 +256,21 @@
     </div>
     <div id="pf-note" class="hint"></div>
     <button id="pf-msg" class="btn primary">رسالة</button>
+    <button id="pf-report" class="btn ghost">إبلاغ</button>
     <button id="pf-block" class="btn ghost">حظر</button>
     <button id="pf-close" class="btn ghost">إغلاق</button>
+  </div>
+</div>
+
+<div id="report-sheet" class="sheet hidden">
+  <div class="sheet-body">
+    <h3 class="h3">إبلاغ</h3>
+    <div id="rp-who" class="hint"></div>
+    <button class="btn ghost rp" data-reason="spam">سبام أو إعلانات</button>
+    <button class="btn ghost rp" data-reason="harass">سباب أو تحرش</button>
+    <button class="btn ghost rp" data-reason="fake">حساب مزيف أو انتحال</button>
+    <button class="btn ghost rp" data-reason="other">حاجة تانية</button>
+    <button id="rp-close" class="btn ghost">إلغاء</button>
   </div>
 </div>
 
@@ -274,6 +288,22 @@
       <span>مين يقدر يلاقيني برقمي</span>
       <select id="set-find">
         <option value="all">الكل</option>
+        <option value="none">محدش</option>
+      </select>
+    </div>
+    <div class="set-row">
+      <span>مين يقدر يشوف صورتي</span>
+      <select id="set-photo">
+        <option value="all">الكل</option>
+        <option value="contacts">اللي كلمتهم بس</option>
+        <option value="none">محدش</option>
+      </select>
+    </div>
+    <div class="set-row">
+      <span>مين يقدر يضيفني لمجموعة</span>
+      <select id="set-grp">
+        <option value="all">الكل</option>
+        <option value="contacts">اللي كلمتهم بس</option>
         <option value="none">محدش</option>
       </select>
     </div>
@@ -307,10 +337,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=1.1.3"></script>
-<script src="app.js?v=1.1.3"></script>
-<script src="home.js?v=1.1.3"></script>
-<script src="chat.js?v=1.1.3"></script>
-<script src="status.js?v=1.1.3"></script>
+<script src="config.js?v=1.1.4"></script>
+<script src="app.js?v=1.1.4"></script>
+<script src="home.js?v=1.1.4"></script>
+<script src="chat.js?v=1.1.4"></script>
+<script src="status.js?v=1.1.4"></script>
 </body>
 </html>
