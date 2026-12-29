@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.1.7 */
+/* KHAROBA CHAT — النواة العالمية v1.1.8 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -23,7 +23,7 @@ body{
 .brand{display:inline-flex;flex-direction:column;line-height:1;letter-spacing:1.5px;font-weight:700}
 .brand .b1{color:var(--txt);font-size:clamp(1.719rem, 6vw, 2.188rem)}
 .brand .b2{color:var(--green);font-size:clamp(1.172rem, 4vw, 1.406rem);letter-spacing:6px;margin-top:4px}
-.brand.big .b1{font-size:clamp(3.75rem, 12vw, 4.2rem);letter-spacing:2px}
+.brand.big .b1{font-size:clamp(3rem, 10vw, 3.6rem);letter-spacing:1px}
 .brand.big .b2{font-size:clamp(1.5rem, 5.6vw, 2.2rem);letter-spacing:clamp(0.3rem, 2.2vw, 0.8rem);margin-top:8px}
 .brand.sm .b1{font-size:clamp(1.406rem, 5vw, 1.719rem)}
 .brand.sm .b2{font-size:12px;letter-spacing:4px}
@@ -40,7 +40,7 @@ body{
 }
 .auth-wrap .brand{align-self:center;margin-bottom:10px}
 .tag{margin:0;text-align:center;color:var(--dim);font-size:clamp(1.406rem, 4.8vw, 1.641rem);line-height:1.85}
-.h2{font-size:clamp(3.75rem, 9vw, 4rem);font-weight:700;margin:0 0 4px;text-align:center;line-height:1.5}
+.h2{font-size:clamp(3rem, 9vw, 3.4rem);font-weight:700;margin:0 0 4px;text-align:center;line-height:1.5}
 .lbl{font-size:clamp(1.094rem, 3.9vw, 1.25rem);font-weight:600;color:var(--dim);margin:8px 0 -4px}
 .fine{font-size:clamp(1.094rem, 3.8vw, 1.25rem);color:#7b8b95;text-align:center;margin:14px 0 0;line-height:1.8}
 .ver{font-size:clamp(0.9375rem, 3.3vw, 1.094rem);color:#4a5a64;text-align:center;margin:6px 0 0;letter-spacing:.5px}
