@@ -24,9 +24,49 @@ function getProfile(uid) {
   if (K.state.profiles[uid]) return Promise.resolve(K.state.profiles[uid]);
   return db.ref('g/users/' + uid).once('value').then(function (s) {
     var p = s.val() || { name: 'مستخدم', un: '' };
+    return photoGate(uid, p);
+  }).catch(function () { return { name: 'مستخدم', un: '' }; });
+}
+
+/* خصوصية الصورة: all / contacts (اللي كلمتهم) / none */
+function photoGate(uid, p) {
+  var vis = (p.pv && p.pv.photo) || 'all';
+  if (vis === 'all' || !p.photo) { K.state.profiles[uid] = p; return p; }
+  if (vis === 'none') { delete p.photo; K.state.profiles[uid] = p; return p; }
+  return db.ref('g/users/' + me().uid + '/ct/' + uid).once('value').then(function (c) {
+    if (!c.exists()) delete p.photo;
     K.state.profiles[uid] = p;
     return p;
-  }).catch(function () { return { name: 'مستخدم', un: '' }; });
+  }).catch(function () { delete p.photo; K.state.profiles[uid] = p; return p; });
+}
+
+/* ---------- الإبلاغ ---------- */
+var rpUid = null;
+
+function openReport(uid) {
+  rpUid = uid;
+  $('rp-who').textContent = '';
+  getProfile(uid).then(function (p) {
+    $('rp-who').textContent = 'بتبلّغ عن: ' + (p.name || 'مستخدم') + (p.un ? '  ·  @' + p.un : '');
+  });
+  var btns = document.querySelectorAll('#report-sheet .rp');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].onclick = function () { sendReport(this.getAttribute('data-reason')); };
+  }
+  $('rp-close').onclick = function () { $('report-sheet').classList.add('hidden'); };
+  $('report-sheet').classList.remove('hidden');
+}
+
+function sendReport(reason) {
+  if (!rpUid) return;
+  var payload = { target: rpUid, reason: reason, ts: Date.now() };
+  var id = db.ref('g/reports/' + me().uid).push().key;
+  function done() { $('report-sheet').classList.add('hidden'); K.toast('وصلنا البلاغ، شكرًا.'); }
+  db.ref('g/reports/' + me().uid + '/' + id).set(payload).then(done).catch(function () {
+    return db.ref('g/users/' + me().uid + '/rep/' + id).set(payload).then(done).catch(function (e) {
+      K.toast('مش قادر: ' + K.codeOf(e));
+    });
+  });
 }
 
 /* ---------- الرئيسية ---------- */
@@ -181,6 +221,8 @@ function loadFriends() {
     var pv = s.val() || {};
     K.state.privacy = pv.msg || 'all';
     K.state.findable = pv.find || 'all';
+    K.state.pvPhoto = pv.photo || 'all';
+    K.state.pvGrp = pv.grp || 'all';
   });
   db.ref('g/users/' + me().uid + '/ph').on('value', function (s) {
     K.state.hasPhone = !!s.val();
@@ -376,6 +418,11 @@ function openProfile(uid) {
     $('pf-name').textContent = p.name || 'مستخدم';
     $('pf-un').textContent = '@' + (p.un || '');
     var blocked = (K.state.blocked || {})[uid];
+    $('pf-report').onclick = function () {
+      var u = pfUid;
+      $('profile-sheet').classList.add('hidden');
+      if (u) openReport(u);
+    };
     $('pf-block').textContent = blocked ? 'إلغاء الحظر' : 'حظر';
     $('pf-note').textContent = blocked ? 'محظور: مش هتقدر تبعتله رسالة.' : '';
     $('profile-sheet').classList.remove('hidden');
@@ -407,6 +454,10 @@ function wireProfile() {
 function openSettings() {
   var p = K.state.profile || {};
   $('set-me').textContent = p.name + '  ·  @' + (p.un || '');
+  $('set-photo').value = K.state.pvPhoto || 'all';
+  $('set-grp').value = K.state.pvGrp || 'all';
+  $('set-photo').onchange = function () { savePv('photo', this.value, 'اتحفظ'); };
+  $('set-grp').onchange = function () { savePv('grp', this.value, 'اتحفظ'); };
   $('set-privacy').value = K.state.privacy || 'all';
   if (!$('set-dial').options.length) {
     var d = $('dial');
@@ -617,3 +668,13 @@ K.wireSettings = wireSettings;
 K.getProfile = getProfile;
 K.avUrl = avUrl;
 })();
+
+
+function savePv(k, v, msg) {
+  db.ref('g/users/' + me().uid + '/pv/' + k).set(v).then(function () {
+    K.state.profiles = {};
+    K.toast(msg);
+  }).catch(function (e) { K.toast('مش قادر: ' + K.codeOf(e)); });
+}
+
+K.openReport = openReport;
