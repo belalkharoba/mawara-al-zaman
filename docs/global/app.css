@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.1.1 */
+/* KHAROBA CHAT — النواة العالمية v1.1.2 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -201,3 +201,8 @@ textarea:focus{border-color:var(--green)}
 .role-badge{font-size:clamp(0.7rem,3.1vw,0.8rem);background:var(--bg3);color:var(--dim);border-radius:8px;padding:2px 7px;margin-inline-start:6px}
 .role-badge.owner{background:#0b3a30;color:#7fd7c0}
 .role-badge.admin{background:#1d2f3a;color:#9fd0e8}
+
+#grp-members .row{flex-wrap:wrap}
+#grp-members .act{width:100%;justify-content:flex-end;margin-top:8px}
+#grp-members .info{flex:1 1 auto}
+.pf-un{unicode-bidi:plaintext}
