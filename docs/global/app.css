@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.1.2 */
+/* KHAROBA CHAT — النواة العالمية v1.1.3 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -206,3 +206,5 @@ textarea:focus{border-color:var(--green)}
 #grp-members .act{width:100%;justify-content:flex-end;margin-top:8px}
 #grp-members .info{flex:1 1 auto}
 .pf-un{unicode-bidi:plaintext}
+
+.row .sub{unicode-bidi:plaintext}
