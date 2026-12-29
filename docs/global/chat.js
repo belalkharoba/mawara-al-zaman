@@ -28,6 +28,13 @@ K.openChat = function (cid) {
     });
   }
 
+  var headTitle = document.querySelector('.chat-title');
+  if (headTitle) {
+    headTitle.onclick = function () {
+      var c = K.state.chats[cid];
+      if (c && c.type === 'group') openGroupInfo(cid);
+    };
+  }
   if (st.chatRef) { st.chatRef.off(); st.chatRef = null; }
   var ref = db.ref('g/chats/' + cid + '/msgs').limitToLast(300);
   st.chatRef = ref;
@@ -46,6 +53,16 @@ K.openChat = function (cid) {
 function addMsg(id, m) {
   if (!m) return;
   if (document.getElementById('m-' + id)) return;
+  if (m.sys) {
+    var sd = document.createElement('div');
+    sd.className = 'sys-line';
+    sd.id = 'm-' + id;
+    sd.textContent = m.t || '';
+    var box0 = $('msgs');
+    box0.appendChild(sd);
+    box0.scrollTop = box0.scrollHeight;
+    return;
+  }
   var mine = m.from === me().uid;
   var div = document.createElement('div');
   div.className = 'bub' + (mine ? ' me' : '');
@@ -158,6 +175,7 @@ function wireChat() {
     });
   };
   $('lightbox').onclick = function () { $('lightbox').classList.add('hidden'); };
+  wireGroupSheet();
 }
 
 function compress(file) {
@@ -251,7 +269,7 @@ function wireGroups() {
     var cid = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var members = [me().uid].concat(picked);
     var mem = {};
-    members.forEach(function (u) { mem[u] = true; });
+    members.forEach(function (u) { mem[u] = (u === me().uid) ? 'owner' : 'member'; });
     db.ref('g/chats/' + cid).set({
       members: mem, type: 'group', ts: Date.now(),
       meta: { name: name, owner: me().uid, last: { t: 'اتعملت المجموعة', ts: Date.now(), from: me().uid } }
@@ -344,6 +362,100 @@ function importLegacy() {
   });
 }
 K.compress = compress;
+/* ---------- معلومات المجموعة والأدوار ---------- */
+function sysMsg(cid, text) {
+  db.ref('g/chats/' + cid + '/msgs').push({ sys: true, t: text, ts: Date.now() }).catch(function () {});
+}
+
+function openGroupInfo(cid) {
+  var c = K.state.chats[cid] || {};
+  var members = c.members || {};
+  $('grp-name').textContent = (c.meta && c.meta.name) || 'المجموعة';
+  var uids = Object.keys(members);
+  var myRole = members[me().uid];
+  var canManage = (myRole === 'owner' || myRole === 'admin');
+  $('grp-add-wrap').classList.toggle('hidden', !canManage);
+  $('grp-state').textContent = '';
+  $('grp-state').className = 'un-state';
+  $('group-sheet').classList.remove('hidden');
+
+  Promise.all(uids.map(function (u) { return K.getProfile(u); })).then(function (ps) {
+    $('grp-members').innerHTML = uids.map(function (u, i) {
+      var role = members[u] || 'member';
+      var label = role === 'owner' ? 'المالك' : (role === 'admin' ? 'مشرف' : 'عضو');
+      var badge = '<span class="role-badge ' + role + '">' + label + '</span>';
+      var acts = '';
+      if (u !== me().uid) {
+        if (myRole === 'owner' && role !== 'owner') {
+          acts += '<button class="mini gray" data-a="role" data-u="' + esc(u) + '">' + (role === 'admin' ? 'شيل الإشراف' : 'خليه مشرف') + '</button>';
+        }
+        if (canManage) {
+          acts += '<button class="mini red" data-a="kick" data-u="' + esc(u) + '">إزالة</button>';
+        }
+      }
+      return '<div class="row"><img class="av" src="' + K.avUrl(ps[i]) + '" alt="">' +
+        '<div class="info"><div class="nm">' + esc(ps[i].name) + badge + '</div>' +
+        '<div class="sub">@' + esc(ps[i].un || '') + '</div></div>' +
+        '<div class="act">' + acts + '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call($('grp-members').querySelectorAll('button'), function (b) {
+      b.onclick = function () {
+        var u = b.dataset.u;
+        if (b.dataset.a === 'kick') {
+          if (!confirm('تشيل العضو من المجموعة؟')) return;
+          db.ref('g/chats/' + cid + '/members/' + u).remove().then(function () {
+            db.ref('g/userChats/' + u + '/' + cid).remove().catch(function () {});
+            sysMsg(cid, (K.state.profile.name) + ' شال عضو من المجموعة');
+            K.toast('اتشال');
+            openGroupInfo(cid);
+          }).catch(function (e) { K.toast(K.codeOf(e)); });
+        } else if (b.dataset.a === 'role') {
+          var newRole = (members[u] === 'admin') ? 'member' : 'admin';
+          db.ref('g/chats/' + cid + '/members/' + u).set(newRole).then(function () {
+            sysMsg(cid, (K.state.profile.name) + (newRole === 'admin' ? ' خلّى عضو مشرف' : ' شال الإشراف عن عضو'));
+            openGroupInfo(cid);
+          }).catch(function (e) { K.toast(K.codeOf(e)); });
+        }
+      };
+    });
+  });
+
+  $('grp-add-btn').onclick = function () {
+    var un = String($('grp-add').value || '').trim().replace(/^@/, '').toLowerCase();
+    var st = $('grp-state');
+    if (un.length < 3) { st.textContent = 'اكتب اسم المستخدم'; st.className = 'un-state bad'; return; }
+    st.textContent = 'بندوّر...'; st.className = 'un-state';
+    db.ref('g/usernames/' + un).once('value').then(function (snap) {
+      var uid = snap.val();
+      if (!uid) throw new Error('مفيش حد بالاسم ده');
+      if (members[uid]) throw new Error('العضو ده موجود بالفعل');
+      return db.ref('g/chats/' + cid + '/members/' + uid).set('member').then(function () {
+        return db.ref('g/userChats/' + uid + '/' + cid).set({ ts: Date.now() });
+      }).then(function () {
+        return K.getProfile(uid);
+      }).then(function (p) {
+        sysMsg(cid, (K.state.profile.name) + ' ضاف ' + p.name);
+        $('grp-add').value = '';
+        st.textContent = 'اتضاف ✓';
+        st.className = 'un-state ok';
+        openGroupInfo(cid);
+      });
+    }).catch(function (e) {
+      st.textContent = (e && e.message) || K.codeOf(e);
+      st.className = 'un-state bad';
+    });
+  };
+}
+
+function wireGroupSheet() {
+  var c = $('grp-close');
+  if (c) c.onclick = function () { $('group-sheet').classList.add('hidden'); };
+  var sh = $('group-sheet');
+  if (sh) sh.onclick = function (e) { if (e.target === this) this.classList.add('hidden'); };
+}
+
+K.openGroupInfo = openGroupInfo;
+K.wireGroupSheet = wireGroupSheet;
 K.wireChat = wireChat;
 K.wireGroups = wireGroups;
 K.loadGroups = loadGroups;
