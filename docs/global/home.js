@@ -42,6 +42,8 @@ K.enterHome = function () {
   if (K.wireStatus) K.wireStatus();
   wireProfile();
   wireSettings();
+  K.wireProfileEdit();
+  K.wireContacts();
   wireFriends();
   K.wireGroups();
   K.wireChat();
@@ -280,6 +282,7 @@ function normPhone(raw, dial) {
   var d = String(raw || '').replace(/\D/g, '');
   if (!d) return '';
   if (dial) d = String(dial) + d.replace(/^0+/, '');
+  else if (/^00/.test(d)) d = d.slice(2);
   else if (/^0/.test(d)) d = '20' + d.replace(/^0+/, '');
   return '+' + d;
 }
@@ -410,6 +413,10 @@ function openSettings() {
     if (d) $('set-dial').innerHTML = d.innerHTML;
   }
   $('set-find').value = K.state.findable || 'all';
+  var av = $('set-av');
+  if (av) av.src = p.photo || avUrl(p);
+  if ($('set-name')) $('set-name').value = p.name || '';
+  if ($('set-prof-state')) { $('set-prof-state').textContent = ''; $('set-prof-state').className = 'un-state'; }
   $('set-phone-state').textContent = K.state.hasPhone ? 'رقمك متسجل ✓' : 'مفيش رقم متسجل';
   $('set-phone-state').className = 'un-state' + (K.state.hasPhone ? ' ok' : '');
   $('settings-sheet').classList.remove('hidden');
@@ -476,6 +483,134 @@ function wireSettings() {
   };
 }
 
+/* ---------- تعديل البروفايل ---------- */
+function wireProfileEdit() {
+  $('set-av-btn').onclick = function () { $('set-av-input').click(); };
+  $('set-av-input').onchange = function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    var st = $('set-prof-state');
+    st.textContent = 'بنجهّز الصورة...'; st.className = 'un-state';
+    K.compress(f).then(function (d) {
+      if (!d) { st.textContent = 'الصورة مش قابلة للقراءة'; st.className = 'un-state bad'; return; }
+      return K.db.ref('g/users/' + me().uid).update({ photo: d }).then(function () {
+        K.state.profile.photo = d;
+        $('set-av').src = d;
+        $('me-photo').src = d;
+        K.state.profiles[me().uid] = K.state.profile;
+        st.textContent = 'الصورة اتغيرت ✓';
+        st.className = 'un-state ok';
+      });
+    }).catch(function (e2) {
+      st.textContent = 'مش قادر يحفظ: ' + K.codeOf(e2);
+      st.className = 'un-state bad';
+    });
+  };
+
+  $('set-name-save').onclick = function () {
+    var nm = $('set-name').value.trim();
+    var st = $('set-prof-state');
+    if (nm.length < 2) { st.textContent = 'الاسم قصير'; st.className = 'un-state bad'; return; }
+    st.textContent = 'بيتحفظ...'; st.className = 'un-state';
+    K.db.ref('g/users/' + me().uid).update({ name: nm, nl: nm.toLowerCase() }).then(function () {
+      K.state.profile.name = nm;
+      K.state.profile.nl = nm.toLowerCase();
+      K.state.profiles[me().uid] = K.state.profile;
+      $('me-name').textContent = nm;
+      $('set-me').textContent = nm + '  ·  @' + (K.state.profile.un || '');
+      st.textContent = 'الاسم اتغير ✓';
+      st.className = 'un-state ok';
+      renderFriends(); renderSearch(); renderChats();
+    }).catch(function (e2) {
+      st.textContent = 'مش قادر يحفظ: ' + K.codeOf(e2);
+      st.className = 'un-state bad';
+    });
+  };
+}
+
+/* ---------- استيراد جهات الاتصال ---------- */
+function parseVcf(text) {
+  var out = [], seen = {};
+  var cards = String(text || '').split(/BEGIN:VCARD/i);
+  cards.forEach(function (card) {
+    if (!/END:VCARD/i.test(card)) return;
+    var nameM = card.match(/\nFN[^:\n]*:([^\r\n]+)/i);
+    var name = nameM ? nameM[1].trim() : '';
+    var re = /TEL[^:\n]*:([+\d\s\-().]+)/gi, m;
+    while ((m = re.exec(card))) {
+      var raw = m[1].replace(/[^\d+]/g, '');
+      if (raw.replace(/\D/g, '').length < 7) continue;
+      if (seen[raw]) continue;
+      seen[raw] = 1;
+      out.push({ num: raw, name: name });
+    }
+  });
+  return out;
+}
+
+function importContacts(file) {
+  var out = $('contacts-out');
+  out.innerHTML = '<div class="empty">بندوّر...</div>';
+  var fr = new FileReader();
+  fr.onload = function () {
+    var list = parseVcf(fr.result);
+    if (!list.length) {
+      out.innerHTML = '<div class="empty">الملف مفيهوش أرقام.</div>';
+      return;
+    }
+    var hits = [], miss = 0, done = 0;
+    list.forEach(function (c) {
+      var num = normPhone(c.num, null);
+      phoneHash(num).then(function (h) {
+        if (!h) return null;
+        return K.db.ref('g/phoneIdx/' + h).once('value');
+      }).then(function (snap) {
+        var uid = snap && snap.val();
+        if (uid && uid !== me().uid) hits.push({ uid: uid, name: c.name });
+        else miss++;
+      }).catch(function () { miss++; }).then(function () {
+        if (++done === list.length) paint();
+      });
+    });
+    function paint() {
+      var uniq = {}, rows = [];
+      hits.forEach(function (h) { if (!uniq[h.uid]) { uniq[h.uid] = 1; rows.push(h); } });
+      if (!rows.length) {
+        out.innerHTML = '<div class="empty">مفيش حد من أرقامك مسجل هنا لسه.<br>(' + list.length + ' رقم اتفحص)</div>';
+        return;
+      }
+      Promise.all(rows.map(function (r) { return getProfile(r.uid); })).then(function (ps) {
+        out.innerHTML = '<div class="sec-title">' + rows.length + ' من أرقامك هنا</div>' +
+          rows.map(function (r, i) {
+            return '<div class="row" data-uid="' + esc(r.uid) + '">' +
+              '<img class="av" src="' + avUrl(ps[i]) + '" alt="">' +
+              '<div class="info"><div class="nm">' + esc(ps[i].name) + '</div>' +
+              '<div class="sub">@' + esc(ps[i].un || '') + (r.name ? '  ·  ' + esc(r.name) : '') + '</div></div>' +
+              '<div class="act"><button class="mini">فتح</button></div></div>';
+          }).join('');
+        wireRows(out);
+      });
+    }
+  };
+  fr.onerror = function () { out.innerHTML = '<div class="empty">مش قادر يقرأ الملف.</div>'; };
+  fr.readAsText(file);
+}
+
+function wireContacts() {
+  var b = $('btn-contacts');
+  if (!b) return;
+  b.onclick = function () { $('contacts-input').click(); };
+  $('contacts-input').onchange = function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) importContacts(f);
+  };
+}
+
+K.wireProfileEdit = wireProfileEdit;
+K.wireContacts = wireContacts;
+K.parseVcf = parseVcf;
 K.openProfile = openProfile;
 K.wireProfile = wireProfile;
 K.wireSettings = wireSettings;
