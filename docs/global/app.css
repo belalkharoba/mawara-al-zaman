@@ -1,4 +1,4 @@
-/* KHAROBA CHAT — النواة العالمية v1.0.15 */
+/* KHAROBA CHAT — النواة العالمية v1.1.0 */
 :root{
   --bg:#0b141a; --bg2:#111b21; --bg3:#182229; --line:#22303a;
   --txt:#e9edef; --dim:#93a5af;
@@ -193,3 +193,6 @@ textarea:focus{border-color:var(--green)}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg3);border-radius:14px;padding:12px 14px}
 .set-row span{font-size:clamp(1.172rem, 4.1vw, 1.328rem)}
 .set-row select{max-width:190px}
+
+.prof-edit{display:flex;align-items:center;gap:12px;margin:6px 0}
+.prof-edit .btn{margin:0;flex:1}
