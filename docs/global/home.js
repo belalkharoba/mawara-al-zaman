@@ -47,7 +47,7 @@ function openReport(uid) {
   rpUid = uid;
   $('rp-who').textContent = '';
   getProfile(uid).then(function (p) {
-    $('rp-who').textContent = 'بتبلّغ عن: ' + (p.name || 'مستخدم') + (p.un ? '  ·  @' + p.un : '');
+    $('rp-who').innerHTML = 'بتبلّغ عن: ' + esc(p.name || 'مستخدم') + (p.un ? '  ·  <span dir="ltr" style="display:inline-block">@' + esc(p.un) + '</span>' : '');
   });
   var btns = document.querySelectorAll('#report-sheet .rp');
   for (var i = 0; i < btns.length; i++) {
