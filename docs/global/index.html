@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1.0.15">
+<link rel="stylesheet" href="app.css?v=1.1.0">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <div id="auth-err" class="err hidden"></div>
 
     <p class="fine">رقمك مش بيظهر لأي حد.</p>
-    <p class="ver" id="ver-line">v1.0.15</p>
+    <p class="ver" id="ver-line">v1.1.0</p>
   </div>
 </section>
 
@@ -123,6 +123,10 @@
     <div id="req-wrap" class="hidden">
       <div id="req-list" class="list"></div>
     </div>
+    <button id="btn-contacts" class="btn ghost slim">استورد جهات الاتصال</button>
+    <input id="contacts-input" type="file" accept=".vcf,.vcard,text/x-vcard,text/vcard" class="hidden">
+    <div id="contacts-out" class="list"></div>
+
     <div class="sec-title">اللي بتكلمهم</div>
     <div id="friends-list" class="list"></div>
     <div id="friends-empty" class="empty">لسه مفيش حد هنا.<br>ابحث فوق باسم المستخدم أو الاسم، وابدأ محادثة على طول.</div>
@@ -263,6 +267,17 @@
     <button id="set-phone-save" class="btn ghost slim">حفظ الرقم</button>
     <div id="set-phone-state" class="un-state"></div>
     <div id="set-me" class="hint" style="text-align:right"></div>
+
+    <div class="sec-title">بياناتك</div>
+    <div class="prof-edit">
+      <img id="set-av" class="pf-av" alt="">
+      <button id="set-av-btn" class="btn ghost slim">تغيير الصورة</button>
+      <input id="set-av-input" type="file" accept="image/*" class="hidden">
+    </div>
+    <label class="lbl">الاسم الظاهر</label>
+    <input id="set-name" type="text" maxlength="40" placeholder="اسمك">
+    <button id="set-name-save" class="btn ghost slim">حفظ الاسم</button>
+    <div id="set-prof-state" class="un-state"></div>
     <button id="set-logout" class="btn ghost">تسجيل الخروج</button>
     <button id="set-close" class="btn primary">تمام</button>
   </div>
@@ -274,10 +289,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=1.0.15"></script>
-<script src="app.js?v=1.0.15"></script>
-<script src="home.js?v=1.0.15"></script>
-<script src="chat.js?v=1.0.15"></script>
-<script src="status.js?v=1.0.15"></script>
+<script src="config.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
+<script src="home.js?v=1.1.0"></script>
+<script src="chat.js?v=1.1.0"></script>
+<script src="status.js?v=1.1.0"></script>
 </body>
 </html>
