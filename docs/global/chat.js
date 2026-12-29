@@ -429,7 +429,15 @@ function openGroupInfo(cid) {
       var uid = snap.val();
       if (!uid) throw new Error('مفيش حد بالاسم ده');
       if (members[uid]) throw new Error('العضو ده موجود بالفعل');
-      return db.ref('g/chats/' + cid + '/members/' + uid).set('member').then(function () {
+      return db.ref('g/users/' + uid + '/pv').once('value').then(function (ps) {
+        var g = (ps.val() || {}).grp || 'all';
+        if (g === 'none') throw new Error('الشخص ده مش بيقبل إضافة للجروبات');
+        if (g !== 'contacts') return db.ref('g/chats/' + cid + '/members/' + uid).set('member');
+        return db.ref('g/users/' + uid + '/ct/' + me().uid).once('value').then(function (c) {
+          if (!c.exists()) throw new Error('الشخص ده بيقبل الإضافة من اللي كلمهم بس');
+          return db.ref('g/chats/' + cid + '/members/' + uid).set('member');
+        });
+      }).then(function () {
         return db.ref('g/userChats/' + uid + '/' + cid).set({ ts: Date.now() });
       }).then(function () {
         return K.getProfile(uid);
@@ -459,4 +467,19 @@ K.wireGroupSheet = wireGroupSheet;
 K.wireChat = wireChat;
 K.wireGroups = wireGroups;
 K.loadGroups = loadGroups;
+})();
+
+
+/* زرار الخيارات في رأس الشات: بروفايل الطرف التاني (فيه إبلاغ وحظر) */
+(function () {
+  var b = document.getElementById('chat-more');
+  if (!b) return;
+  b.onclick = function () {
+    var st = K.state;
+    if (!st.chat) return;
+    var mem = st.chat.members || [];
+    var other = mem.length === 2 ? mem.filter(function (u) { return u !== me().uid; })[0] : null;
+    if (other) K.openProfile(other);
+    else K.toast('الإبلاغ متاح من بروفايل العضو');
+  };
 })();
